@@ -1,0 +1,24 @@
+# math
+
+A public working space for attacking open math problems — OEIS conjectures, competition problems, and other unsolved statements — with formal proofs (Lean 4 / Mathlib) and supporting computation.
+
+Contributions welcome: if you solve or advance a problem, open a PR with the proof and a one-line entry in `log.yaml`.
+
+## Layout
+
+```
+AGENTS.md                    rules for agents working in this repo
+index.yaml                   map of domains, one line each
+log.yaml                     one line per event
+views.yaml                   strategy beliefs with confidence
+domains/
+  board/domain.yaml          public leaderboard facts
+  tactics/domain.yaml        what works and what does not
+```
+
+## Rules for every file
+
+- YAML, one fact per line, about 50 tokens per file. No prose notes.
+- A domain is one folder with one `domain.yaml`. Add a file only if `domain.yaml` lists it under `files`.
+- Delete what is no longer true. For `views.yaml`, mark an old belief `replaced: <date>` instead of deleting it.
+- Never write tokens, keys or emails into this repo.
