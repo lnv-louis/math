@@ -1,0 +1,3 @@
+works: []      # for example "nlinarith with sq_nonneg hints closes small bounds"
+dead_ends: []  # for example "Erdos 743 bounded degree: no Mathlib support for X"
+lemmas: []     # exact Mathlib names you reused
