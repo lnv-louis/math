@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-11-30 — G4, mixed generators
+
+- Row and zigzag paths balance unit rotations against reflections when
+  the target reflection count is at most the zigzag count. G3 supplies
+  a second profile when more reflection edges are needed.
+- This covers all connected dihedral Cayley graphs of order twice a
+  prime. The path templates and balance identities check in Lean.
+
 ## 2026-11-30 — G3, reflection pairs
 
 - Unit-difference reflection pairs form Hamiltonian cycles. A compatible

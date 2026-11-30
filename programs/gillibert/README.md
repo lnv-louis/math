@@ -12,10 +12,11 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census and a reflection-generated dihedral subclass proof |
+| [RESULTS.md](RESULTS.md) | Exact census and dihedral subclass proofs, including all prime rotation orders |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
 [Search](search_census.py) · [Exact checker](check_census.py) ·
 [Lean orbit-balance lemma](OrbitBalance.lean) ·
-[Lean reflection-pair lemmas](ReflectionPairs.lean)
+[Lean reflection-pair lemmas](ReflectionPairs.lean) ·
+[Lean mixed-generator lemmas](MixedGenerators.lean)
