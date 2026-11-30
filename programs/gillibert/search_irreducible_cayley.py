@@ -67,8 +67,8 @@ def sampled_family(n, colors, oracle, tries=400):
         found = False
         for profile in candidates[:32]:
             tried.add(profile)
-            if oracle(n, k, matrix, (ctypes.c_int * k)(*profile), output, 200_000,
-                      rng.getrandbits(32)) == 1:
+            if any(oracle(n, k, matrix, (ctypes.c_int * k)(*profile), output, 1_000_000,
+                          rng.getrandbits(32)) == 1 for _ in range(4)):
                 paths[profile] = list(output)
                 found = True
                 break
