@@ -87,3 +87,16 @@ to use `t = O(1/n)`. See the
 unweighted tests on separating families at or below `1/2`. The
 [fiber-corrected trace test](RESULTS.md#f4--fiber-corrected-trace-tests)
 recovers the leading-order gap in both examples.
+
+## F4 — Cube normalization on a fixed sparse trace
+
+Retain two copies of each of `r` independent axes in a Boolean cube with
+`n > r` axes. Every retained coordinate has frequency `1/2`, and the
+fiber size is constantly `2^(n−r)`. Even optimizing all signed weights,
+the full-cube certificate is `r(ln 2 − 2h(3/4)) < 0`; the exact-support
+certificate is `r(ln 2 − h(3/4)) > 0`.
+
+This rules out relying on the full-cube normalization for a given sparse
+trace, not the existence of another useful trace. Dropping the redundant
+copies also fixes this example. See the
+[checked calculation](RESULTS.md#f4--sparse-and-non-injective-traces).

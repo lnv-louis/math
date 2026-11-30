@@ -343,3 +343,51 @@ union-closed families on four coordinates and all traces, verifying
 the marginal and partition identities exactly and comparing the entropy
 bound numerically. The certificate does not show that a trace with a
 logarithmic gap exists for every low-frequency family.
+
+### F4 — Sparse and non-injective traces
+
+**Exact support.** Keep the partition sum over the realized traces
+`𝒯 = {T(A) : A ∈ F}` in the fiber-corrected test. This improves the
+full-cube certificate by exactly `−ln Pr(B ∈ 𝒯)`, where `B` has independent
+bits of odds `exp(w_i)`. Sparse traces can make that correction logarithmic.
+
+**Input product moment.** Alternatively use the Gibbs score
+`f(A) = ln(4/3) · |T(A)|` with the partition normalized under the uniform
+input law. This includes the actual fiber multiplicities instead of paying
+an expected log fiber size. Put
+`M = E_X (4/3)^|T(X)|` and `P = ∏_{i∈S}(1 + p_i/3)`, the moment of
+independent bits with the same input marginals. For `p_i ≤ 1/2` on `S`
+and `M ≤ KP`, the resulting bound is
+
+```text
+ln N − H(Z) ≥ ln(4/3) · Σ_i (2p_i − p_i²) − ln M
+            ≥ (1/15) Σ_i p_i − ln K.
+```
+
+Indeed, `2p_i − p_i² ≥ (3/2)p_i`, `ln(1 + p_i/3) ≤ p_i/3`, and
+`ln(4/3) = ln(10/9) + ln(6/5) ≥ 1/10 + 1/6 = 4/15` by
+`ln x ≥ 1 − 1/x`. Thus `Σ_i p_i ≥ (3/5) ln N` and
+`ln K ≤ (1/500) ln N` suffice for a gap of `0.038 ln N`, with no
+injectivity or cube-density assumption.
+
+**Example.** In a Boolean cube on `n` independent axes, add one copy of
+each of `k` selected axes and retain both copies as well as the other
+`r−k` selected axes, with `k ≤ r < n`. The family is union-closed and
+all active frequencies are `1/2`. The `r+k` retained coordinates
+realize a fraction `2^(−k)` of the cube, with every fiber of size
+`2^(n−r)`. The input moment ratio is `K = (50/49)^k`: a duplicated
+axis contributes `(1+(4/3)^2)/2` instead of `(7/6)^2`. For
+`(n,r,k) = (20d,18d,d)`, both normalized hypotheses hold, even though
+the density is exponentially small and the fibers are exponentially
+large. The exact-support test, weighting one representative of each
+selected axis by `ln 3`, certifies `r(ln 2 − h(3/4))`. If `k=r`, the
+optimized full-cube certificate on these same coordinates is negative:
+`r(ln 2 − 2h(3/4)) < 0`. Dropping the copies would avoid that loss in
+this example.
+
+[EntropyGap.lean](EntropyGap.lean) checks `gap_ge_realized_trace_tilt`
+and `normalized_gap_of_trace_product_moment`. Use the commands above to
+rerun Lean's axiom audit and the Python checker, which compares both
+certificates with the exact union law in the four-coordinate census.
+The product-moment criterion is sufficient, not a proof that every
+low-frequency family has a suitable trace.

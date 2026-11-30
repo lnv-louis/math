@@ -53,3 +53,11 @@
   Verified partition and marginal identities for 79,344 family/trace pairs.
 - No catalogued Frankl reduction is the trace inequality. The general
   low-frequency gap remains open.
+
+## 2026-11-30 — F4, sparse and non-injective traces
+
+- Checked the exact-support correction and a product-moment criterion for
+  a `0.038 ln N` gap without density or injectivity. Repeated-axis cube
+  traces exhibit exponential sparsity and large fibers at half frequency.
+- The criterion does not solve a catalogued Frankl reduction or establish a
+  gap for every low-frequency family.
