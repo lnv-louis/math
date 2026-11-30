@@ -111,3 +111,13 @@ coordinates, large chains refute existence. The universal claim with
 the global restriction is neither proved nor refuted, and the criterion
 still applies to any family with a good trace.
 [Result](RESULTS.md#f4--existence-of-good-traces).
+
+## F6 — Constant-fiber trace certificates
+
+Killed: the full-cube trace certificate with constant fiber sizes,
+including injective traces, never improves on Chase–Lovett for
+`p ≥ 1 − 1/φ`. Boppana's inequality makes its union-side bound at least
+`φ(1 − p)` times the input subadditivity bound. Any useful trace needs
+`L_Z < φ(1 − p) L_X`. Non-constant fibers, realized-support normalization,
+and product-moment caps remain open.
+[Result](RESULTS.md#f6--trace-certificates-against-input-subadditivity).

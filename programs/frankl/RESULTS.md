@@ -512,3 +512,53 @@ c++ -std=c++20 -O3 -Wall -Wextra -Werror programs/frankl/check_half_frequency.cp
 The six-profile bound is computer-checked, not proof-assistant-verified.
 It does not establish equality rigidity on larger supports or imply
 universal existence of the F4 traces.
+
+## F6 — Trace certificates against input subadditivity
+
+Jiang shows that pointwise product reductions stop near `0.38289`
+([Proposition 4.1](https://arxiv.org/abs/2609.08291)), so a better bound
+must use exact union closure. F6 asks whether the F4 trace certificate does.
+
+Fix a trace `S`. Let `pᵢ` be the frequencies on `S`, `p` the global maximum,
+and `qᵢ = 2pᵢ − pᵢ²`. Let `L_X` and `L_Z` be the mean log fiber size
+`E ln C(T(·))` under the uniform and union laws. Optimizing the F4 weights
+gives the union-side bound `H(Z) ≤ L_Z + ∑ h(qᵢ)`. The input side always
+gives `ln N ≤ L_X + ∑ h(pᵢ)`.
+
+Boppana's inequality `h(y²) ≥ φ y h(y)` at `y = 1 − pᵢ` gives
+`h(qᵢ) ≥ φ(1 − p) h(pᵢ)`. Therefore:
+
+1. **Loophole condition.** If a trace certificate contradicts Chase–Lovett,
+   `L_Z + ∑ h(qᵢ) < φ(1 − p) ln N`, then `L_Z < φ(1 − p) L_X`.
+2. **Constant fibers never help.** If all realized fibers have one size, then
+   `L_Z = L_X ≥ 0`. For `p ≥ 1 − 1/φ`, the certificate never contradicts
+   Chase–Lovett. Injective traces, including the dense traces and the
+   repeated-cube example of F4, are covered.
+
+So the full-cube trace route can improve the constant only on traces whose
+union law puts much more mass on small fibers than the uniform law. The
+dense-trace bound `p ≥ 0.4054513…` is weaker than the bound from
+subadditivity alone: `ln N ≥ 0.99 |S| ln 2` gives `h(p) ≥ 0.99 ln 2`, so
+`p > 0.44`.
+
+[TraceDominance.lean](TraceDominance.lean) proves both items from
+Boppana's inequality, stated as the hypothesis `Boppana`. It is the `k = 2` case of the
+inequality formalized by [Ho](https://arxiv.org/abs/2601.19327); it is not
+reproved here. The axiom footprint is `[propext, Classical.choice, Quot.sound]`.
+
+[check_trace_dominance.py](check_trace_dominance.py) checks the per-coordinate
+inequality and the loophole condition on every trace of every family with at
+least two members on four points (74,145 traces). It also checks 3,000 random
+families on six points and 300 on eight. `L_Z < L_X` occurs (ratio as low
+as `0.17`), but `L_Z < φ(1 − p) L_X` never occurs. Every such small family
+has `p ≥ 1/2`, so this is weak evidence about counterexamples. The
+realized-support and product-moment certificates are not covered by item 2.
+
+From the repository root, run:
+
+```sh
+python3 programs/frankl/check_trace_dominance.py
+proof="$PWD/programs/frankl/TraceDominance.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
