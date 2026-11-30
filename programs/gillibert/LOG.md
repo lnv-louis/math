@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-11-30 — Cyclic coset factors
+
+- G10 replaces a quotient group by a cyclic left-coset transversal.
+  The exact directed profile polytope and fair traversal follow
+  for groups with permutable subgroups, including abelian groups.
+- Lean checks the permutable product and the cyclic block step.
+  Exhaustive circulant tests through order ten match the rank bounds.
+- Rank-feasible integer profiles need not be attained by a single
+  directed path, already at order four.
+
 ## 2026-11-30 — Non-Cayley generalized Petersen graphs
 
 - G9 reduces non-Cayley `GP(m,k)` (`k² ≡ −1`) to one Hamiltonian
