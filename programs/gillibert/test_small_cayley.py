@@ -1,0 +1,58 @@
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+import unittest
+
+from check_census import connected
+from search_dihedral_exact import exact_path_family, load_oracle
+from search_small_cayley import cayley_edges, check_family, representatives, small_groups
+
+
+@unittest.skipUnless(shutil.which("gap"), "GAP with SmallGrp is required for the census")
+class SmallCayleyTest(unittest.TestCase):
+    def test_first_failures(self):
+        self.assertEqual([(n, i) for n, i, *_ in small_groups(8, 0)], [(6, 1), (8, 3)])
+
+    def test_symmetric_group_generating_sets(self):
+        n, _, _, table, automorphisms = next(small_groups(6, 6))
+        connected_reps = [(s, m) for s, m in representatives(table, automorphisms)
+                          if connected(n, cayley_edges(table, s))]
+        self.assertEqual(len(connected_reps), 5)
+        self.assertEqual(sum(m for _, m in connected_reps), 11)
+
+    @unittest.skipUnless(shutil.which("cc"), "C compiler is required for the path oracle")
+    def test_symmetric_group_certificates(self):
+        n, _, _, table, automorphisms = next(small_groups(6, 6))
+        source = Path(__file__).with_name("search_dihedral_exact.c")
+        with TemporaryDirectory() as temp:
+            library = Path(temp) / "oracle.so"
+            subprocess.run(["cc", "-std=c11", "-O2", "-shared", "-fPIC", str(source),
+                            "-o", str(library)], check=True)
+            oracle = load_oracle(library)
+            for s, _ in representatives(table, automorphisms):
+                colors = cayley_edges(table, s)
+                if connected(n, colors):
+                    paths, dual = exact_path_family(n, colors, oracle)
+                    self.assertIsNone(dual)
+                    self.assertEqual(check_family(table, colors, paths)[0], len(s))
+
+
+class AlternatingGroupTest(unittest.TestCase):
+    def test_a4_words(self):
+        one = (0, 1, 2, 3)
+        a, b, c = (1, 2, 0, 3), (1, 0, 3, 2), (1, 3, 2, 0)
+        letters = dict(a=a, b=b, c=c, A=tuple(a.index(x) for x in one),
+                       C=tuple(c.index(x) for x in one))
+        for word, color, count in [("aabaabAAbaa", "b", 3), ("aababaabaab", "b", 4),
+                                   ("aacaacaaCaa", "c", 3)]:
+            path = [one]
+            for step in word:
+                path.append(tuple(path[-1][i] for i in letters[step]))
+            self.assertEqual(len(path), 12)
+            self.assertEqual(len(set(path)), 12)
+            self.assertEqual(word.lower().count(color), count)
+
+
+if __name__ == "__main__":
+    unittest.main()

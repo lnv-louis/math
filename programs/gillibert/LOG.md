@@ -1,5 +1,18 @@
 # Research log
 
+## 2026-11-30 — The cyclic-factor boundary
+
+- G10 holds uniformly over generating sets exactly in Iwasawa groups.
+  GAP finds 446 other group types through order 64; exact path
+  certificates cover all 3909 connected generating-set orbits on
+  the other group types through order 21.
+- G11 proves fair traversal on `A₄) by mixing fair families on
+  overlapping spanning subgraphs. An `A₄` matching rules out the
+  exact G10 rank polytope even with undirected colors.
+- Lean checks the prefix-saturation-to-convex-hull step.
+  This does not resolve Left to Solve R1.H2, which is not restricted
+  to Cayley graphs.
+
 ## 2026-11-30 — Cyclic coset factors
 
 - G10 replaces a quotient group by a cyclic left-coset transversal.

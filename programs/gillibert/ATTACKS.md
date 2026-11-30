@@ -12,3 +12,4 @@
 | G8 | [Dihedral proof](RESULTS.md#g8--all-connected-dihedral-cayley-graphs) | Mix two coset partitions; rank inequalities absorb the quotient joins into the desired internal profiles. |
 | G9 | [Finite result](RESULTS.md#g9--non-cayley-generalized-petersen-graphs-up-to-order-4000) | Reduce non-Cayley `GP(m,k)` to one Hamiltonian cycle with a third of its edges on spokes; certify such cycles by square switches for `m < 2000`. |
 | G10 | [Subclass proof](RESULTS.md#g10--cyclic-coset-factors-from-circulants-to-nonabelian-groups) | Replace quotients by cyclic left-coset transversals to obtain the directed profile polytope for groups with permutable subgroups, including all abelian groups. |
+| G11 | [Subclass proof and census](RESULTS.md#g11--the-cyclic-boundary-and-fair-traversal-on-a4) | Characterize when G10 is automatic, mix spanning subgraph families on `A₄`, and certify the remaining Cayley cases through order 21. |

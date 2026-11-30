@@ -95,8 +95,7 @@ def exact_mixture(target, profiles):
                 for i, (f, row) in enumerate(zip(factors, rows))]
 
 
-def exact_family(n, colors, oracle):
-    N = 2 * n
+def exact_path_family(N, colors, oracle):
     require(2 <= N <= 64, "the profile oracle uses 64-bit vertex masks")
     counts = Counter(colors.values())
     sizes = [counts[i] for i in range(len(counts))]
@@ -164,6 +163,10 @@ def exact_family(n, colors, oracle):
             mix, dual = exact_mixture(target, paths)
             if mix is not None:
                 return mix, None
+
+
+def exact_family(n, colors, oracle):
+    return exact_path_family(2 * n, colors, oracle)
 
 
 def main():
