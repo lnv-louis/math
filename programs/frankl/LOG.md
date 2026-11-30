@@ -30,3 +30,15 @@
   `N ≥ 2` on `n = 4` and measured the `P([n]) + C_K` upper envelope for
   frequency-dependent gaps. None of the new lemmas solves a catalogued Left to
   Solve step; next line is F4.
+
+## 2026-11-30 — F4, size-moment entropy gap
+
+- Proved and checked a conditional normalized independent-union entropy
+  gap, and combined it with the Chase–Lovett inequality for a frequency
+  bound of about `0.440888` under the one-point moment hypothesis.
+- Archived a barrier for unweighted linear size tests: the optimized
+  certificate stays bounded even when the true gap grows logarithmically.
+  The general low-frequency gap and the direct coupling route remain open.
+- Checked the Frankl roots, their relevant reductions, and entropy-related
+  Left to Solve entries. No catalogued statement matches this partial result;
+  the already-solved Yu variant and the open `C6a ≥ 1/2` step are different.
