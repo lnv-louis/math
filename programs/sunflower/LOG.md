@@ -27,3 +27,10 @@
   bound) at `r = 3, n = 4`, so any counterexample to `D = 3` needs width
   at least five. A bounded width-five search found none; a three-star
   cover induction fails. See [S5](RESULTS.md#s5--no-three-petal-counterexample-through-length-four).
+
+## 2026-11-30 — S6 done
+
+- A length-five 3-free family has at most 241 words over any alphabet.
+  Cross-intersection improves the exact trace bounds; two finite checks
+  use only the Python standard library. See
+  [S6](RESULTS.md#s6--no-three-petal-counterexample-at-length-five).
