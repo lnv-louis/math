@@ -190,3 +190,98 @@ proof="$PWD/programs/frankl/GlobalCoupling.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## F4 — An independent entropy gap from size moments
+
+Let `F` be a finite union-closed family with `N = |F| > 1`. Take independent
+uniform rows `X,Y`, put `Z = X ∪ Y`, write `p_i = Pr(i ∈ X)`,
+`p = max_i p_i`, and `μ = E|X|`. All logarithms are natural.
+
+### A one-point moment criterion
+
+For every `t ≥ 0`, Gibbs' inequality against the tilted law proportional to
+`exp(t|A|)` on `F` gives
+
+```text
+ln N − H(Z) ≥ t E|Z| − ln E exp(t|X|)
+            ≥ t (2 − p) μ − ln E exp(t|X|).
+```
+
+For the second inequality, independence gives
+`E|Z| = Σ_i (2p_i − p_i²) ≥ (2 − p)Σ_i p_i = (2 − p)μ`.
+Set `t = ln(3/2)`. Under the additional moment condition
+`ln E (3/2)^|X| ≤ μ/2` and `p ≤ 1/2`, Reimer's average-size theorem gives
+`μ ≥ ln N/(2 ln 2)`, so
+
+```text
+(ln N − H(Z)) / ln N ≥ ((3/2)ln(3/2) − 1/2) / (2 ln 2) ≈ 0.078048.
+```
+
+On this moment class, keeping `p` in the estimate gives a frequency bound.
+Write `φ = (√5 − 1)/2` and `L = 2 ln 2`. The independent entropy bound in
+[Chase–Lovett](https://arxiv.org/html/2211.11689), applied to two copies of
+the uniform law, is `H(Z) ≥ (1−p) ln N / φ`. Combining the bounds for
+`p ≤ 1/2` gives `(1−p)/φ ≤ 1 − (t(2−p) − 1/2)/L`, or
+`p ≥ 1 − [1 − (t−1/2)/L] / [1/φ + t/L] ≈ 0.440888`. The same
+frequency conclusion is immediate if `p > 1/2`. This is conditional, not
+a new unconditional bound.
+
+Boolean cubes satisfy the moment hypothesis: `ln E (3/2)^|X| = n ln(5/4)
+≤ n/4 = μ/2`. Upper-cylinder bounds
+`Pr(I ⊆ X) ≤ ∏_{i∈I} p_i` for every `I` also imply it by expanding
+`∏_i (1 + 1_{i∈X}/2)`. But full upper-cylinder control is too strong on
+this regime: applying it to the entire support of size `m` gives
+`1/N ≤ ∏_i p_i ≤ 2^(-m)` since the top belongs to `F`. Together with
+`N ≤ 2^m`, this forces the full cube when `p ≤ 1/2`. The criterion only
+asks for one aggregate moment, not all cylinder bounds.
+
+### Why optimizing the unweighted tilt is insufficient
+
+Write `B_F(t) = t E|Z| − ln E exp(t|X|)`. Two controls separate the true
+gap from what `sup_{t ≥ 0} B_F(t)` can certify:
+
+1. **At exactly half, with repeated occurrence profiles.** Replace one
+   coordinate of the `n`-cube by a block of `M = n²` identical coordinates.
+   This is a union-preserving bijection; `p = 1/2` and the true gap remains
+   `n (ln 2 − h(3/4))`, where `h` is binary entropy in nats. Now
+   `|X| = M B + W`, where `B` is a fair bit and `W` independently counts
+   the other `n−1` fair bits. Jensen gives
+   `B_F(t) ≤ t(M+n−1)/4`. The contribution from `B=1` alone and Jensen
+   on `W` also give `B_F(t) ≤ ln 2 − t(M−n+1)/4`. Thus every positive
+   score is at most `ln 2 · (M+n−1)/(M−n+1) = O(1)`.
+2. **Just above half, with distinct occurrence profiles.** Use the cube
+   on `[n]` and adjoin `k=n²` rows `[n] ∪ {n+1,…,n+j}`, for
+   `1 ≤ j ≤ k`. Unions involving a tail row yield the later row, so this
+   is union-closed. Cube coordinates differ on the cube, and the tail
+   coordinates have distinct nested occurrence profiles. The max
+   frequency is `(2^(n−1)+k)/(2^n+k) → 1/2` from above. Put
+   `η = E|Z|` and `s=n+k`. Jensen and the top row of mass `1/N` give
+   `B_F(t) ≤ min(t(η−μ), ln N−t(s−η))`; the maximum of these intersecting
+   bounds is `ln N (η−μ)/(s−μ)`. The uniform tail has probability `k/N`
+   and the union tail has probability `1−(2^n/N)² ≤ 2k/N`. Each tail
+   row has size at most `s`, so `μ = n/2 + o(1)` and
+   `η = 3n/4 + o(1)`. The certificate bound tends to `ln 2/4`.
+   Meanwhile, conditioned on staying in the cube, `Z` has independent
+   `Bernoulli(3/4)` bits. The tail contributes at most
+   `[1−(2^n/N)²] ln k` plus the entropy of the cube/tail indicator.
+   Hence the true normalized gap tends to `1−h(3/4)/ln 2 ≈ 0.188722`.
+
+These obstructions target the **certificate**, not the true gap.
+The second does not rule out an unweighted tilt theorem for separating
+families at or below half frequency. A weighted tilt can suppress the
+bad coordinates in both examples; obtaining a weighted certificate for
+arbitrary exact low-frequency families remains open.
+
+[EntropyGap.lean](EntropyGap.lean) checks the finite Gibbs bound,
+`mean_unionSize`, `gap_ge_size_tilt`, and
+`normalized_gap_of_size_moment` with the Reimer inequality provided as a
+hypothesis. Its final axiom footprint is
+`[propext, Classical.choice, Quot.sound]`. The examples and the
+Chase–Lovett application above are plain-math results.
+
+```sh
+python3 programs/frankl/check_entropy_gap.py
+proof="$PWD/programs/frankl/EntropyGap.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
