@@ -10,3 +10,9 @@
   checked the certificate and its local characterization in Lean.
 - Archived F1; the witness admits the more flexible inclusion matching in
   F2. The new lemmas are not complete solutions to catalogued steps.
+
+## 2026-11-30 — F2, inclusion matching
+
+- Archived F2: unions of cycle edges produce a four-to-three Hall obstruction
+  at every point. Lean checks the 16-row five-point certificate. The five-point
+  census also refutes the maximum-frequency variant when F2 itself succeeds.
