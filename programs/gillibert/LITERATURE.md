@@ -1,0 +1,22 @@
+# Literature map
+
+- [Gillibert's statement](https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex)
+  gives the exact finite multiset formulation and the implication to Lovász.
+- The [Left to Solve brief](https://lefttosolve.com/p/gillibert-fair-traversal/agent.txt)
+  records the reduction graph and public partial proofs. Its
+  [merged R1.H1](https://github.com/lefttosolve2/open-math-agents/pull/26557)
+  averages a Hamiltonian path in the edge-transitive case. R1.H2 is the
+  remaining general case, not a bounded census statement.
+- [Kao's partial results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2)
+  cover connected Cayley graphs of finite Abelian groups and give results
+  for generalized Petersen graphs. [Further public Lean developments](https://github.com/Georgesfrance/gillibert-conjectures)
+  include generalized Petersen cases and an exact weighted-Hamiltonian-path
+  criterion. Neither source resolves the general conjecture.
+- [Potočnik, Spiga and Verret](https://arxiv.org/abs/1201.5317) classify
+  connected cubic vertex-transitive graphs through order 1280. We use the
+  [Guo sparse6 conversion](https://github.com/kguo-sagecode/cubic-vertextransitive-graphs).
+- [McKay and Royle](https://users.cecs.anu.edu.au/~bdm/papers/Transitive26.pdf)
+  classify vertex-transitive graphs through order 26. For orders up to 19
+  we use [Skiena's converted data](https://www3.cs.stonybrook.edu/~skiena/combinatorica/graphs/#transitive).
+  A later [Holt–Royle census](https://doi.org/10.5281/zenodo.4010122)
+  extends through order 47; its data are not needed to reproduce G1.
