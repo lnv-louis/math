@@ -14,3 +14,9 @@
 - Cap sets give `D ≥ 3` at `r = 3`; a 28-word family in `[4]^3` gives
   `D ≥ 4` at `r = 4`. Lean checks both. See
   [S3](RESULTS.md#s3--the-word-space-constant-must-be-at-least-r-for-r--3-4).
+
+## 2026-11-30 — S4 done
+
+- A three-coordinate construction forces `D ≥ r` for every `r ≥ 3`;
+  it has 29 words at `r = 4`. See
+  [S4](RESULTS.md#s4--the-word-space-constant-must-be-at-least-r-for-every-r--3).
