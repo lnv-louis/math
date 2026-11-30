@@ -12,7 +12,7 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census; Cayley graphs through order 21, dihedral groups and Iwasawa groups; non-Cayley generalized Petersen graphs with `m < 2000` |
+| [RESULTS.md](RESULTS.md) | Exact census; all vertex-transitive graphs through order 31 and Cayley graphs through order 32; dihedral groups and Iwasawa groups; non-Cayley generalized Petersen graphs with `m < 2000` |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
@@ -31,4 +31,7 @@ of Lovász's conjecture.
 [Lean cyclic-coset blocks](CyclicCosetBlocks.lean) ·
 [Cyclic-coset checks](check_cyclic_cosets.py) ·
 [Small Cayley census](search_small_cayley.py) ·
-[Lean profile convex hull](ProfileConvexHull.lean)
+[Lean profile convex hull](ProfileConvexHull.lean) ·
+[Lean subgraph mixing](SubgraphMixing.lean) ·
+[Unsplit Cayley census](search_irreducible_cayley.py) ·
+[Minimal transitive census](search_vt_trans.py)
