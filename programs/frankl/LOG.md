@@ -86,3 +86,10 @@
   subadditivity only through lighter union-law fibers. Constant-fiber traces
   are killed. Lean checks the reduction with Boppana as a hypothesis.
 
+## 2026-11-30 — F7, trace-measurable certificates
+
+- Weighted Gibbs and Chase–Lovett on the trace extend F6's lighter-fiber
+  obstruction to arbitrary trace scores, including both sparse F4 tests.
+  Lean checks the Gibbs bound and the implication.
+- The four-point census checks all three F4 bounds. No lighter-fiber
+  example was found there or in the larger random and structured samples.

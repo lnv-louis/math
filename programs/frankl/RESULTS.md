@@ -562,3 +562,65 @@ proof="$PWD/programs/frankl/TraceDominance.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## F7 — Trace-measurable certificates
+
+Use the F6 notation, and write `π` for the law of `T(Z)`. For any score
+`f(T(A))` depending only on the trace, its Gibbs upper bound for `H(Z)`
+satisfies
+
+```text
+ln Σ_B C(B) exp(f(B)) − Σ_B π(B) f(B) ≥ H(T(Z)) + L_Z.
+```
+
+Indeed, the difference is the relative entropy of `π` to the trace law
+proportional to `C(B) exp(f(B))`. Equality is attained by
+`f(B) = ln(π(B)/C(B))`: all realized traces have positive union mass
+by the diagonal pairs. The right side is the entropy of the law that
+draws `T(Z)` and then samples uniformly in its fiber.
+
+The realized-support F4 bound fits this formula with score
+`Σ_{i∈B} w_i − ln C(B)`. Enlarging its partition sum to the cube gives
+the full-cube bound. The F4 product-moment bound uses score
+`Σ_{i∈B} w_i` with the original multiplicities. Thus all three bounds
+are at least `H(T(Z)) + L_Z`, even after optimizing the weights.
+
+By [Chase–Lovett, Claim 4.1](https://arxiv.org/abs/2211.11689), the iid
+traces obey `H(T(Z)) ≥ φ(1 − p) H(T(X))`, where `p` is the global maximum
+frequency (the trace maximum also suffices). Since
+`ln N = H(T(X)) + L_X`, a certificate can beat `φ(1 − p) ln N` only if
+`L_Z < φ(1 − p) L_X`. In particular, constant fibers cannot do so for
+`p ≥ 1 − 1/φ`; injective traces cannot do so for any `p`. This is a
+necessary condition, not a proof that lighter fibers would suffice.
+Scores that distinguish rows within a fiber, or bounds using exact union
+closure beyond the trace, are not ruled out by this test.
+
+[TraceMeasurable.lean](TraceMeasurable.lean) checks weighted Gibbs and
+the fiber implication, taking the trace entropy growth bound as a
+hypothesis. Both theorems depend only on
+`[propext, Classical.choice, Quot.sound]`.
+
+[check_trace_measurable.py](check_trace_measurable.py) checks the three
+bounds (minimizing the realized-support and product-moment objectives by
+coordinate descent) and trace entropy growth on 79,344 traces of all 4,959
+nonempty union-closed families on four points. This includes the empty trace
+and singleton families. It tests the lighter-fiber condition there and on
+128,000 traces from 2,000 width-six samples, 51,200 from 200 width-eight
+samples, and 16,388 from 45 structured families
+`P(U) ∪ {U ∪ T : ∅ ≠ T ⊆ S}` on disjoint nonempty `U,S` of total width
+at most ten. No negative margin was found. The minimum is zero at
+injective traces; the smallest margin with `L_X > 0` and `p < 1` is
+`2.01208e−6` for `|U| = 1`, `|S| = 9` and trace `S`.
+For this construction with `|U| = 1` and general `|S| ≥ 1`,
+`N = 2^|S| + 1`, `1 − p = 1/N`, `L_X = 2 ln 2/N`, and
+`L_Z = 4 ln 2/N²`. Its margin is positive but tends to zero as
+`p → 1`. The census does not settle nonconstant fibers in general.
+
+From the repository root, run:
+
+```sh
+python3 programs/frankl/check_trace_measurable.py
+proof="$PWD/programs/frankl/TraceMeasurable.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
