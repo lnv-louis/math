@@ -3,3 +3,4 @@ domains:
   tactics: what works, dead ends, reusable lemmas
 programs:
   frankl: programs/frankl/README.md
+  sunflower: programs/sunflower/README.md
