@@ -6,3 +6,11 @@
 - A doubled substitution gives 20,000 width-nine members with
   `σ > 3`; Lean checks the seed and the numerical spread bounds.
   See [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four).
+
+## 2026-11-30 — S2 retired, S3 done
+
+- `σ ≤ |G|^(1/m)` and `g(5) ≤ 10·g(4) ≤ 830` rule out `σ > 4` at widths 4–5.
+  See [GRAVEYARD.md](GRAVEYARD.md).
+- Cap sets give `D ≥ 3` at `r = 3`; a 28-word family in `[4]^3` gives
+  `D ≥ 4` at `r = 4`. Lean checks both. See
+  [S3](RESULTS.md#s3--the-word-space-constant-must-be-at-least-r-for-r--3-4).

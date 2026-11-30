@@ -127,3 +127,55 @@ compressed width-nine calculation by kernel reduction; the combinatorial
 substitution and codegree factorization above are plain-math arguments.
 Tested with Lean 4.33.1 and Mathlib revision
 `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+## S3 — The word-space constant must be at least `r` for `r = 3, 4`
+
+In [Left to Solve's word-space step](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2),
+a family `W` of words in `[m]^n` is `r`-free when no `r` distinct words are,
+in every coordinate, either all equal or pairwise distinct. The step asks for
+a constant `D` with `|W| ≤ D^n` for every `r`-free `W`, every `n` and every `m`.
+Since the bound is monotone in `D`, one `r`-free family with
+`|W| > (r−1)^n` excludes every `D ≤ r − 1`.
+
+- `r = 3`: the nine-word cap
+  `{000, 101, 102, 110, 120, 211, 212, 221, 222}` in `[3]^3` is 3-free,
+  and `9 > 2^3`. Over `[3]`, the 3-free condition says the family contains no
+  line of `AG(n,3)`, so these are cap sets.
+- `r = 4`: the 28 words `{0,1} × [3]^2`, together with `200, 201, 202, 210,
+  211, 213, 222, 232, 320, 321` in `[4]^3`, are 4-free, and `28 > 3^3`.
+
+So `D ≥ 3` at `r = 3` and `D ≥ 4` at `r = 4`. The trivial family `[r−1]^n`
+only gives `D ≥ r − 1`. Products of `r`-free families are `r`-free,
+coordinate by coordinate, so these witnesses give exponential growth rates
+of at least `9^(1/3) ≈ 2.080` and `28^(1/3) ≈ 3.037`. [Words.lean](Words.lean)
+proves both bounds against a definition copied from the step; the checks
+are kernel decisions over the finite families. At `r = 4`, every four-petal
+pattern contains a three-petal pattern, so the file checks the fourth word
+only above the triples that form a three-petal pattern.
+
+### Exact small cases at `r = 3`
+
+[search_words.py](search_words.py) encodes the 3-free condition as SAT
+(`python-sat`, CaDiCaL). A family of `s` words uses at most `s` letters per
+coordinate, so alphabet `m = s` is complete for size `s`.
+
+| `n` | Alphabet | Largest 3-free family |
+| ---: | --- | ---: |
+| 2 | any | 4 (exact; size 5 is UNSAT at `m = 5`) |
+| 3 | `m = 3` | 9 (the maximum cap in `AG(3,3)`) |
+| 3 | `m = 4` | 12 (size 13 UNSAT) |
+
+At `n = 3` no completeness is claimed beyond `m = 4`; SAT also found no size-13
+family at `m = 5`. A length-three word family is a 3-partite 3-uniform family, so its size is at most
+20, the 3-uniform maximum, which is below `3^3`. Excluding `D = 3` at `r = 3` therefore needs
+length `n ≥ 4`.
+
+### Reproduction
+
+```sh
+pip install python-sat
+python3 programs/sunflower/search_words.py
+proof="$PWD/programs/sunflower/Words.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
