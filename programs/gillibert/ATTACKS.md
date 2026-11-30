@@ -8,4 +8,5 @@
 | G4 | [Subclass proof](RESULTS.md#g4--mixed-dihedral-generators-with-unit-rotations) | Mix row paths with zigzags or G3 paths. Covers mixed dihedral generating sets at prime rotation orders and some composite orders. |
 | G5 | [Subclass proof](RESULTS.md#g5--dihedral-coset-prefix-paths) | Visit subgroup cosets in blocks for each ordering of the generators. Covers odd rotation order, reflection-only graphs, and graphs with just one reflection. |
 | G6 | [Subclass proof](RESULTS.md#g6--mixing-whole-rotation-and-reflection-subgraphs) | Mix fair circulant paths with fair paths in reflection components. Covers all mixed unit-rotation sets and some nonunit-rotation sets. |
-| G7 | [Finite search](RESULTS.md#g7--small-composite-orders) | Enumerate connected generating sets up to dihedral automorphisms and check exact path families found by profile sampling. |
+| G7 | [Finite result](RESULTS.md#g7--small-composite-orders) | Enumerate connected generating sets up to dihedral automorphisms and certify all rotation-order-twelve cases outside the paper criteria by exact profile search. |
+| G8 | [Dihedral proof](RESULTS.md#g8--all-connected-dihedral-cayley-graphs) | Mix two coset partitions; rank inequalities absorb the quotient joins into the desired internal profiles. |
