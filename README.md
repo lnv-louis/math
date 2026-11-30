@@ -16,6 +16,7 @@ domains/
   tactics/domain.yaml        what works and what does not
 programs/
   frankl/                    Frankl's union-closed sets conjecture
+  sunflower/                 Erdős–Rado sunflower conjecture
 ```
 
 Research programs use Markdown for public literature maps, attack lines, checked write-ups,

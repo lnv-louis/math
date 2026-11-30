@@ -1,0 +1,129 @@
+# Sunflower program results
+
+## S1 — The three-petal spread constant must be at least four
+
+In [Left to Solve's spread step](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R2.H2),
+set the petal count to three. A width-nine family of 20,000 sets is strictly
+3-spread and 3-sunflower-free. This excludes integer thresholds 1, 2 and 3
+for that step; 4 is the first integer not excluded by this witness, not a
+proved sufficient threshold.
+
+### Product rule
+
+For a nonempty `b`-uniform family `F` of size `s`, with `b > 0`, write
+`d_F(T)` for the number of members containing `T`. Its spread threshold
+`σ(F)` is the minimum of `s^(1/b)` and all `(s/d_F(T))^(1/|T|)` with
+`T ≠ ∅` and `d_F(T) > 0`. The size term already occurs for any member
+`T ∈ F`, since uniformity gives `d_F(T) = 1`. For `0 < r < σ(F)`,
+both strict inequalities of the Left to Solve hypothesis hold.
+
+The disjoint-block product of `t ≥ 1` copies of `F` is `bt`-uniform
+of size `s^t`, since restricting to blocks recovers every tuple of
+members. If three product members have equal pairwise intersections,
+their restrictions in each block do too. A block cannot have exactly two
+equal restrictions: equality of pairwise intersections then says the
+repeated restriction is contained in the third, and equal sizes force
+equality. If `F` is 3-sunflower-free, three distinct restrictions are
+also impossible. Thus all restrictions are equal in every block, so the
+three product members were not distinct.
+
+For a trace `T` write `T_i` for its restriction to block `i`. A trace
+using a point outside the blocks has codegree zero. Otherwise the product
+codegree is `∏_i d_F(T_i)`, with `d_F(∅) = s`. Thus
+`r^|T| d_product(T)/s^t = ∏_i (r^|T_i| d_F(T_i)/s)`: empty blocks
+contribute 1, and at least one nonempty block contributes strictly less
+than 1 for every nonempty trace. The size inequality also multiplies.
+Conversely a minimizing trace in one block alone attains the seed
+threshold, so repeated products preserve `σ); they do not increase it.
+
+### Finite results
+
+| Width | Scope or construction | Members | Spread threshold |
+| --- | --- | ---: | ---: |
+| 1 | Two singletons | 2 | 2 |
+| 2 | Two disjoint triangles | 6 | √6 ≈ 2.449490 |
+| 3 | Exhaustive on at most seven points | 11 | 11/5 = 2.2 |
+| 3 | Two disjoint projective-plane seeds | 20 | 20^(1/3) ≈ 2.714418 |
+| 4 | Doubled Abbott–Hanson construction | 54 | 54^(1/4) ≈ 2.710806 |
+| 9 | Two disjoint copies of the self-substituted projective-plane seed | 20,000 | 20000^(1/9) ≈ 3.005330 |
+
+The size bounds 2, 6 and 20 give the global spread optima at widths 1–3
+because the corresponding witnesses attain the size term. The width-four
+row is a candidate, not a global optimum. Its 27-member seed takes two
+points from each of two of three disjoint three-point blocks, as in
+[Axante et al., Eq. (6.14)](https://arxiv.org/html/2609.06175#S6.E14).
+
+The [search](search_spread.py) exhausts width 1–3 families on a labeled
+seven-point universe, allowing unused points. It fixes the first edge by
+relabeling and removes precisely the extensions that would complete a
+forbidden triple. It only prunes when the upper bound on final family size
+and the current lower bounds on its maximum codegrees preclude any
+better score. The size caps are 2 and 6 at widths 1 and 2; at width 3,
+each point-link is itself a 3-sunflower-free width-two family, so the sum
+of point degrees is at most 6 times the ground-set size.
+The comparisons raise all ratios to a common integer power and use
+exact fractions. The script prints the maximizing witnesses, computes the
+larger constructions' codegrees directly, and checks sunflower-freeness
+by enumerating triples except at width nine, where the proof below applies.
+
+### The width-nine witness
+
+Let `H` be the intersecting 3-uniform ten-triangle triangulation of the
+projective plane: take `{i,i+1,∞}` and `{i,i+1,i+3}` for every
+`i ∈ ℤ/5`. It has no 3-sunflower and maximum codegrees 5, 2 and 1
+at trace sizes 1, 2 and 3, respectively. These are finite checks in
+[Spread.lean](Spread.lean).
+
+Use the same seed as both the outer and inner family in an intersecting
+substitution (the [classical construction](https://mathoverflow.net/questions/163689/what-is-the-best-lower-bound-for-3-sunflowers)).
+Use six disjoint blocks, one per outer point. For each outer triple in
+`H`, choose an inner triple independently from a copy of `H` in each
+of the three indicated blocks. The resulting family has `10 · 10^3`
+distinct members of size 9. Any two outer triples meet, and in a common
+block the inner triples meet, so the substituted family is intersecting.
+Moreover the blocks hit by a pairwise intersection are exactly the
+intersection of the two outer triples. Thus a sunflower would give
+three outer triples with equal pairwise intersections. As in the product
+proof, they must all agree, and then all three inner triples must agree
+in each occupied block. Now take two disjoint copies of the entire
+substituted family. A mixed triple cannot be a sunflower: the two members
+in one copy meet, but pairs crossing the copies are disjoint. Thus this
+20,000-member family `G` has no 3-sunflower.
+
+If a nonempty trace `T` meets both copies or occupies more than three
+blocks, it is contained in no member. Otherwise let `Q` be its occupied
+outer positions within one copy, `q = |Q|`, and let `T_i` be its
+nonempty trace in block `i ∈ Q`. Counting choices gives
+
+`d_G(T) = d_H(Q) · 10^(3−q) · ∏_(i∈Q) d_H(T_i)`.
+
+Each positive-codegree factor satisfies
+`3^|T_i| d_H(T_i) ≤ max(15,18,27) = 27`. Consequently
+`3^|T| d_G(T) ≤ d_H(Q) · 10^(3−q) · 27^q`. The three bounds at
+`q = 1, 2, 3` are 13,500, 14,580 and 19,683, all below 20,000.
+Also `3^9 = 19,683 < 20,000`. Together these are the strict spread
+and size inequalities at `r = 3); the same family works for `r = 1, 2)
+by monotonicity.
+
+The Python script independently computes the width-nine codegree profile
+`(2500,1000,500,100,40,20,5,2,1)`. Its exact comparisons make the
+size-nine term the minimum, so the product rule applies at every
+positive `r < 20000^(1/9)` and every multiple of width 9. No
+optimality at width 9 or sufficiency at `r = 4` is claimed.
+
+### Reproduction
+
+From the repository root:
+
+```sh
+python3 programs/sunflower/search_spread.py
+proof="$PWD/programs/sunflower/Spread.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+The Lean file checks the finite seed and the numeric bounds for the
+compressed width-nine calculation by kernel reduction; the combinatorial
+substitution and codegree factorization above are plain-math arguments.
+Tested with Lean 4.33.1 and Mathlib revision
+`0df444a360eaa60ab8c11dca51a86af692955474`.
