@@ -18,12 +18,14 @@ programs/
   frankl/                    Frankl's union-closed sets conjecture
   sunflower/                 Erdős–Rado sunflower conjecture
   gillibert/                 Gillibert's fair traversal conjecture
+  erdos-gyarfas/             Erdős–Gyárfás power-of-two cycle conjecture
 searches/
   left-to-solve/             Bounded counterexample searches and reproduction commands
 ```
 
 Research programs use Markdown for public literature maps, attack lines, checked write-ups,
 graveyards and research logs, alongside reproducible code and formal proofs.
+The [Erdős–Gyárfás program](programs/erdos-gyarfas/README.md) studies power-of-two cycle lengths.
 
 See [the Left to Solve counterexample sweep](searches/left-to-solve/README.md) for
 completed bounded searches on OEIS and Erdős conjectures.
