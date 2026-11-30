@@ -77,3 +77,12 @@
   cubes at or below half frequency. A full five-coordinate census independently
   checked the low-frequency classification there and recorded the sizewise
   optima. These are computational checks, not Lean proofs.
+
+## 2026-11-30 — F6, trace dominance
+
+- Surveyed the 2026 constant improvements: pointwise reductions stop near
+  `0.38289`, so new progress needs exact union closure.
+- Showed from Boppana that the F4 trace certificate can beat input
+  subadditivity only through lighter union-law fibers. Constant-fiber traces
+  are killed. Lean checks the reduction with Boppana as a hypothesis.
+
