@@ -18,10 +18,15 @@ programs/
   frankl/                    Frankl's union-closed sets conjecture
   sunflower/                 Erdős–Rado sunflower conjecture
   gillibert/                 Gillibert's fair traversal conjecture
+searches/
+  left-to-solve/             Bounded counterexample searches and reproduction commands
 ```
 
 Research programs use Markdown for public literature maps, attack lines, checked write-ups,
 graveyards and research logs, alongside reproducible code and formal proofs.
+
+See [the Left to Solve counterexample sweep](searches/left-to-solve/README.md) for
+completed bounded searches on OEIS and Erdős conjectures.
 
 ## Rules for the YAML ledger
 
