@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | F1 | Killed | For some element `i` and member `S` containing it, can `X ↦ X ∪ S` inject the avoiding fiber into the containing fiber? Test above the small-family threshold with a triple and no smaller nonempty members. [Result](RESULTS.md) and [graveyard](GRAVEYARD.md). |
 | F2 | Killed | Allow a different containing row for each avoiding row, with each pair related by inclusion. The nonempty unions of five-cycle edges have a Hall-deficient subset at every point. [Result](RESULTS.md#f2--hall-obstruction-for-inclusion-matching) and [graveyard](GRAVEYARD.md#f2--inclusion-matching). |
-| F3 | Open | Compare independent and global couplings on exact union-closed families. Compute union multiplicities and search for families that defeat a proposed gain inequality before attempting to formalize it. Use the product-law and protocol-specific barriers in the [literature](LITERATURE.md) as controls, not as barriers for all couplings. |
+| F3 | Killed | Compare independent and global couplings on exact union-closed families via the gain substitution `H(ν₀) ≤ H(ν_*) − Δ ≤ ln N − Δ`. Any coupling gain is dominated by the independent gap `ln N − H(ν₀)`; chains make that gap `< ln 2` (`o(ln N)`), and Boolean cubes make Jiang's `V / (16 ln² N)` boost decay as `O(1/n)` even at `p = 1/2`. [Result](RESULTS.md#f3--obstructions-to-global-coupling-gain-substitution) and [graveyard](GRAVEYARD.md#f3--global-coupling-gain-substitution). |
+| F4 | Open | Either prove a direct lower bound on the independent union entropy gap `(ln N − H(ν₀)) / ln N` for exact union-closed families with small max frequency `p < 1/2` (bypassing the approximate-UC barrier at `(3 − √5)/2`), or prove a direct entropy-growth lower bound on `H(X ∪ Y)` under a non-independent multi-coordinate coupling rather than upper-bounding `H(ν₀)` via `H(ν_*) ≤ ln N`. |
 
-Continue with F3.
+Continue with F4.

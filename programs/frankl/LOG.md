@@ -16,3 +16,17 @@
 - Archived F2: unions of cycle edges produce a four-to-three Hall obstruction
   at every point. Lean checks the 16-row five-point certificate. The five-point
   census also refutes the maximum-frequency variant when F2 itself succeeds.
+
+## 2026-11-30 — F3, global-coupling gain
+
+- Archived F3: formalized three obstructions in `GlobalCoupling.lean` (general
+  `N` and `n`, zero `sorry`, standard axioms only): (1) any coupling gain
+  `H(ν) − H(ν₀)` is bounded above by the independent gap `ln N − H(ν₀)`,
+  (2) chains `C_N` have `r(A_k) = 2k + 1` and `ln N − H(ν₀) < ln 2`, giving
+  `(H(ν) − H(ν₀)) / ln N < ln 2 / ln N → 0`, and (3) Boolean cubes `P(Fin n)`
+  (`p = 1/2`) have `r(S) = 3^|S|` and `V = (n/16)(ln 3)²`, making Jiang's
+  `V / (16 ln² N)` boost decay as `O(1/n)`.
+- Verified `H(ν₀) < H(ν_*) < ln N` across all 4,943 union-closed families with
+  `N ≥ 2` on `n = 4` and measured the `P([n]) + C_K` upper envelope for
+  frequency-dependent gaps. None of the new lemmas solves a catalogued Left to
+  Solve step; next line is F4.

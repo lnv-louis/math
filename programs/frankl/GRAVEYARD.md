@@ -36,3 +36,35 @@ Any containing superset of one of them contains `R` and at least one of
 each point occurs in 10 of 16 rows. Requiring a maximum-frequency point can
 fail even when a less frequent point admits a matching. We make no novelty
 claim. See the [proof, certificates, and commands](RESULTS.md#f2--hall-obstruction-for-inclusion-matching).
+
+## F3 — global-coupling gain substitution
+
+**Failed claim.** Substituting an inverse-multiplicity global coupling gain
+`H(ν_*) − H(ν₀)` (or Jiang's explicit lower bound `V / (16 ln N)`) into the
+coordinatewise entropy mixture `w₀ H(ν₀) + w₄ H(Z₄) ≥ ((1 − p) / m) ln N`
+via `H(ν_*) ≤ ln N` yields a size-independent constant improvement over `c₀`.
+
+**Why it fails.** Three obstructions apply:
+
+1. *Dominance by the independent gap:* Since `H(ν) ≤ ln N` for every
+   distribution `ν` on `F`, `H(ν) − H(ν₀) ≤ ln N − H(ν₀)`. Using `H(ν_*) ≤ ln N`
+   can never beat directly lower-bounding the independent union entropy gap
+   `ln N − H(ν₀)`.
+2. *Chain obstruction:* On the `N`-element chain `C_N`, `r(A_k) = 2k + 1` and
+   `ln N − H(ν₀) < ln 2` for all `N ≥ 1` (converging to `ln 2 − 1/2 ≈ 0.19315`),
+   so `(H(ν) − H(ν₀)) / ln N < ln 2 / ln N → 0` for every coupling `ν`. This
+   kills any unconditional constant-fraction gain bound.
+3. *Product-tensorization obstruction:* On the Boolean cube `P(Fin n)`
+   (`N = 2^n`, max frequency `p = 1/2`), `r(S) = 3^|S|` and the double-centered
+   log-multiplicity variance is `V = (n / 16) (ln 3)²`, so Jiang's frequency
+   correction `V / (16 ln² N) = (ln 3)² / (256 n ln² 2) = O(1/n) → 0` even at
+   `p = 1/2` (and more generally `V / ln² N = O(1/k)` on any `k`-fold product
+   `F₀^k`).
+
+**Scope.** These obstructions do not refute Frankl's conjecture or rule out
+coupling arguments in general. Chains have `p = 1 − 1/N → 1`, so a
+frequency-dependent lower bound `(ln N − H(ν₀)) / ln N ≥ c(p)` for small `p`
+remains open (constrained for `p ∈ [1/2, 1)` by `P([n]) + C_K` to at most
+`4(1 − p)² (1 − h(1/4) / ln 2)`). A genuinely global coupling can still help if
+it enters the entropy-growth lower bound directly rather than only via
+`H(ν_*) ≤ ln N`. See the [proof and commands](RESULTS.md#f3--obstructions-to-global-coupling-gain-substitution).
