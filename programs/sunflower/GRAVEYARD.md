@@ -60,6 +60,27 @@ width-three witness, this gives `I_(3t+1) ≥ 12^t`, which beats
 at base three would need to use compatibility between classes, not
 just their individual maxima.
 
+## S8 — Small-width local search plateaus in word and set space
+
+Multithreaded local search with random perturbation and greedy completion
+(independently checking every triple) plateaued at small widths without
+beating the structured constructions:
+
+- **Word space (`r = 3`):** at `n = 4, m = 6`, unrestricted search reached 27
+  and intersecting search reached 13; at `n = 5, m = 6`, unrestricted search
+  reached 72 and intersecting search reached 36 (the best product base here
+  remains `72^(1/5) ≈ 2.3522`).
+- **Uniform set space (`r = 3`):** intersecting 5-uniform search over ground
+  sizes `v = 9, …, 16` reached 42, 48, 58, 66, 72, 78, 78, and 66,
+  respectively (`78^(1/4) ≈ 2.9718` for substitution, below `√10 ≈ 3.1623`);
+  unrestricted 4-uniform search over `v = 10, …, 13` reached 31, 36, 37, and
+  40, short of the 54-member doubled Abbott–Hanson seed.
+
+Unstructured local search at small widths faces dense local optima well below
+the recursive substitution threshold. By contrast, lifting the recursive
+Abbott–Hanson–Sauer set construction into words directly achieves base `√10`
+and refutes `D = 3` ([S8](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10)).
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)
