@@ -323,3 +323,258 @@ which quantifies over all lengths and petal counts. OpenAI's
 [`fixedBase_words`](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean)
 instead proves existence of an alphabet-independent base without asserting
 `D = r`.
+
+## S6 — No three-petal counterexample at length five
+
+Every 3-free family of length-five words, over any alphabet, has at most
+**241** members, less than `3^5 = 243`. Together with S5 this shows that
+any counterexample to `D = 3` must have length at least six. The bound uses
+exact traces and two small exhaustive checks. Reproduce both checks with
+`python3 programs/sunflower/check_s6.py` (Python standard library only).
+
+Write `G_n` and `I_n` for the unrestricted and intersecting maxima,
+respectively, as in S5. A family is intersecting if every pair of distinct
+words agrees somewhere. Fix an anchor `u` in a 3-free family and let
+`C_T` be the class of words agreeing with it in exactly the coordinates
+of `T`. The full trace is the anchor alone. By S5, every other class
+after deleting its fixed coordinates is intersecting and 3-free, so
+`|C_T| ≤ I_(n−|T|)`. Also, in an intersecting family, complementary
+proper traces cannot both occur. Fixing any coordinates and deleting them
+always leaves a 3-free family; this will also be used to bound individual
+fibers. A slice at a coordinate-symbol pair is the set of words containing
+that pair, and its size is the degree of the pair.
+
+### Length three: `G_3 ≤ 12`
+
+It suffices to exclude size 13. By `I_3 ≤ 6` (S5), at least six other words
+have nonempty traces at each anchor. With `I_2 = 2` and `I_1 = 1`, at most
+five of these traces can avoid any particular coordinate: two singleton
+classes of size at most two and one double class of size at most one.
+Thus every used letter in each coordinate has degree at least two. Every
+degree is at most `G_2 = 4`.
+
+If the anchor's letter at coordinate `i` has degree two, exactly one
+proper trace containing `i` occurs, with one word. The five allowed
+words with nonempty trace avoiding `i` must all occur. The trace
+containing `i` cannot be double, since one other coordinate would then
+have degree at least five, counting the anchor. Hence the other two
+letters of this anchor both have degree four. In particular the sets of
+words with degree-two letters in different coordinates are disjoint.
+Writing `L_i` for the number of words at letters of degree two and
+`H_i` for the number at letters of degree four in coordinate `i`, we
+have `L_j + L_k ≤ H_i` for the other two coordinates `j,k`.
+
+The checker lists partitions of 13 into degrees 2, 3 and 4, up to
+permuting coordinates and letters, and keeps the six triples of
+partitions satisfying these inequalities. For each profile it visits
+every selection of slices with the specified sizes, pruning only
+sunflower triples and exceeded degrees. For the first slice it keeps
+the least representative under degree-preserving letter permutations
+in the other coordinates; these permutations preserve the full problem.
+All six profiles are infeasible. The search covers arbitrary alphabets
+because every used letter is relabelled by its slot in a degree
+partition.
+
+### Length four: `I_4 ≤ 15` and `G_4 ≤ 48`
+
+First consider an intersecting family. If some slice has size at least
+nine, let `A` be its length-three projection. Every outside word
+projects to a word hitting (agreeing somewhere with) every member of
+`A`. Any two distinct such hitters must disagree everywhere. In fact,
+if they differ in one coordinate, `A` is covered by the two common
+letters, giving at most `2 G_2 = 8`. If they differ in two, either a
+member uses their common letter or it uses one of two crossed pairs of
+letters, giving at most `G_2 + 2 G_1 = 8`. Three different hitters
+therefore force each member of `A` to hit them in three distinct
+coordinates, giving at most six words. With one hitter there are at
+most two outside words (all other coordinates fixed). With two hitters
+actually used, the outside words of the two types must agree in the
+deleted coordinate, so each type has just one word. The whole family
+thus has at most `G_3 + 2 ≤ 14` words.
+
+It remains to assume all degrees are at most eight and to use traces
+at any anchor. Call a singleton trace large if its size is at least
+three. Two large singleton classes at indices `i,j` project to
+cross-intersecting families on the other two coordinates (every pair
+across the projections shares a letter). Each projected pair has at
+most two lifts. If one projection contains a disjoint pair, the other
+projection must use both crossed pairs, since its class has size at
+least three. This forces the first projection to consist of the original
+two disjoint pairs. Its lifts from the two pairs must share a letter in
+the remaining residue coordinate, by intersection within the exact
+trace class. This fixes that letter throughout the first class, leaving
+only two words, a contradiction. Thus the union of the projections is
+intersecting on two coordinates and has a common coordinate-symbol pair.
+Each large singleton class has at most one additional fixed coordinate
+beyond its trace, since fixing two more would leave at most two words.
+It follows that if there are at least two large singleton classes they
+all fix the same additional pair `(k,c)`, where `k` is outside their
+indices. Any double trace missing a large singleton's index must meet
+that class on the sole common residue coordinate, which must be the
+class's additional fixed coordinate. In particular, if there are
+at least two large singleton classes, every double trace missing one of
+those indices lies in the slice `(k,c)`.
+
+- With no large singleton, its four complementary pairs with triple
+  traces contribute at most two each. The three double/double pairs
+  contribute at most two each. With the anchor, this is at most 15.
+- Three large singleton classes would give degree at least nine at
+  `(k,c)`, excluded here. With exactly two large classes at `i,j`, all
+  double traces except possibly `{i,j}` lie in the slice `(k,c)`.
+  Let `l` be the fourth coordinate. The singleton class at `l` also
+  lies in the slice: a word in it not using `(k,c)` could meet every
+  member of the large class at `i` only if that class also fixed the
+  letter at `j`. Thus the outside words are bounded by one anchor,
+  two from `{i,j}`, two from the singleton at `k` or its complement,
+  and one from the complement of the singleton at `l`. This gives at
+  most `8 + 1 + 2 + 2 + 1 = 14`.
+- With only one large singleton at `i`, at most one double trace avoids
+  `i`: each such trace forces a different additional fixed coordinate
+  in the large class. The original slice fixing `u_i` has size at
+  most eight. Outside it there are at most six from the three other
+  singleton/complementary triple pairs, and at most two from the
+  double trace avoiding `i`. If the total is 16, this double trace
+  `T` and all three other singleton classes must have size two.
+  The double and the large singleton class fix the same letter at
+  the remaining coordinate `k` outside `T ∪ {i}`. Each singleton
+  class indexed by `j ∈ T` also uses this letter: to hit all words
+  of the large class without it would require that class to fix a
+  second additional letter. The common slice thus contains at least
+  `3 + 2 + 2 + 2 = 9` words, a contradiction.
+
+For the unrestricted bound it suffices to rule out size 49. At every
+anchor, let `s` be the number of words with singleton trace, and `b`
+the number with proper nonempty trace. Then `s ≤ 4 I_3 ≤ 24` and
+`b ≥ 49 − 1 − I_4 ≥ 33`. Summing the degrees of the anchor's four
+letters counts the anchor four times and the other words by their trace
+sizes, giving at least `4 + 2b − s ≥ 46`. Each individual degree is
+at most `G_3 ≤ 12`, so each is at least ten. In any coordinate, 49
+words need at least five used letters, of total degree at least 50,
+impossible. Therefore `G_4 ≤ 48`.
+
+### Length five: the intersecting bound `I_5 ≤ 92`
+
+We first bound an intersecting 3-free length-four family whose projection
+onto three coordinates must hit two disjoint words in those coordinates.
+Relabel the two words as `000` and `111`. The projected words either
+are one of the six mixed binary words (vertices), or have a zero at
+`i`, a one at `j ≠ i` and a nonbinary letter in the remaining
+coordinate (interiors, six ordered pairs `ij`). The full cone for
+`ij` includes its interior and its two incident vertices, i.e. the
+two binary words with those fixed entries.
+
+The checker enumerates the integer sizes of the twelve disjoint pieces:
+
+- Each vertex has at most two lifts. Complementary vertices combined
+  have size at most two; if both occur, they can meet only on the
+  private fourth coordinate, so each occurs once.
+- Each full cone has at most `G_2 = 4` words. Opposite cones `ij,ji`
+  must cross-intersect on the remaining two coordinates. If one has
+  at least three words it contains a disjoint pair in those
+  coordinates (`I_2 = 2)); if the other contains both crossed pairs
+  it would force the first down to two. Thus the other has size
+  at most one.
+- Two nonopposite interiors having neither the same zero position
+  nor the same one position can meet only in the private coordinate.
+  If both occur, they all fix the private letter and each has at most
+  two words. The same restriction applies to an interior and a vertex
+  in the opposite cone: if both occur, the interior has at most two
+  words and the vertex has at most one.
+
+The maximum allowed by these integer constraints is 12. This is an
+upper bound even if some assignments do not lift to word families.
+
+Now take two different singleton traces of an intersecting length-five
+family and project each onto their three common residue coordinates.
+If one projection has a disjoint pair, every word of the other class
+must meet both projected words there. The preceding bound gives size
+at most 12 for the other class. Otherwise the projections themselves
+are intersecting, and their four-coordinate lifts also have size at
+most 12. To see the latter claim, use S5's two-pair cover of an
+intersecting family of triples. A cover by a single pair gives at most
+`G_3`. If the two cover pairs are in the same coordinate, the two
+classes cross-intersect on the other two projected coordinates.
+If both use at least three projected pairs on those coordinates,
+neither can contain a disjoint pair, since the other would then be
+confined to two crossed pairs. The union therefore fixes another
+letter, giving at most `G_3` again. Otherwise one class uses at
+most two projected pairs and has at most four lifts; the other
+must meet one chosen projected pair, giving at most `2 G_2 = 8`
+words. If the cover pairs are in different coordinates, the two
+exact singleton cover classes, if both present, must fix the same
+third projected letter to meet each other. Each then has at most
+`G_2 = 4` lifts, as does the class containing both cover pairs.
+If one is absent, the other cover pair alone suffices. Thus **at most
+one singleton trace has size above 12**.
+
+For a singleton trace at `i` of size at least nine and a double
+trace `T` of size at least three not containing `i`, project both
+classes onto their two common residue coordinates. A disjoint pair
+in the singleton projection confines the double projection to two
+crossed pairs. Each has at most two lifts, so both must occur.
+They force the singleton projection to at most two pairs of at most
+four lifts each, impossible. The singleton projection is therefore
+intersecting and fixes a letter. This is the singleton class's
+unique additional fixed pair, because fixing two leaves at most
+`G_2 = 4` words. The double class must fix this same pair: to meet
+all of the singleton class without using it would force the singleton
+class to fix the other shared coordinate as well. In particular the
+double class has size at most four.
+
+Let `k` be the number of singleton classes with size at least nine,
+`m` the number of double classes of size at least three, and `h`
+the number of double classes of size at least five. Each of the
+`k` singleton indices rules out at least three double traces from
+counting toward `m`: if its extra fixed coordinate is `j`, these
+are the three pairs containing `j` but not the singleton index;
+if it has no extra fixed pair, every double trace missing its
+index is ruled out. With two different singleton indices the two
+three-pair exclusion sets cannot coincide: their common element
+determines `j` and their missing element determines the excluded
+singleton index. Thus `m ≤ 7` for `k = 1` and `m ≤ 6` for
+`k ≥ 2`. When `k = 5`, each double trace misses three such
+indices; a double of size at least three would have to use all
+three of their additional fixed pairs. Since it cannot fix two
+extra coordinates and still have three words, the three singleton
+classes must share one extra pair. Its coordinate would lie outside
+the double trace and hence be one of the three singleton indices,
+contradicting that the fixed pair is additional. So `m = 0` then.
+
+Two disjoint double traces can meet only on the sole coordinate
+outside both traces; if both are nonempty they must fix a common
+letter there and have sizes at most four. The `h` traces are
+therefore a pairwise-intersecting collection of pairs, at most four
+(a star or triangle). Each must contain every singleton index counted
+in `k`, so `h ≤ 1` for `k = 2` and `h = 0` for `k ≥ 3`.
+
+For each singleton/quadruple complementary pair of traces, the
+quadruple class has size at most one. Thus their total contribution
+is bounded by 40 if `k = 0`, and by
+`15 + 12(k−1) + 8(5−k)` otherwise. Each double/triple
+complementary pair contributes at most two unless its double class
+has size at least three, so their total is at most `20 + 2m + 2h`.
+Including the anchor gives the following bounds:
+
+| `k` | Singleton/quadruple sum | `m` bound | `h` bound | Total |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 40 | 10 | 4 | 89 |
+| 1 | 47 | 7 | 4 | 90 |
+| 2 | 51 | 6 | 1 | 86 |
+| 3 | 55 | 6 | 0 | 88 |
+| 4 | 59 | 6 | 0 | 92 |
+| 5 | 63 | 0 | 0 | 84 |
+
+### Finishing the unrestricted width-five bound
+
+At any anchor in an arbitrary nonempty 3-free family, write `s,p,t,q`
+for the total numbers of words with trace sizes one through four.
+The slice bound gives `s + 2p + 3t + 4q ≤ 5(G_4−1) ≤ 235`.
+Trace bounds give `s ≤ 5I_4 ≤ 75` and `p ≤ 10I_3 ≤ 60`.
+Hence `3(s+p+t+q) ≤ 235 + 2·75 + 60 = 445`. At most 148
+other words meet the anchor, and at most `I_5 ≤ 92` miss it.
+Including the anchor gives `G_5 ≤ 1 + 148 + 92 = 241`.
+
+This does not bound all lengths with base three or settle the
+[Left to Solve word-space step](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2),
+which asks for a possibly different base for each petal count that works
+at every length.
