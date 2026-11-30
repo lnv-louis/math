@@ -1,11 +1,13 @@
-# Why one fixed union partner is not enough
+# Frankl program results
+
+## F1 — Why one fixed union partner is not enough
 
 For an element `i` of a union-closed family `F`, write `F−` for the rows
 avoiding `i` and `F+` for those containing it. If some `S ∈ F+` makes
 `X ↦ X ∪ S` injective on `F−`, union closure puts every image in `F+`.
 Thus `|F−| ≤ |F+|`, which is the desired half bound for `i`.
 
-## Proof of the obstruction
+### Proof of the obstruction
 
 Work on the five points 0 through 4. Let `C` consist of the empty set, the
 five singletons, and the edges of the cycle `0–1–3–4–2–0`. Let `F`
@@ -35,7 +37,7 @@ The witness also has no transposition preserving the family (checked in
 Lean), so no block partition with fewer than five blocks gives full within-block
 permutation invariance.
 
-## Checks and limits
+### Checks and limits
 
 - [FixedRow.lean](FixedRow.lean) proves the sufficient pairing rule and the
   complement characterization, and kernel-checks the five-point witness
@@ -64,3 +66,55 @@ lake env lean -DwarningAsError=true "$proof"
 
 The Lean command uses a Mathlib-enabled Lake workspace, tested with Lean
 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+## F2 — Hall obstruction for inclusion matching
+
+Let `F` consist of all nonempty unions of edges of a cycle of length at
+least five. This family is union-closed. A nonempty vertex set belongs to
+`F` exactly when it induces no isolated vertices: each vertex must belong
+to an edge of the induced graph, and the union of those edges gives the set.
+
+Fix a point `i`, let `a,b` be its neighbors, and delete `i,a,b` to leave
+a path with vertex set `R` of size at least two. Both neighbors attach to
+the path. The four rows `R ∪ S` for `S ⊆ {a,b}` avoid `i`. A containing
+row is adjacent to one of these four exactly when it contains `R`, since
+`R` is itself one of the four. It must also include at least one neighbor
+of `i`; otherwise `i` is isolated. Thus the neighborhood consists of the
+three rows `R ∪ {i} ∪ S` with nonempty `S ⊆ {a,b}`. By Hall's theorem no
+matching saturates the avoiding fiber. This holds at every point, and
+adjoining an empty row does not change the certificate.
+
+On the cycle `0–3–2–1–4–0` the family has 16 rows, and each point occurs in
+10. [Matching.lean](Matching.lean) kernel-checks union closure, these counts,
+and the four-to-three Hall certificates for all five points by `decide`.
+The general cycle proof above is not a Lean theorem. This refutes the
+matching criterion, not Frankl's conjecture, and no novelty is claimed.
+
+### Census and maximum-frequency variant
+
+[search_matching.py](search_matching.py) exhausts the labeled union-closed
+families on at most five points. Among families with nonempty support it
+finds no obstructions below five points and 24 among 2,771,102 families on
+five points: the 12 labeled cycles, each with or without the empty row.
+The minimum of the best matching size minus avoiding-fiber size is −1 on
+five points. The F1 witness saturates all five avoiding fibers. A seeded
+search of 50,000 generator samples each on six and seven points gives zero
+and one F2 obstructions, respectively; samples can repeat families.
+
+The five-point census has 2,124 families with no saturating matching at a
+maximum-frequency point, including the 24 F2 obstructions. For a failure
+of only the maximum-frequency variant, write rows as bitmasks, with bit
+`i` indicating point `i`. In the union-closed family
+`(6, 9, 13, 14, 15, 17, 19, 22, 23, 25, 27, 29, 30, 31)`, point 0 is
+the unique maximum (10 occurrences); the avoiding rows `6, 14, 22, 30`
+have only `15, 23, 31` as containing supersets. Point 3 occurs nine times
+and has the saturating matching `6 → 14, 17 → 25, 19 → 27, 22 → 30, 23 → 31`.
+
+From the repository root, run:
+
+```sh
+python3 programs/frankl/search_matching.py
+proof="$PWD/programs/frankl/Matching.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
