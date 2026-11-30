@@ -648,3 +648,66 @@ library implementation. Here are the witnesses from the GNU build:
 30502 30511 31003 31020 31025 31033 33010 33015 33031 33041 34011 34023
 35011 35023 40015 40025 40050 40054 42305 42312 50032 50055 52305 52312
 ```
+
+## S8 — Set-to-word lifting refutes `D = 3` and gives base at least `√10`
+
+Any `k`-uniform `r`-sunflower-free set family `H` on `v` points lifts an
+`r`-free word family `W` of length `n − k` over `[m]` to an `r`-free word
+family of length `n` over `[m + 1]` of size `|H| · |W|`, for every `n ≥ v`.
+Iterating this lift transfers set-space exponential lower bounds directly to
+word space. Combined with the Abbott–Hanson–Sauer self-substitution of the
+ten-triple projective-plane seed, this refutes `D = 3` (`D ≥ 4`) for three
+petals and raises the proved real word-space base from `72^(1/5) ≈ 2.3522`
+to `√10 ≈ 3.1623`.
+
+### Set-to-word lift
+
+Embed `[v]` into the first `v` coordinates of `[n]`. For each `S ∈ H` and
+`u ∈ W`, define the lifted word `liftWord(S, u) ∈ [m + 1]^n` by placing `0`
+on the `k` coordinates of `S` and placing the shifted letters `u_i + 1` in
+increasing coordinate order on the `n − k` coordinates of `[n] \ S`. Because
+`0` marks `S` uniquely and the remaining coordinates recover `u`, the map
+`(S, u) ↦ liftWord(S, u)` is injective, giving `|H| · |W|` distinct words.
+
+Suppose `r` lifted words `(S_1, u_1), …, (S_r, u_r)` form a word sunflower:
+every coordinate is either constant or pairwise distinct. If `x ∈ S_a ∩ S_b`
+for `a ≠ b`, then coordinate `x` has value `0` in both words `a` and `b`,
+so it cannot be injective and must be constant `0`; hence `x ∈ S_c` for all
+`c`. Thus all pairwise intersections `S_a ∩ S_b` (`a ≠ b`) are equal. Since
+`H` is `r`-sunflower-free and uniform, all `S_i` are equal to a single set
+`S_0`. Restricting to `[n] \ S_0` then yields a word sunflower among
+`u_1, …, u_r ∈ W`, so all `u_i` are equal as well.
+
+Starting from the single empty word at length `v`, `t` iterations of this
+lift produce an `r`-free word family of length `v + tk` and size `|H|^t`
+over an alphabet of size `t + 1`.
+
+### Small-length and asymptotic consequences for three petals
+
+- **Width six:** lifting the ten-triple projective-plane seed (`k = 3, v = 6`)
+  with the 12-word length-three family from S3 yields 120 pairwise-intersecting
+  3-free words of length 6 (`I_6 ≥ 120`, disjoint doubling gives `M(6) ≥ 240`,
+  base `240^(1/6) ≈ 2.4929`).
+- **Refuting `D = 3`:** applying `t = 125 · 73 = 9,125` lift iterations to
+  the 20,000-member width-nine family on 72 points from S1 produces a 3-free
+  word family of length `72 + 9,125 · 9 = 82,197` and size `20,000^9125`.
+  Since `3^1126 < 20,000^125` (checked via Bernoulli's inequality on
+  `20,000 = 3^9 + 317`), we have `3^82197 ≤ 3^(1126·73) < 20,000^(125·73)`,
+  forcing `D ≥ 4` for every valid integer base `D`.
+- **Base `√10`:** iterating Abbott–Hanson–Sauer self-substitution `s` times
+  from the ten-triple seed produces an intersecting 3-sunflower-free
+  `3^s`-uniform family of size `10^((3^s − 1)/2)` on `6^s` points. Lifting
+  this family `t` times beats `(p/q)^n` for every rational `p/q < √10`.
+
+### Reproduction
+
+[Lift.lean](Lift.lean) proves `exists_setToWordLift`, `iterated_setToWordLift`,
+`exists_ahs_intersecting`, `exists_width9_20000`, `word_base_ge_four_three`,
+and `word_base_beats_lt_sqrt10` with no `sorry`, `axiom`, or `native_decide`
+(axioms checked: `propext`, `Classical.choice`, `Quot.sound`).
+
+```sh
+proof="$PWD/programs/sunflower/Lift.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```

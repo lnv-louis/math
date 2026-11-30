@@ -17,3 +17,4 @@
 - {date: 2026-11-30, event: gillibert-g3, detail: "Compatible reflection pairs give fair traversal, including dihedral orders twice a prime; see programs/gillibert/RESULTS.md"}
 - {date: 2026-11-30, event: gillibert-g4, detail: "Mixed-generator paths give fair traversal for all connected dihedral Cayley graphs of order twice a prime; see programs/gillibert/RESULTS.md"}
 - {date: 2026-11-30, event: left-to-solve-counterexamples, detail: "Bounded OEIS and Erdős searches found no counterexample; see searches/left-to-solve/README.md"}
+- {date: 2026-11-30, event: sunflower-s8, detail: "Lean-verified set-to-word lifting of Abbott–Hanson–Sauer refutes D = 3 (D ≥ 4) and proves word-space base ≥ √10; see programs/sunflower/RESULTS.md"}
