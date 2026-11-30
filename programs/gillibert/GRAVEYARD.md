@@ -91,3 +91,17 @@ where it started. The rank bounds characterize the convex hull,
 not the set of directed profiles. This does not rule out the
 undirected integral claim: the path `0,1,3,2` realizes the same
 color counts using a step of `−1`.
+
+## Splitting generating sets does not reach a general argument
+
+The G12 splitting reduction removes every generating set that is the
+disjoint union of two generating sets. It never removes a minimal
+generating set, for example a transposition with an `n`-cycle in `Sₙ`,
+or two elements generating `SL(2,3)`. A three-part version, with three
+blocks whose pairwise unions generate, is also covered by the Lean
+lemma (`m = 2`). On `SmallGroup(32,22)` it only lowers the unsplit
+orbits from 3590 to 3128, and on `S₄` from 264 to 195, so it does not
+shrink the problem to a family with a uniform construction. A general
+argument for non-Iwasawa groups still needs fair traversals of
+Cayley graphs with few generators, where already the Hamiltonian-path
+question is open in general.

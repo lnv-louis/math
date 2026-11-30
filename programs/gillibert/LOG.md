@@ -77,3 +77,14 @@
   paths whose integer combinations passed the exact checker.
 - Checked the orbit-averaging identity in Lean. The finite census does
   not resolve the general conjecture or an open catalogued reduction.
+
+## 2026-11-30 — G12, splitting reduction and larger census
+
+- Proved in Lean that subgraphs covering each edge equally often mix
+  their fair traversals.
+- Certified all 112916 unsplit generating-set orbits on non-Iwasawa
+  groups of orders 22–32, with none unresolved.
+- Certified orbital graphs of non-regular minimal transitive groups
+  through degree 30, which covers non-Cayley graphs through order 31.
+- Splitting does not reduce minimal generating sets, so it gives no
+  general argument for non-Iwasawa groups.
