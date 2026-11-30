@@ -2,7 +2,7 @@
 
 from collections import Counter
 from fractions import Fraction
-from math import comb, fsum, log, log1p
+from math import comb, fsum, log, log1p, prod
 
 
 def size_histograms(family: set[int]) -> tuple[Counter[int], Counter[int]]:
@@ -52,6 +52,7 @@ def check_trace_certificate() -> None:
     width = 4
     rows = range(1 << width)
     checked = 0
+    low_frequency = 0
     for mask in range(1, 1 << len(rows)):
         family = {a for a in rows if mask >> a & 1}
         unions = Counter(a | b for a in family for b in family)
@@ -65,9 +66,8 @@ def check_trace_certificate() -> None:
                 a: Fraction(3 ** (a & s).bit_count(), 4 ** s.bit_count() * fibers[a & s])
                 for a in family
             }
-            assert sum(reference.values()) == Fraction(
-                sum(3 ** b.bit_count() for b in fibers), 4 ** s.bit_count()
-            ) <= 1
+            support_mass = Fraction(sum(3 ** b.bit_count() for b in fibers), 4 ** s.bit_count())
+            assert sum(reference.values()) == support_mass <= 1
             selected = [1 << i for i in range(width) if s >> i & 1]
             counts = [sum(bool(a & i) for a in family) for i in selected]
             union_size = sum(c * (a & s).bit_count() for a, c in unions.items())
@@ -78,8 +78,43 @@ def check_trace_certificate() -> None:
                 c / n**2 * log(reference[a]) for a, c in unions.items()
             ))) < 1e-12
             assert score <= gap + 1e-12
+            realized_score = score - log(support_mass)
+            assert score <= realized_score + 1e-12
+            assert realized_score <= gap + 1e-12
+            if all(2 * c <= n for c in counts):
+                moment = sum(c * Fraction(4, 3) ** b.bit_count() for b, c in fibers.items()) / n
+                product_moment = prod(1 + Fraction(c, 3 * n) for c in counts)
+                log_k = log(moment / product_moment)
+                moment_score = union_size / n**2 * log(4 / 3) - log(moment)
+                assert sum(counts) / (15 * n) - log_k <= moment_score + 1e-12
+                assert moment_score <= gap + 1e-12
+                low_frequency += 1
             checked += 1
     print(f"F4 trace checks: {checked:,} closed-family/trace pairs on four coordinates")
+    print(f"F4 product-moment checks: {low_frequency:,} traces with all selected frequencies ≤ 1/2")
+
+
+def check_sparse_noninjective_traces() -> None:
+    for n in range(2, 8):
+        for r in range(1, n):
+            for k in range(1, r + 1):
+                # The first k selected axes have an extra coordinate in the trace.
+                def row(a: int) -> int:
+                    return a | ((a & ((1 << k) - 1)) << n)
+
+                selected = ((1 << r) - 1) | (((1 << k) - 1) << n)
+                fibers = Counter(row(a) & selected for a in range(1 << n))
+                assert len(fibers) == 1 << r and set(fibers.values()) == {1 << (n - r)}
+                moment = sum(c * Fraction(4, 3) ** b.bit_count() for b, c in fibers.items()) / (1 << n)
+                assert moment / Fraction(7, 6) ** (r + k) == Fraction(50, 49) ** k
+                # Weight the original selected axes by ln 3 and the copies by zero.
+                assert sum(3 ** (b & ((1 << r) - 1)).bit_count() for b in fibers) == 4**r
+    # For n=20d, r=18d, k=d, both normalized hypotheses reduce to d=1.
+    assert 19 / 2 >= 12 * log(2)
+    assert Fraction(50, 49) ** 500 <= 2**20
+    # With k=r, even the optimized full-cube tilt has negative score.
+    assert log(2) - 2 * h(0.75) < 0 < log(2) - h(0.75)
+    print("F4 sparse non-injective traces: exact fiber/partition/moment formulas and scaling thresholds")
 
 
 def chain_trace_certificate(n: int) -> float:
@@ -120,6 +155,7 @@ def main() -> None:
     print("F4 exact checks: both constructions, n = 2..6")
 
     check_trace_certificate()
+    check_sparse_noninjective_traces()
     print(" n   repeated_bound   chain_bound    chain_gap/lnN   chain_trace/lnN")
     for n in (8, 16, 32, 64):
         m, b = n * n, 1 << n
