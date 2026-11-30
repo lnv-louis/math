@@ -20,3 +20,10 @@
 - A three-coordinate construction forces `D ≥ r` for every `r ≥ 3`;
   it has 29 words at `r = 4`. See
   [S4](RESULTS.md#s4--the-word-space-constant-must-be-at-least-r-for-every-r--3).
+
+## 2026-11-30 — S5 partial
+
+- Exact traces give `|W| ≤ 72` (or 68 using the published intersecting
+  bound) at `r = 3, n = 4`, so any counterexample to `D = 3` needs width
+  at least five. A bounded width-five search found none; a three-star
+  cover induction fails. See [S5](RESULTS.md#s5--no-three-petal-counterexample-through-length-four).
