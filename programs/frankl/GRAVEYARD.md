@@ -118,6 +118,15 @@ Killed: the full-cube trace certificate with constant fiber sizes,
 including injective traces, never improves on Chase–Lovett for
 `p ≥ 1 − 1/φ`. Boppana's inequality makes its union-side bound at least
 `φ(1 − p)` times the input subadditivity bound. Any useful trace needs
-`L_Z < φ(1 − p) L_X`. Non-constant fibers, realized-support normalization,
-and product-moment caps remain open.
+`L_Z < φ(1 − p) L_X`. F7 extends this obstruction to realized-support
+normalization and trace-measurable product-moment scores.
 [Result](RESULTS.md#f6--trace-certificates-against-input-subadditivity).
+
+## F7 — Trace-measurable certificates without lighter fibers
+
+Changing the score or the normalization cannot beat Chase–Lovett on a
+trace with `L_Z ≥ φ(1 − p) L_X`. Even the unrestricted optimum is
+`H(T(Z)) + L_Z`: it only sees the law made uniform within each fiber.
+This rules out constant fibers in the Chase–Lovett range, but does not
+rule out nonconstant fibers in general or scores that vary within fibers.
+[Result](RESULTS.md#f7--trace-measurable-certificates).
