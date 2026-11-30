@@ -34,3 +34,12 @@
   Cross-intersection improves the exact trace bounds; two finite checks
   use only the Python standard library. See
   [S6](RESULTS.md#s6--no-three-petal-counterexample-at-length-five).
+
+## 2026-11-30 — S7, small maxima and products
+
+- Confirmed `M(2) = 4` and `M(3) = 12`. Lean checks the 12-word
+  witness and closure under concatenation. Search found at least 27 and
+  72 words at widths four and five. [Result](RESULTS.md#s7--exact-small-maxima-and-product-lower-bounds).
+- The rainbow transfer is one-way for the sharp base, and products rule
+  out a uniform `I_n ≤ C·2^n` bound.
+  [Graveyard](GRAVEYARD.md#s7--general-d--3-implies-the-three-petal-sunflower-conjecture).

@@ -13,6 +13,11 @@ The [Left to Solve root](https://lefttosolve.com/api/problems/Erdos20.erdos_20)
 lists formal reductions. The program follows [pequalnp.com](https://pequalnp.com/pnp)
 in keeping literature, attack lines, results, and dead ends separate.
 
+For three petals, the exact word maxima are `M(2) = 4` and `M(3) = 12`.
+[Products of the explicit witnesses](RESULTS.md#s7--exact-small-maxima-and-product-lower-bounds)
+give a real base lower bound of at least `72^(1/5) ≈ 2.3522`. The sharp
+integer-base question `D = 3` remains open.
+
 | File | Purpose |
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | arXiv map and known baselines |
