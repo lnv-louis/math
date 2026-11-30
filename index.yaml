@@ -6,6 +6,7 @@ programs:
   sunflower: programs/sunflower/README.md
   gillibert: programs/gillibert/README.md
   erdos-gyarfas: programs/erdos-gyarfas/README.md
+  lts-step-followup: programs/lts-step-followup/README.md
 results:
   frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
   frankl-f4-sparse-traces: programs/frankl/RESULTS.md#f4--sparse-and-non-injective-traces
