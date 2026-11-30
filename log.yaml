@@ -1,3 +1,4 @@
 # one line per event, newest last: {date, event, detail}
 - {date: 2026-11-30, event: frankl-fixed-row, detail: "Five-point obstruction; see programs/frankl/RESULTS.md"}
 - {date: 2026-11-30, event: frankl-inclusion-matching, detail: "Cycle-edge unions refute F2; see programs/frankl/RESULTS.md"}
+- {date: 2026-11-30, event: frankl-global-coupling, detail: "Chains and Boolean cubes refute F3 gain substitution; see programs/frankl/RESULTS.md"}
