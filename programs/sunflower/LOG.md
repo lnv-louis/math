@@ -60,3 +60,8 @@
   [equality of the bases](RESULTS.md#s9--word-space-and-set-space-have-the-same-base).
 - Proved ten is optimal for intersecting width-three seeds and recorded
   [bounded searches at widths four and five](GRAVEYARD.md#s9--intersecting-seeds-for-substitution).
+
+## 2026-11-30 — S10
+
+- OpenAI's fixed-base word theorem is exactly `R1.H2`; the step is
+  reported solved elsewhere. [Graveyard](GRAVEYARD.md#s10--r1h2-is-already-proved-openais-fixedbaselean).

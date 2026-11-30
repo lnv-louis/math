@@ -125,6 +125,30 @@ python programs/sunflower/search_intersecting.py 4 10 --rounds 0 --target 31 --e
 python programs/sunflower/search_intersecting.py 5 13 --only-target --rounds 300 --budget 20
 ```
 
+## S10 — R1.H2 is already proved: OpenAI's FixedBase.lean
+
+[`R1.H2`](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2)
+asks for each `r ≥ 3` for one `D ≥ 1` such that every `r`-free family
+in `[m]^n` has at most `D^n` words, uniformly in `m` and `n`.
+This is exactly OpenAI's
+[`OAI.Combinatorics.Sunflower.fixedBase_words`](https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/OAI/Combinatorics/Sunflower/FixedBase.lean#L13-L17):
+unfolding `WordFree`, `WordAdmissible`, `Admissible`, and `IsConstant`
+in `Basic.lean` gives the step's hypothesis. Left to Solve
+[records the step as reported solved elsewhere](https://lefttosolve.com/api/solved-elsewhere)
+(2026-11-30). The remaining question is the sharp base: for three petals,
+`√10` is a lower bound, not a matching upper bound.
+
+- **Cap-set polynomial and slice-rank bounds:** over `[3]^n`, coordinate
+  admissibility is exactly the zero-sum test over `𝔽₃`, giving a base
+  below three. For `m ≥ 4` there is no injective encoding of the alphabet
+  into `𝔽₃`. Over a larger field, fixing two distinct symbols leaves
+  at most one third symbol with zero sum, but admissibility allows all
+  `m − 2` other symbols. The direct slice-rank bound by the word
+  dimension is `m^n`, not a bound uniform in `m`.
+- **Standard spread bounds:** the [ALWZ/Rao approach](LITERATURE.md#barrier-to-keep-in-mind)
+  leaves an order-`log n` factor in the base even for three petals, and the
+  word–set transfer does not remove it.
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)
