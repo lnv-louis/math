@@ -285,3 +285,152 @@ proof="$PWD/programs/frankl/EntropyGap.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+### F4 — Fiber-corrected trace tests
+
+Let `S` be a set of retained coordinates, `T(A) = A ∩ S`, and
+`C(B) = #{A ∈ F : T(A) = B}`. Write `q_i = Pr(i ∈ Z) = 2p_i − p_i²`.
+For any real weights `w_i`, there is a certificate without a size moment
+or a Reimer bound:
+
+```text
+ln N − H(Z) ≥ ln N − E ln C(T(Z))
+              + Σ_{i∈S} [w_i q_i − ln(1 + exp(w_i))].
+```
+
+Use the Gibbs test `f(A) = Σ_{i∈T(A)} w_i − ln C(T(A))`. Each fiber contributes
+exactly `exp(Σ_{i∈B} w_i)` to the partition sum, regardless of its size.
+Summing over all subsets of `S` instead of just the realized traces gives
+`∏_{i∈S}(1 + exp(w_i))`. Independence gives the stated `q_i`. Optimizing
+the weights separately gives the equivalent entropy bound
+`H(Z) ≤ E ln C(T(Z)) + Σ_{i∈S} h(q_i)`, with endpoint weights understood
+as limits. A large fiber costs its log size times its **union-law** mass,
+not the worst-case log size, nor its mass under the uniform input.
+
+**A density criterion without either F4 hypothesis.** Suppose the trace
+is injective, `m = |S| > 0`, `ln N ≥ 0.99 m ln 2`, and `p_i ≤ 1/2`
+on `S`. Set `d = m ln 2 − ln N`. The input trace has entropy `ln N`,
+so subadditivity gives `Σ_i (ln 2 − h(p_i)) ≤ d`. The binary entropy
+bound `ln 2 − h(u) ≥ 2(u − 1/2)²` follows from `h'' ≤ −4` and continuity.
+Cauchy–Schwarz gives `Σ_i p_i ≥ m/2 − √(md/2)`. Taking `w_i = ln 3`
+and using `q_i ≥ (3/2)p_i` yields
+
+```text
+ln N − H(Z) ≥ m (ln 2 − h(3/4)) − d − (3/2) ln 3 · √(md/2)
+            ≥ 0.038 ln N.
+```
+
+**The old obstructions.** For the repeated-coordinate cube, retain just
+one representative of the repeated block. The trace is injective and
+`w_i = ln 3` attains the exact gap `n(ln 2 − h(3/4))`. Already at
+`n = 4, M = 16`, the original size-moment condition fails:
+`[(1+(3/2)^16)(5/4)^3/2]^4 > 3^19 > exp(2μ)`.
+This gives a strict extension at exactly half frequency.
+
+For the separating cube-plus-chain example, retain the `n` cube
+coordinates and write `b = 2^n`, `k = n²`. Only the top trace has a
+nontrivial fiber, of size `1+k`; its union-law mass is
+`1 − (b/(b+k))²(1 − (3/4)^n)`. The correction is therefore `o(1)`,
+even though the full size is distorted by the rare tail rows. With
+`w_i = ln 3`, the certified gap divided by `ln N` tends to
+`1 − h(3/4)/ln 2`, the true limiting value. This example still lies
+above half frequency.
+
+[EntropyGap.lean](EntropyGap.lean) checks `entropy_le_trace_tilt` and
+`gap_ge_trace_tilt`; the density consequence and examples above are
+plain-math arguments. The same Python checker enumerates all
+union-closed families on four coordinates and all traces, verifying
+the marginal and partition identities exactly and comparing the entropy
+bound numerically. The certificate does not show that a trace with a
+logarithmic gap exists for every low-frequency family.
+
+### F4 — Sparse and non-injective traces
+
+**Exact support.** Keep the partition sum over the realized traces
+`𝒯 = {T(A) : A ∈ F}` in the fiber-corrected test. This improves the
+full-cube certificate by exactly `−ln Pr(B ∈ 𝒯)`, where `B` has independent
+bits of odds `exp(w_i)`. Sparse traces can make that correction logarithmic.
+
+**Input product moment.** Alternatively use the Gibbs score
+`f(A) = ln(4/3) · |T(A)|` with the partition normalized under the uniform
+input law. This includes the actual fiber multiplicities instead of paying
+an expected log fiber size. Put
+`M = E_X (4/3)^|T(X)|` and `P = ∏_{i∈S}(1 + p_i/3)`, the moment of
+independent bits with the same input marginals. For `p_i ≤ 1/2` on `S`
+and `M ≤ KP`, the resulting bound is
+
+```text
+ln N − H(Z) ≥ ln(4/3) · Σ_i (2p_i − p_i²) − ln M
+            ≥ (1/15) Σ_i p_i − ln K.
+```
+
+Indeed, `2p_i − p_i² ≥ (3/2)p_i`, `ln(1 + p_i/3) ≤ p_i/3`, and
+`ln(4/3) = ln(10/9) + ln(6/5) ≥ 1/10 + 1/6 = 4/15` by
+`ln x ≥ 1 − 1/x`. Thus `Σ_i p_i ≥ (3/5) ln N` and
+`ln K ≤ (1/500) ln N` suffice for a gap of `0.038 ln N`, with no
+injectivity or cube-density assumption.
+
+**Example.** In a Boolean cube on `n` independent axes, add one copy of
+each of `k` selected axes and retain both copies as well as the other
+`r−k` selected axes, with `k ≤ r < n`. The family is union-closed and
+all active frequencies are `1/2`. The `r+k` retained coordinates
+realize a fraction `2^(−k)` of the cube, with every fiber of size
+`2^(n−r)`. The input moment ratio is `K = (50/49)^k`: a duplicated
+axis contributes `(1+(4/3)^2)/2` instead of `(7/6)^2`. For
+`(n,r,k) = (20d,18d,d)`, both normalized hypotheses hold, even though
+the density is exponentially small and the fibers are exponentially
+large. The exact-support test, weighting one representative of each
+selected axis by `ln 3`, certifies `r(ln 2 − h(3/4))`. If `k=r`, the
+optimized full-cube certificate on these same coordinates is negative:
+`r(ln 2 − 2h(3/4)) < 0`. Dropping the copies would avoid that loss in
+this example.
+
+[EntropyGap.lean](EntropyGap.lean) checks `gap_ge_realized_trace_tilt`
+and `normalized_gap_of_trace_product_moment`. Use the commands above to
+rerun Lean's axiom audit and the Python checker, which compares both
+certificates with the exact union law in the four-coordinate census.
+The product-moment criterion is sufficient, not a proof that every
+low-frequency family has a suitable trace.
+
+### F4 — Existence of good traces
+
+Call a trace good if its selected frequencies are at most `1/2`,
+`Σ_i p_i ≥ (3/5) ln N`, and `ln(M/P) ≤ (1/500) ln N`.
+Coordinates outside the support can be dropped without changing these tests.
+
+**Frequency implication.** For `N > 1`, the product-moment gap and
+the Chase–Lovett inequality above give
+`(1−p)/φ ≤ H(Z)/ln N ≤ 481/500`, where `p = max_i p_i`.
+Thus `p ≥ 1 − (481/500)φ = (1481 − 481√5)/1000 ≈ 0.4054513028`.
+Universal existence for `p ≤ 1/2` would make this an unconditional
+frequency bound (the case `p > 1/2` already satisfies it), above the
+reported `0.38289` [bound](LITERATURE.md). On the range below
+`1 − (481/500)φ`, the restricted existence claim is equivalent to
+there being no nontrivial union-closed family in that range.
+
+**Locality obstruction.** The gap theorem only bounds frequencies on
+the selected coordinates. But the [chains from F3](#f3--obstructions-to-global-coupling-gain-substitution)
+have gap below `ln 2`, so they admit no good trace once
+`(19/500) ln N ≥ ln 2`. Union closure and half-frequency bounds only
+on the selected coordinates cannot guarantee existence.
+
+**Size window.** The top row contributes `(4/3)^|S|/N` to `M` when
+`S` is contained in the support, and `P ≤ (7/6)^|S|` by the marginal
+cap. Hence `ln(M/P) ≥ |S| ln(8/7) − ln N`. With the mass condition
+and `Σ_i p_i ≤ |S|/2`, a good trace must satisfy
+`(6/5) ln N ≤ |S| ≤ (501/500) ln N / ln(8/7) ≈ 7.504 ln N`.
+[EntropyGap.lean](EntropyGap.lean) checks these inequalities in
+`trace_moment_ge_top`, `trace_product_moment_le`,
+`log_trace_moment_excess_ge`, and `trace_card_window`.
+
+**Four-coordinate census.** Of 4,959 nonempty union-closed families,
+52 have no coordinate above half frequency: by `N = 1, 2, 4, 8, 16`,
+the counts are `1, 15, 25, 10, 1`. Each consists of all unions of
+disjoint nonempty blocks partitioning its support. The checker exhausts
+the supported traces and compares `M` with `P` in exact rational
+arithmetic. For every `N > 1` in the census, the best `Σ_i p_i / ln N`
+with `M = P` is `1/(2 ln 2) ≈ 0.721348`. In any block cube with
+`d` blocks, one representative per block gives independent
+half-frequency bits, so `M = P` and `Σ_i p_i = d/2 = ln N/(2 ln 2)`.
+The degenerate family `{∅}` has a good empty trace. No counterexample
+occurs in the census; the unrestricted existence claim remains open.

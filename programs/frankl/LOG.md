@@ -42,3 +42,31 @@
 - Checked the Frankl roots, their relevant reductions, and entropy-related
   Left to Solve entries. No catalogued statement matches this partial result;
   the already-solved Yu variant and the open `C6a ≥ 1/2` step are different.
+
+## 2026-11-30 — F4, fiber-corrected trace certificate
+
+- Proved and checked a trace inequality whose cost for a large fiber is
+  its union-law mass times its log size. Dense injective traces give a
+  logarithmic gap without a size moment or Reimer's inequality.
+- The trace test recovers the exact gap on the repeated cube and the
+  limiting normalized gap on the separating cube-plus-chain family.
+  Verified partition and marginal identities for 79,344 family/trace pairs.
+- No catalogued Frankl reduction is the trace inequality. The general
+  low-frequency gap remains open.
+
+## 2026-11-30 — F4, sparse and non-injective traces
+
+- Checked the exact-support correction and a product-moment criterion for
+  a `0.038 ln N` gap without density or injectivity. Repeated-axis cube
+  traces exhibit exponential sparsity and large fibers at half frequency.
+- The criterion does not solve a catalogued Frankl reduction or establish a
+  gap for every low-frequency family.
+
+## 2026-11-30 — F4, existence of good traces
+
+- The top row and the marginal bound give a Lean-checked size window.
+  All 52 half-frequency families in the four-coordinate census are
+  block cubes and admit good traces.
+- Large chains rule out a local-only existence claim. Universal
+  existence under the global cap would imply the frequency bound
+  `1 − (481/500)φ ≈ 0.4054513`; it remains open.

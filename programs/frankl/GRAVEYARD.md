@@ -84,6 +84,30 @@ to use `t = O(1/n)`. See the
 [proof](RESULTS.md#f4--an-independent-entropy-gap-from-size-moments).
 
 **Scope.** The second construction has `p > 1/2`, so it does not rule out
-unweighted tests on separating families at or below `1/2`. Neither example
-rules out weighted size tests, nonlinear observables, or an actual
-independent entropy gap of order `ln |F|`.
+unweighted tests on separating families at or below `1/2`. The
+[fiber-corrected trace test](RESULTS.md#f4--fiber-corrected-trace-tests)
+recovers the leading-order gap in both examples.
+
+## F4 — Cube normalization on a fixed sparse trace
+
+Retain two copies of each of `r` independent axes in a Boolean cube with
+`n > r` axes. Every retained coordinate has frequency `1/2`, and the
+fiber size is constantly `2^(n−r)`. Even optimizing all signed weights,
+the full-cube certificate is `r(ln 2 − 2h(3/4)) < 0`; the exact-support
+certificate is `r(ln 2 − h(3/4)) > 0`.
+
+This rules out relying on the full-cube normalization for a given sparse
+trace, not the existence of another useful trace. Dropping the redundant
+copies also fixes this example. See the
+[checked calculation](RESULTS.md#f4--sparse-and-non-injective-traces).
+
+## F4 — Universal good traces
+
+Existence under only union closure and the global half-frequency bound
+is not an auxiliary consequence of the trace certificate: it would imply
+the new unconditional lower bound `p ≥ 1 − (481/500)φ ≈ 0.4054513`.
+If the half-frequency restriction is imposed only on the selected
+coordinates, large chains refute existence. The universal claim with
+the global restriction is neither proved nor refuted, and the criterion
+still applies to any family with a good trace.
+[Result](RESULTS.md#f4--existence-of-good-traces).

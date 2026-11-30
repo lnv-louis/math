@@ -5,6 +5,9 @@ programs:
   frankl: programs/frankl/README.md
   sunflower: programs/sunflower/README.md
 results:
+  frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
+  frankl-f4-sparse-traces: programs/frankl/RESULTS.md#f4--sparse-and-non-injective-traces
+  frankl-f4-good-traces: programs/frankl/RESULTS.md#f4--existence-of-good-traces
   sunflower-s4: programs/sunflower/RESULTS.md#s4--the-word-space-constant-must-be-at-least-r-for-every-r--3
   sunflower-s5: programs/sunflower/RESULTS.md#s5--no-three-petal-counterexample-through-length-four
   sunflower-s6: programs/sunflower/RESULTS.md#s6--no-three-petal-counterexample-at-length-five
