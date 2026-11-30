@@ -555,3 +555,53 @@ paper arguments.
 
 This does not settle the conjecture for arbitrary vertex-transitive
 graphs or the unrestricted Left to Solve step R1.H2.
+
+## G9 — Non-Cayley generalized Petersen graphs up to order 4000
+
+Let `GP(m,k)` have vertices `u_i, v_i` (`i ∈ Z_m`) and edges
+`u_i u_{i+1}`, `v_i v_{i+k}` and spokes `u_i v_i`. It is
+vertex-transitive and not Cayley exactly when `k² ≡ −1 (mod m)` or
+`(m,k)=(10,2)`. For every such graph with `m < 2000` we give a fair
+traversal: by the G1 census for `m ≤ 30`, and by the reduction
+below with checked certificates for `31 ≤ m < 2000`. The odd case `m` is the open part.
+Even `m` is also covered elsewhere (see [LITERATURE.md](LITERATURE.md)).
+
+### Reduction to one spoke-rich Hamiltonian cycle
+
+Let `k² ≡ −1`. The maps `ρ: u_i ↦ u_{i+1}, v_i ↦ v_{i+1}` and
+`σ: u_i ↦ v_{ki}, v_i ↦ u_{ki}` are automorphisms. They are
+vertex-transitive. For `m ≥ 31` the rim (`2m` edges) and the spokes
+(`m` edges) are the edge orbits. By the [orbit-balance lemma](OrbitBalance.lean),
+a weighted family of Hamiltonian paths averages to a fair traversal
+when it uses spokes at rate `1/3` of its `2m−1` edges.
+
+- `P₁ = u_1 u_2 … u_{m−1} u_0 v_0 v_k v_{2k} … v_{(m−1)k}` uses one
+  spoke, since `k` is a unit mod `m`.
+- Let a Hamiltonian cycle use `s ≥ (2m−1)/3` spokes. Delete one rim
+  edge to get `P₂` with `s` spokes.
+
+Take `P₁` with weight `α = 3s−(2m−1) ≥ 0` and `P₂` with weight
+`β = 2m−4 > 0`. Then twice the spoke uses equals the rim uses,
+`2(α+βs) = α(2m−2)+β(2m−1−s)` ([Lean](GPSpokes.lean)).
+
+### Square switches
+
+The 2-factor of the two rim cycles is a starting point. A square at `x`
+is `{x, x+1, x+k, x+k+1}`. Switching it removes `u_x u_{x+1}`,
+`u_{x+k} u_{x+k+1}`, `v_x v_{x+k}`, `v_{x+1} v_{x+k+1}` and adds the
+four spokes at the square. Disjoint squares keep a 2-factor. For each
+`31 ≤ m < 2000` and `k² ≡ −1`, `2 ≤ k < m/2`, the
+[certificates](gp_certificates.jsonl) list `⌈(2m−1)/12⌉` disjoint
+squares whose switch is one Hamiltonian cycle. It has
+`4⌈(2m−1)/12⌉ ≥ (2m−1)/3` spokes.
+
+[`check_gp.py`](check_gp.py) rebuilds each graph and the switched
+edge set from scratch. It checks that `ρ` and `σ` are automorphisms
+with exactly the two edge orbits, that the switched edges form one
+Hamiltonian cycle, that `P₁` is a path, and the exact mixing
+identity. [`search_gp.py`](search_gp.py) found the squares by random
+packing and local exchange. For `m ≤ 30`, `GP(m,k)` has at most 60
+vertices and is in the G1 cubic census.
+
+This is a finite result. A uniform square pattern would prove all
+odd `m`; see [GRAVEYARD.md](GRAVEYARD.md#arithmetic-progressions-of-squares-do-not-close-up).
