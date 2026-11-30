@@ -578,3 +578,73 @@ This does not bound all lengths with base three or settle the
 [Left to Solve word-space step](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2),
 which asks for a possibly different base for each petal count that works
 at every length.
+
+## S7 — Exact small maxima and product lower bounds
+
+Let `M(n)` be the largest size of a 3-free length-`n` word family over
+any finite alphabet (`G_n` in S6). The width-two upper bound in S5 holds
+over every alphabet, and the binary square attains it: `M(2) = 4`.
+S6 excludes size 13 at width three over every alphabet, and the
+four-letter family below attains 12, so `M(3) = 12`:
+
+```text
+000 023 113 121 122 133 200 223 301 302 310 330
+```
+
+The [SAT script](search_words.py) independently finds these lower
+witnesses and excludes five words at width two over five letters
+(enough for any hypothetical five-word family). Its width-three UNSAT
+check over four letters alone would not cover arbitrary alphabets;
+that direction uses [S6](#s6--no-three-petal-counterexample-at-length-five).
+
+### Products
+
+Concatenating the words of two 3-free families gives a 3-free family.
+If three concatenations satisfy the sunflower coordinate condition,
+each block separately satisfies it. The three block words must be
+identical by 3-freeness: a block with two equal words but a different
+third word would already have a coordinate with exactly two equal
+letters. Thus both blocks are constant across the three concatenations.
+[Words.lean](Words.lean) proves this for any petal count and checks the
+cardinality and 3-freeness of the width-three witness.
+
+Relabel both alphabets into a common one, so `M(a+b) ≥ M(a)M(b)`.
+By Fekete's lemma on `log M(n)`, the optimal real base is both
+`sup_{n≥1} M(n)^(1/n)` and `lim_{n→∞} M(n)^(1/n)`. A product of `t`
+copies of an `s`-word width-`n` witness has `s^t` words at width `nt`.
+In particular, any witness with `s > 3^n` disproves base three at
+infinitely many lengths. The width-three witness gives the real
+lower bound `12^(1/3) ≈ 2.2894`, already forcing an integer base of
+at least three.
+
+### Search lower bounds at widths four and five
+
+[The seeded greedy search](search_products.cpp) found 27 words at width
+four over eight letters and 72 at width five over six letters. It
+independently checks every triple in each returned family. These are
+lower bounds, not evidence of optimality. The best base witnessed here
+is `72^(1/5) ≈ 2.3522`. Neither search approached a counterexample:
+27 is one third of `3^4 = 81`, and 72 is under 30% of `3^5 = 243`.
+
+```sh
+g++ -std=c++17 -O3 programs/sunflower/search_products.cpp -o /path/to/search_products
+/path/to/search_products 4 8 3000
+/path/to/search_products 5 6 3000
+python3 programs/sunflower/search_words.py  # requires python-sat
+python3 programs/sunflower/check_s6.py      # arbitrary-alphabet upper bound
+```
+
+The seed and shuffle order are deterministic for a fixed C++ standard
+library implementation. Here are the witnesses from the GNU build:
+
+```text
+1100 1130 1134 1235 1535 1602 1604 1665 1675 2637 3135 3605 4103 4106
+4120 4140 4337 4500 4617 4633 4636 4667 4700 4737 5605 6135 7637
+
+00032 00055 02310 02313 02342 02352 11312 11341 11345 11352 12121 12140
+12210 12230 12243 12244 12421 12440 12522 12525 12531 12551 13301 13305
+13330 13350 14300 14342 15300 15342 20012 20030 20034 20042 22303 22304
+22335 22345 30113 30114 30131 30141 30202 30211 30403 30405 30432 30442
+30502 30511 31003 31020 31025 31033 33010 33015 33031 33041 34011 34023
+35011 35023 40015 40025 40050 40054 42305 42312 50032 50055 52305 52312
+```
