@@ -51,3 +51,11 @@ two. Thus there are at most `q+2` edges of color `s₀`, strictly
 below its uniform target `(4q−1)/3`. This rules out repairing the
 prefix criterion by changing only the internal paths in these
 blocks. G8 instead mixes two different coset partitions.
+
+## Arithmetic progressions of squares do not close up
+
+For G9, squares placed at one or two arithmetic progressions
+`{jd}` or `{jd} ∪ {e+jd}` never gave a single Hamiltonian cycle with
+`(2m−1)/3` spokes, for any `m < 70` with `k² ≡ −1`. Randomly placed
+squares succeeded at once for every `31 ≤ m < 2000`. A uniform proof
+for odd `m` needs a less regular pattern.

@@ -7,11 +7,16 @@
   [merged R1.H1](https://github.com/lefttosolve2/open-math-agents/pull/26557)
   averages a Hamiltonian path in the edge-transitive case. R1.H2 is the
   remaining general case, not a bounded census statement.
+- Vertex-transitive generalized Petersen graphs are `k² ≡ ±1 (mod m)`
+  and `GP(10,2)` (Frucht, Graver and Watkins, 1971). They are Cayley
+  exactly when `k² ≡ 1` (Nedela and Škoviera, 1995).
 - [Kao's partial results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2)
   cover connected Cayley graphs of finite Abelian groups and give results
   for generalized Petersen graphs. [Further public Lean developments](https://github.com/Georgesfrance/gillibert-conjectures)
   include generalized Petersen cases and an exact weighted-Hamiltonian-path
-  criterion. Neither source resolves the general conjecture.
+  criterion. Its generalized Petersen cases include all even `m` with
+  `k² ≡ ±1`, all odd `m` with `k² ≡ 1`, and some odd families with
+  `k² ≡ −1`. Neither source resolves the general conjecture.
 - [Potočnik, Spiga and Verret](https://arxiv.org/abs/1201.5317) classify
   connected cubic vertex-transitive graphs through order 1280. We use the
   [Guo sparse6 conversion](https://github.com/kguo-sagecode/cubic-vertextransitive-graphs).
