@@ -22,6 +22,52 @@ def WordFree (r n m : ℕ) (W : Finset (Fin n → Fin m)) : Prop :=
     (∀ j : Fin n, (∀ a b, w a j = w b j) ∨ Function.Injective (fun i => w i j)) →
     ∀ a b, w a = w b
 
+def appendEmbedding (a b m : ℕ) :
+    ((Fin a → Fin m) × (Fin b → Fin m)) ↪ (Fin (a + b) → Fin m) :=
+  ⟨fun p => Fin.append p.1 p.2, by
+    intro p q h
+    apply Prod.ext
+    · funext j
+      simpa using congrFun h (Fin.castAdd b j)
+    · funext j
+      simpa using congrFun h (Fin.natAdd a j)⟩
+
+def wordProduct {a b m : ℕ} (U : Finset (Fin a → Fin m)) (V : Finset (Fin b → Fin m)) :
+    Finset (Fin (a + b) → Fin m) :=
+  (U ×ˢ V).map (appendEmbedding a b m)
+
+@[simp]
+theorem wordProduct_card {a b m : ℕ}
+    (U : Finset (Fin a → Fin m)) (V : Finset (Fin b → Fin m)) :
+    (wordProduct U V).card = U.card * V.card := by
+  rw [wordProduct, Finset.card_map, Finset.card_product]
+
+/-- Each coordinate block of a sunflower in a concatenated family still satisfies the
+coordinate condition, even if the block words are not distinct. -/
+theorem wordProduct_free {r a b m : ℕ}
+    {U : Finset (Fin a → Fin m)} {V : Finset (Fin b → Fin m)}
+    (hU : WordFree r a m U) (hV : WordFree r b m V) :
+    WordFree r (a + b) m (wordProduct U V) := by
+  intro w hw hcol
+  have hpre (i : Fin r) : ∃ p ∈ U ×ˢ V, appendEmbedding a b m p = w i :=
+    Finset.mem_map.mp (hw i)
+  choose p hp hread using hpre
+  have hleft (i : Fin r) (j : Fin a) : w i (Fin.castAdd b j) = (p i).1 j := by
+    rw [← hread i]
+    exact Fin.append_left _ _ _
+  have hright (i : Fin r) (j : Fin b) : w i (Fin.natAdd a j) = (p i).2 j := by
+    rw [← hread i]
+    exact Fin.append_right _ _ _
+  have h1 := hU (fun i => (p i).1) (fun i => (Finset.mem_product.mp (hp i)).1)
+    (fun j => by simpa only [hleft] using hcol (Fin.castAdd b j))
+  have h2 := hV (fun i => (p i).2) (fun i => (Finset.mem_product.mp (hp i)).2)
+    (fun j => by simpa only [hright] using hcol (Fin.natAdd a j))
+  intro i k
+  rw [← hread i, ← hread k, Prod.ext (h1 i k) (h2 i k)]
+
+#print axioms wordProduct_card
+#print axioms wordProduct_free
+
 def toWord (t : Fin 3 × Fin 3 × Fin 3) : Fin 3 → Fin 3 := ![t.1, t.2.1, t.2.2]
 
 theorem toWord_injective : Function.Injective toWord := by
@@ -126,6 +172,46 @@ instance (x y z : Fin 3 → Fin 4) : Decidable (Line3 x y z) := by
 instance (x y z u : Fin 3 → Fin 4) : Decidable (Line4 x y z u) := by
   unfold Line4
   infer_instance
+
+def twelveTriples : Finset (Fin 4 × Fin 4 × Fin 4) :=
+  {(0, 0, 0), (0, 2, 3), (1, 1, 3), (1, 2, 1), (1, 2, 2), (1, 3, 3),
+   (2, 0, 0), (2, 2, 3), (3, 0, 1), (3, 0, 2), (3, 1, 0), (3, 3, 0)}
+
+def twelveWords : Finset (Fin 3 → Fin 4) :=
+  twelveTriples.map ⟨toWord4, toWord4_injective⟩
+
+theorem twelveWords_card : twelveWords.card = 12 := by
+  rw [twelveWords, Finset.card_map]
+  decide
+
+set_option maxRecDepth 4096 in
+private theorem twelveTriples_noLine :
+    ∀ s ∈ twelveTriples, ∀ t ∈ twelveTriples, ∀ u ∈ twelveTriples,
+      Line3 (toWord4 s) (toWord4 t) (toWord4 u) → s = t := by
+  decide +kernel
+
+theorem twelveWords_free : WordFree 3 3 4 twelveWords := by
+  intro w hw hcol
+  have hpre : ∀ i, ∃ s ∈ twelveTriples, toWord4 s = w i := fun i => by
+    simpa [twelveWords] using hw i
+  choose s hs hsw using hpre
+  have hline : Line3 (toWord4 (s 0)) (toWord4 (s 1)) (toWord4 (s 2)) := by
+    simp only [hsw]
+    intro j
+    rcases hcol j with h | h
+    · exact Or.inl ⟨h 0 1, h 1 2⟩
+    · exact Or.inr ⟨fun e => absurd (h e) (by decide),
+        fun e => absurd (h e) (by decide), fun e => absurd (h e) (by decide)⟩
+  have h01 : w 0 = w 1 := by
+    rw [← hsw 0, ← hsw 1, twelveTriples_noLine _ (hs 0) _ (hs 1) _ (hs 2) hline]
+  intro a b
+  funext j
+  rcases hcol j with equal | distinct
+  · exact equal a b
+  · exact absurd (distinct (congrFun h01 j)) (by decide)
+
+#print axioms twelveWords_card
+#print axioms twelveWords_free
 
 theorem quad_card : quad.card = 28 := by
   rw [quad, Finset.card_map]
