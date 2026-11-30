@@ -118,3 +118,75 @@ proof="$PWD/programs/frankl/Matching.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## F3 — Obstructions to global-coupling gain substitution
+
+In [Jiang (2609.08291)](https://arxiv.org/abs/2609.08291), the global
+inverse-multiplicity coupling `P_*(A, B) = a(A) a(B) / r(A ∪ B)` (with uniform
+input marginals `1/N`) has union law `ν_*` satisfying
+`H(ν_*) − H(ν₀) ≥ V / (16 ln N) > 0`, where `ν₀(S) = r(S) / N²` is the
+independent union law and `V` is the variance of the double-centered matrix
+`R_{AB} = c_{AB} − c̄_A − c̄_B + c̄` with `c_{AB} = ln r(A ∪ B)`. Combining this
+with the coordinatewise mixture `w₀ H(ν₀) + w₄ H(Z₄) ≥ ((1 − p) / m) ln N` via
+`H(ν_*) ≤ ln N` yields `p ≥ c₀ + k₀ V / (16 ln² N)`.
+
+### Three obstructions
+
+1. **Dominance by the independent union entropy gap.** For any distribution `ν`
+   supported on `F`, Gibbs' inequality gives `H(ν) ≤ ln N`, hence
+   `H(ν) − H(ν₀) ≤ ln N − H(ν₀)`. In the mixture substitution, `P_*` never
+   enters the lower bound, so any frequency gain from `H(ν_*) − H(ν₀)` is
+   strictly dominated by directly lower-bounding `ln N − H(ν₀) = D(ν₀ ‖ Unif(F))`.
+2. **Chains defeat any unconditional constant-fraction gain.** Let `C_N` be the
+   chain `{∅, {0}, {0,1}, …, {0,…,N−2}}` of size `N ≥ 1`. Its union
+   multiplicities are `r(A_k) = 2k + 1` for `k = 0, …, N − 1`, which sum to
+   `N²`. Since `2k + 1 < 2N` for every `k < N`,
+   `ln N − H(ν₀(C_N)) = ∑_k ((2k+1)/N²) ln((2k+1)/N) < ln 2`
+   (asymptotically `ln 2 − 1/2 ≈ 0.19315`). Therefore, for every coupling `ν` on
+   `C_N` (`N ≥ 2`), `(H(ν) − H(ν₀)) / ln N < ln 2 / ln N → 0`.
+3. **Boolean cubes defeat Jiang's `V / (16 ln² N)` boost even at `p = 1/2`.**
+   On `P(Fin n)` (`N = 2^n`, every element has frequency `1/2`), each `S` has
+   `r(S) = 3^|S|`. Writing `s_i(A) = 1/2` if `i ∈ A` and `−1/2` otherwise,
+   `|A ∪ B| = ∑_i (3/4 + (1/2) s_i(A) + (1/2) s_i(B) − s_i(A) s_i(B))`, so
+   `R_{AB} = −(∑_i s_i(A) s_i(B)) ln 3`. By orthogonality of the centered bit
+   indicators under coordinate toggling `A ↦ A ∆ {i}`,
+   `V(P(Fin n)) = (n / 16) (ln 3)²`.
+   Consequently, `V / (16 ln² N) = (ln 3)² / (256 n ln² 2) = O(1/n) → 0`, even
+   though `p = 1/2` is constant and the true normalized global-coupling gain
+   `(H(ν_*) − H(ν₀)) / ln N = (h((3 − √3)/4) − h(1/4)) / ln 2 ≈ 0.08980` is
+   constant (and `ln N − H(ν₀) = n (ln 2 − h(1/4)) ≈ 0.18872 ln N`). More
+   generally, on any `k`-fold product `F₀^k`, `V` scales linearly with `k` while
+   `ln² N` scales as `k²`.
+
+### Exhaustive census and low-frequency hybrids
+
+[search_global_coupling.py](search_global_coupling.py) computes `ν₀`, `ν_*`
+(via symmetric Sinkhorn scaling), `V`, and both ratios across structured
+families, all 4,943 labeled union-closed families with `N ≥ 2` on `n = 4`, and
+a seeded sample on `n = 5, 6, 7`:
+
+- On all 4,943 families for `n = 4`, `H(ν₀) < H(ν_*) < ln N` holds strictly.
+  The minimum of `gain / ln N` overall is `0.04350` (and minimum `gain / gap`
+  is `0.37783`), both at `N = 6, p = 5/6` (`[15, 11, 7, 3, 1, 0]`). Among
+  `p ≤ 1/2` families on `n = 4`, all attain `gain / ln N = 0.08980` and
+  `gap / ln N = 0.18872` (Boolean cubes).
+- Adjoining a chain `C_K` above `P([n])` with `K = α 2^n` fixes
+  `p = (1/2 + α) / (1 + α) ∈ [1/2, 1)` and yields
+  `(ln N − H(ν₀)) / ln N → 4(1 − p)² (1 − h(1/4) / ln 2)` as `n → ∞`, placing
+  an explicit upper envelope on any frequency-dependent independent-gap bound.
+
+[GlobalCoupling.lean](GlobalCoupling.lean) proves `shannonEntropy_le_log_card`,
+`global_gain_le_indep_gap`, `chainFamily_union_closed`, `chainFamily_unionMult`,
+`chainFamily_entropy_gap_lt_log_two`, `chainFamily_normalized_gain_lt`,
+`powerset_freq`, `powerset_unionMult`, `powerset_doubleCenteredVar`, and
+`powerset_jiang_boost` for general `N` and `n`, with axiom footprint
+`[propext, Classical.choice, Quot.sound]`.
+
+From the repository root, run:
+
+```sh
+python3 programs/frankl/search_global_coupling.py
+proof="$PWD/programs/frankl/GlobalCoupling.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
