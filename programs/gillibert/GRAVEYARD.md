@@ -1,5 +1,26 @@
 # Graveyard
 
+## An A4 matching cannot saturate its rank bound
+
+Use the two undirected colors of `a = (123)` and `b = (12)(34)`
+on `A₄`. The `a`-edges are four triangles, the left cosets of
+`⟨a⟩`, indexed by the image of 4. Each triangle has exactly one
+`b)-edge to each of the other three triangles: if `x(4)` is
+fixed, `x b(4)` ranges over the other three images as `x` ranges
+over the coset. Thus the six edges of the `b`-matching project
+bijectively to the edges of `K₄`.
+
+The natural subgroup-rank bound allows the profile
+`(x_a,x_b) = (5,6)`: the singleton ranks are 8 and 6 and the
+total is 11. But a Hamiltonian path using all six matching edges
+would project to a trail traversing every edge of `K₄` once
+after dropping within-triangle steps. That is impossible because
+all four vertices have odd degree. Every path uses at most five
+`b`-edges, so the profile lies outside even the real convex hull.
+Allowing inverse steps therefore does not rescue G10's exact
+polytope on arbitrary groups. The fair target uses only `11/3`
+matching edges; G11 balances it using counts 3 and 4.
+
 ## One orbit of one seed path is not enough
 
 Let a vertex-transitive graph have `n` vertices, degree `d`, and a
