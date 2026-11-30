@@ -23,3 +23,5 @@
 - {date: 2026-11-30, event: erdos-gyarfas-eg1, detail: "Cage contractions rule out stopping at C8 in the high-girth branch; see programs/erdos-gyarfas/GRAVEYARD.md"}
 - {date: 2026-11-30, event: gillibert-g8, detail: "Fair traversal proved on paper for all connected dihedral Cayley graphs; see programs/gillibert/RESULTS.md"}
 - {date: 2026-11-30, event: gillibert-g9, detail: "Checked fair traversals for all non-Cayley vertex-transitive generalized Petersen graphs with m < 2000; see programs/gillibert/RESULTS.md"}
+||||||| parent of 6e51c67 (Rank finite-tractable Left to Solve steps; prove Erdős 142 R60 rectification step)
+- {date: 2026-11-30, event: left-to-solve-step-ranking, detail: "Ranked finite-tractable open steps; Erdős 142 R60 modular rectification step proved in Lean; see searches/left-to-solve/STEP_RANKING.md"}
