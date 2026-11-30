@@ -149,6 +149,105 @@ in `Basic.lean` gives the step's hypothesis. Left to Solve
   leaves an order-`log n` factor in the base even for three petals, and the
   word–set transfer does not remove it.
 
+## S11 — Orbit unions and mixed substitution
+
+To beat `√10`, a width-`k` seed needs `h² > 10^k`, or `h² > 10^(k−1)`
+if it is intersecting ([S8](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10)).
+[Axante et al.](https://arxiv.org/abs/2609.06175) bound width four by
+83 overall and 27 intersecting, below the required 101 and 32. Their
+three-petal recurrence gives a base of `(3 + √5)/2`, not an improvement
+on Abbott–Hanson–Sauer. Starting their recurrence at the known width-four
+bounds of 54 and 27 constructs 128 members at width five, including a
+74-member intersecting subfamily. The newer
+[span construction](https://arxiv.org/abs/2611.13495) is for **four** petals
+and does not improve the three-petal base.
+
+**Mixed substitution.** For a width-`a` outer seed of size `A`, put a copy
+of a width-`b` intersecting inner seed of size `B` above every outer point.
+For each outer member choose an inner member independently in every block
+it uses. The width is `ab` and the number of members is `A·B^a`. In a
+sunflower triple, the nonempty-block projections of the three pairwise
+intersections are the corresponding intersections of the outer members,
+because the inner seed is intersecting. These outer members therefore
+coincide, by outer freeness and uniformity. The inner members then coincide
+coordinate by coordinate. The result is intersecting exactly when the
+outer seed is. A disjoint pair in the inner seed would not work for any
+outer seed with two distinct members: use those two outer supports, use
+identical choices on common blocks, and use the disjoint inner pair on each
+exclusive block of the support used twice. The resulting three sets form a
+sunflower.
+
+Let `c = √10`. If `A ≤ c^a` and `B ≤ c^(b−1)`, then `A·B^a ≤ c^(ab)`;
+for intersecting outer seeds the stronger `A ≤ c^(a−1)` gives
+`A·B^a ≤ c^(ab−1)`. Thus even repeated substitutions of the known sizes
+cannot improve the base. Numerically, of the width-three and width-four
+intersecting seeds (10 and 27) and the unrestricted seeds (6, 20 and 54
+at widths two, three and four), the best one-step intersecting composition
+is `10·10³ = 10000` at width nine (exactly `√10`), and the best
+composition with a nonintersecting outer seed is `20·10³ = 20000` at width
+nine (base `3.005330`). Disjoint-support Cartesian products also preserve
+these bounds: widths add, sizes multiply, and the result is intersecting
+exactly when at least one factor is.
+
+At width six, a triangle as the outer seed gives an intersecting family of
+`3·10² = 300` on 18 points, with base `300^(1/5) ≈ 3.12913`; doubling it
+on disjoint supports gives 600 unrestricted. Neither reaches the thresholds
+below. The 300-member family cannot be extended by adding even one set,
+including on a larger ground set. In each of its three six-point blocks
+the ten projective triples have
+exactly one of each complementary pair, and each point pair is missed by
+two triples. So a slice hitting all ten needs at least three points, and
+a three-point slice hits all ten exactly when it is one of the ten triples.
+Any new set meeting every member in each of the three two-block products
+would need a hitting slice in at least two blocks. At width six that uses
+the entire set and forces it to be a member already.
+
+**Orbit search.** [Per-instance results](orbit_results.csv) give verified
+lower bounds and computed upper bounds on the best size for each group,
+support bound and intersecting flag. The best witnesses were:
+
+| Width | Mode | Best found | Ground and action | Needed |
+| --- | --- | --- | --- | --- |
+| 5 | All | 120 | 18 or 19, diagonal projective | 317 |
+| 5 | Intersecting | 75 | 15, 16 or 17, a 15-cycle | 101 |
+| 6 | All | 326 | 19, independent five-cycles | 1001 |
+| 6 | Intersecting | 300 | 18–21, projective wreath and others | 317 |
+
+Of 382 configuration/mode pairs, 324 reached an optimum and 346 excluded
+their target by an upper bound. A blank means no result before
+the external time limit. Each variable selects an entire orbit with
+its size as the objective weight. A disjoint pair (intersecting mode only)
+or a sunflower triple forbids selecting all the orbits containing its members.
+Mapping one member to its orbit representative by a group element suffices
+to enumerate these conflicts. Link-size inequalities use the width-two,
+width-three and width-four upper bounds of 6, 20 and 83 (and 2 for width
+one). An independent set-based checker tests every pair where needed
+and every triple in each returned witness.
+
+`cyclic` and `product-a` are regular translation actions; `agl` and
+`psl` are the affine-line and projective-line actions of
+`AGL(1,q)` and `PSL(2,q)`. `ahs` permutes the three triples of the
+27-member seed and independently permutes points in each triple.
+`projective` acts diagonally by the ten-triple seed's automorphism group
+on six-point blocks. The `-wreath` actions also permute the blocks, with
+independent within-block actions; `c5` restricts the within-block action
+to a five-cycle. The `c5-product` action does not permute the blocks.
+Each action fixes the last `fixed` points individually.
+
+To reproduce one row, run from the repo root with OR-Tools 9.15.6755:
+
+```sh
+timeout 105s python programs/sunflower/search_orbits.py 6 18 projective-wreath --fixed 0 --seconds 30
+python -m unittest discover -s programs/sunflower
+```
+
+Use the width, ground, group and fixed columns to repeat any row. The
+intersecting runs for `projective-c5-product` at 20 and 21 points used
+`--mode intersecting` with their own 105-second limit. The 30-second
+CP-SAT limit is per mode; time-limited incumbents and bounds may vary
+across machines. These bounds concern only the specified orbit unions
+and do not bound unrestricted families on the same ground sets.
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)
