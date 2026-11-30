@@ -32,8 +32,9 @@ a cover of size four. This does not preclude other induction arguments.
 
 ## S7 — General `D = 3` implies the three-petal sunflower conjecture
 
-This is a one-way reduction, not an equivalence between the sharp base
-and the existence of some constant. Let `F` be a 3-sunflower-free
+This rainbow reduction loses an exponential factor; the lossless base
+comparison is now in [S9](RESULTS.md#s9--word-space-and-set-space-have-the-same-base).
+Let `F` be a 3-sunflower-free
 `k`-uniform set family, with `k ≥ 1`. Colour the ground set independently
 and uniformly with `k` colours. Each set is rainbow with probability
 `k!/k^k`, so some colouring keeps at least that fraction of `F`. A rainbow
@@ -44,8 +45,8 @@ Thus the rainbow word family is 3-free.
 
 If `D = 3` works for words, this gives
 `f(k,3) ≤ floor(3^k k^k/k!) + 1`, whose right-hand side is asymptotic
-to `(3e)^k / sqrt(2πk)`. The converse using an arbitrary set-space base
-only gives an arbitrary word-space base via coordinate-symbol pairs.
+to `(3e)^k / sqrt(2πk)`. Coordinate-symbol pairs transfer any
+set-space base to words without loss.
 [OpenAI's fixed-base theorem](LITERATURE.md#upper-bounds) already gives
 existence of a base, including in words; it does not give `D = 3` or
 the displayed quantitative bound. Thus the reduction explains what is
@@ -80,6 +81,49 @@ Unstructured local search at small widths faces dense local optima well below
 the recursive substitution threshold. By contrast, lifting the recursive
 Abbott–Hanson–Sauer set construction into words directly achieves base `√10`
 and refutes `D = 3` ([S8](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10)).
+
+## S9 — Intersecting seeds for substitution
+
+Self-substitution of an intersecting `k`-uniform seed of size `h` gives
+base `h^(1/(k−1))` by [S8](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10).
+To beat `√10` it needs `h > 10^((k−1)/2)`, i.e. at least 11, 32, or
+101 members at widths three, four, or five.
+
+**Width three: exact maximum 10, regardless of support.** Each point-link
+is a graph of maximum degree two and matching number at most two, since a
+three-edge star or matching would give a sunflower. Its components are
+paths and cycles. A six-edge link must be two triangles; a five-edge link
+must be a pentagon or a triangle plus a two-edge path. A member missing
+the linked point must be a three-vertex cover of the link. The respective
+numbers of such covers are zero, five, and three. This gives at most ten
+members if any point has degree at least five. Otherwise, the point degrees
+of a fixed member sum to at most twelve and count every member at least
+once and the fixed member three times, again giving at most ten. The
+projective-plane seed attains ten.
+
+**Bounded search.** Ground sizes allow unused points. Every lower-bound
+witness was checked on all pairs and triples.
+
+| Width | Ground size | Best found | Upper-bound result |
+| --- | --- | --- | --- |
+| 3 | arbitrary | 10 | exact |
+| 4 | 8 | 24 | UNSAT at 25; exact |
+| 4 | 9 | 27 | UNSAT at 28; exact |
+| 4 | 10 | 27 | UNSAT at 30; maximum 27–29 |
+| 4 | 11, 12, 13, 14, 15, 16 | 27 each | unknown at 32 |
+| 5 | 13 | 60 | unknown at 101; not an improvement on S8 |
+
+[Search script](search_intersecting.py), from the repo root (SAT runs use
+`python-sat==1.9.dev25`):
+
+```sh
+python programs/sunflower/search_intersecting.py 3
+for v in {8..16}; do
+  python programs/sunflower/search_intersecting.py 4 "$v" --rounds 250 --budget 800
+done
+python programs/sunflower/search_intersecting.py 4 10 --rounds 0 --target 31 --eager --budget 1600
+python programs/sunflower/search_intersecting.py 5 13 --only-target --rounds 300 --budget 20
+```
 
 ## Scope notes
 

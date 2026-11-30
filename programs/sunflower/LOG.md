@@ -52,3 +52,11 @@
   [Result](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10).
 - Recorded small-width word and uniform-set local search plateaus in
   [Graveyard](GRAVEYARD.md#s8--small-width-local-search-plateaus-in-word-and-set-space).
+
+## 2026-11-30 — S9 done
+
+- Checked the word-to-set transfer for every petal count in
+  [Equiv.lean](Equiv.lean). Together with S8 it gives
+  [equality of the bases](RESULTS.md#s9--word-space-and-set-space-have-the-same-base).
+- Proved ten is optimal for intersecting width-three seeds and recorded
+  [bounded searches at widths four and five](GRAVEYARD.md#s9--intersecting-seeds-for-substitution).

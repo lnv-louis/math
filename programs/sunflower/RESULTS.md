@@ -711,3 +711,48 @@ proof="$PWD/programs/sunflower/Lift.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## S9 — Word space and set space have the same base
+
+For fixed `r ≥ 2`, let `M_r(n)` be the maximum size of an `r`-free word
+family of length `n` over any finite alphabet, and let `f(k,r)` be the
+least size forcing an `r`-sunflower in a `k`-uniform set family. Then
+
+```text
+limsup_n M_r(n)^(1/n) = sup_{n ≥ 1} M_r(n)^(1/n)
+                     = sup_{k ≥ 1} (f(k,r) − 1)^(1/k).
+```
+
+Encode a word `w` by its graph `{(i, w_i) : i ∈ [n]}`. This is injective
+and gives an `n`-uniform family of the same size on `nm` points for an
+alphabet of size `m`. If the graphs have equal pairwise intersections,
+any letter appearing at a coordinate in two petals appears there in all
+petals. Thus each coordinate is constant or injective, and word freeness
+forces the petals to coincide. Conversely, a constant coordinate adds
+the same point to all pairwise intersections, and an injective one adds
+none. For uniform sets the tuple definition of freeness agrees with the
+usual distinct-petal definition: a repeated petal in a sunflower tuple
+is contained in every other petal by equality of intersections, and
+uniformity makes them equal.
+
+The encoding gives `M_r(n) ≤ f(n,r) − 1`. In the reverse direction,
+[S8](#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10)
+turns any `k`-uniform free family of size `h` on `v` points into `h^t`
+words of length `v + tk`. Taking roots and letting `t → ∞` gives a word
+limsup of at least `h^(1/k)`. Taking the supremum over all set families
+proves the equality, not a per-width equality. In particular, beating
+`√10` in three-petal word space is equivalent to beating the
+Abbott–Hanson–Sauer base in uniform set space.
+
+### Reproduction
+
+[Equiv.lean](Equiv.lean) proves `exists_wordToSet` and
+`word_base_le_set_base` for every `r`; the base equality above combines
+this direction with S8's `iterated_setToWordLift`. The two S9 theorems
+report only `propext`, `Classical.choice`, and `Quot.sound`.
+
+```sh
+proof="$PWD/programs/sunflower/Equiv.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```

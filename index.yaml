@@ -15,6 +15,7 @@ results:
   sunflower-s6: programs/sunflower/RESULTS.md#s6--no-three-petal-counterexample-at-length-five
   sunflower-s7: programs/sunflower/RESULTS.md#s7--exact-small-maxima-and-product-lower-bounds
   sunflower-s8: programs/sunflower/RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10
+  sunflower-s9: programs/sunflower/RESULTS.md#s9--word-space-and-set-space-have-the-same-base
   gillibert-g1: programs/gillibert/RESULTS.md#g1--exact-census-certificates
   gillibert-g3: programs/gillibert/RESULTS.md#g3--reflection-generated-dihedral-cayley-graphs
   gillibert-g4: programs/gillibert/RESULTS.md#g4--mixed-dihedral-generators-with-unit-rotations
