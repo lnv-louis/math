@@ -179,3 +179,56 @@ proof="$PWD/programs/sunflower/Words.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## S4 — The word-space constant must be at least `r` for every `r ≥ 3`
+
+Let `k = r − 1 ≥ 2` and write a word as `(a,b,c)`. Use these slices
+by first letter:
+
+- For `0 ≤ a < k−1`, use all `k²` pairs `(b,c)` in
+  `{0,…,k−1}²`.
+- At `a = k−1` (slice X), use `k` fresh columns in each of the rows
+  `b = 1,…,k−1`: take `c = k + (b−1)k + j` for `0 ≤ j < k`.
+  In addition, use column `c = k−1` at the `k` rows
+  `b ∈ {0} ∪ {k,…,2k−2}`.
+- At `a = k` (slice Y), use the `k−1` pairs `(0,c)` with
+  `0 ≤ c < k−1`.
+
+The pieces are disjoint and the size is
+`(k−1)k² + (k−1)k + k + (k−1) = k³+k−1 = (r−1)³+r−2`.
+
+Suppose there were `r = k+1` distinct words with each coordinate
+constant or pairwise distinct. If the first coordinate is constant,
+the square slices have fewer than `r` letters per coordinate, and Y
+has fewer than `r` words. In X each row and column has at most `k`
+words, ruling out a constant row or column. If both coordinates are
+pairwise distinct, the words must use distinct lines of the cover
+consisting of rows `1,…,k−1` and column `k−1`; that cover has only
+`k` lines.
+
+If the first coordinate is pairwise distinct, there is one word from
+each slice. A fresh-column word from X differs in row from the Y
+word, while all selected rows are then in `{0,…,k−1}`. A special-column
+word from X differs in column from the Y word, while all selected
+columns are then in `{0,…,k−1}`. In either case the indicated
+coordinate is not constant and cannot supply `k+1` distinct letters.
+This rules out the pattern in all cases.
+
+Thus every integer bound `D` permitted by [`R1.H2`](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2)
+must satisfy `D ≥ r`. This does not show that `D = r` suffices or
+exclude it. The construction has 9, 29, 67 and 129 words for
+`r = 3, 4, 5, 6`, respectively.
+
+### Reproduction
+
+[Words.lean](Words.lean) proves the general construction and bound.
+[search_s4.py](search_s4.py) independently checks the four instances
+by exhausting the choices of constant coordinates and searching for
+a matching in the remaining coordinates.
+
+```sh
+python3 programs/sunflower/search_s4.py
+proof="$PWD/programs/sunflower/Words.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
