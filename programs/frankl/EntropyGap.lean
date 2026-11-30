@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Data.Finset.Prod
 import Mathlib.Tactic
@@ -123,6 +124,8 @@ private theorem sum_union_mem (F : Finset (Finset α)) (i : α) :
   rw [hsum, ← hsplit]
   ring
 
+section AllCoordinates
+
 variable [Fintype α]
 
 theorem mean_unionSize
@@ -171,6 +174,100 @@ theorem gap_ge_size_tilt
   rw [hsum] at h
   linarith only [h, mul_le_mul_of_nonneg_left hmean ht]
 
+end AllCoordinates
+
+/-- Number of rows having trace `B` on the retained coordinates `S`. -/
+def traceCount (F : Finset (Finset α)) (S B : Finset α) : ℕ :=
+  (F.filter (fun A => A ∩ S = B)).card
+
+private theorem traceCount_pos (F : Finset (Finset α)) (S A : Finset α) (hA : A ∈ F) :
+    0 < (traceCount F S (A ∩ S) : ℝ) := by
+  have h : 0 < traceCount F S (A ∩ S) := by
+    exact card_pos.mpr ⟨A, mem_filter.mpr ⟨hA, rfl⟩⟩
+  exact_mod_cast h
+
+/-- A signed linear tilt on the trace, corrected by the logarithm of its fiber size. -/
+theorem entropy_le_trace_tilt
+    (F : Finset (Finset α)) (hN : F.Nonempty) (S : Finset α)
+    (q : Finset α → ℝ) (hq : ∀ A ∈ F, 0 ≤ q A) (hqsum : ∑ A ∈ F, q A = 1)
+    (w : α → ℝ) :
+    entropy F q ≤ (∑ i ∈ S, Real.log (1 + Real.exp (w i))) -
+      ∑ A ∈ F, q A * ((∑ i ∈ A ∩ S, w i) - Real.log (traceCount F S (A ∩ S) : ℝ)) := by
+  let f (A : Finset α) := (∑ i ∈ A ∩ S, w i) - Real.log (traceCount F S (A ∩ S) : ℝ)
+  have hpartition : (∑ A ∈ F, Real.exp (f A)) =
+      ∑ B ∈ F.image (fun A => A ∩ S), Real.exp (∑ i ∈ B, w i) := by
+    symm
+    rw [← sum_fiberwise_of_maps_to (fun A hA => mem_image_of_mem (fun A => A ∩ S) hA)
+      (fun A => Real.exp (f A))]
+    refine sum_congr rfl fun B hB => ?_
+    obtain ⟨A, hA, rfl⟩ := mem_image.mp hB
+    rw [show (∑ B' ∈ F.filter (fun B' => B' ∩ S = A ∩ S), Real.exp (f B')) =
+        ∑ _ ∈ F.filter (fun B' => B' ∩ S = A ∩ S),
+          Real.exp (∑ i ∈ A ∩ S, w i) / traceCount F S (A ∩ S) from ?_]
+    · rw [sum_const, nsmul_eq_mul]
+      change _ = (traceCount F S (A ∩ S) : ℝ) * _
+      field_simp [(traceCount_pos F S A hA).ne']
+    · refine sum_congr rfl fun B' hB' => ?_
+      simp only [f, (mem_filter.mp hB').2, Real.exp_sub,
+        Real.exp_log (traceCount_pos F S A hA)]
+  have hcubepartition :
+      (∑ B ∈ S.powerset, Real.exp (∑ i ∈ B, w i)) = ∏ i ∈ S, (1 + Real.exp (w i)) := by
+    rw [show (∏ i ∈ S, (1 + Real.exp (w i))) = ∏ i ∈ S, (Real.exp (w i) + 1) from
+      prod_congr rfl fun i _ => add_comm _ _,
+      prod_add]
+    simp [Real.exp_sum]
+  have hupper : (∑ A ∈ F, Real.exp (f A)) ≤ ∏ i ∈ S, (1 + Real.exp (w i)) := by
+    rw [hpartition, ← hcubepartition]
+    refine sum_le_sum_of_subset_of_nonneg ?_ (fun B _ _ => (Real.exp_pos _).le)
+    intro B hB
+    obtain ⟨A, _, rfl⟩ := mem_image.mp hB
+    exact mem_powerset.mpr inter_subset_right
+  refine (entropy_le_log_sum_exp_sub_mean F hN q f hq hqsum).trans ?_
+  apply sub_le_sub_right
+  rw [← Real.log_prod (fun i _ => (show 0 < 1 + Real.exp (w i) by positivity).ne')]
+  exact Real.log_le_log (sum_pos (fun _ _ => Real.exp_pos _) hN) hupper
+
+/-- A trace certificate using only the union marginals and the expected log fiber size. -/
+theorem gap_ge_trace_tilt
+    (F : Finset (Finset α)) (hN : F.Nonempty)
+    (hF : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) (S : Finset α) (w : α → ℝ) :
+    Real.log (F.card : ℝ) -
+        (∑ A ∈ F, unionLaw F A * Real.log (traceCount F S (A ∩ S) : ℝ)) +
+        (∑ i ∈ S, (w i * (2 * frequency F i - frequency F i ^ 2) -
+          Real.log (1 + Real.exp (w i)))) ≤
+      Real.log (F.card : ℝ) - entropy F (unionLaw F) := by
+  have hcard : 0 < (F.card : ℝ) := by exact_mod_cast hN.card_pos
+  have hq (A : Finset α) (_ : A ∈ F) : 0 ≤ unionLaw F A := by
+    unfold unionLaw
+    positivity
+  have hmass : ∑ A ∈ F, unionLaw F A = 1 := by
+    simpa [card_product, pow_two, div_self (mul_pos hcard hcard).ne'] using
+      (sum_unionLaw_mul F hF (fun _ => 1))
+  have hmean :
+      (∑ A ∈ F, unionLaw F A * ∑ i ∈ A ∩ S, w i) =
+        ∑ i ∈ S, w i * (2 * frequency F i - frequency F i ^ 2) := by
+    calc
+      _ = ∑ A ∈ F, ∑ i ∈ S, w i * (if i ∈ A then unionLaw F A else 0) := by
+        refine sum_congr rfl fun A _ => ?_
+        rw [mul_sum, show A ∩ S = S.filter (fun i => i ∈ A) by ext i; simp [and_comm],
+          sum_filter]
+        exact sum_congr rfl fun i _ => by by_cases hi : i ∈ A <;> simp [hi, mul_comm]
+      _ = _ := by
+        rw [sum_comm]
+        refine sum_congr rfl fun i _ => ?_
+        rw [← mul_sum, show (∑ A ∈ F, if i ∈ A then unionLaw F A else 0) =
+            ∑ A ∈ F, unionLaw F A * (if i ∈ A then 1 else 0) from
+          sum_congr rfl fun A _ => by by_cases hi : i ∈ A <;> simp [hi],
+          sum_unionLaw_mul F hF, sum_union_mem, frequency]
+        congr 1
+        field_simp
+  have h := entropy_le_trace_tilt F hN S (unionLaw F) hq hmass w
+  simp_rw [mul_sub, sum_sub_distrib, hmean] at h
+  rw [sum_sub_distrib]
+  linarith only [h]
+
+variable [Fintype α]
+
 theorem normalized_gap_of_size_moment
     (F : Finset (Finset α)) (hN : F.Nonempty)
     (hF : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F)
@@ -200,3 +297,4 @@ end Family
 end Frankl.EntropyGap
 
 #print axioms Frankl.EntropyGap.normalized_gap_of_size_moment
+#print axioms Frankl.EntropyGap.gap_ge_trace_tilt

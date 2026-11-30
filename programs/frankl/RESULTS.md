@@ -285,3 +285,61 @@ proof="$PWD/programs/frankl/EntropyGap.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+### F4 — Fiber-corrected trace tests
+
+Let `S` be a set of retained coordinates, `T(A) = A ∩ S`, and
+`C(B) = #{A ∈ F : T(A) = B}`. Write `q_i = Pr(i ∈ Z) = 2p_i − p_i²`.
+For any real weights `w_i`, there is a certificate without a size moment
+or a Reimer bound:
+
+```text
+ln N − H(Z) ≥ ln N − E ln C(T(Z))
+              + Σ_{i∈S} [w_i q_i − ln(1 + exp(w_i))].
+```
+
+Use the Gibbs test `f(A) = Σ_{i∈T(A)} w_i − ln C(T(A))`. Each fiber contributes
+exactly `exp(Σ_{i∈B} w_i)` to the partition sum, regardless of its size.
+Summing over all subsets of `S` instead of just the realized traces gives
+`∏_{i∈S}(1 + exp(w_i))`. Independence gives the stated `q_i`. Optimizing
+the weights separately gives the equivalent entropy bound
+`H(Z) ≤ E ln C(T(Z)) + Σ_{i∈S} h(q_i)`, with endpoint weights understood
+as limits. A large fiber costs its log size times its **union-law** mass,
+not the worst-case log size, nor its mass under the uniform input.
+
+**A density criterion without either F4 hypothesis.** Suppose the trace
+is injective, `m = |S| > 0`, `ln N ≥ 0.99 m ln 2`, and `p_i ≤ 1/2`
+on `S`. Set `d = m ln 2 − ln N`. The input trace has entropy `ln N`,
+so subadditivity gives `Σ_i (ln 2 − h(p_i)) ≤ d`. The binary entropy
+bound `ln 2 − h(u) ≥ 2(u − 1/2)²` follows from `h'' ≤ −4` and continuity.
+Cauchy–Schwarz gives `Σ_i p_i ≥ m/2 − √(md/2)`. Taking `w_i = ln 3`
+and using `q_i ≥ (3/2)p_i` yields
+
+```text
+ln N − H(Z) ≥ m (ln 2 − h(3/4)) − d − (3/2) ln 3 · √(md/2)
+            ≥ 0.038 ln N.
+```
+
+**The old obstructions.** For the repeated-coordinate cube, retain just
+one representative of the repeated block. The trace is injective and
+`w_i = ln 3` attains the exact gap `n(ln 2 − h(3/4))`. Already at
+`n = 4, M = 16`, the original size-moment condition fails:
+`[(1+(3/2)^16)(5/4)^3/2]^4 > 3^19 > exp(2μ)`.
+This gives a strict extension at exactly half frequency.
+
+For the separating cube-plus-chain example, retain the `n` cube
+coordinates and write `b = 2^n`, `k = n²`. Only the top trace has a
+nontrivial fiber, of size `1+k`; its union-law mass is
+`1 − (b/(b+k))²(1 − (3/4)^n)`. The correction is therefore `o(1)`,
+even though the full size is distorted by the rare tail rows. With
+`w_i = ln 3`, the certified gap divided by `ln N` tends to
+`1 − h(3/4)/ln 2`, the true limiting value. This example still lies
+above half frequency.
+
+[EntropyGap.lean](EntropyGap.lean) checks `entropy_le_trace_tilt` and
+`gap_ge_trace_tilt`; the density consequence and examples above are
+plain-math arguments. The same Python checker enumerates all
+union-closed families on four coordinates and all traces, verifying
+the marginal and partition identities exactly and comparing the entropy
+bound numerically. The certificate does not show that a trace with a
+logarithmic gap exists for every low-frequency family.

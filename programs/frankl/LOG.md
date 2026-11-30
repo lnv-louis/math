@@ -42,3 +42,14 @@
 - Checked the Frankl roots, their relevant reductions, and entropy-related
   Left to Solve entries. No catalogued statement matches this partial result;
   the already-solved Yu variant and the open `C6a ≥ 1/2` step are different.
+
+## 2026-11-30 — F4, fiber-corrected trace certificate
+
+- Proved and checked a trace inequality whose cost for a large fiber is
+  its union-law mass times its log size. Dense injective traces give a
+  logarithmic gap without a size moment or Reimer's inequality.
+- The trace test recovers the exact gap on the repeated cube and the
+  limiting normalized gap on the separating cube-plus-chain family.
+  Verified partition and marginal identities for 79,344 family/trace pairs.
+- No catalogued Frankl reduction is the trace inequality. The general
+  low-frequency gap remains open.

@@ -84,6 +84,6 @@ to use `t = O(1/n)`. See the
 [proof](RESULTS.md#f4--an-independent-entropy-gap-from-size-moments).
 
 **Scope.** The second construction has `p > 1/2`, so it does not rule out
-unweighted tests on separating families at or below `1/2`. Neither example
-rules out weighted size tests, nonlinear observables, or an actual
-independent entropy gap of order `ln |F|`.
+unweighted tests on separating families at or below `1/2`. The
+[fiber-corrected trace test](RESULTS.md#f4--fiber-corrected-trace-tests)
+recovers the leading-order gap in both examples.
