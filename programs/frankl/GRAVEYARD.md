@@ -100,3 +100,14 @@ This rules out relying on the full-cube normalization for a given sparse
 trace, not the existence of another useful trace. Dropping the redundant
 copies also fixes this example. See the
 [checked calculation](RESULTS.md#f4--sparse-and-non-injective-traces).
+
+## F4 — Universal good traces
+
+Existence under only union closure and the global half-frequency bound
+is not an auxiliary consequence of the trace certificate: it would imply
+the new unconditional lower bound `p ≥ 1 − (481/500)φ ≈ 0.4054513`.
+If the half-frequency restriction is imposed only on the selected
+coordinates, large chains refute existence. The universal claim with
+the global restriction is neither proved nor refuted, and the criterion
+still applies to any family with a good trace.
+[Result](RESULTS.md#f4--existence-of-good-traces).

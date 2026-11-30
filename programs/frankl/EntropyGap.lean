@@ -367,6 +367,78 @@ theorem normalized_gap_of_trace_product_moment
       Real.log (F.card : ℝ) - entropy F (unionLaw F) := by
   linarith only [gap_ge_trace_of_product_moment F hN hF S hp K hmoment, hmass, hslack]
 
+/-- The maximum row contributes the full trace to the input moment. -/
+theorem trace_moment_ge_top
+    (F : Finset (Finset α)) (hN : F.Nonempty)
+    (hF : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) (S : Finset α) (hS : S ⊆ F.sup id) :
+    (4 / 3 : ℝ) ^ S.card / (F.card : ℝ) ≤
+      (∑ A ∈ F, Real.exp (∑ _ ∈ A ∩ S, Real.log (4 / 3))) / (F.card : ℝ) := by
+  have htop : F.sup id ∈ F := by
+    rw [← Finset.sup'_eq_sup hN id]
+    exact Finset.sup'_induction hN id (p := (· ∈ F)) (fun A hA B hB => hF A hA B hB)
+      (fun _ hA => hA)
+  have hterm := Finset.single_le_sum
+    (f := fun A => Real.exp (∑ _ ∈ A ∩ S, Real.log (4 / 3)))
+    (fun _ _ => (Real.exp_pos _).le) htop
+  rw [Finset.inter_eq_right.mpr hS, Finset.sum_const, nsmul_eq_mul, Real.exp_nat_mul,
+    Real.exp_log (by norm_num : (0 : ℝ) < 4 / 3)] at hterm
+  exact div_le_div_of_nonneg_right hterm (by positivity)
+
+/-- Half-frequency marginals bound the independent input moment. -/
+theorem trace_product_moment_le
+    (F : Finset (Finset α)) (S : Finset α)
+    (hp : ∀ i ∈ S, frequency F i ≤ 1 / 2) :
+    (∏ i ∈ S, (1 + frequency F i / 3)) ≤ (7 / 6 : ℝ) ^ S.card := by
+  rw [← Finset.prod_const]
+  refine Finset.prod_le_prod (fun i _ => ?_) (fun i hi => ?_)
+  · unfold frequency
+    positivity
+  · linarith only [hp i hi]
+
+/-- Any multiplicative cap on the trace moment has a size-dependent cost. -/
+theorem log_trace_moment_excess_ge
+    (F : Finset (Finset α)) (hN : F.Nonempty)
+    (hF : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) (S : Finset α) (hS : S ⊆ F.sup id)
+    (hp : ∀ i ∈ S, frequency F i ≤ 1 / 2) (K : ℝ)
+    (hmoment : (∑ A ∈ F, Real.exp (∑ _ ∈ A ∩ S, Real.log (4 / 3))) / (F.card : ℝ) ≤
+      K * ∏ i ∈ S, (1 + frequency F i / 3)) :
+    (S.card : ℝ) * Real.log (8 / 7) - Real.log (F.card : ℝ) ≤ Real.log K := by
+  have hcard : 0 < (F.card : ℝ) := by exact_mod_cast hN.card_pos
+  have hprod : 0 < ∏ i ∈ S, (1 + frequency F i / 3) := by
+    refine Finset.prod_pos (fun i _ => ?_)
+    unfold frequency
+    positivity
+  have hbase : (0 : ℝ) < (4 / 3) ^ S.card / (F.card : ℝ) := by positivity
+  have hbound := (trace_moment_ge_top F hN hF S hS).trans hmoment
+  have hK : 0 < K := pos_of_mul_pos_left (hbase.trans_le hbound) hprod.le
+  have hlog := Real.log_le_log hbase hbound
+  have hprodlog := Real.log_le_log hprod (trace_product_moment_le F S hp)
+  rw [Real.log_div (by positivity) hcard.ne', Real.log_pow,
+    Real.log_mul hK.ne' hprod.ne'] at hlog
+  rw [Real.log_pow] at hprodlog
+  rw [show (8 / 7 : ℝ) = (4 / 3) / (7 / 6) by norm_num,
+    Real.log_div (by norm_num) (by norm_num), mul_sub]
+  linarith only [hlog, hprodlog]
+
+/-- The trace hypotheses for the normalized entropy gap constrain its size. -/
+theorem trace_card_window
+    (F : Finset (Finset α)) (hN : F.Nonempty)
+    (hF : ∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) (S : Finset α) (hS : S ⊆ F.sup id)
+    (hp : ∀ i ∈ S, frequency F i ≤ 1 / 2) (K : ℝ)
+    (hmoment : (∑ A ∈ F, Real.exp (∑ _ ∈ A ∩ S, Real.log (4 / 3))) / (F.card : ℝ) ≤
+      K * ∏ i ∈ S, (1 + frequency F i / 3))
+    (hmass : 3 / 5 * Real.log (F.card : ℝ) ≤ ∑ i ∈ S, frequency F i)
+    (hslack : Real.log K ≤ Real.log (F.card : ℝ) / 500) :
+    (6 / 5 : ℝ) * Real.log (F.card : ℝ) ≤ S.card ∧
+      (S.card : ℝ) ≤ (501 / 500 : ℝ) * Real.log (F.card : ℝ) / Real.log (8 / 7) := by
+  constructor
+  · have hsum := Finset.sum_le_sum hp
+    rw [Finset.sum_const, nsmul_eq_mul] at hsum
+    linarith only [hsum, hmass]
+  · have hpos : 0 < Real.log (8 / 7 : ℝ) := Real.log_pos (by norm_num)
+    apply (le_div_iff₀ hpos).2
+    linarith only [log_trace_moment_excess_ge F hN hF S hS hp K hmoment, hslack]
+
 variable [Fintype α]
 
 theorem normalized_gap_of_size_moment

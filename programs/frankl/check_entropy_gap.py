@@ -48,17 +48,49 @@ def h(p: float) -> float:
     return -p * log(p) - (1 - p) * log1p(-p)
 
 
+def check_low_frequency_family(
+    family: set[int], rows: range, counts: dict[int, int]
+) -> int:
+    n = len(family)
+    blocks: dict[frozenset[int], int] = {}
+    for i, count in counts.items():
+        if count:
+            profile = frozenset(a for a in family if a & i)
+            blocks[profile] = blocks.get(profile, 0) | i
+    cube = {0}
+    for block in blocks.values():
+        cube |= {a | block for a in cube}
+    assert family == cube, f"Non-block-cube low-frequency family: {sorted(family)}"
+
+    support = sum(blocks.values())
+    best = Fraction(0)
+    for s in rows:
+        if s & ~support:
+            continue
+        selected = [c for i, c in counts.items() if s & i]
+        moment = sum(Fraction(4, 3) ** (a & s).bit_count() for a in family) / n
+        product_moment = prod(1 + Fraction(c, 3 * n) for c in selected)
+        if moment == product_moment:
+            best = max(best, Fraction(sum(selected), n))
+    assert best == Fraction(len(blocks), 2)
+    return n
+
+
 def check_trace_certificate() -> None:
     width = 4
     rows = range(1 << width)
     checked = 0
     low_frequency = 0
+    low_frequency_families: Counter[int] = Counter()
     for mask in range(1, 1 << len(rows)):
         family = {a for a in rows if mask >> a & 1}
         unions = Counter(a | b for a in family for b in family)
         if unions.keys() != family:
             continue
         n = len(family)
+        counts_by_coordinate = {1 << i: sum(a >> i & 1 for a in family) for i in range(width)}
+        if all(2 * c <= n for c in counts_by_coordinate.values()):
+            low_frequency_families[check_low_frequency_family(family, rows, counts_by_coordinate)] += 1
         gap = log(n) + fsum((c / n**2) * log(c / n**2) for c in unions.values())
         for s in rows:
             fibers = Counter(a & s for a in family)
@@ -69,7 +101,7 @@ def check_trace_certificate() -> None:
             support_mass = Fraction(sum(3 ** b.bit_count() for b in fibers), 4 ** s.bit_count())
             assert sum(reference.values()) == support_mass <= 1
             selected = [1 << i for i in range(width) if s >> i & 1]
-            counts = [sum(bool(a & i) for a in family) for i in selected]
+            counts = [counts_by_coordinate[i] for i in selected]
             union_size = sum(c * (a & s).bit_count() for a, c in unions.items())
             assert union_size == sum(2 * n * c - c**2 for c in counts)
             penalty = fsum(c / n**2 * log(fibers[a & s]) for a, c in unions.items())
@@ -92,6 +124,10 @@ def check_trace_certificate() -> None:
             checked += 1
     print(f"F4 trace checks: {checked:,} closed-family/trace pairs on four coordinates")
     print(f"F4 product-moment checks: {low_frequency:,} traces with all selected frequencies ≤ 1/2")
+    assert low_frequency_families == {1: 1, 2: 15, 4: 25, 8: 10, 16: 1}
+    print(f"F4 low-frequency census: {low_frequency_families.total()} block cubes; "
+          f"counts by N: {dict(sorted(low_frequency_families.items()))}")
+    print(f"  Best Σp/ln N with K = 1 for every N > 1: 1/(2 ln 2) = {1 / (2 * log(2)):.6f}")
 
 
 def check_sparse_noninjective_traces() -> None:

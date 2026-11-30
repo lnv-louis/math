@@ -391,3 +391,46 @@ rerun Lean's axiom audit and the Python checker, which compares both
 certificates with the exact union law in the four-coordinate census.
 The product-moment criterion is sufficient, not a proof that every
 low-frequency family has a suitable trace.
+
+### F4 — Existence of good traces
+
+Call a trace good if its selected frequencies are at most `1/2`,
+`Σ_i p_i ≥ (3/5) ln N`, and `ln(M/P) ≤ (1/500) ln N`.
+Coordinates outside the support can be dropped without changing these tests.
+
+**Frequency implication.** For `N > 1`, the product-moment gap and
+the Chase–Lovett inequality above give
+`(1−p)/φ ≤ H(Z)/ln N ≤ 481/500`, where `p = max_i p_i`.
+Thus `p ≥ 1 − (481/500)φ = (1481 − 481√5)/1000 ≈ 0.4054513028`.
+Universal existence for `p ≤ 1/2` would make this an unconditional
+frequency bound (the case `p > 1/2` already satisfies it), above the
+reported `0.38289` [bound](LITERATURE.md). On the range below
+`1 − (481/500)φ`, the restricted existence claim is equivalent to
+there being no nontrivial union-closed family in that range.
+
+**Locality obstruction.** The gap theorem only bounds frequencies on
+the selected coordinates. But the [chains from F3](#f3--obstructions-to-global-coupling-gain-substitution)
+have gap below `ln 2`, so they admit no good trace once
+`(19/500) ln N ≥ ln 2`. Union closure and half-frequency bounds only
+on the selected coordinates cannot guarantee existence.
+
+**Size window.** The top row contributes `(4/3)^|S|/N` to `M` when
+`S` is contained in the support, and `P ≤ (7/6)^|S|` by the marginal
+cap. Hence `ln(M/P) ≥ |S| ln(8/7) − ln N`. With the mass condition
+and `Σ_i p_i ≤ |S|/2`, a good trace must satisfy
+`(6/5) ln N ≤ |S| ≤ (501/500) ln N / ln(8/7) ≈ 7.504 ln N`.
+[EntropyGap.lean](EntropyGap.lean) checks these inequalities in
+`trace_moment_ge_top`, `trace_product_moment_le`,
+`log_trace_moment_excess_ge`, and `trace_card_window`.
+
+**Four-coordinate census.** Of 4,959 nonempty union-closed families,
+52 have no coordinate above half frequency: by `N = 1, 2, 4, 8, 16`,
+the counts are `1, 15, 25, 10, 1`. Each consists of all unions of
+disjoint nonempty blocks partitioning its support. The checker exhausts
+the supported traces and compares `M` with `P` in exact rational
+arithmetic. For every `N > 1` in the census, the best `Σ_i p_i / ln N`
+with `M = P` is `1/(2 ln 2) ≈ 0.721348`. In any block cube with
+`d` blocks, one representative per block gives independent
+half-frequency bits, so `M = P` and `Σ_i p_i = d/2 = ln N/(2 ln 2)`.
+The degenerate family `{∅}` has a good empty trace. No counterexample
+occurs in the census; the unrestricted existence claim remains open.
