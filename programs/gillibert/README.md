@@ -16,7 +16,9 @@ of Lovász's conjecture.
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
-[Search](search_census.py) · [Exact checker](check_census.py) ·
+[Census search](search_census.py) · [Dihedral search](search_dihedral.py) ·
+[Exact checker](check_census.py) ·
 [Lean orbit-balance lemma](OrbitBalance.lean) ·
 [Lean reflection-pair lemmas](ReflectionPairs.lean) ·
-[Lean mixed-generator lemmas](MixedGenerators.lean)
+[Lean mixed-generator lemmas](MixedGenerators.lean) ·
+[Lean graph-level dihedral theorem](DihedralTraversal.lean)
