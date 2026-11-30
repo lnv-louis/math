@@ -26,3 +26,4 @@
 - {date: 2026-11-30, event: left-to-solve-step-ranking, detail: "Ranked finite-tractable open steps; Erdős 142 R60 modular rectification step proved in Lean; see searches/left-to-solve/STEP_RANKING.md"}
 - {date: 2026-11-30, event: lts-step-followup, detail: "Screened PR 30; extended A394410 factor search and proved the A073761 index-two case on paper; see programs/lts-step-followup/README.md"}
 - {date: 2026-11-30, event: frankl-f6, detail: "Boppana shows F4 trace certificates need lighter union-law fibers; constant-fiber traces killed, Lean-checked; see programs/frankl/RESULTS.md"}
+- {date: 2026-11-30, event: gillibert-g10, detail: "Cyclic coset blocks give fair traversal for groups with permutable subgroups, including abelian groups; see programs/gillibert/RESULTS.md"}

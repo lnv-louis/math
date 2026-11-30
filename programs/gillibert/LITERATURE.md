@@ -17,6 +17,10 @@
   criterion. Its generalized Petersen cases include all even `m` with
   `k² ≡ ±1`, all odd `m` with `k² ≡ 1`, and some odd families with
   `k² ≡ −1`. Neither source resolves the general conjecture.
+- [Master's construction](https://github.com/pmaster/math-notes/blob/e78d2222a14683c2e82893832f006c41f81e1b92/notes/fair-hamiltonian-paths/proof.md)
+  gives the directed generator-count polytope and fair traversal for
+  finite Dedekind groups. The linked Lean developments already prove
+  the [abelian case](https://github.com/Georgesfrance/gillibert-conjectures/blob/main/fair-traversal/strong-products-prime-square/lean/FairAbelianCayley.lean).
 - [Potočnik, Spiga and Verret](https://arxiv.org/abs/1201.5317) classify
   connected cubic vertex-transitive graphs through order 1280. We use the
   [Guo sparse6 conversion](https://github.com/kguo-sagecode/cubic-vertextransitive-graphs).

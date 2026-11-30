@@ -23,5 +23,6 @@ results:
   gillibert-g4: programs/gillibert/RESULTS.md#g4--mixed-dihedral-generators-with-unit-rotations
   gillibert-g8: programs/gillibert/RESULTS.md#g8--all-connected-dihedral-cayley-graphs
   gillibert-g9: programs/gillibert/RESULTS.md#g9--non-cayley-generalized-petersen-graphs-up-to-order-4000
+  gillibert-g10: programs/gillibert/RESULTS.md#g10--cyclic-coset-factors-from-circulants-to-nonabelian-groups
   left-to-solve-counterexamples: searches/left-to-solve/README.md
   left-to-solve-step-ranking: searches/left-to-solve/STEP_RANKING.md

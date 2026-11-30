@@ -59,3 +59,14 @@ For G9, squares placed at one or two arithmetic progressions
 `(2m−1)/3` spokes, for any `m < 70` with `k² ≡ −1`. Randomly placed
 squares succeeded at once for every `31 ≤ m < 2000`. A uniform proof
 for odd `m` needs a less regular pattern.
+
+## Integral rank feasibility does not force a directed path
+
+In `Z/4Z` with directed labels `+1,+2`, the vector `(2,1)`
+has total three and satisfies the two singleton rank bounds,
+`x₁ ≤ 3` and `x₂ ≤ 2`. But its total displacement is
+`2·1 + 1·2 = 0 mod 4`, so a walk with that profile would end
+where it started. The rank bounds characterize the convex hull,
+not the set of directed profiles. This does not rule out the
+undirected integral claim: the path `0,1,3,2` realizes the same
+color counts using a step of `−1`.

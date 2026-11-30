@@ -12,7 +12,7 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census, every connected dihedral Cayley graph, and non-Cayley generalized Petersen graphs with `m < 2000` |
+| [RESULTS.md](RESULTS.md) | Exact census; dihedral and permutable-subgroup Cayley graphs; non-Cayley generalized Petersen graphs with `m < 2000` |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
@@ -27,4 +27,6 @@ of Lovász's conjecture.
 [Lean mixing and rank inequalities](DihedralMix.lean) ·
 [Generalized Petersen search](search_gp.py) ·
 [Generalized Petersen checker](check_gp.py) ·
-[Lean spoke mixing](GPSpokes.lean)
+[Lean spoke mixing](GPSpokes.lean) ·
+[Lean cyclic-coset blocks](CyclicCosetBlocks.lean) ·
+[Cyclic-coset checks](check_cyclic_cosets.py)
