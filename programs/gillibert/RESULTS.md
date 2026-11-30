@@ -72,3 +72,43 @@ checkout. The printed axiom list contains only standard Lean axioms.
 
 This is a finite result; it does not settle the conjecture or its
 unrestricted Left to Solve reduction R1.H2.
+
+## G3 — Reflection-generated dihedral Cayley graphs
+
+Let `n ≥ 2`, let `S ⊆ ℤ/nℤ` have at least two elements, and take the
+Cayley graph of the dihedral group of order `2n` with reflections
+`{r^a s : a ∈ S}` and no rotation generators. If there is a permutation
+`σ` of `S` such that `a - σ(a)` is a unit modulo `n` for every `a`,
+the graph has a fair traversal. In particular, this proves fair
+traversal for **all connected reflection-only dihedral Cayley graphs of
+order `2p` with `p` prime**: connectedness requires at least two
+reflections, and any cyclic permutation of them meets the unit condition.
+For powers of two the condition also holds whenever `S` contains equally
+many even and odd residues, by a pairing between the two parity classes.
+
+**Proof.** Label vertices by left vertices `L_x = r^x` and right
+vertices `R_y = r^y s`, with indices modulo `n`. The edges of color
+`a` form the matching `L_x R_(x+a)` as `x` ranges over all residues.
+For two colors `a,b` with unit difference `d = a - b`, alternate from
+`L_(jd)` to `R_(jd+a)` by color `a`, then to `L_((j+1)d)` by
+color `b`. For `j = 0,…,n-1` this visits each vertex once before
+returning to `L_0`. It is a Hamiltonian cycle containing both matchings
+in full.
+
+For each `a ∈ S`, take this cycle for `(a,σ(a))` and delete each
+of its `2n` edges in turn. Keep repetitions, including when a
+2-cycle of `σ` indexes the same Hamiltonian cycle twice. Each edge of
+color `c` appears in the cycles indexed by exactly `c` and
+`σ⁻¹(c)`, distinct because a unit difference is nonzero. Each of
+these cycles contributes `2n - 1` paths containing the edge. Thus the
+multiset has exactly `2n|S|` Hamiltonian paths and covers each edge
+exactly `4n - 2` times.
+
+[ReflectionPairs.lean](ReflectionPairs.lean) checks the vertex-order
+bijection, both alternating edge equations, and the exact deletion
+count on edges indexed by left endpoint and color. Run
+`lake env lean /absolute/path/to/ReflectionPairs.lean` in the same
+Lean/Mathlib project as G1. The dihedral graph identification and the
+interpretation of cycle deletions as Hamiltonian walks are in the proof
+above, not expressed using Mathlib's graph API. The result is a
+subclass theorem, not a proof of R1.H2.

@@ -15,3 +15,4 @@ results:
   sunflower-s6: programs/sunflower/RESULTS.md#s6--no-three-petal-counterexample-at-length-five
   sunflower-s7: programs/sunflower/RESULTS.md#s7--exact-small-maxima-and-product-lower-bounds
   gillibert-g1: programs/gillibert/RESULTS.md#g1--exact-census-certificates
+  gillibert-g3: programs/gillibert/RESULTS.md#g3--reflection-generated-dihedral-cayley-graphs
