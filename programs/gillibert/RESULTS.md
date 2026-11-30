@@ -367,5 +367,6 @@ instead of `(n,r,f)`.
 At rotation order 12, the default search certified 3,268 representatives,
 accounting for 100,666 of the 260,928 connected generator sets before
 quotienting by automorphisms. The union of that search and G5/G6 leaves
-526 representatives not certified. These are search gaps, not
+526 representatives not certified. A targeted 1,024-attempt retry
+certified another 161, leaving 365. These are search gaps, not
 obstructions to fair traversal.
