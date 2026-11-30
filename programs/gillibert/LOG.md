@@ -1,5 +1,12 @@
 # Research log
 
+## 2026-11-30 — G3, reflection pairs
+
+- Unit-difference reflection pairs form Hamiltonian cycles. A compatible
+  permutation gives an exact fair path multiset by single-edge deletions.
+- This covers connected reflection-only dihedral Cayley graphs of order
+  twice a prime. Lean checks the alternating order and deletion count.
+
 ## 2026-11-30 — G1, edge-orbit census
 
 - Certified fair traversal for 959 connected census graphs of orders 2–19
