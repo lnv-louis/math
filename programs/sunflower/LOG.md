@@ -43,3 +43,12 @@
 - The rainbow transfer is one-way for the sharp base, and products rule
   out a uniform `I_n ≤ C·2^n` bound.
   [Graveyard](GRAVEYARD.md#s7--general-d--3-implies-the-three-petal-sunflower-conjecture).
+
+## 2026-11-30 — S8 done
+
+- Formalized set-to-word lifting and iterated Abbott–Hanson–Sauer
+  self-substitution in [Lift.lean](Lift.lean), refuting `D = 3` (`D ≥ 4`)
+  and raising the proved three-petal word-space base to `√10 ≈ 3.1623`.
+  [Result](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10).
+- Recorded small-width word and uniform-set local search plateaus in
+  [Graveyard](GRAVEYARD.md#s8--small-width-local-search-plateaus-in-word-and-set-space).

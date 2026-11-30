@@ -14,9 +14,10 @@ lists formal reductions. The program follows [pequalnp.com](https://pequalnp.com
 in keeping literature, attack lines, results, and dead ends separate.
 
 For three petals, the exact word maxima are `M(2) = 4` and `M(3) = 12`.
-[Products of the explicit witnesses](RESULTS.md#s7--exact-small-maxima-and-product-lower-bounds)
-give a real base lower bound of at least `72^(1/5) ≈ 2.3522`. The sharp
-integer-base question `D = 3` remains open.
+[Set-to-word lifting](RESULTS.md#s8--set-to-word-lifting-refutes-d--3-and-gives-base-at-least-10)
+transfers the Abbott–Hanson–Sauer construction into words, proving a real base
+lower bound of at least `√10 ≈ 3.1623` and refuting the sharp integer base
+`D = 3` (`D ≥ 4`), formally checked in [Lift.lean](Lift.lean).
 
 | File | Purpose |
 | --- | --- |
