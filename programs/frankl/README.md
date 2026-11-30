@@ -1,0 +1,20 @@
+# Frankl's union-closed sets conjecture
+
+**Open.** Let `F` be a finite family of finite sets containing at least one
+nonempty member, and suppose `X ∪ Y ∈ F` whenever `X, Y ∈ F`. Must there be
+an element contained in at least half of the members of `F`?
+
+The target is famous, has a substantial gap between known bounds and the
+conjectured half, and admits exact finite experiments and Lean verification.
+The [Left to Solve root](https://lefttosolve.com/api/problems/UnionClosed.union_closed)
+lists related formal reductions. This program follows [pequalnp.com's program
+model](https://pequalnp.com/pnp): keep active lines, verified results, and dead
+approaches separate so that each can be picked up or ruled out by later work.
+
+| File | Purpose |
+| --- | --- |
+| [LITERATURE.md](LITERATURE.md) | arXiv map and known baselines |
+| [ATTACKS.md](ATTACKS.md) | Testable attack lines |
+| [RESULTS.md](RESULTS.md) | First checked write-up and reproduction commands |
+| [GRAVEYARD.md](GRAVEYARD.md) | What failed and the scope of the failure |
+| [LOG.md](LOG.md) | Research record |
