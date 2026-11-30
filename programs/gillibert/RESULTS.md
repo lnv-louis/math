@@ -1,5 +1,102 @@
 # Results
 
+## G12 — Splitting generating sets, Cayley graphs through order 32, and all vertex-transitive graphs through order 31
+
+### The splitting reduction (Lean)
+
+[SubgraphMixing.lean](SubgraphMixing.lean) proves, for any simple graph
+`G` and finitely many subgraphs `H₁, …, H_r` of `G`: if every `Hᵢ` has
+a fair traversal and every edge of `G` lies in the same positive number
+`m` of the `Hᵢ`, then `G` has a fair traversal
+(`Gillibert.hasFairTraversal_of_cover`). The proof scales the family of
+`Hᵢ` by `P / cᵢ`, where `cᵢ` is its common edge count and `P = ∏ cⱼ`,
+and adds the scaled families. Each edge is then used exactly `P·m`
+times. Hamiltonian paths of a spanning subgraph are Hamiltonian paths
+of `G`. The axioms are `propext`, `Classical.choice` and `Quot.sound`.
+
+Call an inverse-closed generating set `S` of a group **split** if
+`S = A ⊔ B` with `A` and `B` both inverse-closed generating sets.
+Then `Cay(G,A)` and `Cay(G,B)` partition the edges of `Cay(G,S)`, so
+the lemma with `m = 1` reduces `S` to `A` and `B`. By induction on
+`|S|`, every connected Cayley graph on `G` has a fair traversal once
+every **unsplit** generating set does. Split sets are closed upward, so
+the unsplit sets form a down-closed family that a depth-first search
+enumerates directly ([irreducible_sets.c](irreducible_sets.c)). The
+search keeps one set per orbit of `Aut(G)` and checks that the orbit
+sizes add up to the labeled count.
+
+The reduction is general, but it does not give a general argument for
+non-Iwasawa groups: every minimal generating set is unsplit (see the
+graveyard).
+
+### Cayley graphs of orders 22–32
+
+GAP 4.11.1 with SmallGrp lists 59 non-Iwasawa group types of orders
+22–32 (orders 23, 29 and 31 are prime and have none). For each type,
+the search enumerates the unsplit connected generating sets up to
+automorphisms and finds an exact fair family for each with the G11
+profile oracle. The checker of G1 verifies every family under left
+translations.
+
+| Order | Non-Iwasawa SmallGroup IDs | Unsplit orbits | Labeled unsplit sets |
+| --- | --- | ---: | ---: |
+| 22 | 1 | 15 | 836 |
+| 24 | 1, 3, 4, 5, 6, 7, 8, 10, 12, 13, 14 | 3655 | 70137 |
+| 26 | 1 | 23 | 1651 |
+| 27 | 3 | 10 | 612 |
+| 28 | 1, 3 | 532 | 26545 |
+| 30 | 1, 2, 3 | 611 | 15242 |
+| 32 | 40 types: 2, 5–15, 18–20, 22–35, 38–44, 46, 48–50 | 108070 | 9993838 |
+
+All 112916 orbits got exact families; none is unresolved. The
+families of later runs use the full automorphism group of the graph
+as edge coloring, which can merge colors.
+
+Together with G10 (Iwasawa groups) and G11 (orders at most 21), every
+connected undirected Cayley graph of order at most 32 has a fair
+traversal. This includes every Cayley graph on `S₄ = SmallGroup(24,12)`
+and on `SL(2,3) = SmallGroup(24,3)`.
+
+### Non-Cayley vertex-transitive graphs of orders 20–30
+
+If a vertex-transitive graph is not a Cayley graph, then no transitive
+subgroup of its automorphism group is regular. Take a minimal
+transitive subgroup `M`. It is not regular, it has no transitive
+maximal subgroup, and the graph is a union of orbits of `M` on
+unordered vertex pairs. GAP's TransGrp library lists the transitive
+groups of degree at most 30. The search keeps the non-regular groups
+with no transitive maximal subgroup, forms every connected union of
+pair orbits, and removes isomorphic duplicates with nauty
+([search_vt_trans.py](search_vt_trans.py)). Every resulting graph,
+Cayley or not, gets an exact fair family, checked under its full
+automorphism group.
+
+VT_TABLE
+
+Orders 23 and 29 are prime and order 25 is the square of a prime, so
+every vertex-transitive graph of these orders is a Cayley graph
+(Marušič 1985). With G1 (all orders at most 19) and the Cayley census,
+**every connected vertex-transitive graph with at most 31 vertices
+has a fair traversal**. Order 32 is covered for Cayley graphs only:
+GAP 4.11's TransGrp has no degree-32 groups.
+
+To reproduce (GAP with SmallGrp and TransGrp, a C compiler, nauty):
+
+```sh
+cd programs/gillibert
+cc -std=c11 -O3 -shared -fPIC search_dihedral_exact.c -o "$HOME/path-oracle.so"
+cc -O3 irreducible_sets.c -o "$HOME/irreducible"
+gap -q -b -c 'Read("cayley_groups.g");; Read("census_groups.g");; ExportIrreducibleGroups(22, 32);; QUIT;' > groups.txt
+python3 search_irreducible_cayley.py groups.txt --oracle "$HOME/path-oracle.so" --enumerator "$HOME/irreducible"
+for n in 20 21 22 24 26 27 28 30; do
+  gap -q -b -c "Read(\"cayley_groups.g\");; Read(\"census_groups.g\");; ExportMinTrans($n);; QUIT;" > trans$n.txt
+done
+python3 search_vt_trans.py trans*.txt --oracle "$HOME/path-oracle.so"
+```
+
+The census does not settle the general conjecture or the open
+Left to Solve reduction.
+
 ## G11 — The cyclic boundary and fair traversal on A4
 
 ### Which groups satisfy G10 for every generating set?

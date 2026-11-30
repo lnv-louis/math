@@ -95,7 +95,7 @@ def exact_mixture(target, profiles):
                 for i, (f, row) in enumerate(zip(factors, rows))]
 
 
-def exact_path_family(N, colors, oracle):
+def exact_path_family(N, colors, oracle, budgets=(2_000, 0)):
     require(2 <= N <= 64, "the profile oracle uses 64-bit vertex masks")
     counts = Counter(colors.values())
     sizes = [counts[i] for i in range(len(counts))]
@@ -134,7 +134,7 @@ def exact_path_family(N, colors, oracle):
         rng.shuffle(indices)
 
     mix, dual = exact_mixture(target, paths)
-    for budget in (2_000, 0):
+    for budget in budgets:
         for radius in range(1, (3 if budget else N)):
             bounds = [(max(0, -(-t.numerator // t.denominator) - radius),
                        min(cap, t.numerator // t.denominator + radius))
