@@ -6,9 +6,9 @@ For each fixed petal count `k ≥ 3`, does there exist a constant
 The common intersection may be empty.
 
 [Erdős Problem 20](https://www.erdosproblems.com/20) carries a $1,000 prize.
-OpenAI has published [a fixed-base Lean proof](LITERATURE.md#upper-bounds).
-The sharp word-space base remains a separate question: this program studies
-whether `D = r` suffices, starting with three petals.
+OpenAI's [fixed-base Lean proof](GRAVEYARD.md#s10--r1h2-is-already-proved-openais-fixedbaselean)
+also settles the Left to Solve word-space step `R1.H2`.
+This program studies the sharp exponential base, starting with three petals.
 The [Left to Solve root](https://lefttosolve.com/api/problems/Erdos20.erdos_20)
 lists formal reductions. The program follows [pequalnp.com](https://pequalnp.com/pnp)
 in keeping literature, attack lines, results, and dead ends separate.
@@ -18,6 +18,8 @@ For three petals, the exact word maxima are `M(2) = 4` and `M(3) = 12`.
 transfers the Abbott–Hanson–Sauer construction into words, proving a real base
 lower bound of at least `√10 ≈ 3.1623` and refuting the sharp integer base
 `D = 3` (`D ≥ 4`), formally checked in [Lift.lean](Lift.lean).
+[The optimal bases coincide](RESULTS.md#s9--word-space-and-set-space-have-the-same-base):
+improving the lower bound in either space is equivalent to improving it in the other.
 
 | File | Purpose |
 | --- | --- |
