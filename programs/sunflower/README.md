@@ -6,7 +6,8 @@ For each fixed petal count `k ≥ 3`, does there exist a constant
 The common intersection may be empty.
 
 [Erdős Problem 20](https://www.erdosproblems.com/20) carries a $1,000 prize.
-OpenAI has published [a fixed-base Lean proof](LITERATURE.md#upper-bounds).
+OpenAI's [fixed-base Lean proof](GRAVEYARD.md#s10--r1h2-is-already-proved-openais-fixedbaselean)
+also settles the Left to Solve word-space step `R1.H2`.
 This program studies the sharp exponential base, starting with three petals.
 The [Left to Solve root](https://lefttosolve.com/api/problems/Erdos20.erdos_20)
 lists formal reductions. The program follows [pequalnp.com](https://pequalnp.com/pnp)
