@@ -68,3 +68,22 @@ remains open (constrained for `p ∈ [1/2, 1)` by `P([n]) + C_K` to at most
 `4(1 − p)² (1 − h(1/4) / ln 2)`). A genuinely global coupling can still help if
 it enters the entropy-growth lower bound directly rather than only via
 `H(ν_*) ≤ ln N`. See the [proof and commands](RESULTS.md#f3--obstructions-to-global-coupling-gain-substitution).
+
+## F4 — unweighted linear size tests
+
+**Failed strategy.** Maximize `t E|X ∪ Y| − ln E exp(t |X|)` over `t ≥ 0`
+to certify an entropy gap of order `ln |F|` uniformly near half frequency.
+
+**Why it fails.** Duplicating one coordinate of a Boolean cube many times
+leaves the entropy gap and max frequency unchanged but caps the optimized
+certificate at `O(1)`. Removing duplicates is not enough for a bound that
+extends uniformly to frequencies just above `1/2`: adjoin a chain of `n²`
+rows above an `n`-cube, with one new coordinate per step. All coordinate
+profiles are distinct, and the last row alone forces every profitable tilt
+to use `t = O(1/n)`. See the
+[proof](RESULTS.md#f4--an-independent-entropy-gap-from-size-moments).
+
+**Scope.** The second construction has `p > 1/2`, so it does not rule out
+unweighted tests on separating families at or below `1/2`. Neither example
+rules out weighted size tests, nonlinear observables, or an actual
+independent entropy gap of order `ln |F|`.
