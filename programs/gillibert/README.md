@@ -1,0 +1,20 @@
+# Gillibert's fair traversal conjecture
+
+Does every finite connected vertex-transitive graph with at least two
+vertices admit a nonempty multiset of Hamiltonian paths in which each edge
+occurs equally often? The conjecture implies the Hamiltonian-path form
+of Lovász's conjecture.
+
+[Original statement](https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex) ·
+[Left to Solve target](https://lefttosolve.com/p/gillibert-fair-traversal)
+
+| File | Purpose |
+| --- | --- |
+| [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
+| [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
+| [RESULTS.md](RESULTS.md) | Exact finite result and reproduction commands |
+| [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
+| [LOG.md](LOG.md) | Research record |
+
+[Search](search_census.py) · [Exact checker](check_census.py) ·
+[Lean orbit-balance lemma](OrbitBalance.lean)
