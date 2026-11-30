@@ -327,8 +327,8 @@ instead proves existence of an alphabet-independent base without asserting
 ## S6 — No three-petal counterexample at length five
 
 Every 3-free family of length-five words, over any alphabet, has at most
-**241** members, less than `3^5 = 243`. Together with S5 this puts the
-minimum length of a counterexample to `D = 3` at six. The bound uses
+**241** members, less than `3^5 = 243`. Together with S5 this shows that
+any counterexample to `D = 3` must have length at least six. The bound uses
 exact traces and two small exhaustive checks. Reproduce both checks with
 `python3 programs/sunflower/check_s6.py` (Python standard library only).
 
