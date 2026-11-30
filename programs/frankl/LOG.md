@@ -61,3 +61,12 @@
   traces exhibit exponential sparsity and large fibers at half frequency.
 - The criterion does not solve a catalogued Frankl reduction or establish a
   gap for every low-frequency family.
+
+## 2026-11-30 — F4, existence of good traces
+
+- The top row and the marginal bound give a Lean-checked size window.
+  All 52 half-frequency families in the four-coordinate census are
+  block cubes and admit good traces.
+- Large chains rule out a local-only existence claim. Universal
+  existence under the global cap would imply the frequency bound
+  `1 − (481/500)φ ≈ 0.4054513`; it remains open.
