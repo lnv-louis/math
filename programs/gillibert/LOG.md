@@ -1,5 +1,15 @@
 # Research log
 
+## 2026-11-30 — Graph-level G4 and composite extensions
+
+- Checked G4's fair family as actual Cayley-graph Hamiltonian walks in Lean,
+  including prime order two and the stated composite mixing cases.
+- Proved G5 and G6 on paper. Even rotation enlargements obstruct the
+  exact nested coset construction, not the existence of fair families.
+- Checked the residual small cases through rotation order ten using
+  path sampling and exact integer orbit counts. Ran the bounded search
+  on every order-twelve representative; some remain uncertified.
+
 ## 2026-11-30 — G4, mixed generators
 
 - Row and zigzag paths balance unit rotations against reflections when
