@@ -17,8 +17,8 @@ static uint32_t stack_[1<<24]; static int start_[1<<24];
 int main(){
   if(scanf("%d %d %d",&k,&nmax,&naut)!=3) return 1;
   outm=malloc(4*nmax); aut=malloc(sizeof(int)*k*naut);
-  for(int i=0;i<nmax;i++){unsigned x; scanf("%u",&x); outm[i]=x;}
-  for(int i=0;i<naut*k;i++) scanf("%d",&aut[i]);
+  for(int i=0;i<nmax;i++){unsigned x; if(scanf("%u",&x)!=1) return 1; outm[i]=x;}
+  for(int i=0;i<naut*k;i++) if(scanf("%d",&aut[i])!=1) return 1;
   long total=0; int sp=0; stack_[sp]=0; start_[sp]=0; sp++;
   while(sp){sp--; uint32_t S=stack_[sp]; int st=start_[sp];
     for(int i=st;i<k;i++){uint32_t T=S|1u<<i; if(split(T)) continue;

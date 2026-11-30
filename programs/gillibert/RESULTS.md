@@ -57,7 +57,7 @@ connected undirected Cayley graph of order at most 32 has a fair
 traversal. This includes every Cayley graph on `S₄ = SmallGroup(24,12)`
 and on `SL(2,3) = SmallGroup(24,3)`.
 
-### Non-Cayley vertex-transitive graphs of orders 20–30
+### Non-Cayley vertex-transitive graphs of orders 6–30
 
 If a vertex-transitive graph is not a Cayley graph, then no transitive
 subgroup of its automorphism group is regular. Take a minimal
@@ -71,7 +71,12 @@ pair orbits, and removes isomorphic duplicates with nauty
 Cayley or not, gets an exact fair family, checked under its full
 automorphism group.
 
-VT_TABLE
+| Order | 6 | 8 | 10 | 12 | 14 | 15 | 16 | 18 | 20 | 21 | 22 | 24 | 26 | 27 | 28 | 30 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Graphs | 3 | 4 | 10 | 24 | 9 | 10 | 72 | 85 | 224 | 7 | 21 | 1340 | 205 | 27 | 454 | 1928 | 4423 |
+
+All 4423 graphs got exact families; none is unresolved. Orders with no
+non-regular minimal transitive group are omitted.
 
 Orders 23 and 29 are prime and order 25 is the square of a prime, so
 every vertex-transitive graph of these orders is a Cayley graph
@@ -88,7 +93,7 @@ cc -std=c11 -O3 -shared -fPIC search_dihedral_exact.c -o "$HOME/path-oracle.so"
 cc -O3 irreducible_sets.c -o "$HOME/irreducible"
 gap -q -b -c 'Read("cayley_groups.g");; Read("census_groups.g");; ExportIrreducibleGroups(22, 32);; QUIT;' > groups.txt
 python3 search_irreducible_cayley.py groups.txt --oracle "$HOME/path-oracle.so" --enumerator "$HOME/irreducible"
-for n in 20 21 22 24 26 27 28 30; do
+for n in 6 8 10 12 14 15 16 18 20 21 22 24 26 27 28 30; do
   gap -q -b -c "Read(\"cayley_groups.g\");; Read(\"census_groups.g\");; ExportMinTrans($n);; QUIT;" > trans$n.txt
 done
 python3 search_vt_trans.py trans*.txt --oracle "$HOME/path-oracle.so"
