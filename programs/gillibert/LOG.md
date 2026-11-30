@@ -1,5 +1,13 @@
 # Research log
 
+## 2026-11-30 — Non-Cayley generalized Petersen graphs
+
+- G9 reduces non-Cayley `GP(m,k)` (`k² ≡ −1`) to one Hamiltonian
+  cycle with at least `(2m−1)/3` spokes, mixed with a one-spoke path.
+- Random square switches found such cycles for every `31 ≤ m < 2000`;
+  an independent checker rebuilds each cycle. No counterexample.
+- Regular square patterns failed; a proof for all odd `m` remains open.
+
 ## 2026-11-30 — All dihedral rotation orders
 
 - G8 proves fair traversal for every connected dihedral Cayley graph

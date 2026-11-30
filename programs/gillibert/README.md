@@ -12,7 +12,7 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census and a proof for every connected dihedral Cayley graph |
+| [RESULTS.md](RESULTS.md) | Exact census, every connected dihedral Cayley graph, and non-Cayley generalized Petersen graphs with `m < 2000` |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
@@ -24,4 +24,7 @@ of Lovász's conjecture.
 [Lean mixed-generator lemmas](MixedGenerators.lean) ·
 [Lean graph-level prime-order theorem](DihedralTraversal.lean) ·
 [Lean dihedral certificate checker](DihedralCertificates.lean) ·
-[Lean mixing and rank inequalities](DihedralMix.lean)
+[Lean mixing and rank inequalities](DihedralMix.lean) ·
+[Generalized Petersen search](search_gp.py) ·
+[Generalized Petersen checker](check_gp.py) ·
+[Lean spoke mixing](GPSpokes.lean)

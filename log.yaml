@@ -22,3 +22,4 @@
 - {date: 2026-11-30, event: sunflower-s10, detail: "OpenAI's fixed-base word theorem matches R1.H2, reported solved elsewhere; see programs/sunflower/GRAVEYARD.md"}
 - {date: 2026-11-30, event: erdos-gyarfas-eg1, detail: "Cage contractions rule out stopping at C8 in the high-girth branch; see programs/erdos-gyarfas/GRAVEYARD.md"}
 - {date: 2026-11-30, event: gillibert-g8, detail: "Fair traversal proved on paper for all connected dihedral Cayley graphs; see programs/gillibert/RESULTS.md"}
+- {date: 2026-11-30, event: gillibert-g9, detail: "Checked fair traversals for all non-Cayley vertex-transitive generalized Petersen graphs with m < 2000; see programs/gillibert/RESULTS.md"}
