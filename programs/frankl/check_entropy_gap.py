@@ -1,4 +1,4 @@
-"""Check the two F4 size-tilt obstructions against exact union counts."""
+"""Check the F4 size-tilt obstructions and the trace certificate."""
 
 from collections import Counter
 from fractions import Fraction
@@ -48,6 +48,49 @@ def h(p: float) -> float:
     return -p * log(p) - (1 - p) * log1p(-p)
 
 
+def check_trace_certificate() -> None:
+    width = 4
+    rows = range(1 << width)
+    checked = 0
+    for mask in range(1, 1 << len(rows)):
+        family = {a for a in rows if mask >> a & 1}
+        unions = Counter(a | b for a in family for b in family)
+        if unions.keys() != family:
+            continue
+        n = len(family)
+        gap = log(n) + fsum((c / n**2) * log(c / n**2) for c in unions.values())
+        for s in rows:
+            fibers = Counter(a & s for a in family)
+            reference = {
+                a: Fraction(3 ** (a & s).bit_count(), 4 ** s.bit_count() * fibers[a & s])
+                for a in family
+            }
+            assert sum(reference.values()) == Fraction(
+                sum(3 ** b.bit_count() for b in fibers), 4 ** s.bit_count()
+            ) <= 1
+            selected = [1 << i for i in range(width) if s >> i & 1]
+            counts = [sum(bool(a & i) for a in family) for i in selected]
+            union_size = sum(c * (a & s).bit_count() for a, c in unions.items())
+            assert union_size == sum(2 * n * c - c**2 for c in counts)
+            penalty = fsum(c / n**2 * log(fibers[a & s]) for a, c in unions.items())
+            score = log(n) - penalty + union_size / n**2 * log(3) - s.bit_count() * log(4)
+            assert abs(score - (log(n) + fsum(
+                c / n**2 * log(reference[a]) for a, c in unions.items()
+            ))) < 1e-12
+            assert score <= gap + 1e-12
+            checked += 1
+    print(f"F4 trace checks: {checked:,} closed-family/trace pairs on four coordinates")
+
+
+def chain_trace_certificate(n: int) -> float:
+    b, k = 1 << n, n * n
+    p = Fraction(b // 2 + k, b + k)
+    top_mass = 1 - Fraction(b, b + k) ** 2 * (1 - Fraction(3, 4) ** n)
+    return log(b + k) - float(top_mass) * log(1 + k) + n * (
+        float(2 * p - p * p) * log(3) - log(4)
+    )
+
+
 def main() -> None:
     for n in range(2, 7):
         b, m = 1 << n, n * n
@@ -61,9 +104,23 @@ def main() -> None:
         chain_profiles = profile_counts(chain, n + m)
         assert set(chain_profiles.values()) == {1}
         assert max(map(len, chain_profiles)) == b // 2 + m
+        selected = b - 1
+        chain_unions = Counter(a | c for a in chain for c in chain)
+        assert Fraction(sum(k for a, k in chain_unions.items() if a & selected == selected),
+                        len(chain) ** 2) == (
+            1 - Fraction(b, b + m) ** 2 * (1 - Fraction(3, 4) ** n)
+        )
+        repeated_unions = Counter(a | c for a in repeated for c in repeated)
+        selected = ((b // 2 - 1) << m) | 1
+        assert len({a & selected for a in repeated}) == len(repeated)
+        assert Fraction(sum(k * (a & selected).bit_count()
+                            for a, k in repeated_unions.items()), b**2) == Fraction(3 * n, 4)
+    # e < 3 suffices to certify failure of the original moment test at n = 4.
+    assert ((1 + Fraction(3, 2) ** 16) / 2 * Fraction(5, 4) ** 3) ** 4 > 3**19
     print("F4 exact checks: both constructions, n = 2..6")
 
-    print(" n   repeated_bound   chain_bound    chain_gap/lnN")
+    check_trace_certificate()
+    print(" n   repeated_bound   chain_bound    chain_gap/lnN   chain_trace/lnN")
     for n in (8, 16, 32, 64):
         m, b = n * n, 1 << n
         rows, unions = cube_chain(n)
@@ -76,7 +133,8 @@ def main() -> None:
         chain_entropy = cube_mass * (n * h(0.75) - log(cube_mass)) - fsum(
             (u / N**2) * log(u / N**2) for s, u in unions.items() if s > n
         )
-        print(f"{n:2d} {repeated_bound:16.6f} {chain_bound:13.6f} {1-chain_entropy/log(N):16.6f}")
+        print(f"{n:2d} {repeated_bound:16.6f} {chain_bound:13.6f} "
+              f"{1-chain_entropy/log(N):16.6f} {chain_trace_certificate(n)/log(N):16.6f}")
 
 
 if __name__ == "__main__":
