@@ -14,9 +14,14 @@ views.yaml                   strategy beliefs with confidence
 domains/
   board/domain.yaml          public leaderboard facts
   tactics/domain.yaml        what works and what does not
+programs/
+  frankl/                    Frankl's union-closed sets conjecture
 ```
 
-## Rules for every file
+Research programs use Markdown for public literature maps, attack lines, checked write-ups,
+graveyards and research logs, alongside reproducible code and formal proofs.
+
+## Rules for the YAML ledger
 
 - YAML, one fact per line, about 50 tokens per file. No prose notes.
 - A domain is one folder with one `domain.yaml`. Add a file only if `domain.yaml` lists it under `files`.
