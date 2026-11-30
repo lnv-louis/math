@@ -17,6 +17,7 @@ domains/
 programs/
   frankl/                    Frankl's union-closed sets conjecture
   sunflower/                 Erdős–Rado sunflower conjecture
+  gillibert/                 Gillibert's fair traversal conjecture
 ```
 
 Research programs use Markdown for public literature maps, attack lines, checked write-ups,
