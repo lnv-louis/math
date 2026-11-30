@@ -65,3 +65,11 @@
 
 - OpenAI's fixed-base word theorem is exactly `R1.H2`; the step is
   reported solved elsewhere. [Graveyard](GRAVEYARD.md#s10--r1h2-is-already-proved-openais-fixedbaselean).
+
+## 2026-11-30 — S11
+
+- No improvement over `√10` from bounded orbit-union searches at widths
+  five and six or mixed substitutions of known seeds. Recorded the
+  300-member width-six intersecting construction, its maximality under
+  single-set additions, and per-instance solver bounds in the
+  [graveyard](GRAVEYARD.md#s11--orbit-unions-and-mixed-substitution).
