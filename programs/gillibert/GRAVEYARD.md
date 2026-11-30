@@ -16,3 +16,18 @@ At rotation order six, the reflection exponents `{0,2,3}` generate
 the group: the differences `2,3` generate the rotations. But zero has
 no partner at unit difference, so no G3 permutation exists. This is an
 obstruction to the pairing criterion, not to fair traversal.
+
+## The coset-prefix block construction can backtrack
+
+At rotation order six, order the inverse classes as `s₀, r³, s₁`,
+where `s₁ = r s₀`. The first two generate an order-four subgroup
+`H`. A Hamiltonian path in an `H`-coset that keeps the two
+`⟨s₀⟩`-cosets contiguous must use two reflection edges and one
+rotation edge, so its endpoints have the same layer. The three
+`H`-cosets are indexed by rotation exponent modulo three. An
+`s₁` join changes the index by `+1` from a rotation vertex and
+by `−1` from a reflection vertex, and flips the layer. Thus the
+second join necessarily returns to the first coset. No Hamiltonian
+path meets the exact nested block conditions for this ordering.
+This obstructs G5's direct extension, not fair traversal; G1's
+profile method need not realize exact block counts.
