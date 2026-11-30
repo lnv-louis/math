@@ -14,11 +14,11 @@ Problem: [Erdős Problem 20](https://www.erdosproblems.com/20), $1000.
 | `(C k log n)^n` | Bell–Chueluecha–Warnke, [2009.09327](https://arxiv.org/abs/2009.09327) |
 | spread lemma, second-moment proof | Mossel–Niles-Weed–Sun–Zadik, [2209.11347](https://arxiv.org/abs/2209.11347) |
 | short proof of the robust sunflower bound | Rao survey, [2509.14790](https://arxiv.org/abs/2509.14790) |
+| fixed base for each petal count, including in word space | OpenAI, [An exponential bound for sunflowers](https://github.com/openai/math/tree/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026) (with [Lean proof](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean)); does not assert `D = r` |
 
 Unrefereed claims: Fukuyama, [2212.13609](https://arxiv.org/abs/2212.13609)
 ("conjecture proven", `(ck^4)^n`) and [2510.19037](https://arxiv.org/abs/2510.19037)
-(`(ck^2 ln n / ln ln n)^n`). Erdős Problems still lists the problem as open;
-we treat both as unverified.
+(`(ck^2 ln n / ln ln n)^n`). We treat both claims as unverified.
 
 ## Small values and constructions (k = 3 unless stated)
 

@@ -17,6 +17,19 @@ but they would have to give a 3-sunflower-free family with more than `4^m`
 members. The best growth rate in the [literature map](LITERATURE.md) is
 `10^(1/2) ≈ 3.16`.
 
+## S5 — Induction using a cover by three coordinate-symbol pairs
+
+A cover by three pairs `(coordinate, letter)` would give a factor-three
+link induction toward `D = 3`, but such a cover need not exist. Take
+`{000, 011, 101, 110}` and a disjoint-alphabet copy
+`{222, 233, 323, 332}`. In each block every pair agrees in exactly one
+coordinate, and every triple has a coordinate with exactly two equal
+letters. A mixed triple is blocked where its two words from the same
+block agree. The union is thus 3-free. Neither block can be covered by
+one pair and no pair meets both blocks, so a cover needs at least four
+pairs. Fixing both letters in the first coordinate of each block gives
+a cover of size four. This does not preclude other induction arguments.
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)

@@ -6,3 +6,4 @@ programs:
   sunflower: programs/sunflower/README.md
 results:
   sunflower-s4: programs/sunflower/RESULTS.md#s4--the-word-space-constant-must-be-at-least-r-for-every-r--3
+  sunflower-s5: programs/sunflower/RESULTS.md#s5--no-three-petal-counterexample-through-length-four

@@ -232,3 +232,94 @@ proof="$PWD/programs/sunflower/Words.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## S5 — No three-petal counterexample through length four
+
+For arbitrary alphabet, a 3-free family of length four has at most 72
+words by the elementary argument below, or at most 68 using a published
+intersecting bound. In particular, beating `3^n` requires `n ≥ 5`.
+
+Call a word family *intersecting* if every pair agrees in some coordinate.
+Write `I_j` for the largest intersecting 3-free family of length `j`
+over arbitrary finite alphabets. We have `I_1 = 1` and `I_2 = 2`: in two
+coordinates any intersecting family lies on a single row or column, where
+three distinct words form a sunflower. An unrestricted 3-free family of
+length two has at most four words: as a bipartite graph it has maximum
+degree two and no matching of size three. Its components are paths and
+even cycles, each with a matching of at least half its edges.
+
+### Intersecting triples of coordinates
+
+Every intersecting family of length three has a cover by at most two
+coordinate-symbol pairs. If no pair of distinct words agrees in exactly
+one coordinate, any two words that agree in two coordinates give a cover
+by those two common coordinate-symbol pairs: a word missing both cannot
+meet both at their different third letters. A family of size at most one
+already has a cover. Otherwise write the two words agreeing once as
+`(a,b,c)` and `(a,b′,c′)`. If `a` does not cover the family, a word missing
+it must use `(b,c′)` or `(b′,c)` in the last two coordinates. Relabel the
+two words if needed so this word is `(a′,b,c′)`. If `(1,a)` and `(2,b)`
+do not cover the family, a word missing both must be `(a′,b′,c)` to meet
+all three displayed words. Any word missing `a,a′` in coordinate one
+would then have to meet all four words using only coordinates two and
+three. The only pairs meeting the first two are `(b,c′)` and `(b′,c)`;
+each misses one of the last two. So `(1,a),(1,a′)` is a cover in this case.
+
+For an intersecting 3-free family, a cover with both pairs in one coordinate
+gives two slices of size at most four. If one slice has at least three words,
+it contains two words differing in both remaining coordinates since `I_2 = 2`.
+Every word of the other slice must use one of the two crossed pairs in those
+coordinates. If both crossed pairs occur, the first slice is in turn confined
+to the original two pairs, a contradiction. Thus the total is at most five
+in this case, and at most four if both slices have size at most two.
+
+If the cover pairs are in distinct coordinates, write them as `(1,a),(2,b)`.
+If either exact singleton cover class is empty, a single pair covers the
+whole family, of size at most four. Otherwise every word containing just
+`(1,a)` must agree with every word containing just `(2,b)` in coordinate
+three. Thus both classes have a fixed third letter. Each has size at most
+two (three words with two fixed letters form a sunflower), and so does the
+class containing both cover pairs. This proves `I_3 ≤ 6`.
+
+### Exact traces around an anchor
+
+Fix a word `u` in a nonempty 3-free family of length `n`. The trace of a
+word is the set of coordinates where it agrees with `u`. Within a proper
+trace class `T`, delete the coordinates of `T`. The residue family is
+3-free, and it is intersecting: two residues differing everywhere would
+form a sunflower with `u`, constant on `T` and all distinct off it. Thus
+the class has size at most `I_(n−|T|)`. The full trace contributes only `u`.
+
+In an intersecting family of length four, the empty trace is absent and
+two complementary proper trace classes cannot both occur: words in these
+classes disagree in every coordinate. The four singleton/triple pairs of
+classes contribute at most six apiece and the three double/double pairs at
+most two apiece. So `I_4 ≤ 1 + 4·6 + 3·2 = 31`. In an arbitrary 3-free
+family of length four, count all proper classes independently to get
+`|W| ≤ 1 + 4·6 + 6·2 + 4·1 + 31 = 72`. The stronger `I_4 ≤ 27` follows
+from [Axante et al., §6](https://arxiv.org/html/2609.06175#S6), since words
+encode four-element sets of coordinate-symbol pairs. Substituting 27 gives
+`|W| ≤ 68`. The same anchor count at length three gives
+`|W| ≤ 1 + 3·2 + 3·1 + 6 = 16`. Length two was covered above, and the
+length-zero and length-one bounds are one and two, respectively. A width-five
+counterexample must use at least four letters in each coordinate: with
+at most three letters in one coordinate, its slices total at most
+`3·72 = 216` words.
+
+### Width-five search
+
+`python3 programs/sunflower/search_s5.py` makes 32 greedy attempts per
+alphabet size from four through seven, alternating fresh starts with
+perturbations of a product of the 12-word witness from S3 and a binary
+square. From a selected pair, the search blocks all third words that agree
+on its equal coordinates and avoid both letters on its unequal ones. It
+independently checks the resulting families by enumerating triples. The
+best sizes were 49, 55, 64 and 66, respectively, short of the target of 244.
+These are lower bounds only. A three-star induction attempt is recorded in
+the [graveyard](GRAVEYARD.md#s5--induction-using-a-cover-by-three-coordinate-symbol-pairs).
+
+This finite-width result is not a proof of [`R1.H2`](https://lefttosolve.com/api/problems/Erdos20.erdos_20.R1.H2),
+which quantifies over all lengths and petal counts. OpenAI's
+[`fixedBase_words`](https://github.com/openai/math/blob/main/lean/OAI/Combinatorics/Sunflower/FixedBase.lean)
+instead proves existence of an alphabet-independent base without asserting
+`D = r`.
