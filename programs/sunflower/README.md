@@ -17,5 +17,5 @@ in keeping literature, attack lines, results, and dead ends separate.
 | [LITERATURE.md](LITERATURE.md) | arXiv map and known baselines |
 | [ATTACKS.md](ATTACKS.md) | Testable attack lines |
 | [RESULTS.md](RESULTS.md) | Checked write-up and reproduction commands |
-| [GRAVEYARD.md](GRAVEYARD.md) | Ruled-out claims and their scope |
+| [GRAVEYARD.md](GRAVEYARD.md) | Retired attack lines and scope notes |
 | [LOG.md](LOG.md) | Research record |
