@@ -4,3 +4,5 @@ domains:
 programs:
   frankl: programs/frankl/README.md
   sunflower: programs/sunflower/README.md
+results:
+  sunflower-s4: programs/sunflower/RESULTS.md#s4--the-word-space-constant-must-be-at-least-r-for-every-r--3
