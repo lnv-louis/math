@@ -19,6 +19,7 @@ programs/
   sunflower/                 Erdős–Rado sunflower conjecture
   gillibert/                 Gillibert's fair traversal conjecture
   erdos-gyarfas/             Erdős–Gyárfás power-of-two cycle conjecture
+  lts-step-followup/         Left to Solve screening and OEIS number-theory results
 searches/
   left-to-solve/             Bounded counterexample searches and reproduction commands
 ```
@@ -26,6 +27,8 @@ searches/
 Research programs use Markdown for public literature maps, attack lines, checked write-ups,
 graveyards and research logs, alongside reproducible code and formal proofs.
 The [Erdős–Gyárfás program](programs/erdos-gyarfas/README.md) studies power-of-two cycle lengths.
+The [Left to Solve step follow-up](programs/lts-step-followup/README.md) records ranked-step
+screening, a cyclotomic factor search, and a decimal-period special case.
 
 See [the Left to Solve counterexample sweep](searches/left-to-solve/README.md) for
 completed bounded searches on OEIS and Erdős conjectures.
