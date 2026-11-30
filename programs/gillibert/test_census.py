@@ -42,5 +42,49 @@ class PrismCertificateTest(unittest.TestCase):
             verify(6, self.edges, self.record)
 
 
+class MixedGeneratorCertificateTest(unittest.TestCase):
+    def test_balanced_profiles(self):
+        for n, rotations, reflections, zigzag in [
+            (8, (1, 3), (0, 2), True),
+            (5, (1,), (0, 1, 2), False),
+        ]:
+            with self.subTest(n=n, zigzag=zigzag):
+                self.check_profiles(n, rotations, reflections, zigzag)
+
+    def check_profiles(self, n, rotations, reflections, zigzag):
+        x = range(n)
+        edges = {edge(b * n + i, b * n + (i + d) % n)
+                 for d in rotations for b in range(2) for i in x}
+        edges.update((i, n + (i + a) % n) for a in reflections for i in x)
+        low = [[i * d % n for i in x] + [n + (i * d + a - d) % n for i in x]
+               for d in rotations for a in reflections]
+        high = []
+        if zigzag:
+            for d in rotations:
+                for a in reflections:
+                    path = []
+                    for i in x:
+                        rung = [i * d % n, n + (i * d + a) % n]
+                        path.extend(rung if i % 2 == 0 else reversed(rung))
+                    high.append(path)
+            h = n
+        else:
+            for a, b in zip(reflections, reflections[1:] + reflections[:1]):
+                cycle = [v for i in x for v in (i * (a - b) % n, n + (i * (a - b) + a) % n)]
+                high.extend(cycle[j:] + cycle[:j] for j in range(2 * n))
+            h = 2 * n - 1
+        degree = 2 * len(rotations) + len(reflections)
+        target = (2 * n - 1) * len(reflections)
+        u, v = degree * h - target, target - degree
+        record = {
+            "generators": [[b * n + (i + 1) % n for b in range(2) for i in x],
+                           [(1 - b) * n + (-i) % n for b in range(2) for i in x]],
+            "paths": [(u * len(high), path) for path in low]
+            + [(v * len(low), path) for path in high],
+        }
+        self.assertEqual(verify(2 * n, edges, record),
+                         (len(rotations) + len(reflections), len(low) + len(high)))
+
+
 if __name__ == "__main__":
     unittest.main()
