@@ -31,3 +31,23 @@ second join necessarily returns to the first coset. No Hamiltonian
 path meets the exact nested block conditions for this ordering.
 This obstructs G5's direct extension, not fair traversal; G1's
 profile method need not realize exact block counts.
+
+## Repairing the inside of the old cosets is not enough
+
+At rotation order `2q` with `q≥8`, let the colors be `s₀, r^q, s₁`
+where `s₁=r s₀`. The subgroup `H=⟨s₀,r^q⟩` has order four, and its
+left cosets are indexed modulo `q). Suppose a Hamiltonian path
+keeps every `H)-coset in a single block, even without requiring
+the `⟨s₀⟩`-cosets to be contiguous. The joins are `s₁)-edges;
+each flips layer and changes the coset index by `+1` or `−1`,
+according to its starting layer. The direction cannot change
+without revisiting a coset. So each interior block must have
+opposite-layer endpoints.
+
+Within an `H`-coset, only `s₀` changes layer, so an interior block
+must use an odd number of `s₀`-edges. There are only two such edges
+in each block, so it uses exactly one. Each end block uses at most
+two. Thus there are at most `q+2` edges of color `s₀`, strictly
+below its uniform target `(4q−1)/3`. This rules out repairing the
+prefix criterion by changing only the internal paths in these
+blocks. G8 instead mixes two different coset partitions.

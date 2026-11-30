@@ -8,21 +8,24 @@ from itertools import combinations
 from math import gcd, lcm
 from random import Random
 
-from scipy.optimize import linprog
-
 from check_census import connected, counts_for_path, edge, neighbors, verify
 
 
-def subsets(items):
-    return [s for k in range(len(items) + 1) for s in combinations(items, k)]
+def subsets(items, maximum=None):
+    bound = len(items) if maximum is None else min(maximum, len(items))
+    return [s for k in range(bound + 1) for s in combinations(items, k)]
 
 
-def representatives(n):
+def representatives(n, max_degree=None):
     units = [u for u in range(n) if gcd(u, n) == 1]
     seen = set()
-    reflection_sets = subsets(range(n))[1:]
-    for r in subsets(range(1, n // 2 + 1)):
+    max_degree = 2 * n - 1 if max_degree is None else max_degree
+    reflection_sets = subsets(range(n), max_degree)[1:]
+    for r in subsets(range(1, n // 2 + 1), max_degree // 2):
+        room = max_degree - 2 * len(r) + (n % 2 == 0 and n // 2 in r)
         for f in reflection_sets:
+            if len(f) > room:
+                break
             if (r, f) in seen:
                 continue
             orbit = set()
@@ -71,6 +74,8 @@ def sample(adj, colors, bias, rng, limit):
 
 
 def family(n, colors, attempts, key):
+    from scipy.optimize import linprog
+
     sizes = [0] * (1 + max(colors.values()))
     for i in colors.values():
         sizes[i] += 1

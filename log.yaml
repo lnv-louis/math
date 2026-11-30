@@ -21,3 +21,4 @@
 - {date: 2026-11-30, event: sunflower-s9, detail: "Lean-checked word-to-set transfer gives equal bases with S8; width-three intersecting seeds max out at 10"}
 - {date: 2026-11-30, event: sunflower-s10, detail: "OpenAI's fixed-base word theorem matches R1.H2, reported solved elsewhere; see programs/sunflower/GRAVEYARD.md"}
 - {date: 2026-11-30, event: erdos-gyarfas-eg1, detail: "Cage contractions rule out stopping at C8 in the high-girth branch; see programs/erdos-gyarfas/GRAVEYARD.md"}
+- {date: 2026-11-30, event: gillibert-g8, detail: "Fair traversal proved on paper for all connected dihedral Cayley graphs; see programs/gillibert/RESULTS.md"}

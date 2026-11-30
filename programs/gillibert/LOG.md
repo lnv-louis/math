@@ -1,5 +1,18 @@
 # Research log
 
+## 2026-11-30 — All dihedral rotation orders
+
+- G8 proves fair traversal for every connected dihedral Cayley graph
+  by mixing rotation-coset and reflection-coset paths. The key is
+  that the internal profiles can absorb the joins; rotations only
+  need special handling for the central involution.
+- Exact search certified all 1,637 rotation-order-twelve cases outside
+  G5/G6, including the 365 previously unresolved. It also closed the
+  degree-at-most-five censuses at rotation orders sixteen and twenty.
+- Keeping the original mixed-prefix cosets contiguous can force a
+  color count below its uniform target even after replacing the inner
+  paths. G8 uses different coset partitions instead.
+
 ## 2026-11-30 — Graph-level G4 and composite extensions
 
 - Checked G4's fair family as actual Cayley-graph Hamiltonian walks in Lean,

@@ -20,4 +20,5 @@ results:
   gillibert-g1: programs/gillibert/RESULTS.md#g1--exact-census-certificates
   gillibert-g3: programs/gillibert/RESULTS.md#g3--reflection-generated-dihedral-cayley-graphs
   gillibert-g4: programs/gillibert/RESULTS.md#g4--mixed-dihedral-generators-with-unit-rotations
+  gillibert-g8: programs/gillibert/RESULTS.md#g8--all-connected-dihedral-cayley-graphs
   left-to-solve-counterexamples: searches/left-to-solve/README.md

@@ -12,13 +12,16 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census and dihedral subclass proofs, including all prime rotation orders |
+| [RESULTS.md](RESULTS.md) | Exact census and a proof for every connected dihedral Cayley graph |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
 [Census search](search_census.py) · [Dihedral search](search_dihedral.py) ·
+[Exact dihedral search](search_dihedral_exact.py) ·
 [Exact checker](check_census.py) ·
 [Lean orbit-balance lemma](OrbitBalance.lean) ·
 [Lean reflection-pair lemmas](ReflectionPairs.lean) ·
 [Lean mixed-generator lemmas](MixedGenerators.lean) ·
-[Lean graph-level dihedral theorem](DihedralTraversal.lean)
+[Lean graph-level prime-order theorem](DihedralTraversal.lean) ·
+[Lean dihedral certificate checker](DihedralCertificates.lean) ·
+[Lean mixing and rank inequalities](DihedralMix.lean)
