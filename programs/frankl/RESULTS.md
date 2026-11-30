@@ -434,3 +434,81 @@ with `M = P` is `1/(2 ln 2) ≈ 0.721348`. In any block cube with
 half-frequency bits, so `M = P` and `Σ_i p_i = d/2 = ln N/(2 ln 2)`.
 The degenerate family `{∅}` has a good empty trace. No counterexample
 occurs in the census; the unrestricted existence claim remains open.
+
+## F5 — Half-frequency rigidity through six profiles
+
+The exhaustive census finds that a nonempty union-closed family with at
+most six distinct nonempty occurrence profiles and no coordinate above
+half frequency must be a **block cube**: all unions of disjoint nonempty
+blocks partitioning its support. The zero-block cube is `{∅}`. Removing
+unused coordinates and retaining one representative of each occurrence
+profile preserves the family size, union closure and frequencies: every
+row is recovered by replacing each representative by its entire block.
+Thus it suffices to enumerate on at most six labeled coordinates. In
+particular, a separating family in this range with nonempty support is
+either a power set of its support or has a coordinate strictly above half.
+
+This tests the equality question posed by Poonen, as stated in
+[Conjecture 14 of Bruhn and Schaudt](https://arxiv.org/html/1309.3297v2#Thmtheorem14).
+The half bound alone is already known on up to twelve points and for up
+to fifty rows (see Theorem 17 and Corollary 19 in that survey). We claim
+neither a new range for Frankl's conjecture nor priority for the equality
+case.
+
+### Pruned exhaustive check
+
+[check_half_frequency.cpp](check_half_frequency.cpp) processes row bitmasks
+in descending numeric order. At entry to each branch the chosen rows are
+union-closed, and every eligible row forms an already chosen union with
+each chosen row. When including the largest eligible row `x`, a smaller
+eligible row `y` must be dropped if `x | y` is not among the rows now chosen:
+that union is at least `x`, so it cannot be added later. The exclude branch
+still permits all remaining eligible rows. For point `i`, if `a` of the
+current `s` rows contain it and at most `b` eligible rows avoid it,
+`2a > s + b` rules out every completion at or below half for that point.
+Adding a containing row only increases the excess of containing over
+avoiding rows. These rules cannot discard an eligible solution.
+
+For each leaf the checker groups equal nonzero profiles, reconstructs all
+unions of the corresponding blocks, and compares the result with the leaf.
+It also checks the counts against the Stirling numbers `S(n+1,d+1)` for
+`d` blocks on `n` labeled points: add one dummy point to mark the block of
+unused coordinates. All 877 nonempty qualifying families on six labeled
+points are block cubes:
+
+| Family size | 1 | 2 | 4 | 8 | 16 | 32 | 64 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Families | 1 | 63 | 301 | 350 | 140 | 21 | 1 |
+
+### Full five-coordinate frequency census
+
+[check_frequency_census.py](check_frequency_census.py) uses the unpruned
+union-closure generator from F2 to enumerate every family, without the
+half-frequency cutoff. The nonempty totals agree with
+[OEIS A102897](https://oeis.org/A102897) minus the empty family.
+On five points, 203 of 2,771,103 nonempty families are at or below half;
+their counts agree with the pruned check. Over families with nonempty
+support, the exact minimum peak counts for sizes 1 through 32 on five
+labeled points, allowing unused points, are:
+
+```text
+1 1 2 2 3 4 4 4 5 6 7 7 8 8 8 8
+9 10 11 12 12 13 13 14 14 15 15 16 16 16 16 16
+```
+
+For example, the size-23 minimum of 13 is attained by the construction of
+Renaud listed in [Section 8 of the survey](https://arxiv.org/html/1309.3297v2#S8).
+This table is restricted to five coordinates; it does not give lower
+bounds for larger universes.
+
+From the repository root, run the two exact computations:
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 programs/frankl/check_frequency_census.py
+c++ -std=c++20 -O3 -Wall -Wextra -Werror programs/frankl/check_half_frequency.cpp -o frankl-half
+./frankl-half
+```
+
+The six-profile bound is computer-checked, not proof-assistant-verified.
+It does not establish equality rigidity on larger supports or imply
+universal existence of the F4 traces.

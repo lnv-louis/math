@@ -70,3 +70,10 @@
 - Large chains rule out a local-only existence claim. Universal
   existence under the global cap would imply the frequency bound
   `1 − (481/500)φ ≈ 0.4054513`; it remains open.
+
+## 2026-11-30 — F5, half-frequency rigidity
+
+- A pruned exact census through six occurrence profiles found only block
+  cubes at or below half frequency. A full five-coordinate census independently
+  checked the low-frequency classification there and recorded the sizewise
+  optima. These are computational checks, not Lean proofs.

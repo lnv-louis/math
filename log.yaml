@@ -10,3 +10,4 @@
 - {date: 2026-11-30, event: frankl-trace-tilt, detail: "Fiber-corrected F4 entropy certificate; see programs/frankl/RESULTS.md"}
 - {date: 2026-11-30, event: frankl-sparse-trace, detail: "Exact-support and product-moment F4 gaps; see programs/frankl/RESULTS.md"}
 - {date: 2026-11-30, event: frankl-good-traces, detail: "Size window, four-coordinate census, and 0.4054513 frequency implication; see programs/frankl/RESULTS.md"}
+- {date: 2026-11-30, event: frankl-frequency-census, detail: "Only block cubes at or below half through six profiles; see programs/frankl/RESULTS.md"}
