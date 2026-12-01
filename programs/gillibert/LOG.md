@@ -151,3 +151,21 @@
   whose deletion leaves a nonabelian subgroup. The G17 abelian
   rank-polytope and spanning two-color ingredients do not extend
   directly.
+
+## 2026-12-01 — G19, prime-fourth groups of class at most two
+
+- Settled the G18 order-81 obstruction `{u, v, uv, a}` on `H_3 × C_3`
+  with a 14-path fair traversal: mix the three G18 single-deletion
+  families (`α = 0`, `β = 80/3`) with the G17 lift of `H_3` across
+  cosets of `a` (`α = 2`, `β = 26`) at weights `(9, 9, 9, 10)`.
+- Generalized to a `deletion_lift_mix` lemma and parabolic coset-lifting
+  bijections on `ZMod p × ZMod p` and `ZMod (p²) × ZMod p`, proving
+  fair traversal for all connected Cayley graphs on `H_p × C_p`,
+  `H_p * C_{p²}`, and `(C_{p²} × C_p) ⋊ C_p` (and hence all 11
+  prime-fourth groups of nilpotency class at most two, for every
+  prime `p`).
+- Lean (`PrimeFourthClassTwo.lean`) verifies the mixing lemmas,
+  index bounds, three-sector simplex mixing, and both parabolic
+  bijections; `test_prime_fourth_class_two.py` verifies the order-81
+  certificate and all three non-modular groups at `p = 3, 5`. The
+  four maximal-class groups of order `p⁴` remain open.

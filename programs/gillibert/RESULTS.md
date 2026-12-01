@@ -1,5 +1,19 @@
 # Results
 
+## G19 — Fair traversal for prime-fourth groups of nilpotency class at most two
+
+[G19](PRIME_FOURTH_CLASS_TWO.md) settles the G18 order-81 obstruction
+with an explicit 14-path fair traversal and proves fair traversal for
+every connected undirected Cayley graph on every group of order `p⁴`
+of nilpotency class at most two (11 of the 15 groups of order `p⁴`,
+for every prime `p`), leaving only the four maximal-class groups at
+order `p⁴`. Deletion-lift mixing balances essential and non-essential
+deletions without abelian rank-polytope realizations, and parabolic
+coset lifting handles non-normal essential subgroups. Lean
+([PrimeFourthClassTwo.lean](PrimeFourthClassTwo.lean)) verifies the
+mixing lemmas, index bounds, three-sector simplex mixing, and both
+parabolic coset-lifting bijections.
+
 ## G18 — Three-color Cayley graphs on `H_p × C_p`
 
 [G18](PRIME_FOURTH.md) proves fair traversal for every minimal

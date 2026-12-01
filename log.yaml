@@ -43,3 +43,4 @@
 - {date: 2026-12-01, event: gillibert-g17, detail: "Fair traversal for all connected prime-cube Cayley graphs by splicing Heisenberg lifts and mixing plane blocks"}
 - {date: 2026-12-01, event: gillibert-g18, detail: "Fair traversal for three colors on the prime-four Heisenberg product; an order-81 essential deletion defeats the abelian-block recipe"}
 - {date: 2026-12-01, event: frankl-f10, detail: "Lean small-row lemmas and an 85-cube DRAT proof extend half-frequency rigidity to eight profiles; see programs/frankl/RESULTS.md"}
+- {date: 2026-12-01, event: gillibert-g19, detail: "Settled the order-81 obstruction and proved fair traversal for all prime-fourth groups of class at most two via deletion-lift mixing and parabolic coset lifting"}

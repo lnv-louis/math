@@ -178,3 +178,17 @@ Moreover no pair consisting of `a` and one inside color generates
 the whole group. This blocks both ingredients of the direct G17
 mixing recipe, not fairness; [G18](PRIME_FOURTH.md) gives the
 coordinates, computational check, and the separate three-color proof.
+[G19](PRIME_FOURTH_CLASS_TWO.md) resolves this example directly (14-path
+fair traversal with deletion-lift weights `9, 9, 9, 10`) and proves
+fairness for all prime-fourth groups of nilpotency class at most two.
+
+## Parabolic coset lifting assumes central commutators (class two)
+
+The parabolic coset-lifting identities in [G19](PRIME_FOURTH_CLASS_TWO.md)
+rely on commutators being central so that right steps by `c` shift the
+coset invariant linearly in the inside coordinate `y` and produce a
+quadratic invariant `h = inv + x(x+1)/2`. In the four maximal-class
+(nilpotency class three) groups of order `p⁴` (`p` odd), `[c, e]` is
+not central and a coset step couples `x`, `y`, and the second
+commutator; the class-two parabolic splice does not carry over
+directly, so those four groups stay open at order `p⁴`.
