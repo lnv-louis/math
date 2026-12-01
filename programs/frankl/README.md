@@ -18,3 +18,7 @@ approaches separate so that each can be picked up or ruled out by later work.
 | [RESULTS.md](RESULTS.md) | Checked results and reproduction commands, including the [six-profile census](RESULTS.md#f5--half-frequency-rigidity-through-six-profiles) |
 | [GRAVEYARD.md](GRAVEYARD.md) | What failed and the scope of the failure |
 | [LOG.md](LOG.md) | Research record |
+
+[F8](RESULTS.md#f8--closure-preserving-row-deletion) switches from trace
+certificates to a structural reduction: how many rows must be deleted to
+keep union closure without raising the peak frequency?
