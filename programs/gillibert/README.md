@@ -16,6 +16,7 @@ of Lovász's conjecture.
 | [NILPOTENT.md](NILPOTENT.md) | Cartesian product closure and an order-27 obstruction to lifting quotient cycles |
 | [HEISENBERG.md](HEISENBERG.md) | Fair traversal for all connected Cayley graphs on groups of order `p³` |
 | [PRIME_FOURTH.md](PRIME_FOURTH.md) | Three-color fair traversal on `H_p × C_p` and the limit of G17's abelian-block step |
+| [PRIME_FOURTH_CLASS_TWO.md](PRIME_FOURTH_CLASS_TWO.md) | Fair traversal for all prime-fourth groups of nilpotency class at most two, settling the G18 order-81 obstruction |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
