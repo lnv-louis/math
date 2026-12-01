@@ -93,3 +93,10 @@
   Lean checks the Gibbs bound and the implication.
 - The four-point census checks all three F4 bounds. No lighter-fiber
   example was found there or in the larger random and structured samples.
+
+## 2026-12-01 — F8, closure-preserving row deletion
+
+- Truncated cubes rule out small nonworsening deletions even arbitrarily
+  close to half. Lean checks the missing-point lemma and an exponential
+  lower bound; a cube edge count raises the paper bound to a quarter
+  asymptotically. Exhaustive widths four and five need 3 and 12 deletions.

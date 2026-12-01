@@ -130,3 +130,20 @@ trace with `L_Z ≥ φ(1 − p) L_X`. Even the unrestricted optimum is
 This rules out constant fibers in the Chase–Lovett range, but does not
 rule out nonconstant fibers in general or scores that vary within fibers.
 [Result](RESULTS.md#f7--trace-measurable-certificates).
+
+## F8 — Small nonworsening row deletions
+
+**Failed claim.** Every sufficiently near-half family admits a proper
+union-closed subfamily with nonempty support and no larger peak frequency
+after deleting a bounded or sublinear number of rows.
+
+**Why it fails.** Keep the empty set and every set of size at least three
+in a Boolean cube. The peak tends to half from above, but a nonworsening
+deletion costs at least `(1/4 − o(1))` of the rows. Deleting only rows
+individually removable in the original family cannot work at all for
+width at least six. [Proof and checks](RESULTS.md#f8--closure-preserving-row-deletion).
+
+**Scope.** The obstructions are full-support and separating, have no
+singleton or pair, and can have odd size. They lie above half; they do
+not preclude deleting a large fraction of rows or a reduction tailored
+to strict counterexamples.

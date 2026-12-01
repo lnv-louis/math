@@ -1,2 +1,3 @@
 # strategy beliefs with confidence; mark stale beliefs `replaced: <date>`
-beliefs: []
+beliefs:
+  - {date: 2026-12-01, confidence: high, claim: "Sublinear row deletion cannot uniformly preserve peak frequency near half.", evidence: "programs/frankl/RESULTS.md#f8--closure-preserving-row-deletion"}

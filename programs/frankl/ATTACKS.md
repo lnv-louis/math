@@ -11,6 +11,7 @@
 | F5 | Finite result | An exhaustive search through six distinct nonempty occurrence profiles finds only block cubes when every frequency is at most half. The full five-coordinate census also gives the minimum peak count at each family size. [Result](RESULTS.md#f5--half-frequency-rigidity-through-six-profiles). |
 | F6 | Partial kill | Does the F4 trace certificate beat input subadditivity? By Boppana, only when the union law puts more mass on small fibers: `L_Z < φ(1 − p) L_X`. Constant-fiber and injective traces never help. [Result](RESULTS.md#f6--trace-certificates-against-input-subadditivity) and [graveyard](GRAVEYARD.md#f6--constant-fiber-trace-certificates). |
 | F7 | Partial kill | Every trace-measurable Gibbs certificate, including all three F4 normalizations, is bounded below by `H(T(Z)) + L_Z`. The same lighter-fiber condition is necessary; no example was found in the census or samples. [Result](RESULTS.md#f7--trace-measurable-certificates) and [graveyard](GRAVEYARD.md#f7--trace-measurable-certificates-without-lighter-fibers). |
+| F8 | Partial kill | Can a small row deletion preserve union closure without raising the peak frequency? Truncated cubes approach half from above, yet require deleting asymptotically at least a quarter of their rows. [Result](RESULTS.md#f8--closure-preserving-row-deletion) and [graveyard](GRAVEYARD.md#f8--small-nonworsening-row-deletions). |
 
 It remains open whether the tilted support deficit offsets the fiber
 correction for some trace in every low-frequency family. The general

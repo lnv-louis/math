@@ -31,3 +31,4 @@
 - {date: 2026-11-30, event: gillibert-g12, detail: "Lean subgraph mixing; fair traversal for all VT graphs through order 31 and Cayley graphs through order 32; see programs/gillibert/RESULTS.md"}
 - {date: 2026-11-30, event: frankl-f7, detail: "Weighted Gibbs extends the lighter-fiber obstruction to all trace-measurable scores; Lean-checked; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-01, event: sunflower-s12, detail: "Cross-trace upper bounds 76 for 2-intersecting width five and 132 for 3-intersecting width six; see programs/sunflower/RESULTS.md"}
+- {date: 2026-12-01, event: frankl-f8, detail: "Near-half truncated cubes require macroscopic nonworsening row deletions; see programs/frankl/RESULTS.md"}

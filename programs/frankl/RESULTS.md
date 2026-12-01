@@ -624,3 +624,86 @@ proof="$PWD/programs/frankl/TraceMeasurable.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## F8 — Closure-preserving row deletion
+
+Can we reduce a near-half family to a smaller union-closed family without
+raising its peak frequency? Let `F_n = {∅} ∪ {A ⊆ [n] : |A| ≥ 3}`.
+Its size is `N = 2^n − n − binom(n,2)`, and all points occur in exactly
+`c = 2^(n−1) − n` rows. For `n ≥ 4`, it has full support and distinct
+occurrence profiles, no singleton or pair, and peak `p = c/N > 1/2`
+converging to half. Its size is odd for `n ≡ 1,2 (mod 4)`.
+
+For any nonempty proper union-closed `G ⊂ F_n` with peak at most `p`,
+let `D = F_n \ G`, `m = |D|`, and `c_D(i)` count its rows containing `i`.
+Since the count in `G` is at most `p|G|`, subtraction gives
+`c_D(i) ≥ p m` for **every** point. Thus the rank sum
+`s = Σ_{A ∈ D} |A| ≥ n p m > nm/2`.
+
+### Missing-point lemma
+
+For any finite union-closed `G` and any nonempty set `A ∉ G`, some
+`i ∈ A` belongs to no retained row contained in `A`: otherwise those
+retained rows have union `A`. Conversely, for a nonempty deleted `A`,
+such a point prevents a retained pair from forming `A`. Thus these
+points characterize closure after deletion from a union-closed family
+(the empty row cannot be the union of any retained pair if deleted).
+
+Some deleted row `A` has size `a ≥ ceil(np)`. The missing point forces
+all subsets of `A` containing it and having size at least three to be
+deleted. This gives `m ≥ 2^(a−1) − a`. Fixing a triple containing the
+point and counting its supersets instead gives `m ≥ 2^(a−3)`.
+[RowDeletion.lean](RowDeletion.lean) checks the missing-point lemma
+and the resulting bound `m ≥ 2^(floor(n/2)−2)` (natural subtraction),
+assuming each starting frequency is above half. It checks the averaging
+step by double-counting incidences. It does not check the exact starting
+frequency formula or the stronger edge estimate below.
+
+### A quarter of the cube asymptotically
+
+Let `e` count edges of the Boolean cube with both endpoints in `D` and
+let `t` count its deleted triples. A deleted set `A` of size at least
+four has at least `|A|−1` deleted immediate predecessors: remove any
+point other than its missing point. Only deleted triples can lose three
+predecessors instead of one. Counting each edge from the larger end
+gives `s ≤ e + m + 2t`; using the coarser three-exception bound gives
+`s ≤ e + 3m`.
+
+The standard cube edge bound is `2e ≤ m log₂ m`. To see it by induction,
+split a coordinate into slices of sizes `a ≤ b`. There are at most `a`
+crossing edges, and `a log₂ a + b log₂ b + 2a ≤ m log₂ m` for `m = a+b`:
+binary entropy on `[0,1/2]` lies above its chord from `(0,0)` to `(1/2,1)`.
+Use `0 log₂ 0 = 0`. The coarse bound and `s > nm/2` give `m > 2^(n−6)`.
+Now the finer bound gives `log₂ m > n−2−4t/m`, with
+`t/m ≤ binom(n,3) 2^(6−n) = o(1)`. Consequently every nonworsening
+proper restriction costs at least `(1/4 − o(1)) N` deleted rows.
+
+The only rows individually removable in the original family are the
+empty row and triples; every larger row is the union of two proper
+subrows of size at least three. Deleting only originally removable rows
+cannot work for `n ≥ 6`: the deleted rows would have average rank at
+most three, contradicting `s/m > n/2`.
+
+### Exhaustive check
+
+[check_row_deletion.py](check_row_deletion.py) reuses the F2 generator
+to enumerate all union-closed subfamilies of `F_n` on three to five
+labeled points, including subfamilies whose support shrinks. It compares
+peak ratios by exact integer cross multiplication and checks the rank
+and edge bounds on every candidate with nonworsening peak.
+
+| Width | Proper closed subfamilies with nonempty support | Peak | Minimum deletions | Optima |
+| ---: | ---: | ---: | ---: | ---: |
+| 3 | 1 | `1/2` | None | 0 |
+| 4 | 39 | `2/3` | 3 | 4 |
+| 5 | 10069 | `11/17` | 12 | 15 |
+
+```sh
+PYTHONDONTWRITEBYTECODE=1 python3 programs/frankl/check_row_deletion.py
+proof="$PWD/programs/frankl/RowDeletion.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+These examples are above half. They neither refute Frankl nor rule out
+a deletion theorem that uses the strict counterexample assumption.
