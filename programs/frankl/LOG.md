@@ -138,3 +138,14 @@
 - The case with no nonempty row of size at most four is certified.
   Triple cubes were the hardest; no model was found and nine profiles
   remain open.
+
+## 2026-12-01 — F13, tight traces at nine profiles
+
+- Lean proves the tight-trace step: with nonnegative weights on points at
+  most half, trace families of nonnegative value all have value zero.
+- Scripts refute `c120`, `c141`, and `c176` by propagation, the
+  half-frequency count, and one five-point certificate. Two independent
+  implementations agree; these are not DRAT or Lean certificates.
+- No triple cube is removed. A lone triple row has no weight
+  certificate, and a 35-row witness shows it cannot be subtracted from
+  local hypotheses. 172 cubes remain.

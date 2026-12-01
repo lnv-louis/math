@@ -219,3 +219,36 @@ cubes not attempted. A solve cap does not bound proof-checking time.
 four, but neither settles nine profiles nor rules out crossed overloads.
 Cap each initial solve so a few hard cubes cannot starve the queue, and
 leave time for checking the resulting proofs.
+
+## F13 — Subtracting a lone triple row
+
+**Failed approach.** Extend the F10 lemma `Y ↦ Y \ p` from pair rows to
+a three-point row `p`, or find weights on `p` that make every trace
+family nonnegative in the
+[tight-trace lemma](RESULTS.md#f13--tight-traces-and-three-more-nine-profile-cubes).
+
+**Why it fails.** For a row `p` of size `k`, let `n_j` count the rows
+meeting `p` in `j` points. Half frequency on `p` gives
+`Σ_j (2j − k) n_j ≤ 0`, and `X ↦ X ∪ p` gives `n_0 ≤ n_k`. For
+`k = 1, 2` these force `n_0 = n_k`, hence the subtraction. For `k = 3`
+they give only `3(n_3 − n_0) ≤ n_1 − n_2`. The trace family
+`{∅, {a}, p}` has value `2w_a − w(p)`; over the three points of `p`
+these values sum to `−w(p)`, which is negative for `w ≠ 0`, so no
+nonzero weights on `p` make every trace family nonnegative.
+
+**Witness.** [check_triple_obstruction.py](check_triple_obstruction.py)
+builds 35 rows on 12 points: union-closed, containing `∅` and
+`p = {a,b,c}`, with no singleton or pair row. Each of `a, b, c` lies in
+17 rows, `(n_0,…,n_3) = (8,12,6,9)`, and a row `Y ⊇ p` of size 11 has
+`Y \ p ∉ F`.
+
+**Scope.** The witness is not separating, and its other nine points lie
+in 21 or 22 of the 35 rows, so it is not a counterexample to rigidity or
+to Frankl. It shows that no argument from these hypotheses alone (union
+closure, the row `p`, no singleton or pair row, and the half bound at the
+three points of `p`) proves `Y \ p ∈ F` or refutes a cube. Propagation
+forces one triple row in 66 of the 70 remaining triple cubes and two
+triples sharing a pair in the other four (`c041`, `c047`, `c068`,
+`c070`). Two triples in a four-set have no certificate with weights in
+`{0,…,3}`; three triples in a four-set have one (`w = 1`). A reduction
+for triple cubes must use points outside the row.
