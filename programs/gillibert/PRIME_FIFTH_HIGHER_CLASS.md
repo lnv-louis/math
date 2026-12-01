@@ -249,6 +249,9 @@ abelian maximal subgroup and that subgroup has exponent `p`.
 This is a boundary of the argument, not a counterexample or a
 classification of nonfair groups.
 
+[G23](PRIME_FIFTH_INDEX_CUBE.md) subsequently covers all core-free
+rank-three deletions and two kinds of outside-line profiles.
+
 ## The small primes
 
 For `p=2` use [G12](RESULTS.md#g12--splitting-generating-sets-cayley-graphs-through-order-32-and-all-vertex-transitive-graphs-through-order-31).

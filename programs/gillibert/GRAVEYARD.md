@@ -228,3 +228,18 @@ gives `Σ t=0`. Thus the affine central increments sum to zero.
 Repeating such a coarse cycle cannot reach the remaining
 cosets. This does not rule out a changing sign pairing or a
 different coset construction.
+
+## Repeated fixed positive sweeps miss an outside-line phase
+
+In [G23's outside-line coordinates](PRIME_FIFTH_INDEX_CUBE.md#outside-line-the-join-exponent-matches-an-inside-endpoint),
+suppose the only projected endpoints are `δ,δ⁻¹`. Fix a word of
+`p` positive joins with inside signs `ε_j`, and let `d=Σ_j ε_j`
+in `F_p`. At the start of each sweep, the exponent `i` advances by
+`d` and `y` by a constant `v`, because adding the initial exponent
+to all `p` summands does not affect their sum. At phase `t` within
+the sweep, the initial exponent contributes another `t i` to `y`,
+so the stride in `y` is `v+td`. It vanishes at some phase if
+`d≠0`. If `d=0`, the signs must all agree, and the exponents being
+summed form an arithmetic progression of length `p`, giving `v=0`.
+In either case the fixed word misses all other values of `y` at a
+phase, independently of the central coordinate.

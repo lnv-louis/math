@@ -194,3 +194,11 @@
   rank-three class-three families with different central quotients.
 - Lean checks the sparse bound, finite-difference drift and
   two-sweep arguments; GAP and Python check the order-243 census.
+
+## 2026-12-01 — G23, further prime-fifth lifts
+
+- A two-displacement central splice handles all core-free rank-three
+  deletions. Two constructions cover the unrestricted-displacement
+  and matching-exponent outside-line profiles.
+- Lean checks the central drift and the matched-exponent row bijection;
+  the Python tests replay both lifts and the positive basis sweep.

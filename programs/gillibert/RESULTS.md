@@ -1,5 +1,14 @@
 # Results
 
+## G23 — Further index-`p³` lifts at order `p⁵`
+
+[G23](PRIME_FIFTH_INDEX_CUBE.md) covers every core-free rank-three
+deletion for `p≥5` by a two-displacement central splice. For the
+outside-line core quotient of exponent `p`, it also covers profiles
+with unrestricted projected displacement or an inverse endpoint
+pair matching the join exponent. The other outside-line profiles
+and core-free rank-two deletions remain open by this method.
+
 ## G21 — Fair traversal for class-two prime-fifth groups
 
 [G21](CLASS_TWO.md) proves fair traversal for every connected undirected
