@@ -21,27 +21,41 @@ ExportIrreducibleGroups := function(lo, hi)
     od;
 end;;
 
-# Print one line per non-regular minimal transitive group of degree n: its
-# generators and its orbits on unordered pairs (points are 0-based).
+# Print one line with the generators and unordered pair orbits (0-based).
+PrintTransitiveOrbitals := function(n, i, G)
+    local classes, seen, v, orb;
+    classes := [];
+    seen := [];
+    for v in [2 .. n] do
+        if not v in seen then
+            orb := Orbit(G, Set([1, v]), OnSets);
+            Append(seen, List(Filtered(orb, e -> 1 in e), e -> Difference(e, [1])[1]));
+            Add(classes, List(orb, e -> e - 1));
+        fi;
+    od;
+    Print([n, i, Size(G), List(GeneratorsOfGroup(G), g -> List([1 .. n], x -> x ^ g - 1)),
+        classes], "\n");
+end;;
+
+# TransGrp 3.6.5 provides the minimal transitive indices directly.
+ExportMinTransLibrary := function(n, indices)
+    local i, G;
+    for i in indices do
+        G := TransitiveGroup(n, i);
+        if Size(G) <> n then PrintTransitiveOrbitals(n, i, G); fi;
+    od;
+end;;
+
+# Print every non-regular minimal transitive group of degree n.
 ExportMinTrans := function(n)
-    local i, G, classes, seen, v, orb;
+    local i, G;
     for i in [1 .. NrTransitiveGroups(n)] do
         G := TransitiveGroup(n, i);
         if Size(G) = n then continue; fi;
         if ForAny(MaximalSubgroupClassReps(G), M -> IsTransitive(M, [1 .. n])) then
             continue;
         fi;
-        classes := [];
-        seen := [];
-        for v in [2 .. n] do
-            if not v in seen then
-                orb := Orbit(G, Set([1, v]), OnSets);
-                Append(seen, List(Filtered(orb, e -> 1 in e), e -> Difference(e, [1])[1]));
-                Add(classes, List(orb, e -> e - 1));
-            fi;
-        od;
-        Print([n, i, Size(G), List(GeneratorsOfGroup(G), g -> List([1 .. n], x -> x ^ g - 1)),
-            classes], "\n");
+        PrintTransitiveOrbitals(n, i, G);
     od;
 end;;
 
@@ -102,7 +116,7 @@ MinTransCheckBound := 10^12;;
 
 # ExportMinTransFast restricted to TransitiveGroup(n, i) with first <= i <= last.
 ExportMinTransRange := function(n, first, last)
-    local i, G, classes, seen, v, orb;
+    local i, G;
     for i in [first .. Minimum(last, NrTransitiveGroups(n))] do
         G := TransitiveGroup(n, i);
         if Size(G) = n or HasCheapTransitiveSubgroup(G, n) then continue; fi;
@@ -110,17 +124,7 @@ ExportMinTransRange := function(n, first, last)
            ForAny(MaximalSubgroupClassReps(G), M -> IsTransitive(M, [1 .. n])) then
             continue;
         fi;
-        classes := [];
-        seen := [];
-        for v in [2 .. n] do
-            if not v in seen then
-                orb := Orbit(G, Set([1, v]), OnSets);
-                Append(seen, List(Filtered(orb, e -> 1 in e), e -> Difference(e, [1])[1]));
-                Add(classes, List(orb, e -> e - 1));
-            fi;
-        od;
-        Print([n, i, Size(G), List(GeneratorsOfGroup(G), g -> List([1 .. n], x -> x ^ g - 1)),
-            classes], "\n");
+        PrintTransitiveOrbitals(n, i, G);
     od;
 end;;
 
