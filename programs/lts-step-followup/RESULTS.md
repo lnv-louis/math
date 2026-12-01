@@ -121,6 +121,124 @@ lake env lean -DwarningAsError=true "$proof"
 
 Tested with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
 
+# A073761: index three when 2 is outside the subgroup
+
+Let `p` be prime, coprime to 10, and `10 ∣ d = ord_p(10)`. Put
+`H = ⟨10⟩` and `m = (p−1)/d`. **If `m = 3` and `2 ∉ H`, the
+decimal period is not equidistributed.** The criterion below uses
+parity in addition to the mod-5 information used at index two.
+It also excludes index four when `2 ∉ H` but `4 ∈ H`.
+
+## Five counts and two character sums
+
+Let `N_a` count the representatives of `H` congruent to `a mod 10`.
+Since `d` is even, `−1 ∈ H`. Reflection `h ↦ p−h` sends class
+`a` to `1−a mod 10`. Thus the counts in classes
+`(0,1), (2,9), (3,8), (4,7), (5,6)` are paired. Write
+`(A,B,C,D,E) = (N_0,N_2,N_3,N_4,N_5)`, and put
+`(a,b,c) = (A+E,B+D,2C)`. The mod-5 counts are `(a,a,b,c,b)`.
+Equidistribution holds exactly when both conditions hold:
+
+- **Mod 5:** `a = b = c = d/5`.
+- **Parity:** `A = E` and `B = D`.
+
+Fix the odd character `ψ mod 5` with `ψ(2) = i`. Let `X` consist
+of the nontrivial characters modulo `p` trivial on `H`. They are all
+even and primitive. For `χ ∈ X`, write `Lχ = L(0,χψ)`; all sums below
+run over `X`, with equal weight unless indicated. The exact identities are
+
+```text
+Σ Lχ                      = −m/5 · [(-6−2i)a + (4−2i)b + (2+4i)c]
+Σ (1/2 − χψ(2)) Lχ         = −m · [(-1+i)(A−E) + i(B−D)]
+```
+
+The first sum vanishes exactly in the mod-5 case: its imaginary part
+gives `2c = a+b` and its real part then gives `a=b`; the total
+`2a+2b+c = d` fixes their common value. The second
+vanishes exactly in the parity case. Another parity test uses
+`θ = χψ` and character sums on the lower half of the residues:
+
+```text
+Σχ [2θ(2) Σ_{1 ≤ k < p/2} θ(k) − Σ_{1 ≤ r < p} θ(r)]
+  = m · [(E−A) + (1+i)(B−D)].
+```
+
+Indeed, each bracket weights the even representatives by `+1` and the
+odd representatives by `−1`; the unrestricted range has equally many
+of each parity in every mod-5 class. Orthogonality
+`Σχ χ(r) = m·1_H(r) − 1` gives the stated signed sum.
+
+For the weighted identities, let `ψ₅ = ψ` and let `ψ₁₀` be its
+induction to modulus 10, zero on even integers. For `N = 5, 10` define
+`F_N(t) = Σ_{j=0}^{N−1} j ψ_N(t+j)`. Group the weighted-sum formula
+for `L(0, χψ_N)` modulo `p). Since `p ≡ 1 mod N` and
+`Σ_{j=0}^{N−1} ψ_N(t+j)=0`, this gives
+`L(0, χψ_N) = −(1/N) Σ_{r=1}^{p−1} χ(r) F_N(r)`.
+The `F_N` have mean zero over a period, so orthogonality leaves only
+the contribution from `H` when summing over `χ`.
+The values of `F_5` on the mod-5 pairs `{0,1}, {2,4}, {3}` are
+`−3−i, 2−i, 2+4i`, respectively, giving the first formula.
+Removing the Euler factor at 2 gives
+`L(0, χψ₁₀) = (1−χψ(2)) Lχ`, so the second formula uses the
+weight `F₁₀/10 − F₅/10`. In the five reflection pairs listed
+above, its respective values are `(-1+i)/2, i/2, 0, −i/2, (1−i)/2`.
+
+## Index-three and index-four subcases
+
+Equidistribution would force both `Σ Lχ = 0` and
+`Σ χ(2) Lχ = 0`, since `ψ(2) = i ≠ 0`. At index three the
+two characters are `χ` and `χ²`. If `2 ∉ H`, the two values
+`χ(2)` and `χ²(2)` are the distinct nontrivial cube roots of
+unity. The two equations force `Lχ = Lχ² = 0` (here `Lχ²`
+denotes `L(0,χ²ψ)`). But `χψ` is primitive and odd, so
+`Lχ ≠ 0` by the same functional equation and nonvanishing at 1
+used above. If `2 ∈ H`, the two equations are dependent:
+mod-5 uniformity and the parity condition are then equivalent, not
+contradictory. The argument does not exclude that subcase or settle H2.
+
+At index four, suppose the class of `2` has order two, so `2 ∉ H`
+but `4 ∈ H`. If `χ` generates the quotient character group,
+`χ(2) = χ³(2) = −1` and `χ²(2) = 1`. Adding the two equations
+isolates `2L(0,χ²ψ) = 0`, again contradicting nonvanishing for a
+primitive odd character. For example, `p = 2521` lies in this
+subcase (`d = 630`, `2^d ≡ −1 mod p`).
+
+## Lean and computation
+
+[A073761Reflection.lean](A073761Reflection.lean) reuses
+`equi_iff_rem` and checks that `p−h` stays in the period
+remainders (`sub_mem_periodRemainders`), the paired counts coincide
+(`residueCount_reflection`), and `Equi` is equivalent to the
+five-count criterion (`equi_iff_five_counts`). The character
+identities and index-three argument are on paper, not formalized.
+From the repository root, using the same Lean and Mathlib as above:
+
+```sh
+proofs="$PWD/programs/lts-step-followup"
+build_dir="$(mktemp -d)"
+cd /path/to/formal-conjectures
+lake env lean -R "$proofs" -DwarningAsError=true -o "$build_dir/A073761Residues.olean" "$proofs/A073761Residues.lean"
+LEAN_PATH="$build_dir" lake env lean -DwarningAsError=true "$proofs/A073761Reflection.lean"
+```
+
+Among the 32,657 primes below `10^7` with `10 ∣ d` and
+`m ≥ 3`, 3 satisfy only the mod-5 condition, 1 satisfies only the
+parity condition, 0 satisfy both, and 32,653 satisfy neither.
+The mod-5-only examples are `p = 24091, 311881, 3471301`
+at indices `11, 6, 24795`, respectively. The parity-only example
+is `p = 2161`, `d = 30`, `m = 72`, with five counts
+`(4,1,5,1,4)`.
+Of the 9,363 index-three candidates, 6,238 have `2 ∉ H` and
+3,125 have `2 ∈ H`. The numeric check evaluates the weighted
+sums directly at five sample primes, including examples satisfying
+each condition separately.
+
+```sh
+gcc -O3 -march=native -fopenmp -o search_a073761 programs/lts-step-followup/search_a073761.c -lm
+./search_a073761 2 10000000 3 1000000000 parts
+python3 programs/lts-step-followup/check_a073761_characters.py
+```
+
 # A394410: odd-square multipliers are impossible
 
 Let `p = a(10)` be the [62-digit prime](GRAVEYARD.md#a394410-cyclotomic-factor-search)

@@ -11,3 +11,6 @@
   none exist. Lean-checked the digit-to-remainder reduction. Found three
   candidates below `10^7` where uniformity modulo 5 holds but modulo 10 fails.
   See [RESULTS.md](RESULTS.md) and [GRAVEYARD.md](GRAVEYARD.md).
+- 2026-12-01: Excluded subcases of indices three and four using the
+  Euler factor at 2, Lean-checked the five-count criterion, and found one
+  parity-only candidate below `10^7`. See [RESULTS.md](RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup).
