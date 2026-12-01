@@ -67,3 +67,19 @@ character. At larger index, the same use of the indicator of
 equidistributed proper period for primes up to 200,000. Neither the
 bounded computation nor individual character nonvanishing settles the
 higher-index case.
+
+## A073761: uniformity modulo five is not enough
+
+The index-two proof uses only that `⟨10⟩` is uniform modulo 5.
+That information cannot settle higher index. Below `10^7`, exactly
+three nonprimitive candidates have `⟨10⟩` uniform modulo 5:
+
+| `p` | `d` | Index | Counts of `r mod 10`, `r ∈ ⟨10⟩`, for residues 0–9 |
+| ---: | ---: | ---: | --- |
+| 24,091 | 2,190 | 11 | 220, 220, 223, 219, 215, 218, 218, 215, 219, 223 |
+| 311,881 | 51,980 | 6 | 5211, 5211, 5221, 5198, 5175, 5185, 5185, 5175, 5198, 5221 |
+| 3,471,301 | 140 | 24,795 | 21, 21, 11, 14, 17, 7, 7, 17, 14, 11 |
+
+Each fails equidistribution only modulo 10, through the parity of the
+representatives. A higher-index proof must use that parity, for
+example characters of conductor 10 or the position of `r` in `[1, p−1]`.

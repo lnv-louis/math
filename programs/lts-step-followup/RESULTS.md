@@ -70,3 +70,53 @@ to the needed nonvanishing at zero, not a ready-made lemma. Mathlib's
 No ready-made generalized Bernoulli or weighted character-sum bridge
 was found. The index-two proof is feasible in principle, not a short
 formalization with the current library.
+
+# A073761: no counterexample below 10^8
+
+For every prime `p < 10^8` with `10 | d = ord_p(10)` and index
+`m = (p−1)/d ≥ 3`, the digits of the period of `1/p` are not
+equidistributed. With the index-two theorem above, every prime
+`p < 10^8` satisfies the exact H2 implication. This extends the
+earlier bound of 200,000 from [PR #30](https://github.com/lnv-louis/math/pull/30).
+
+| Range | Primes | `10 ∣ d` | Index 1 | Index 2 | Index ≥ 3 checked | Counterexamples |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `[2, 10^7)` | 664,579 | 98,184 | 52,430 | 13,097 | 32,657 | 0 |
+| `[10^7, 10^8)` | 5,096,876 | 752,030 | 401,352 | 100,240 | 250,438 | 0 |
+| `[2, 10^8)` | 5,761,455 | 850,214 | 453,782 | 113,337 | 283,095 | 0 |
+
+The program [search_a073761.c](search_a073761.c) computes `d` from the
+factorization of `p−1`, then counts the digits `⌊10r/p⌋` over
+`r ∈ ⟨10⟩`. It uses `r ↦ p−r`, which maps digit `j` to `9−j`, to scan
+half the period. On `[2, 100000)` with index 1 included, it lists
+exactly the 750 primes of the [A073761 b-file](https://oeis.org/A073761/b073761.txt)
+below 100,000. A separate run of index 2 on `[2, 10^7)` found no
+equidistributed period, as the theorem predicts.
+
+```sh
+gcc -O3 -march=native -fopenmp -o search_a073761 programs/lts-step-followup/search_a073761.c -lm
+./search_a073761 2 100000 1 1000000 list   # validation against OEIS
+./search_a073761 2 10000000 3 1000000000   # arguments: lo hi min_index max_index
+```
+
+## Lean: digits as remainders modulo ten
+
+[A073761Residues.lean](A073761Residues.lean) copies the Left to Solve
+definitions `per` and `Equi` and proves, with no `sorry`:
+
+- `mod_ten_of_dvd_per`: a prime coprime to 10 with `10 ∣ per p` has `p % 10 = 1`.
+- `equi_iff_rem`: if `p % 10 = 1`, then `Equi p` holds exactly when the
+  remainders `10^k % p`, `1 ≤ k ≤ per p`, are equidistributed modulo ten.
+- `equi_iff_scaled_rem`: `Equi p` is equidistribution of `⌊10 (10^k % p) / p⌋`
+  over `0 ≤ k < per p`, the form the search counts.
+
+These lemmas make the first step of the index-two proof formal. The
+character-sum step is not formalized.
+
+```sh
+proof="$PWD/programs/lts-step-followup/A073761Residues.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+Tested with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.

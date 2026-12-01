@@ -1,0 +1,118 @@
+// Exhaustive search for primes p < N with 10 | ord_p(10), index m = (p-1)/ord >= MINM,
+// whose period of 1/p has equidistributed digits.
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <string.h>
+#include <math.h>
+#include <omp.h>
+
+static uint64_t powmod(uint64_t b, uint64_t e, uint64_t m) {
+  uint64_t r = 1 % m; b %= m;
+  while (e) { if (e & 1) r = r * b % m; b = b * b % m; e >>= 1; }
+  return r;
+}
+
+#define S 8
+// counts digits floor(10h/p) for h = 10^i mod p, 0 <= i < len, starting at h0.
+static void count_run(uint64_t p, double invp, uint64_t h0, uint64_t len, uint64_t *cnt) {
+  for (uint64_t i = 0; i < len; i++) {
+    uint64_t t = 10 * h0;
+    uint64_t q = (uint64_t)((double)t * invp);
+    int64_t r = (int64_t)(t - q * p);
+    if (r < 0) { q--; r += p; } else if ((uint64_t)r >= p) { q++; r -= p; }
+    cnt[q]++; h0 = (uint64_t)r;
+  }
+}
+
+// returns 1 if equidistributed; fills full counts N[10]
+static int check(uint64_t p, uint64_t d, uint64_t N[10]) {
+  double invp = 1.0 / (double)p;
+  uint64_t half = d / 2;  // -1 = 10^(d/2) in H, h -> p-h maps digit j -> 9-j
+  uint64_t cnt[S][16]; memset(cnt, 0, sizeof cnt);
+  uint64_t h[S], len[S];
+  uint64_t chunk = half / S;
+  for (int s = 0; s < S; s++) {
+    uint64_t st = s * chunk;
+    len[s] = (s == S - 1) ? half - st : chunk;
+    h[s] = powmod(10, st, p);
+  }
+  // interleaved strands
+  uint64_t mn = len[0];
+  for (uint64_t i = 0; i < mn; i++) {
+    for (int s = 0; s < S; s++) {
+      uint64_t t = 10 * h[s];
+      uint64_t q = (uint64_t)((double)t * invp);
+      int64_t r = (int64_t)(t - q * p);
+      if (r < 0) { q--; r += p; } else if ((uint64_t)r >= p) { q++; r -= p; }
+      cnt[s][q]++; h[s] = (uint64_t)r;
+    }
+  }
+  for (int s = 0; s < S; s++) if (len[s] > mn) count_run(p, invp, h[s], len[s] - mn, cnt[s]);
+  uint64_t half_c[10] = {0};
+  for (int s = 0; s < S; s++) for (int j = 0; j < 10; j++) half_c[j] += cnt[s][j];
+  int ok = 1;
+  for (int j = 0; j < 10; j++) { N[j] = half_c[j] + half_c[9 - j]; if (10 * N[j] != d) ok = 0; }
+  return ok;
+}
+
+int main(int argc, char **argv) {
+  uint64_t LO = strtoull(argv[1], 0, 10), HI = strtoull(argv[2], 0, 10);
+  int MINM = atoi(argv[3]), MAXM = atoi(argv[4]);  // index range to check
+  int listall = argc > 5;  // print every equidistributed prime (any index)
+  uint64_t sq = (uint64_t)sqrt((double)HI) + 2;
+  char *comp = calloc(sq + 1, 1);
+  uint64_t *sp = malloc(sizeof(uint64_t) * (sq + 1)); int ns = 0;
+  for (uint64_t i = 2; i <= sq; i++) if (!comp[i]) { sp[ns++] = i; for (uint64_t j = i * i; j <= sq; j += i) comp[j] = 1; }
+  const uint64_t SEG = 1 << 22;
+  uint64_t nprime = 0, ncand = 0, nchecked = 0, steps = 0, found = 0;
+  uint64_t byidx[64] = {0};
+  for (uint64_t base = LO; base < HI; base += SEG) {
+    uint64_t top = base + SEG < HI ? base + SEG : HI;
+    char *seg = calloc(top - base, 1);
+    for (int k = 0; k < ns; k++) {
+      uint64_t q = sp[k]; if (q * q >= top) break;
+      uint64_t st = (base + q - 1) / q * q; if (st < q * q) st = q * q;
+      for (uint64_t j = st; j < top; j += q) seg[j - base] = 1;
+    }
+    uint64_t *ps = malloc(sizeof(uint64_t) * (top - base) / 4 + 64); uint64_t np = 0;
+    for (uint64_t n = base; n < top; n++) if (n >= 2 && !seg[n - base]) { nprime++; if (n % 10 == 1) ps[np++] = n; }
+    free(seg);
+    #pragma omp parallel for schedule(dynamic, 1) reduction(+:ncand,nchecked,steps,found)
+    for (uint64_t t = 0; t < np; t++) {
+      uint64_t p = ps[t], d = p - 1, x = p - 1;
+      uint64_t f[32]; int nf = 0;
+      for (int k = 0; k < ns && sp[k] * sp[k] <= x; k++) if (x % sp[k] == 0) { f[nf++] = sp[k]; while (x % sp[k] == 0) x /= sp[k]; }
+      if (x > 1) f[nf++] = x;
+      for (int k = 0; k < nf; k++) while (d % f[k] == 0 && powmod(10, d / f[k], p) == 1) d /= f[k];
+      if (d % 10) continue;
+      ncand++;
+      uint64_t m = (p - 1) / d;
+      #pragma omp atomic
+      byidx[m < 63 ? m : 63]++;
+      if ((int64_t)m < MINM || (int64_t)m > MAXM) continue;
+      uint64_t N[10];
+      int ok = check(p, d, N);
+      nchecked++; steps += d / 2;
+      if (ok) {
+        if (m != 1) { found++;
+          #pragma omp critical
+          { printf("FOUND p=%lu d=%lu m=%lu\n", p, d, m); fflush(stdout); } }
+        else if (listall) {
+          #pragma omp critical
+          printf("EQ %lu\n", p);
+        }
+      } else if (m == 1) {
+        #pragma omp critical
+        { printf("ERROR primitive root not equidistributed p=%lu\n", p); fflush(stdout); }
+      }
+    }
+    free(ps);
+  }
+  printf("RANGE [%lu,%lu) primes=%lu cand(10|ord)=%lu checked(m in [%d,%d])=%lu steps=%lu counterexamples=%lu\n",
+         LO, HI, nprime, ncand, MINM, MAXM, nchecked, steps, found);
+  printf("index histogram among candidates:");
+  for (int i = 1; i < 64; i++) if (byidx[i]) printf(" %d:%lu", i, byidx[i]);
+  printf("\n");
+  return 0;
+}
