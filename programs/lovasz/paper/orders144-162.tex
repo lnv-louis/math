@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\title{Every connected Cayley graph of order 144 or 162 is Hamiltonian}
+\author{lnv-louis}
+\date{1 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show by a computer-assisted proof that every connected Cayley graph on a group of order $144$ or $162$ has a Hamiltonian cycle.
+Morris and Wilk proved this for every order below $144$.
+Below $200$, orders $144$, $162$ and $192$ are the only ones that no published theorem we know of covers.
+The proof reduces to $40{,}154$ graphs, one for each inclusion-minimal generating set up to automorphism and inversion.
+Each of these graphs has an explicit Hamiltonian cycle, and two independent checkers replay every cycle.
+\end{abstract}
+
+\section{The problem}
+In 1969 Lov\'asz asked whether every connected vertex-transitive graph has a Hamiltonian path~\cite{Lovasz}.
+For Cayley graphs a stronger statement is expected: every connected Cayley graph with at least three vertices has a Hamiltonian cycle.
+Both questions are open.
+
+For a finite group $G$ and a subset $S \subseteq G$, the Cayley graph $\mathrm{Cay}(G;S)$ has vertex set $G$.
+Two distinct vertices $g$ and $h$ are adjacent when $h = gs$ or $g = hs$ for some $s \in S$.
+The graph is connected if and only if $S$ generates $G$.
+
+Morris and Wilk~\cite{MW} proved that if $|G| = kp$ with $k < 48$ and $p$ prime, then every connected Cayley graph on $G$ is Hamiltonian, unless $|G| = 2$.
+With Witte's theorem for $p$-groups~\cite{Witte}, this covers every order $n$ with $2 < n < 144$.
+Lehner, Maghsoudi and Miraftab~\cite{LMM} proved it for orders $pqrs$ with distinct primes, and the smallest such order is $210$.
+So below $200$, the published order families leave $144 = 48\cdot 3$, $162 = 54\cdot 3$ and $192 = 64\cdot 3$.
+A search of the papers that cite~\cite{MW} and~\cite{LMM} found no result that covers these orders.
+
+\begin{theorem}\label{main}
+Every connected Cayley graph on a group of order $144$ or $162$ has a Hamiltonian cycle.
+\end{theorem}
+
+\section{Reduction to finitely many graphs}
+
+\begin{lemma}[Abelian groups]\label{ab}
+If $G$ is abelian and $\mathrm{Cay}(G;S)$ is connected with at least $3$ vertices, it has a Hamiltonian cycle.
+\end{lemma}
+This is due to Chen and Quimpo~\cite{CQ}; see also~\cite[Lemma 18(1)]{MW}. When the valence is $2$, the graph is a cycle.
+There are $10$ abelian groups of order $144$ and $5$ of order $162$, so $187$ and $50$ nonabelian groups remain.
+
+\begin{lemma}[Minimal sets suffice]\label{min}
+Let $S$ generate $G$, and let $T \subseteq S$ generate $G$.
+Then $\mathrm{Cay}(G;T)$ is a spanning subgraph of $\mathrm{Cay}(G;S)$, so a Hamiltonian cycle of the first is one of the second.
+Every finite generating set contains an inclusion-minimal one.
+\end{lemma}
+
+\begin{lemma}[Symmetries]\label{sym}
+For an automorphism $\alpha$ of $G$, the map $g \mapsto \alpha(g)$ is an isomorphism from $\mathrm{Cay}(G;T)$ to $\mathrm{Cay}(G;\alpha(T))$.
+Replacing an element of $T$ by its inverse does not change the edge set.
+\end{lemma}
+
+So it is enough to check one minimal generating set $T$ from each orbit of $\mathrm{Aut}(G)$, acting on sets of inverse classes $\{t, t^{-1}\}$.
+
+\begin{lemma}[Size bound]\label{size}
+An irredundant generating set $\{t_1,\dots,t_k\}$ of $G$ has $k \le \Omega(|G|)$, the number of prime factors of $|G|$ counted with multiplicity.
+\end{lemma}
+\begin{proof}
+If $\langle t_1,\dots,t_i\rangle = \langle t_1,\dots,t_{i-1}\rangle$, then $t_i$ is redundant.
+So $1 < \langle t_1\rangle < \langle t_1,t_2\rangle < \dots < G$ is a strictly increasing chain of $k$ subgroups.
+The $k$ indices of this chain are integers greater than $1$ whose product is $|G|$, so $k \le \Omega(|G|)$.
+\end{proof}
+Here $\Omega(144) = 6$ and $\Omega(162) = 5$.
+
+\section{Computation}
+\begin{enumerate}
+\item \textbf{Enumeration.} For each nonabelian group, GAP~4.16~\cite{GAP} computes $\mathrm{Aut}(G)$.
+It lists orbit representatives of ordered irredundant generating tuples by a search that is canonical under the stabilizer, then merges them into sets.
+This gives $38{,}067$ sets for order $144$ and $2{,}087$ for order $162$.
+\item \textbf{Search.} A randomized depth-first search with degree pruning finds a Hamiltonian cycle for every set but one.
+The exception is $\mathrm{SmallGroup}(144,191)$ with a $4$-element set, which needed P\'osa rotations.
+\item \textbf{Certificate.} Each cycle is stored as a word $w_1\cdots w_n$ in $T \cup T^{-1}$ with $n = |G|$.
+The partial products $1, w_1, w_1w_2, \dots$ visit every element of $G$ once and return to $1$.
+\end{enumerate}
+
+\section{Verification}
+\begin{itemize}
+\item \textbf{Replay.} Two checkers, written separately, rebuild each group from exported permutations and replay all $40{,}154$ words.
+A checker fails on a letter outside $T \cup T^{-1}$, a repeated or missed vertex, or a word that does not close.
+It also fails on a missing, duplicate or unlisted set.
+Four tampered inputs are rejected.
+\item \textbf{Completeness.} A separate C program brute-forces every irredundant generating set of inverse classes in each group.
+It confirms that each one lies in exactly one $\mathrm{Aut}(G)$-orbit of a listed set, at every size up to the bound of Lemma~\ref{size}.
+\item \textbf{The largest group.} $\mathrm{SmallGroup}(162,54)$ has $|\mathrm{Aut}(G)| = 1{,}965{,}150{,}720$.
+Every minimal generating set of it has $5$ elements, and there are $123{,}845{,}436$ such sets.
+That count equals the sum of the GAP orbit sizes of the five listed sets.
+These five sets contain $1,2,3,4,5$ involutions, so no two of them are equivalent.
+\item \textbf{Group identities.} \texttt{IdGroup} confirms that each exported permutation group is the stated SmallGroup.
+The exported ids are exactly the nonabelian ones.
+Our C code checks that each exported automorphism generator is an automorphism.
+\end{itemize}
+The whole verification runs in about $10$ minutes with \texttt{sh verify.sh --full}.
+
+\begin{remark}[Trust base]
+The proof relies on the GAP SmallGroups library (the list of groups of these orders) and on GAP's automorphism groups.
+Everything else is checked by our own code.
+The proof is not formalized in Lean.
+\end{remark}
+
+\section{Next order}
+Order $192$ is the remaining order below $200$.
+The theorem of Keating and Witte~\cite{KW} covers its $120$ groups whose commutator subgroup is cyclic of prime-power order.
+The theorem of Morris~\cite{M2p} covers its $126$ groups with $|G'| = 6$.
+The other $1{,}286$ nonabelian groups are not covered by these theorems.
+
+\begin{thebibliography}{9}
+\bibitem{CQ} C.~C. Chen and N.~F. Quimpo, On strongly Hamiltonian abelian group graphs, in \emph{Combinatorial Mathematics VIII}, Lecture Notes in Math.\ 884, Springer, 1981.
+\bibitem{GAP} The GAP Group, \emph{GAP -- Groups, Algorithms, and Programming}, Version 4.16.1.
+\bibitem{KW} K.~Keating and D.~Witte, On Hamilton cycles in Cayley graphs in groups with cyclic commutator subgroup, \emph{Ann.\ Discrete Math.} 27 (1985) 89--102.
+\bibitem{LMM} F.~Lehner, F.~Maghsoudi and B.~Miraftab, Cayley graphs of order $pqrs$ are Hamiltonian, arXiv:2607.14440.
+\bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970.
+\bibitem{M2p} D.~W. Morris, Cayley graphs on groups with commutator subgroup of order $2p$ are Hamiltonian, \emph{Art Discrete Appl.\ Math.} 1 (2018) \#P04, arXiv:1703.06377.
+\bibitem{MW} D.~W. Morris and K.~Wilk, Cayley graphs of order $kp$ are Hamiltonian for $k<48$, arXiv:1805.00149.
+\bibitem{Witte} D.~Witte, Cayley digraphs of prime-power order are Hamiltonian, \emph{J.\ Combin.\ Theory Ser.\ B} 40 (1986) 107--112.
+\end{thebibliography}
+
+\noindent Data, code and checkers: \url{https://github.com/lnv-louis/math/tree/main/programs/lovasz}.
+\end{document}
