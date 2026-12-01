@@ -7,3 +7,7 @@
   See [GRAVEYARD.md](GRAVEYARD.md) for the bound and sieve.
 - 2026-11-30: Proved the A073761 index-two case on paper and checked the
   available Mathlib ingredients. See [RESULTS.md](RESULTS.md).
+- 2026-12-01: Searched A073761 for higher-index counterexamples below `10^8`;
+  none exist. Lean-checked the digit-to-remainder reduction. Found three
+  candidates below `10^7` where uniformity modulo 5 holds but modulo 10 fails.
+  See [RESULTS.md](RESULTS.md) and [GRAVEYARD.md](GRAVEYARD.md).
