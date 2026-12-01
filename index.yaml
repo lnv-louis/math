@@ -30,6 +30,7 @@ results:
   gillibert-g11: programs/gillibert/RESULTS.md#g11--the-cyclic-boundary-and-fair-traversal-on-a4
   gillibert-g12: programs/gillibert/RESULTS.md#g12--splitting-generating-sets-cayley-graphs-through-order-32-and-all-vertex-transitive-graphs-through-order-31
   gillibert-g13: programs/gillibert/RESULTS.md#g13--cayley-graphs-through-order-47-and-vertex-transitive-graphs-of-orders-3347-except-40
+  gillibert-g15: programs/gillibert/DICYCLIC.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible
   left-to-solve-counterexamples: searches/left-to-solve/README.md
