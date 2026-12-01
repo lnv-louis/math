@@ -160,6 +160,26 @@ instead. At eight points the same
 encoding (18,432 variables, 309,253 clauses) did not finish in 16
 minutes of single-core CaDiCaL.
 
-**Scope.** This is a compute limit, not a mathematical obstruction. Full
-symmetry breaking or cube-and-conquer may reach eight points; the half
-bound alone is known on up to twelve points.
+**Scope.** This is a compute limit, not a mathematical obstruction. The
+half bound alone is known on up to twelve points.
+[F10](RESULTS.md#f10--half-frequency-rigidity-through-eight-profiles)
+closes eight points with small-row clauses and cubes.
+
+## F10 — Symmetry breaking for the census
+
+**Failed approach.** Speed up the F9 census with lex-leader clauses for
+more point permutations, or solve eight points as one formula.
+
+**Why it fails.** At seven points Kissat solves the F9 formula in 17
+seconds and the formula with small-row clauses in 4.8 seconds. Adding
+lex-leader clauses for the 70 three-cycles gives 4.9 seconds. Adding the
+1,309 permutations of cycle type up to five points gives 39 seconds. The
+cost is counting, not symmetry: the small-row clauses replace counting by
+clauses, and extra symmetry clauses only add size. Even with small-row
+clauses, the single eight-point formula ran 12 minutes without finishing.
+The cube with no pair rows ran 6 minutes before it was split by
+triples.
+
+**Scope.** Rows of size one and two now reduce or become clauses. Families
+whose smallest nonempty row has three points carry almost all the work.
+At nine points they need a structural lemma, not more symmetry clauses.

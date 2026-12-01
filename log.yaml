@@ -37,3 +37,4 @@
 - {date: 2026-12-01, event: sunflower-s13, detail: "Neighbourhood and finite-plane searches did not beat √10; Lean checks the ten-deletion obstruction for the width-six triangle seed"}
 - {date: 2026-12-01, event: gillibert-g15, detail: "Coset-block mixtures prove fair traversal for generalized dicyclic Cayley graphs; Lean checks stride and rank lemmas"}
 - {date: 2026-12-01, event: a073761-index-three, detail: "The Euler factor at 2 excludes subcases of indices three and four; Lean checks the five-count criterion"}
+- {date: 2026-12-01, event: frankl-f10, detail: "Lean small-row lemmas and an 85-cube DRAT proof extend half-frequency rigidity to eight profiles; see programs/frankl/RESULTS.md"}
