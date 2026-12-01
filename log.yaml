@@ -44,4 +44,14 @@
 - {date: 2026-12-01, event: gillibert-g18, detail: "Fair traversal for three colors on the prime-four Heisenberg product; an order-81 essential deletion defeats the abelian-block recipe"}
 - {date: 2026-12-01, event: frankl-f10, detail: "Lean small-row lemmas and an 85-cube DRAT proof extend half-frequency rigidity to eight profiles; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-01, event: frankl-f11, detail: "Lean checks a conditional one-profile reduction for pair rows and rigidity for small-row covers; see programs/frankl/RESULTS.md"}
+- {date: 2026-12-01, event: gillibert-g19, detail: "Settled the order-81 obstruction and proved fair traversal for all prime-fourth groups of class at most two via deletion-lift mixing and parabolic coset lifting"}
+- {date: 2026-12-01, event: gillibert-g20, detail: "Completed fair traversal for all prime-fourth Cayley graphs via sparse Witte lifts and signed coset sweeps; Lean checks the characteristic-five certificate"}
+- {date: 2026-12-01, event: gillibert-g21, detail: "Signed prefix lifts prove fair traversal for class-two groups of order p^5 and odd p-groups of class two with cyclic commutator subgroup"}
+- {date: 2026-12-01, event: gillibert-g22, detail: "Certified all higher-class groups of order 243 and proved general index lifts and two infinite class-three cases; some index-p^3 lifts remain open"}
+- {date: 2026-12-01, event: gillibert-g23, detail: "Closed core-free rank-three index-p^3 lifts and two outside-line profile cases; core-free rank-two and other outside-line cases remain"}
+- {date: 2026-12-01, event: gillibert-g24, detail: "Closed the remaining order-p^5 index-p^3 lifts via regular subgroups, central splices and directed Hamiltonicity; all prime-fifth Cayley graphs are fair"}
+- {date: 2026-12-01, event: gillibert-paper, detail: "Checked paper draft of G17-G24 (programs/gillibert/paper/pgroups.pdf): fair traversal for all Cayley graphs of order p^3, p^4, p^5; audit fixes recorded"}
+- {date: 2026-12-01, event: gillibert-g25, detail: "Rank-two drift lifts settle class-two odd p-groups of order p^6 and p^7 (and arbitrary odd order with |G'| <= p^2); Lean checks basis pair, generalized coarse cycle, drift, and bounds; see programs/gillibert/PRIME_SIXTH_CLASS_TWO.md"}
+- {date: 2026-12-01, event: gillibert-g26, detail: "All 267 order-64 groups settled by deletion mixing and checked coset and path certificates; higher-class odd order p^6 remains open; see programs/gillibert/ORDER64.md"}
+- {date: 2026-12-01, event: gillibert-g27, detail: "Closed odd prime-sixth index-p² lifts and the unitriangular example; partial order-729 certificates and exact sweep obstructions in programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md"}
 - {date: 2026-12-01, event: frankl-f12, detail: "DRAT verifies 72 of 247 nine-profile cubes, including the case with no nonempty row of size at most four; census remains open"}

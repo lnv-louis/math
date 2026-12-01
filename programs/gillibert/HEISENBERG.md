@@ -76,7 +76,7 @@ It suffices to obtain equal expected color counts with a rational
 distribution on Hamiltonian paths: clear denominators and take all
 left translates.
 
-Induct on the number of colors. If deleting any single color
+Induct on the number of colors. If deleting every single color
 leaves the graph connected, all the single-color deletions are
 fair by induction and cover each edge equally often. Apply G12.
 Otherwise fix a color `{a,a⁻¹}` whose deletion disconnects

@@ -1,5 +1,55 @@
 # Results
 
+## G24 — Fair traversal for all prime-fifth Cayley graphs
+
+[G24](PRIME_FIFTH_RANK_TWO.md) closes the remaining index-`p³`
+lifts for `p≥5`: all outside-line profiles via a directed
+Heisenberg digraph, and core-free rank-two deletions via cyclic
+transversals, a central splice, or regular subgroups. Together
+with G21–G23 this proves fair traversal for every connected
+undirected Cayley graph of order `p⁵`, for every prime `p`.
+
+## G23 — Further index-`p³` lifts at order `p⁵`
+
+[G23](PRIME_FIFTH_INDEX_CUBE.md) covers every core-free rank-three
+deletion for `p≥5` by a two-displacement central splice. For the
+outside-line core quotient of exponent `p`, it also covers profiles
+with unrestricted projected displacement or an inverse endpoint
+pair matching the join exponent. The other outside-line profiles
+and core-free rank-two deletions are settled in G24.
+
+## G21 — Fair traversal for class-two prime-fifth groups
+
+[G21](CLASS_TWO.md) proves fair traversal for every connected undirected
+Cayley graph on a group of order `p⁵` of class at most two, and on
+every class-at-most-two group of odd prime-power order with cyclic
+commutator subgroup. For odd `p`, the proof saturates all generator
+prefix bounds using signed coset blocks; at rank-two defect it varies
+the inside endpoints without changing their profile. For `p=2` the
+prime-fifth case is G12. Lean checks the signed coordinate identities
+and the independent level control.
+
+## G20 — Fair traversal for all prime-fourth Cayley graphs
+
+[G20](PRIME_FOURTH_MAXIMAL.md) proves fair traversal in maximal
+class using sparse two-color Witte lifts and signed coset sweeps.
+[Lean](PrimeFourthMaximal.lean) verifies the sweep identities and
+the exceptional characteristic-five certificate. Together with
+G19, this covers every group of order `p⁴` for every prime `p`.
+
+## G19 — Fair traversal for prime-fourth groups of nilpotency class at most two
+
+[G19](PRIME_FOURTH_CLASS_TWO.md) settles the G18 order-81 obstruction
+with an explicit 14-path fair traversal and proves fair traversal for
+every connected undirected Cayley graph on every group of order `p⁴`
+of nilpotency class at most two (11 of the 15 groups of order `p⁴`
+for each odd prime `p`). Deletion-lift mixing balances essential and
+non-essential deletions without rank-polytope realizations, and parabolic
+coset lifting handles non-normal essential subgroups. Lean
+([PrimeFourthClassTwo.lean](PrimeFourthClassTwo.lean)) verifies the
+mixing lemmas, index bounds, three-sector simplex mixing, and both
+parabolic coset-lifting bijections.
+
 ## G18 — Three-color Cayley graphs on `H_p × C_p`
 
 [G18](PRIME_FOURTH.md) proves fair traversal for every minimal

@@ -178,3 +178,118 @@ Moreover no pair consisting of `a` and one inside color generates
 the whole group. This blocks both ingredients of the direct G17
 mixing recipe, not fairness; [G18](PRIME_FOURTH.md) gives the
 coordinates, computational check, and the separate three-color proof.
+[G19](PRIME_FOURTH_CLASS_TWO.md) resolves this example directly (14-path
+fair traversal with deletion-lift weights `9, 9, 9, 10`) and proves
+fairness for all prime-fourth groups of nilpotency class at most two.
+
+## Parabolic coset lifting assumes central commutators (class two)
+
+The class-two splice of [G19](PRIME_FOURTH_CLASS_TWO.md) does not
+apply directly in maximal class. [G20](PRIME_FOURTH_MAXIMAL.md)
+uses it on the quotient by the center if the inside subgroup
+contains the center, and uses quadratic sweeps otherwise.
+
+In G20's quadratic coordinates, for `p=5` and `b=τ=0`, no
+fixed sign pattern with all positive `c)-steps gives a nonzero
+stride in every phase. Complementing signs negates the stride,
+so consider at most two flipped phases. With zero flips the
+stride vanishes everywhere; one flip gives a square with a
+root; two flips give a quadratic with square discriminant since
+`-1` is square in `F_5`. The signed-`c) certificate succeeds.
+
+## One inside displacement cannot span a rank-two defect
+
+In the class-two order-`p⁵` group `(F_p² × F_p²) ⋊ C_p`
+with conjugation `(h,w) ↦ (h,w+h)`, take the two inside basis
+colors and the outside color. Reusing one inside path and its
+reverse reaches at most `p²` of the `p³` left cosets, even
+with arbitrary signs on the joins: the central shifts stay in
+one line. Checked exhaustively for this lifting rule at order
+243. [G21](CLASS_TWO.md) repairs the lift by varying inside
+endpoints at fixed profile; this is not a counterexample to
+fair traversal.
+
+## Fixed sign pairing can give zero central drift at index `p³`
+
+In [G22's outside-line coordinates](PRIME_FIFTH_HIGHER_CLASS.md#a-line-outside-an-abelian-maximal-subgroup-of-exponent-p²),
+take `p≥5) and the elementary abelian variant of `A`. With a
+fixed sign pairing `ε=eη` and `α=e+r≠0`, the positive-increment
+sum is zero in all of `A`. In the drift coordinates, the
+negative transition adds `e` in the first adjusted coordinate
+and an affine function of its source phase `t` in the central
+coordinate; the positive transition adds neither.
+
+In any closed coarse Hamiltonian cycle the number of negative
+transitions is zero modulo `p` by closure of the first adjusted
+coordinate. The sum of the source phases over the negative
+transitions is also zero: summing the changes in `t²` gives
+`Σ ηt=0`, and summing the source phases over all coarse vertices
+gives `Σ t=0`. Thus the affine central increments sum to zero.
+Repeating such a coarse cycle cannot reach the remaining
+cosets. [G24](PRIME_FIFTH_RANK_TWO.md#outside-line-quotients)
+keeps the fixed sign pairing but takes a directed Hamiltonian
+cycle in the full Heisenberg digraph, not a repeated coarse cycle.
+
+## Repeated fixed positive sweeps miss an outside-line phase
+
+In [G23's outside-line coordinates](PRIME_FIFTH_INDEX_CUBE.md#outside-line-the-join-exponent-matches-an-inside-endpoint),
+suppose the only projected endpoints are `δ,δ⁻¹`. Fix a word of
+`p` positive joins with inside signs `ε_j`, and let `d=Σ_j ε_j`
+in `F_p`. At the start of each sweep, the exponent `i` advances by
+`d` and `y` by a constant `v`, because adding the initial exponent
+to all `p` summands does not affect their sum. At phase `t` within
+the sweep, the initial exponent contributes another `t i` to `y`,
+so the stride in `y` is `v+td`. It vanishes at some phase if
+`d≠0`. If `d=0`, the signs must all agree, and the exponents being
+summed form an arithmetic progression of length `p`, giving `v=0`.
+In either case the fixed word misses all other values of `y` at a
+phase, independently of the central coordinate.
+
+## Naive `p`-round coarse cycles fail to close at `q ≥ p²`
+
+In [G21](CLASS_TWO.md#rank-two-defect-at-order-p⁵), the untwisted
+coarse cycle on `C_p × C_p` uses `p` rounds of `p − 1` positive steps
+`X = (1, 0)` and one negative step `Y = (−1, −1)`, closing because
+`p(p − 2) ≡ 0 (mod p)`. Extending this formula directly to
+`q = p²` (`K₂ ≅ C_{p²} × C_p`) as `p` rounds of `p² − 1` positive
+steps and one negative step ends at phase `p(p² − 2) ≡ −2p ≢ 0 (mod p²)`
+for every odd prime `p` (`naive_p2_nonclosure` in
+`PrimeSixthClassTwo.lean`), so it cannot be repeated to drift the
+second coordinate. [G25](PRIME_SIXTH_CLASS_TWO.md) replaces it with
+`(X^(p−1) Y)^q`, which is bijective and closes for every `q = pᵃ`.
+
+## Where class-two elementary drift lifts stop
+
+The G25 rank-two drift lift relies on odd `p` (for `2⁻¹`, `−2 ≠ 0`,
+`gcd(p − 2, q) = 1`, and the undirected prefix criterion), so `p = 2`
+at order 64 lies outside its scope (and above the G13 census at order
+47). At odd primes, a non-elementary-abelian defect `W ≅ C_{p²} × C_p`
+forces `q ≥ p²` and `|H| ≥ |W| ≥ p³`, first appearing at order `p⁸`
+(`non_elem_defect_lower_bound` in `PrimeSixthClassTwo.lean`), and
+elementary defects `C_pʳ` (`r ≥ 3`) over nonabelian `H` also lie
+beyond the current steering/drift construction.
+
+## Some fair inside families cannot be lifted by fixed-profile sweeps
+
+In `D₈ × C₂`, write `r` for an order-four rotation, `s` for a
+reflection and `z` for the central factor. Let `H = ⟨s,z⟩`, with
+inside colors `s,z` and outside color `c = rs`. The square on `H`
+has Hamiltonian paths with profiles `(2,1)` and `(1,2)`. The former
+end at displacement `z`; both `z` and `c` are involutions, and
+`zc` has order two, so copying this path over all four cosets with
+one join per block is impossible. Restricting to the other profile
+cannot be fair inside. G26 therefore needs direct certificates as
+a fallback, not just better search for constrained inside paths.
+
+## One endpoint direction or short periodic words fail in `UT₄(F_p)`
+
+At order `p⁶), take `H=⟨1+E₁₂,1+E₃₄⟩` and the join
+`c=1+E₂₃`. Reusing one displacement and its inverse restricts
+the `p⁴) cosets to a subspace of at most `p³` starts, even
+with arbitrary signs on the joins. Repeating a fixed word of
+`p` transitions is also insufficient, even with several
+displacements: it can visit at most `27` starts for `p=3` and
+`p²` otherwise. [G27](PRIME_SIXTH_HIGHER_CLASS.md#an-index-p⁴-family-the-unitriangular-group)
+does lift this deletion by varying displacements at a fixed profile
+and modifying one slot of a length-`p²` coarse cycle. Neither
+obstruction is a counterexample to fair traversal.

@@ -151,3 +151,110 @@
   whose deletion leaves a nonabelian subgroup. The G17 abelian
   rank-polytope and spanning two-color ingredients do not extend
   directly.
+
+## 2026-12-01 — G19, prime-fourth groups of class at most two
+
+- Settled the G18 order-81 obstruction `{u, v, uv, a}` on `H_3 × C_3`
+  with a 14-path fair traversal: mix the three G18 single-deletion
+  families (`α = 0`, `β = 80/3`) with the G17 lift of `H_3` across
+  cosets of `a` (`α = 2`, `β = 26`) at weights `(9, 9, 9, 10)`.
+- Generalized to a `deletion_lift_mix` lemma and parabolic coset-lifting
+  bijections on `ZMod p × ZMod p` and `ZMod (p²) × ZMod p`, proving
+  fair traversal for all connected Cayley graphs on `H_p × C_p`,
+  `H_p * C_{p²}`, and `(C_{p²} × C_p) ⋊ C_p` (and hence all 11
+  prime-fourth groups of nilpotency class at most two, for every
+  prime `p`).
+- Lean (`PrimeFourthClassTwo.lean`) verifies the mixing lemmas,
+  index bounds, three-sector simplex mixing, and both parabolic
+  bijections; `test_prime_fourth_class_two.py` verifies the order-81
+  certificate and all three non-modular groups at `p = 3, 5`. The
+  four odd-prime maximal-class groups are outside its scope.
+
+## 2026-12-01 — G20, prime-fourth groups of maximal class
+
+- Sparse two-color Witte lifts and signed coset sweeps settle
+  the maximal-class case for every prime, completing order `p⁴`.
+- Lean checks the sweep arithmetic and the signed characteristic-five
+  certificate, where a fixed sign sweep with positive joins fails.
+
+## 2026-12-01 — G21, class-two prime-fifth groups
+
+- Signed prefix lifts prove fair traversal in class at most two at
+  order `p⁵`, and with cyclic commutator subgroup at any odd
+  prime-power order. At rank-two defect, the fixed-displacement
+  lift fails; varying endpoints at fixed profile repairs it.
+- Lean checks the signed coset arithmetic and level control; Python
+  replays the obstruction at order 243 and twisted rank-two lifts.
+
+## 2026-12-01 — G22, higher-class prime-fifth groups
+
+- Settled order 243 with 557 exact index-27 lift certificates.
+  For every odd prime, covered all deletion indices except some
+  nonnormal index-`p³` cases, and proved fairness for two
+  rank-three class-three families with different central quotients.
+- Lean checks the sparse bound, finite-difference drift and
+  two-sweep arguments; GAP and Python check the order-243 census.
+
+## 2026-12-01 — G23, further prime-fifth lifts
+
+- A two-displacement central splice handles all core-free rank-three
+  deletions. Two constructions cover the unrestricted-displacement
+  and matching-exponent outside-line profiles.
+- Lean checks the central drift and the matched-exponent row bijection;
+  the Python tests replay both lifts and the positive basis sweep.
+
+## 2026-12-01 — Checked paper draft of G17–G24
+
+- [paper/pgroups.pdf](paper/pgroups.pdf) proves fair traversal for
+  every Cayley graph of order `p³`, `p⁴`, `p⁵` in one argument.
+  Orders `p³` and class-two `p⁴` now follow from G21 directly.
+- Audit found no invalidating gap. Fixed: G24's `Z` is `γ₃`, not
+  always the center (15 groups of order 243 show this); higher class
+  at `p⁵` forces rank at most three; G23's coarse cycle closes; two
+  citation slips in G17 and G19.
+- [test_paper_sweeps.py](test_paper_sweeps.py) replays the general
+  sweep lifts at primes up to 23, beyond Lean's characteristics 3–7.
+
+## 2026-12-01 — G25, class-two prime-sixth (and prime-seventh) drift lifts
+
+- Proved fair traversal for every connected undirected Cayley graph on
+  a class-at-most-two odd `p`-group whenever every relative defect `W`
+  is cyclic or `C_p²` ([PRIME_SIXTH_CLASS_TWO.md](PRIME_SIXTH_CLASS_TWO.md)).
+  This settles all class-two groups of odd order `p⁶` (including the
+  free class-two exponent-`p` group on three generators with `G' ≅ C_p³`)
+  and arbitrary odd prime-power order with `|G'| ≤ p²`. Adding the
+  elementary abelian `H ≅ W ≅ C_p³` steering step also settles all
+  class-two groups of odd order `p⁷`.
+- Key step: Property (E) on `H` already gives a basis `(e₁, e₂)` of
+  `W ≅ C_p²` with `e₂ ± e₁ ∈ B(Δ(π))`; repeating the generalized coarse
+  cycle `(X^(p-1) Y)^q` (`p` times) with `p`-flipped signs `σ_k` yields
+  nonzero drift `Γ` and preserves Property (E).
+- Lean (`PrimeSixthClassTwo.lean`) verifies the basis-pair extraction,
+  generalized coarse-cycle bijection, naive `q = p²` non-closure
+  obstruction, summation-by-parts drift identity, sign-flip existence,
+  coset bijection, final-phase nonvanishing, and exponent bounds;
+  `test_prime_sixth_class_two.py` replays full order-729 and order-15625
+  Hamiltonian paths in the free class-two group plus general `q` and
+  order-`p⁷` lifts. Open: `p = 2` at order 64, higher-class order `p⁶`,
+  and non-elementary-abelian defects `W ≅ C_{p²} × C_p` (from order `p⁸`).
+
+## 2026-12-01 — G26, order 64
+
+- Fair traversal for all connected Cayley graphs on the 267 groups of
+  order 64. Deletion mixing handles unequal color sizes; GAP and exact
+  path certificates handle the nonnormal deletions.
+- A square inside `D₈ × C₂` rules out relying solely on fixed-profile
+  sweeps; the census checks full-graph certificates where needed.
+- Lean checks the strict rate inequality and the mixing identity.
+  For higher-class odd orders, finite differences cover the core-free
+  index-`p²` lifts. The reduction leaves nonnormal inside subgroups of
+  order `p²`, `p³`, or `p⁴` with nontrivial core.
+
+## 2026-12-01 — G27, higher-class prime-sixth lifts
+
+- Character-sensitive families at order `p⁴` and affine-line steering
+  handle every index-`p²` deletion. Class-two core quotients also lift
+  at larger index. A modified coarse cycle handles the unitriangular
+  example where fixed-direction and short periodic sweeps fail.
+- [Order-729 certificates and remaining gaps](PRIME_SIXTH_HIGHER_CLASS.md);
+  Lean checks the key identities, not the GAP census or group reductions.
