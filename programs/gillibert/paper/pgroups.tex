@@ -53,7 +53,8 @@ Let $\Gamma$ be a finite simple graph. A \emph{fair traversal} of $\Gamma$ is
 a nonempty finite multiset $\mathcal P$ of Hamiltonian paths of $\Gamma$
 such that every edge of $\Gamma$ lies in the same number of members of
 $\mathcal P$. Gillibert asked whether every connected vertex-transitive
-graph has a fair traversal; the question is listed on Left to Solve.
+graph has a fair traversal \cite{Gillibert}; the question strengthens the
+Hamiltonian-path form of Lov\'asz's 1970 problem and is listed on Left to Solve.
 For a group $G$ and an inverse-closed generating set $S\subseteq G\setminus\{1\}$,
 the Cayley graph $\Cay(G,S)$ has vertex set $G$ and edges $\{g,gs\}$ for
 $g\in G$, $s\in S$.
@@ -66,6 +67,20 @@ connected Cayley graph $\Cay(G,S)$ has a fair traversal.
 Groups of order $p$ and $p^2$ are abelian and are covered by the same
 methods (Theorem~\ref{thm:classtwo} for odd $p$, and the census for $p=2$),
 so the theorem holds for all $p$-groups of order at most $p^5$.
+
+\paragraph{Prior and overlapping work.}
+Theorem~\ref{thm:main} is not the first partial result on Gillibert's
+question. Kao independently gave Lean-checked proofs for finite abelian
+Cayley graphs, Cartesian products, Cayley graphs of dihedral, dicyclic,
+generalized dihedral and generalized dicyclic groups, some index-two
+power-map extensions, and several generalized Petersen families
+\cite{Kao}. Consequently the abelian groups and some small or product
+cases inside Theorem~\ref{thm:main} were already known. The contribution
+claimed here is narrower and should be stated precisely: a uniform
+prime-power treatment covering every group of order $p^3$, $p^4$ or $p^5$,
+including the nonabelian class-two, maximal-class and higher-class cases
+not covered by those earlier families. No priority claim is made for the
+abelian, dihedral, dicyclic, generalized-Petersen or product cases.
 
 \paragraph{Structure of the proof.}
 For $p=2$ the orders are $8,16,32$; every connected Cayley graph of order
@@ -997,6 +1012,14 @@ replayed for all primes up to $23$ (signs) and $13$--$17$ (full coset traces).
   \href{https://arxiv.org/abs/1103.5293}{arXiv:1103.5293}.
 \bibitem{Khukhro} E.~I.~Khukhro, \emph{$p$-Automorphisms of Finite $p$-Groups},
   London Math. Soc. Lecture Note Ser. 246, Cambridge Univ. Press, 1998, Ch.~9--10.
+\bibitem{Gillibert} L.~Gillibert and GPT~6~Astra, \emph{The Fair Traversal
+  Conjecture}, note dated 17 November 2026,
+  \url{https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex}.
+\bibitem{Kao} M.-C.~Kao, \emph{Fair Traversal and Geodesic Deletion for
+  Cayley graphs and generalized Petersen graphs (partial results on two
+  conjectures of Gillibert)}, Palomar Registry
+  PALOMAR-2026-11-28-000040, version 2, 29 November 2026,
+  \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2}.
 \bibitem{LTS} Left to Solve, Gillibert's fair traversal question,
   \url{https://lefttosolve.com/}.
 \end{thebibliography}
