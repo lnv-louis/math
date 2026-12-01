@@ -202,3 +202,15 @@
   and matching-exponent outside-line profiles.
 - Lean checks the central drift and the matched-exponent row bijection;
   the Python tests replay both lifts and the positive basis sweep.
+
+## 2026-12-01 — Checked paper draft of G17–G24
+
+- [paper/pgroups.pdf](paper/pgroups.pdf) proves fair traversal for
+  every Cayley graph of order `p³`, `p⁴`, `p⁵` in one argument.
+  Orders `p³` and class-two `p⁴` now follow from G21 directly.
+- Audit found no invalidating gap. Fixed: G24's `Z` is `γ₃`, not
+  always the center (15 groups of order 243 show this); higher class
+  at `p⁵` forces rank at most three; G23's coarse cycle closes; two
+  citation slips in G17 and G19.
+- [test_paper_sweeps.py](test_paper_sweeps.py) replays the general
+  sweep lifts at primes up to 23, beyond Lean's characteristics 3–7.

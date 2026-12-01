@@ -148,7 +148,8 @@ Coordinates `(x mod p², y mod p, w mod p)` with
 - `k ≥ 3`: any essential `H_c` is abelian (contained in a maximal
   subgroup) of order `p`, `p²`, or `p³`.
   - If `G' ⊆ H_c` (which includes all `|H_c| = p³`), `H_c ◁ G` with
-    cyclic quotient of order `p` or `p²`; lift a G17 fair traversal.
+    cyclic quotient of order `p` or `p²`; lift a G10 fair traversal
+    (`H_c` is abelian).
   - If `H_c ≅ C_{p²}` avoids `G'`, every G10 path of `C_{p²}` has
     displacement coprime to `p`, so the mod-`p` parabolic lift applies
     (`α_c = p² − 1`).
