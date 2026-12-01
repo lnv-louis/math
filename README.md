@@ -29,6 +29,8 @@ graveyards and research logs, alongside reproducible code and formal proofs.
 The [Erdős–Gyárfás program](programs/erdos-gyarfas/README.md) studies power-of-two cycle lengths.
 The [Left to Solve step follow-up](programs/lts-step-followup/README.md) records ranked-step
 screening, a cyclotomic factor search, and a decimal-period special case.
+The [Hamiltonian Cayley graph program](programs/lovasz/README.md) checks every connected Cayley
+graph of order 144 and 162 for a Hamiltonian cycle (computer-assisted).
 
 See [the Left to Solve counterexample sweep](searches/left-to-solve/README.md) for
 completed bounded searches on OEIS and Erdős conjectures.
