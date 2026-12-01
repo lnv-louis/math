@@ -129,3 +129,22 @@ unweighted one. In general at index greater than three, two equations do
 not determine all the individual values. They can still isolate one at
 index four when the class of `2` has order two.
 See the [index-three result](RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup).
+
+## A073761: doubling, quintupling, and the missing relation
+
+The total parity count is automatic: `10 ∣ d` forces `−1 ∈ H`,
+so `r ↦ p−r` pairs even and odd representatives.
+For example, `p = 251` has `d = 50` and `2 ∈ H`,
+with 25 even representatives but mod-5 counts `(13,13,8,8,8)`.
+The [doubling identity](RESULTS.md#a073761-when-2-is-a-power-of-10)
+explains why the finer parity test adds nothing to mod-5 uniformity
+in this subcase.
+
+Since `5 = 10/2 ∈ H` as well, multiplication by 5 rewrites the
+mod-5 residue counts as the counts in fifths of the interval `[0,p)`:
+the new representative is `5r−p⌊5r/p⌋ ≡ −⌊5r/p⌋ mod 5`.
+This is the same test in new coordinates, not another constraint.
+Weighting the existing special values by `χ(5)` would give the
+same sum, because `χ(5) = χ(2) = 1` on the quotient characters;
+there is also no missing Euler factor at 5 to remove from a character
+already of conductor `5p`. No independent relation is obtained.

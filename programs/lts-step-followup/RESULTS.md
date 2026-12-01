@@ -239,6 +239,81 @@ gcc -O3 -march=native -fopenmp -o search_a073761 programs/lts-step-followup/sear
 python3 programs/lts-step-followup/check_a073761_characters.py
 ```
 
+# A073761: when 2 is a power of 10
+
+Let `p` be prime and coprime to 10, with `10 ∣ d = ord_p(10)`, and
+suppose `2 ∈ H = ⟨10⟩`. Then **uniformity modulo 5 of the
+representatives of `H` is equivalent to equidistribution of the
+decimal period.** This has an elementary proof that does not use
+character sums.
+
+Doubling permutes `H`. For `1 ≤ r < p` with `r ≡ a mod 5`, the
+representative of `2r` is either the even number `2r` or the odd
+number `2r−p`. Since `p ≡ 1 mod 10`, these two cases have classes
+`2a` and `2a−1` modulo 10. Conversely, those classes determine the
+parity of the doubled representative, and hence the class of `r` modulo
+5. Writing `M_a` for the count modulo 5 and `N_a` for the count modulo
+10, we get
+
+```text
+M_a = N_a + N_{a+5} = N_{2a} + N_{2a−1}    (indices modulo 10)
+```
+
+With the five reflection counts `(A,B,C,D,E)` above, taking
+`a = 0, 2` gives `E = B = C`. Thus either mod-5 uniformity or the
+five-count parity condition forces all five counts to coincide.
+The Lean file [A073761Reflection.lean](A073761Reflection.lean)
+proves the count identity (`modFive_count_eq_double`) and the
+equivalence (`equi_iff_modFive_of_two_mem`). Use the same Lean commands
+as above. Neither theorem asserts that uniformity modulo 5 is
+impossible.
+
+## Reproducing the restricted census
+
+The census checks primes with `10 ∣ d`, `m = (p−1)/d ≥ 3`, and
+`2 ∈ H`. It sieves primes, determines the exact order by factorizing
+`p−1`, and tests `2^d ≡ 1 mod p`: the `d` elements of `H` are
+already all the roots of `X^d−1` in the field. The test uses the
+first half of the decimal period because the other half has complementary
+digits. It records two counts in that half, for digit sets
+`{0,4,5,9}` and `{1,3,6,8}`. These sets are invariant under
+`j ↦ 9−j`; using `j ≡ −r' mod 10` their half-period counts
+are exactly `A+E` and `B+D`. Both must equal `d/5` for the period
+to be equidistributed; the remaining mod-5 count is then `d/5`
+by the total.
+
+[The search](search_a073761.c) advances nine digits at a time by exact
+integer division of `10^9 r` by `p` (a fixed-point reciprocal plus
+one correction). It emits `p d first second` in ascending prime order,
+so each row with a count different from `d/5` is a failure witness.
+The SHA-256 digest fingerprints the complete output for each half-open
+range, regardless of OpenMP scheduling. This is a reproducible
+computational certificate, not a Lean-verified finite proof.
+
+In total, **none of the 150,142 candidates below `2 × 10^8`** passed
+both counts. The bound applies only to the `2 ∈ H` subcase.
+
+| Range | Primes | `10 ∣ d` | Checked | Survivors | SHA-256 of witness rows |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `[2, 10^7)` | 664,579 | 98,184 | 9,033 | 0 | `7c92b34035d33ad3dc6c96e2df22afbdf00217f178901a5764cf1e298325784c` |
+| `[10^7, 10^8)` | 5,096,876 | 752,030 | 69,009 | 0 | `f840ef13bf1c23937f2ef0536bf1d292f20f26e6d31206a10723b5ecd3652d21` |
+| `[10^8, 2 × 10^8)` | 5,317,482 | 785,835 | 72,100 | 0 | `4f6e7d8594dcec8197b3a0c77e1593df9306f3341a1eb6923be299bf7f3bd369` |
+
+```sh
+gcc -std=c11 -O3 -march=native -fopenmp -Wall -Wextra -Werror \
+    -o search_a073761 programs/lts-step-followup/search_a073761.c -lm
+for bounds in '2 10000000' '10000000 100000000' '100000000 200000000'; do
+    set -- $bounds
+    OMP_NUM_THREADS=4 ./search_a073761 "$1" "$2" 3 1000000000 two-in-certificate > "witnesses-$2.tsv" || exit
+    sha256sum "witnesses-$2.tsv"
+done
+python3 -m unittest discover -s programs/lts-step-followup -p 'test_*.py'
+```
+
+The unit test uses independent trial division and full, one-digit long
+division to check every row below 20,000. The three runs above took
+about 5.5 minutes in total on four threads.
+
 # A394410: odd-square multipliers are impossible
 
 Let `p = a(10)` be the [62-digit prime](GRAVEYARD.md#a394410-cyclotomic-factor-search)
