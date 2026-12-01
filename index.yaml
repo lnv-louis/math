@@ -8,6 +8,7 @@ programs:
   erdos-gyarfas: programs/erdos-gyarfas/README.md
   erdos-142: programs/erdos-142/README.md
   lts-step-followup: programs/lts-step-followup/README.md
+  lovasz: programs/lovasz/README.md
 results:
   frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
   frankl-f4-sparse-traces: programs/frankl/RESULTS.md#f4--sparse-and-non-injective-traces
@@ -52,3 +53,4 @@ results:
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible
   left-to-solve-counterexamples: searches/left-to-solve/README.md
   left-to-solve-step-ranking: searches/left-to-solve/STEP_RANKING.md
+  lovasz-h1-orders-144-162: programs/lovasz/README.md
