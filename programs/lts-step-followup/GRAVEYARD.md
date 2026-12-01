@@ -112,5 +112,20 @@ three nonprimitive candidates have `⟨10⟩` uniform modulo 5:
 | 3,471,301 | 140 | 24,795 | 21, 21, 11, 14, 17, 7, 7, 17, 14, 11 |
 
 Each fails equidistribution only modulo 10, through the parity of the
-representatives. A higher-index proof must use that parity, for
-example characters of conductor 10 or the position of `r` in `[1, p−1]`.
+representatives. There is no primitive character of conductor 10:
+the relevant odd characters modulo 10 are induced from conductor 5.
+Their missing Euler factor at 2 supplies the parity test after
+subtracting half the mod-5 sum. Parity alone also fails: `p = 2161`
+has index 72 and satisfies the parity condition but not the mod-5
+condition. These are the only separate successes below `10^7`
+with index at least three.
+
+Both conditions are sums over the nontrivial quotient characters
+(sums of Galois traces over orbits fixing `i`), and each can vanish
+despite individual odd special values being nonzero. At index three
+the two equations isolate both characters if `2 ∉ ⟨10⟩`.
+If `2 ∈ ⟨10⟩`, the weighted equation is a scalar multiple of the
+unweighted one. In general at index greater than three, two equations do
+not determine all the individual values. They can still isolate one at
+index four when the class of `2` has order two.
+See the [index-three result](RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup).
