@@ -268,3 +268,15 @@ forces `q ≥ p²` and `|H| ≥ |W| ≥ p³`, first appearing at order `p⁸`
 (`non_elem_defect_lower_bound` in `PrimeSixthClassTwo.lean`), and
 elementary defects `C_pʳ` (`r ≥ 3`) over nonabelian `H` also lie
 beyond the current steering/drift construction.
+
+## Some fair inside families cannot be lifted by fixed-profile sweeps
+
+In `D₈ × C₂`, write `r` for an order-four rotation, `s` for a
+reflection and `z` for the central factor. Let `H = ⟨s,z⟩`, with
+inside colors `s,z` and outside color `c = rs`. The square on `H`
+has Hamiltonian paths with profiles `(2,1)` and `(1,2)`. The former
+end at displacement `z`; both `z` and `c` are involutions, and
+`zc` has order two, so copying this path over all four cosets with
+one join per block is impossible. Restricting to the other profile
+cannot be fair inside. G26 therefore needs direct certificates as
+a fallback, not just better search for constrained inside paths.

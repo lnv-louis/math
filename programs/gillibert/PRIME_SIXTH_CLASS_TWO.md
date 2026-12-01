@@ -135,8 +135,8 @@ For any enlargement `H < K = ⟨H,c⟩ ≤ G` in a class-two `p`-group,
 
 - **`p = 2` at order `64`:** oddness of `p` is used for `2⁻¹`, for
   `gcd(p − 2, q) = 1`, for `−2 ≠ 0`, and for the undirected color-size
-  bound in the prefix criterion. Order 64 lies above the G13 census
-  (order 47) and remains open.
+  bound in the prefix criterion. [G26](ORDER64.md) settles order 64
+  by a separate argument.
 - **Order `p⁸` and beyond:** at order `p⁸` a non-elementary-abelian
   defect `W ≅ C_{p²} × C_p` (`q = p²`, `|H| = |W| = p³`) can first
   occur, and at higher orders elementary defects `C_pʳ` with `r ≥ 3`

@@ -8,6 +8,7 @@ struct search {
     uint64_t by_color[64][64];
     int remaining[64];
     int *path;
+    uint64_t ends;
     uint64_t budget;
     uint32_t rng;
     int bounded;
@@ -25,7 +26,7 @@ static int visit(struct search *s, uint64_t unseen, int u, int depth)
 {
     s->path[depth] = u;
     if (!unseen)
-        return 1;
+        return (s->ends >> u) & 1;
     if (s->bounded && s->budget-- == 0)
         return -1;
 
@@ -82,10 +83,11 @@ static int visit(struct search *s, uint64_t unseen, int u, int depth)
     return 0;
 }
 
-int path_with_profile(int n, int k, const int *colors, const int *profile,
-                      int *path, uint64_t budget, uint32_t seed)
+int path_with_profile_ends(int n, int k, const int *colors, const int *profile,
+                           int *path, uint64_t budget, uint32_t seed, uint64_t ends)
 {
     struct search s = {.n = n, .k = k, .colors = colors, .path = path,
+                       .ends = ends,
                        .budget = budget, .bounded = budget != 0, .rng = seed};
     memcpy(s.remaining, profile, (size_t)k * sizeof(int));
     for (int u = 0; u < n; ++u)
@@ -95,4 +97,10 @@ int path_with_profile(int n, int k, const int *colors, const int *profile,
                 s.by_color[u][c] |= UINT64_C(1) << v;
         }
     return visit(&s, (UINT64_MAX >> (64 - n)) ^ 1, 0, 0);
+}
+
+int path_with_profile(int n, int k, const int *colors, const int *profile,
+                      int *path, uint64_t budget, uint32_t seed)
+{
+    return path_with_profile_ends(n, k, colors, profile, path, budget, seed, UINT64_MAX);
 }
