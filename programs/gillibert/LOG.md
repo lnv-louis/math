@@ -258,3 +258,18 @@
   example where fixed-direction and short periodic sweeps fail.
 - [Order-729 certificates and remaining gaps](PRIME_SIXTH_HIGHER_CLASS.md);
   Lean checks the key identities, not the GAP census or group reductions.
+
+## 2026-12-01 — G28, portable order-729 certificates, 358 of 360
+
+- For 358 of the 360 higher-class groups of order 729 every exported
+  row is covered by an applicable G27 rule or by replayed sweeps. A
+  deeper search adds 67 groups to G27's 153; periodic words `u u u …`
+  with blocks of length 1, 3 or 9 add 138 more.
+  `SmallGroup(729, 41)` and `SmallGroup(729, 88)` stay open, not
+  refuted: five index-81 profiles with two endpoints have no word.
+- The G27 certificate file is positional and does not replay across
+  GAP sessions, because the export depends on GAP's random state.
+  [Self-contained records](PRIME_SIXTH_HIGHER_CLASS.md#g28--portable-order-729-certificates-358-of-360)
+  replace it, with two independent replay checkers and a GAP-free row
+  completeness check. A deleted row is caught only by the latter.
+- Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.
