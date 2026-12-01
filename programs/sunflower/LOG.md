@@ -73,3 +73,11 @@
   300-member width-six intersecting construction, its maximality under
   single-set additions, and per-instance solver bounds in the
   [graveyard](GRAVEYARD.md#s11--orbit-unions-and-mixed-substitution).
+
+## 2026-12-01 — S12
+
+- Cross-intersection between exact trace classes gives support-free upper
+  bounds of 76 for 2-intersecting width-five families and 132 for
+  3-intersecting width-six families. [Proof](RESULTS.md#s12--upper-bounds-for-highly-intersecting-seeds).
+  No improvement over `√10` or exclusion of the general seed targets;
+  [independent trace caps fail](GRAVEYARD.md#s12--independent-trace-caps-do-not-exclude-the-seed-targets).
