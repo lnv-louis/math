@@ -201,3 +201,21 @@ Nevertheless `c` occurs in four of the six rows avoiding `b`, and
 disprove the slice choice under the global half-frequency hypothesis.
 [F11](RESULTS.md#f11--pair-row-induction-and-small-row-covers) gives the
 crossed overloads a minimum-profile counterexample would have to satisfy.
+
+## F12 — Flat cube-and-conquer at nine profiles
+
+**Failed approach.** Extend the eight-profile first-small-row split to
+nine profiles, adding F11's crossed-overload constraints and one more
+layer for quadruple rows.
+
+**Why it fails.** Eight long-running triple cubes occupied every worker
+at the initial cutoff, leaving 194 of 247 cubes untouched. A 300-second
+solve cap let the second sweep certify 27 more cubes, but the combined
+search still had 102 solve timeouts, three proof-check timeouts, and 70
+cubes not attempted. A solve cap does not bound proof-checking time.
+
+**Scope.** [F12](RESULTS.md#f12--partial-nine-profile-sat-census) certifies
+72 cubes, including the entire case with no nonempty row of size at most
+four, but neither settles nine profiles nor rules out crossed overloads.
+Cap each initial solve so a few hard cubes cannot starve the queue, and
+leave time for checking the resulting proofs.
