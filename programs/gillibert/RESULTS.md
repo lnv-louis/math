@@ -1,5 +1,66 @@
 # Results
 
+## G13 — Cayley graphs through order 47 and vertex-transitive graphs of orders 33–47 except 40
+
+### Cayley graphs of orders 33–47
+
+The G12 search ([search_irreducible_cayley.py](search_irreducible_cayley.py))
+was run on every non-Iwasawa group of orders 33–47 that is not dihedral
+(dihedral groups are covered by G8). The other orders in this range have
+only Iwasawa or dihedral groups.
+
+| Order | Non-Iwasawa, non-dihedral SmallGroup IDs | Unsplit orbits | Labeled unsplit sets |
+| --- | --- | ---: | ---: |
+| 36 | 1, 3, 6, 7, 9, 10, 11, 12, 13 | 11307 | 733576 |
+| 39 | 1 | 23 | 1651 |
+| 40 | 1, 3, 4, 5, 7, 8, 10, 12, 13 | 49804 | 4783260 |
+| 42 | 1, 2, 3, 4 | 3317 | 92839 |
+| 44 | 1 | 440 | 24046 |
+
+All 64891 orbits got exact families, each checked under the full
+automorphism group of its graph. With G8, G10, G11 and G12,
+**every connected undirected Cayley graph of order at most 47 has a
+fair traversal**.
+
+### Non-Cayley vertex-transitive graphs of orders 33–46
+
+TransGrp 3.6.5 lists the transitive groups of degrees 33–47. The census
+of G12 was repeated for every degree from 33 to 46 except 40.
+Testing every maximal subgroup is too slow at these degrees, so
+`ExportMinTransFast` in [census_groups.g](census_groups.g) first discards
+a group when it finds a proper transitive subgroup: an `n`-cycle, a random
+subgroup with two generators, the derived subgroup, or a Sylow subgroup or
+its normalizer. Random choices only affect the speed, since each discard
+exhibits a transitive subgroup. Groups of order above `10¹²` that survive
+are kept without the maximal subgroup test; a superset of the minimal
+transitive groups still gives every orbital graph.
+
+| Order | 33 | 34 | 35 | 36 | 38 | 39 | 42 | 44 | 45 | 46 | Total |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Graphs | 21 | 1143 | 22 | 24798 | 177 | 28 | 6527 | 9660 | 659 | 561 | 43596 |
+
+All 43596 graphs got exact families; none is unresolved. Orders 37, 41, 43
+and 47 are prime, so their vertex-transitive graphs are circulants.
+Hence **every connected vertex-transitive graph with at most 47 vertices
+and a number of vertices other than 32 or 40 has a fair traversal**. The
+non-Cayley graphs of orders 32 and 40 are open: this census has no
+degree-32 groups, and degree 40 has 315842 transitive groups.
+
+The search changes are speed only. The profile search first tries short
+bounded searches, then mixes Hamiltonian paths of random subgraphs that
+keep each edge orbit with its own density. This found families at once
+for graphs on which the earlier searches ran for minutes. Each family is
+checked as before.
+
+To reproduce, install [TransGrp 3.6](https://www.math.colostate.edu/~hulpke/transgrp/)
+and run the commands of G12 with `ExportIrreducibleGroups(33, 47)`,
+`--skip 34,1 36,4 38,1 40,6 42,5 44,3 46,1` (the dihedral groups) and
+`ExportMinTransFast(n)` in place of `ExportMinTrans(n)`. Add `--bounded`
+to report graphs that need an unbounded search instead of waiting on them.
+
+The census does not settle the general conjecture or the open
+Left to Solve reduction.
+
 ## G12 — Splitting generating sets, Cayley graphs through order 32, and all vertex-transitive graphs through order 31
 
 ### The splitting reduction (Lean)

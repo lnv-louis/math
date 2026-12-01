@@ -35,13 +35,13 @@ def graphs(path):
 
 
 def certify(job):
-    (n, i, mask, edges), oracle_path = job
+    (n, i, mask, edges), oracle_path, bounded = job
     edges = set(map(tuple, edges))
     graph = pynauty.Graph(n, adjacency_dict=dict(enumerate(neighbors(n, edges))))
     generators = [list(g) for g in pynauty.autgrp(graph)[0]]
     groups = edge_orbits(n, edges, generators)
     colors = {e: j for j, group in enumerate(groups) for e in group}
-    family = path_family(n, colors, load_oracle(Path(oracle_path)))
+    family = path_family(n, colors, load_oracle(Path(oracle_path)), bounded)
     if family is None:
         return n, i, mask, None
     record = {"id": f"T{n}.{i}.{mask}", "generators": generators, "paths": family}
@@ -55,8 +55,10 @@ def main():
     parser.add_argument("--oracle", type=Path, required=True)
     parser.add_argument("--certificates", type=Path)
     parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--bounded", action="store_true",
+                        help="report graphs needing an unbounded search as unresolved")
     args = parser.parse_args()
-    jobs = [(g, str(args.oracle)) for path in args.groups for g in graphs(path)]
+    jobs = [(g, str(args.oracle), args.bounded) for path in args.groups for g in graphs(path)]
     tally, unresolved = Counter(), []
     output = args.certificates.open("w") if args.certificates else None
     with Pool(args.jobs) as pool:
