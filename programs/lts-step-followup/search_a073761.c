@@ -59,13 +59,16 @@ static int check(uint64_t p, uint64_t d, uint64_t N[10]) {
 int main(int argc, char **argv) {
   uint64_t LO = strtoull(argv[1], 0, 10), HI = strtoull(argv[2], 0, 10);
   int MINM = atoi(argv[3]), MAXM = atoi(argv[4]);  // index range to check
-  int listall = argc > 5;  // print every equidistributed prime (any index)
+  int parts = argc > 5 && strcmp(argv[5], "parts") == 0;
+  int listall = argc > 5 && !parts;  // print every equidistributed prime (any index)
   uint64_t sq = (uint64_t)sqrt((double)HI) + 2;
   char *comp = calloc(sq + 1, 1);
   uint64_t *sp = malloc(sizeof(uint64_t) * (sq + 1)); int ns = 0;
   for (uint64_t i = 2; i <= sq; i++) if (!comp[i]) { sp[ns++] = i; for (uint64_t j = i * i; j <= sq; j += i) comp[j] = 1; }
   const uint64_t SEG = 1 << 22;
   uint64_t nprime = 0, ncand = 0, nchecked = 0, steps = 0, found = 0;
+  uint64_t mod5_only = 0, parity_only = 0, both = 0;
+  uint64_t cubic_two_in = 0, cubic_two_out = 0;
   uint64_t byidx[64] = {0};
   for (uint64_t base = LO; base < HI; base += SEG) {
     uint64_t top = base + SEG < HI ? base + SEG : HI;
@@ -78,7 +81,7 @@ int main(int argc, char **argv) {
     uint64_t *ps = malloc(sizeof(uint64_t) * (top - base) / 4 + 64); uint64_t np = 0;
     for (uint64_t n = base; n < top; n++) if (n >= 2 && !seg[n - base]) { nprime++; if (n % 10 == 1) ps[np++] = n; }
     free(seg);
-    #pragma omp parallel for schedule(dynamic, 1) reduction(+:ncand,nchecked,steps,found)
+    #pragma omp parallel for schedule(dynamic, 1) reduction(+:ncand,nchecked,steps,found,mod5_only,parity_only,both,cubic_two_in,cubic_two_out)
     for (uint64_t t = 0; t < np; t++) {
       uint64_t p = ps[t], d = p - 1, x = p - 1;
       uint64_t f[32]; int nf = 0;
@@ -94,6 +97,28 @@ int main(int argc, char **argv) {
       uint64_t N[10];
       int ok = check(p, d, N);
       nchecked++; steps += d / 2;
+      if (parts) {
+        // N counts digits. A remainder in class a corresponds to digit -a mod 10.
+        uint64_t A = N[0], B = N[8], C = N[7], D = N[6], E = N[5];
+        int mod5 = A + E == d / 5 && B + D == d / 5 && 2 * C == d / 5;
+        int parity = A == E && B == D;
+        if ((mod5 && parity) != ok) abort();
+        if (mod5 && !parity) {
+          mod5_only++;
+          #pragma omp critical
+          printf("MOD5_ONLY p=%lu d=%lu m=%lu A=%lu B=%lu C=%lu D=%lu E=%lu\n", p, d, m, A, B, C, D, E);
+        } else if (parity && !mod5) {
+          parity_only++;
+          #pragma omp critical
+          printf("PARITY_ONLY p=%lu d=%lu m=%lu A=%lu B=%lu C=%lu D=%lu E=%lu\n", p, d, m, A, B, C, D, E);
+        } else if (mod5 && parity) {
+          both++;
+        }
+        if (m == 3) {
+          if (powmod(2, d, p) == 1) cubic_two_in++;
+          else cubic_two_out++;
+        }
+      }
       if (ok) {
         if (m != 1) { found++;
           #pragma omp critical
@@ -114,5 +139,10 @@ int main(int argc, char **argv) {
   printf("index histogram among candidates:");
   for (int i = 1; i < 64; i++) if (byidx[i]) printf(" %d:%lu", i, byidx[i]);
   printf("\n");
+  if (parts) {
+    printf("PARTS mod5_only=%lu parity_only=%lu both=%lu neither=%lu\n",
+           mod5_only, parity_only, both, nchecked - mod5_only - parity_only - both);
+    printf("INDEX3 two_in_subgroup=%lu two_outside_subgroup=%lu\n", cubic_two_in, cubic_two_out);
+  }
   return 0;
 }

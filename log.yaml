@@ -36,3 +36,4 @@
 - {date: 2026-12-01, event: a394410-odd-square-exclusion, detail: "Lean-checked reciprocal factor test excludes k = 2s² for odd s; see programs/lts-step-followup/RESULTS.md"}
 - {date: 2026-12-01, event: sunflower-s13, detail: "Neighbourhood and finite-plane searches did not beat √10; Lean checks the ten-deletion obstruction for the width-six triangle seed"}
 - {date: 2026-12-01, event: gillibert-g15, detail: "Coset-block mixtures prove fair traversal for generalized dicyclic Cayley graphs; Lean checks stride and rank lemmas"}
+- {date: 2026-12-01, event: a073761-index-three, detail: "The Euler factor at 2 excludes subcases of indices three and four; Lean checks the five-count criterion"}
