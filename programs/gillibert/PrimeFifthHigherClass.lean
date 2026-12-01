@@ -3,8 +3,7 @@ import Mathlib
 /-!
 # Index lifts at order p⁵
 
-The sparse-cycle bound and the finite differences used to produce a
-constant nonzero drift from freely adjustable inside blocks.
+The sparse-cycle bound, finite differences, and signed coset splices.
 -/
 
 namespace Gillibert.PrimeFifthHigherClass
@@ -94,6 +93,43 @@ theorem two_flips_seven : ∀ τ : ZMod 7, ∃ sign t : ZMod 7, goodTwoFlips τ 
   unfold goodTwoFlips
   decide +kernel
 
+theorem two_phase_central_shift {F : Type*} [Field F] (i j change drift : F)
+    (hij : i ≠ j) (hc : change ≠ 0) :
+    drift ≠ 0 ∨ drift + change * i + (-change) * j ≠ 0 := by
+  by_cases hd : drift = 0
+  · right
+    have h : change * (i - j) ≠ 0 := mul_ne_zero hc (sub_ne_zero.mpr hij)
+    rw [hd, zero_add]
+    convert h using 1
+    ring
+  · exact Or.inl hd
+
+theorem matched_exponent_flip {F : Type*} [Field F] (e : F) :
+    ((-e) - e, (-e) ^ 2 / 2 - e ^ 2 / 2) = (-2 * e, 0) := by
+  congr 1 <;> ring
+
+theorem matched_exponent_rows {F : Type*} [Field F] [NeZero (2 : F)]
+    (e : F) (he : e ≠ 0) (offset : F → F) :
+    Function.Bijective (fun rowRepeat : F × F =>
+      (rowRepeat.1 / 2, e * rowRepeat.1 - 2 * e * rowRepeat.2 + offset rowRepeat.1)) := by
+  have h : (2 : F) * e ≠ 0 := mul_ne_zero (NeZero.ne _) he
+  constructor
+  · rintro ⟨row, rep⟩ ⟨row', rep'⟩ heq
+    have hr : row = row' := (div_left_inj' (NeZero.ne (2 : F))).mp (congrArg Prod.fst heq)
+    subst row'
+    have hs : 2 * e * rep = 2 * e * rep' := by
+      have hs' := congrArg Prod.snd heq
+      dsimp at hs'
+      linear_combination -hs'
+    exact congrArg (Prod.mk row) (mul_left_cancel₀ h hs)
+  · rintro ⟨k, l⟩
+    refine ⟨(2 * k, (e * (2 * k) + offset (2 * k) - l) / (2 * e)), Prod.ext ?_ ?_⟩
+    · dsimp
+      rw [mul_div_cancel_left₀ _ (NeZero.ne (2 : F))]
+    · dsimp
+      rw [mul_div_cancel₀ _ h]
+      ring
+
 #print axioms sparse_bound
 #print axioms linear_shift
 #print axioms quadratic_shift
@@ -102,5 +138,8 @@ theorem two_flips_seven : ∀ τ : ZMod 7, ∃ sign t : ZMod 7, goodTwoFlips τ 
 #print axioms two_sweep_offsets
 #print axioms two_flips_five
 #print axioms two_flips_seven
+#print axioms two_phase_central_shift
+#print axioms matched_exponent_flip
+#print axioms matched_exponent_rows
 
 end Gillibert.PrimeFifthHigherClass
