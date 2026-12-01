@@ -1,0 +1,1200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\Fr}{\Phi}
+\newcommand{\gam}{\gamma}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Fair traversals of Cayley graphs of $p$-groups}
+\author{Louis Le\\ \small \url{https://github.com/lnv-louis}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A \emph{fair traversal} of a finite graph is a nonempty finite multiset of
+Hamiltonian paths in which every edge lies in the same number of paths.
+Gillibert asked whether every connected vertex-transitive graph has one.
+We prove that every connected Cayley graph on a group of order $p^3$,
+$p^4$ or $p^5$ has a fair traversal, for every prime $p$, and extend
+this to every connected Cayley graph on a group of order $64$, to every
+class-two $p$-group of order $p^6$ or $p^7$ for odd $p$, and to every
+class-two $p$-group with $|G'|\le p^2$ of arbitrary odd order. The
+proof combines an undirected profile polytope for class-two groups with
+signed coset blocks, a deletion-mixing induction, sparse Hamiltonian
+cycles obtained from Witte's arc-forcing lifts, a rank-two drift-lift
+construction, and case analyses of the nonnormal subgroups of index
+$p^2$ and $p^3$ in groups of order $p^5$ and higher nilpotency class,
+supported by exhaustive computer certificates for the orders $32$,
+$64$ and $243$. We record which steps are checked in Lean or by
+computer and which are on paper only, and list the gaps found in an
+audit of the paper-only reductions.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+Let $\Gamma$ be a finite simple graph. A \emph{fair traversal} of $\Gamma$ is
+a nonempty finite multiset $\mathcal P$ of Hamiltonian paths of $\Gamma$
+such that every edge of $\Gamma$ lies in the same number of members of
+$\mathcal P$. Gillibert asked whether every connected vertex-transitive
+graph has a fair traversal; the question is listed on Left to Solve.
+For a group $G$ and an inverse-closed generating set $S\subseteq G\setminus\{1\}$,
+the Cayley graph $\Cay(G,S)$ has vertex set $G$ and edges $\{g,gs\}$ for
+$g\in G$, $s\in S$.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be a prime and $G$ a group of order $p^3$, $p^4$ or $p^5$. Every
+connected Cayley graph $\Cay(G,S)$ has a fair traversal. The same holds
+on every group of order $64$, on every class-two $p$-group of order
+$p^6$ or $p^7$ for odd $p$, and on every class-two $p$-group with
+$|G'|\le p^2$ of arbitrary odd order.
+\end{theorem}
+
+Groups of order $p$ and $p^2$ are abelian and are covered by the same
+methods (Theorem~\ref{thm:classtwo} for odd $p$, and the census for $p=2$),
+so the theorem holds for all $p$-groups of order at most $p^5$.
+
+\paragraph{Structure of the proof.}
+For $p=2$ the orders are $8,16,32$; every connected Cayley graph of order
+at most $32$ was certified by an exhaustive computer census (G12,
+Section~\ref{sec:small}). From now on, unless stated otherwise, $p$ is odd.
+\begin{itemize}[nosep]
+\item Section~\ref{sec:prelim} reduces fairness to equal expected color
+  counts, proves the prefix-polytope criterion, and sets up coset block
+  lifts, deletion mixing and sparse two-color cycles.
+\item Section~\ref{sec:classtwo} proves the result for every group of
+  class at most two with cyclic commutator subgroup, and for every group
+  of order $p^5$ and class at most two (G21). This covers all groups of
+  order $p^3$ and the class-two groups of order $p^4$ (G17, G19).
+\item Section~\ref{sec:ranktwo} extends the class-two result to order
+  $p^6$ and $p^7$ and to $|G'|\le p^2$ by rank-two drift lifts (G25).
+\item Section~\ref{sec:maxclass} treats the four maximal-class groups of
+  order $p^4$ (G20).
+\item Section~\ref{sec:higher} treats groups of order $p^5$ and class at
+  least three (G22--G24).
+\end{itemize}
+Section~\ref{sec:audit} lists the verification status of every step and
+the results of an audit of the paper-only reductions.
+
+\paragraph{Relation to the program files.} The original constructions for
+order $p^3$ (G17: a spliced two-color path on the Heisenberg group mixed
+with plane-block paths), for three colors on $H_p\times C_p$ (G18), and
+for class-two groups of order $p^4$ (G19: deletion mixing with parabolic
+coset lifts) remain valid; this write-up routes those cases through the
+more general Theorem~\ref{thm:classtwo} instead, which shortens the chain.
+The order-$81$ example of G18 shows why a direct reuse of the abelian
+profile polytope fails; it is resolved by deletion mixing
+(Remark~\ref{rem:order81}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Colors and averaging}
+
+A \emph{color} of $\Cay(G,S)$ is a set $\{s,s^{-1}\}\subseteq S$. When $|G|$
+is odd no generator is an involution, so each color class consists of
+exactly $|G|$ edges $\{g,gs\}$, and left multiplication by $G$ acts
+regularly on it: if $\{xg,xgs\}=\{g,gs\}$ with $x\ne 1$ then $xg=gs$ and
+$xgs=g$, forcing $s^2=1$. The \emph{profile} of a Hamiltonian path $P$ is
+the vector $(n_c(P))_c$ of its numbers of edges of each color.
+
+\begin{lemma}[Averaging]\label{lem:avg}
+Let $|G|$ be odd. Suppose there are Hamiltonian paths $P_1,\dots,P_r$ of
+$\Cay(G,S)$ and positive rationals $\lambda_i$ such that
+$\sum_i\lambda_i n_c(P_i)$ does not depend on the color $c$. Then
+$\Cay(G,S)$ has a fair traversal.
+\end{lemma}
+
+\begin{proof}
+Clear denominators so the $\lambda_i$ are positive integers. Take
+$\lambda_i$ copies of each left translate $gP_i$, $g\in G$. By regularity
+of the left action on each color class, an edge of color $c$ is covered
+exactly $\sum_i\lambda_i n_c(P_i)$ times.
+\end{proof}
+
+We call a positive rational combination of Hamiltonian paths a
+\emph{mixture}, and its weighted average profile its \emph{expected profile}.
+A mixture is \emph{fair} if its expected profile is constant.
+
+\subsection{Prefix-saturating paths and the profile polytope}
+
+Let $n=|G|$ and let $c_1,\dots,c_k$ be the colors. For a set $T$ of colors
+write $\langle T\rangle$ for the subgroup it generates.
+
+\begin{lemma}\label{lem:upper}
+Every Hamiltonian path has at most $n-[G:\langle T\rangle]$ edges with
+colors in $T$.
+\end{lemma}
+
+\begin{proof}
+An edge with color in $T$ joins two vertices of the same left coset of
+$\langle T\rangle$, and the path must make at least $[G:\langle T\rangle]-1$
+steps between distinct cosets.
+\end{proof}
+
+For an ordering $(c_1,\dots,c_k)$ put $T_j=\{c_1,\dots,c_j\}$. A Hamiltonian
+path is \emph{prefix-saturating} for the ordering if for every $j$ it has
+exactly $n-[G:\langle T_j\rangle]$ edges with colors in $T_j$.
+
+\begin{proposition}[Prefix criterion; G10]\label{prop:prefix}
+Let $|G|$ be odd. If for every ordering of the colors there is a
+prefix-saturating Hamiltonian path, then $\Cay(G,S)$ has a fair traversal.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal C$ be the convex hull of the profiles of Hamiltonian paths and
+$y$ the constant vector with entries $(n-1)/k$. Suppose $y\notin\mathcal C$.
+Then some $w\in\mathbb R^k$ satisfies $w\cdot y>w\cdot x$ for every profile
+$x$. Order the colors so that $w_1\ge\dots\ge w_k$, and let $x^*$ be the
+profile of a prefix-saturating path. For $j<k$ we have
+$|\langle T_j\rangle|\ge 2j+1>j+1$ and so
+$y(T_j)=j(n-1)/k<nj/(j+1)<n-n/|\langle T_j\rangle|=x^*(T_j)$; also
+$y(T_k)=x^*(T_k)=n-1$. Summation by parts gives
+\[
+w\cdot y=\sum_{j<k}(w_j-w_{j+1})\,y(T_j)+w_k\,y(T_k)
+\le\sum_{j<k}(w_j-w_{j+1})\,x^*(T_j)+w_k\,x^*(T_k)=w\cdot x^*,
+\]
+a contradiction. Hence $y$ is a convex combination of finitely many rational
+points, and since $y$ is rational it is a rational convex combination.
+Apply Lemma~\ref{lem:avg}.
+\end{proof}
+
+\subsection{Coset block lifts}
+
+Let $H<G$, let $c$ be a color outside $H$, and let $\pi$ be a profile of
+Hamiltonian paths of a connected Cayley graph $\Cay(H,S_H)$. The
+\emph{displacement set} $\Delta(\pi)\subseteq H$ is the set of endpoints of
+Hamiltonian paths of $\Cay(H,S_H)$ that start at $1$ and have profile $\pi$.
+If $Q$ is such a path with endpoint $\delta$, then $\delta^{-1}$ times the
+reverse of $Q$ is another one with endpoint $\delta^{-1}$, so
+$\Delta(\pi)=\Delta(\pi)^{-1}$.
+
+\begin{definition}
+A \emph{lift} of $\pi$ to $G$ along $c$ is a sequence of $N=[G:H]$
+elements $g_1=1,g_2,\dots,g_N$, with $g_{\ell+1}=g_\ell\,\delta_\ell\,c^{\eta_\ell}$
+for some $\delta_\ell\in\Delta(\pi)$ and $\eta_\ell\in\{1,-1\}$, such that
+the cosets $g_1H,\dots,g_NH$ are distinct. The elements $\delta_\ell c^{\eta_\ell}$
+are its \emph{transitions} and the $g_\ell$ its \emph{starts}.
+\end{definition}
+
+\begin{lemma}\label{lem:lift}
+A lift of $\pi$ gives a Hamiltonian path of $\Cay(G,S_H\cup\{c,c^{-1}\})$
+with profile $N\pi+(N-1)e_c$, where $e_c$ is the unit vector of color $c$.
+\end{lemma}
+
+\begin{proof}
+In the coset $g_\ell H$ traverse $g_\ell Q_\ell$, where $Q_\ell$ is an
+identity-starting path of profile $\pi$ and endpoint $\delta_\ell$ (for
+$\ell=N$ any such path), then step along $c^{\eta_\ell}$ to $g_{\ell+1}$.
+\end{proof}
+
+\begin{lemma}[Normal lift]\label{lem:normal}
+If $H\trianglelefteq G$ and $G=\langle H,c\rangle$, every profile lifts.
+\end{lemma}
+
+\begin{proof}
+$G/H$ is cyclic, generated by $cH$. Use $\eta_\ell=1$ throughout:
+by induction $g_\ell H=c^{\ell-1}H$, since $\delta c\in cH$.
+\end{proof}
+
+\subsection{Deletion mixing}
+
+\begin{lemma}[Deletion mixing; G19]\label{lem:delmix}
+Let $c_1,\dots,c_k$ ($k\ge2$) be the colors of $\Cay(G,S)$. Suppose each
+$c_i$ has a mixture with expected profile taking a value $\alpha_i$ on
+$c_i$ and a common value $\beta_i$ on every other color, with
+$\alpha_i<\beta_i$. Weighting the $i$th mixture by $(\beta_i-\alpha_i)^{-1}$
+gives a fair mixture.
+\end{lemma}
+
+\begin{proof}
+The weighted count of color $c_j$ is
+$\sum_i\beta_i/(\beta_i-\alpha_i)-1$, independent of $j$.
+\end{proof}
+
+\begin{lemma}[Lift rows]\label{lem:rows}
+Let $|G|=n$ be odd, $S$ a generating set with $k\ge 2$ colors, $c$ a color
+with $H=\langle S\setminus c\rangle\ne G$ and $h=|H|$. Suppose
+$\Cay(H,S\setminus c)$ has a fair mixture each of whose profiles lifts to $G$
+along $c$. Then $c$ has a mixture as in Lemma~\ref{lem:delmix}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:lift} the lifted mixture has $\alpha=[G:H]-1$ and a common
+value $\beta$ on the colors in $H$, with $\alpha+(k-1)\beta=n-1$. Now
+$\alpha<\beta$ is equivalent to $k\alpha<n-1$. The colors in $H$ are disjoint
+inverse pairs, so $k-1\le(h-1)/2$, and $h\ge3$. Hence
+$k\alpha\le\tfrac{h+1}{2}(n/h-1)=\tfrac12(n-h+n/h-1)<n-1$.
+\end{proof}
+
+For a connected deletion ($\langle S\setminus c\rangle=G$) a fair mixture of
+$\Cay(G,S\setminus c)$ has $\alpha=0<\beta$. This gives the induction used
+in Sections~\ref{sec:maxclass} and~\ref{sec:higher}.
+
+\begin{proposition}[Deletion induction]\label{prop:induction}
+Let $G$ be a noncyclic group of odd order. Suppose that for every generating
+set $S$ either $\Cay(G,S)$ is known to be fair, or for every color $c$ with
+$H=\langle S\setminus c\rangle\ne G$ the graph $\Cay(H,S\setminus c)$ has a
+fair mixture whose profiles all lift along $c$. Then every connected Cayley
+graph on $G$ has a fair traversal.
+\end{proposition}
+
+\begin{proof}
+Induct on the number $k$ of colors; $k\ge2$ since $G$ is noncyclic.
+Connected deletions are fair by induction. Combine
+Lemmas~\ref{lem:rows}, \ref{lem:delmix} and~\ref{lem:avg}.
+\end{proof}
+
+\subsection{Witte's theorem and sparse two-color cycles}
+
+\begin{theorem}[Witte \cite{Witte}]\label{thm:witte}
+Every connected Cayley digraph on a nontrivial finite $p$-group has a
+directed Hamiltonian cycle.
+\end{theorem}
+
+\begin{corollary}[Regular-subgroup lifts]\label{cor:regular}
+Let $R\le G$ be a subgroup with $|R|=[G:H]$ and $R\cap H=1$, generated by
+elements $t_1,\dots,t_m$ of the form $\delta c^{\eta}$ with
+$\delta\in\Delta(\pi)$, $\eta=\pm1$. If $G$ is a $p$-group then $\pi$ lifts.
+\end{corollary}
+
+\begin{proof}
+The map $r\mapsto rH$ is a bijection $R\to G/H$. A directed Hamiltonian
+cycle of $\Cay(R,\{t_i\})$ through $1$ lists the starts.
+\end{proof}
+
+We also use the same statement for a group $R$ that acts regularly on a
+coset space through an explicit bijection; this is spelled out where used.
+
+\begin{lemma}[Witte's series {\cite[Lem.~4.1]{Witte}, \cite[Lem.~2.3]{Morris}}]\label{lem:series}
+Let $K$ be a subgroup of a finite $p$-group $G$ and $K^G$ its normal closure.
+There is a series $K=K_0\triangleleft K_1\triangleleft\dots\triangleleft K_r=K^G$
+such that each $K_{i+1}/K_i$ is generated by the image of a $G$-conjugate of $K$.
+\end{lemma}
+
+\begin{lemma}[Sparse cycles; G20, G22]\label{lem:sparse}
+Let $G$ be a noncyclic group of order $p^m$ and let $a,b$ generate $G$.
+There is a directed Hamiltonian cycle of $\Cay(G;\{a,b\})$ (arcs $g\to ga$,
+$g\to gb$) with at most $p^m\sum_{j=1}^{m-1}p^{-j}$ arcs of label $b$.
+\end{lemma}
+
+\begin{proof}
+Put $K=\langle ba^{-1}\rangle\ne1$. Its normal closure is proper, because its
+image in the Frattini quotient lies on the line spanned by $ba^{-1}$. Since
+$b\equiv a$ modulo $K^G$, the word $a^{[G:K^G]}$ is a Hamiltonian cycle on
+the right cosets of $K^G$. Take the series of Lemma~\ref{lem:series} and append
+$1\triangleleft K$. We lift a Hamiltonian cycle on right cosets of $H^+$ to one
+on right cosets of $H^-$ for each consecutive pair $H^-\triangleleft H^+$, in
+decreasing order, where $H^+/H^-$ is cyclic and generated by the image of
+$gKg^{-1}$. Let the current cycle have length $\ell=[G:H^+]$ and rotate it to
+start at $H^+g$. Let $w$ be its word and $w'$ the word with its first letter
+switched between $a$ and $b$. Because $H^+gb=H^+(gba^{-1}g^{-1})ga$, both words
+trace the same right cosets of $H^+$. Their products, conjugated by $g$, lie in
+$H^+$ and differ by a generator of $gKg^{-1}$ on the left, so their images in
+the cyclic $p$-group $H^+/H^-$ differ by a generator, and at least one of them
+generates $H^+/H^-$. (The conjugate depends only on the coset $H^+g$, since
+$H^+/H^-$ is abelian.) Repeating that word $[H^+:H^-]$ times gives a
+Hamiltonian cycle on the right cosets of $H^-$. If the switch is from $a$ to $b$
+it adds one $b$ per $\ell$ letters; otherwise it removes one. The indices
+$\ell=[G:H^+]$ are distinct powers of $p$ between $p$ and $p^{m-1}$, and the
+initial cycle has no $b$.
+\end{proof}
+
+\begin{corollary}[Essential deletion of order $p$]\label{cor:orderp}
+Let $G$ be noncyclic of order $p^m$, $m\in\{4,5\}$, $p$ odd. If a color $c$ of
+$\Cay(G,S)$ has $|\langle S\setminus c\rangle|=p$, then $\Cay(G,S)$ is fair.
+\end{corollary}
+
+\begin{proof}
+The $k-1$ other colors lie in a group of order $p$, so $k\le(p+1)/2$, and for
+each such color $a$ the pair $a,c$ generates $G$. We have
+$\sum_{j=1}^{m-1}p^{-j}<1/(p-1)\le2/(p+1)$, so the bound of
+Lemma~\ref{lem:sparse} is below $2/(p+1)\le 1/k$. Deleting a $c$-arc from the
+$c$-sparse cycle (with $b=c$) gives a path whose $c$-fraction is below $1/k$;
+deleting an $a$-arc from the $a$-sparse cycle gives a path whose $c$-fraction
+is above $1/2\ge1/k$. Mix the two for $c$-fraction exactly $1/k$ and average
+over the $k-1$ choices of $a$. Apply Lemma~\ref{lem:avg}.
+\end{proof}
+
+\section{Class at most two: signed coset blocks}\label{sec:classtwo}
+
+\begin{theorem}[G21]\label{thm:classtwo}
+Let $p$ be odd and $G$ a $p$-group of nilpotency class at most two. Suppose
+that $G'$ is cyclic or that $|G|\le p^5$. Then for every connected
+$\Cay(G,S)$ and every ordering of its colors there is a prefix-saturating
+Hamiltonian path. In particular $\Cay(G,S)$ has a fair traversal.
+\end{theorem}
+
+\begin{corollary}\label{cor:small}
+For odd $p$ every connected Cayley graph on a group of order $p^3$, and on a
+group of order $p^4$ and class at most two, is fair. Every subgroup $H$ of
+order at most $p^3$ of an odd $p$-group satisfies the hypotheses of
+Theorem~\ref{thm:classtwo} (indeed $|H'|\le p$).
+\end{corollary}
+
+\begin{proof}
+A nonabelian group of order $p^3$ has $|G'|=p$. A class-two group of order
+$p^4$ has $G/Z(G)$ noncyclic abelian; if $|Z(G)|=p$, the commutator pairing
+on $G/Z(G)$ of order $p^3$ into $G'\le Z(G)$ would be a nondegenerate
+alternating form on $\F_p^3$ or would have the nonzero radical $p(G/Z(G))$,
+so $|Z(G)|=p^2$, $G/Z(G)\cong C_p^2$ and $|G'|=p$.
+\end{proof}
+
+The proof of Theorem~\ref{thm:classtwo} builds the path recursively along
+the prefix subgroups $G_j=\langle T_j\rangle$. When $c_{j}\in G_{j-1}$ nothing
+changes. Otherwise we lift from $H=G_{j-1}$ to $\langle H,c\rangle$ with
+$c=c_j$; by replacing $G$ by $G_j$ we may assume $G=\langle H,c\rangle$.
+Every new edge has color $c$ and the same inside profile is used in every
+coset, so the prefix counts are exactly those of Lemma~\ref{lem:upper}.
+
+\subsection{Coordinates for one enlargement}
+
+Let $G=\langle H,c\rangle$ have class at most two, $H<G$. Put $D=G'$,
+$W=D/(D\cap H)$ and $q=[G:HD]$. Then $q>1$: if $G=HD$ then $D=H'\subseteq H$
+by centrality of $D$, contradicting $H<G$. Also $[G:H]=q|W|$.
+
+Factoring out the central subgroup $D\cap H\subseteq H$ does not change the
+left cosets of $H$. In the quotient, identify the image of $D$ with $W$ and
+denote the image of $H$ again by $H$. Then $H$ is abelian, $H\cap W=1$, and
+$HW=H\times W$ is a normal abelian subgroup, written additively. Write
+$chc^{-1}=h+B(h)$; $B:H\to W$ is a homomorphism, and it is onto, since the
+commutator subgroup of $\langle H,c\rangle$ is generated by the commutators
+$[c,h]$ when $H$ is abelian and commutators are central. Write
+$c^q=h_0+w_0\in H\times W$. Conjugating by $c$ gives $B(h_0)=0$, and since
+$c^q$ commutes with $H$, $qB(h)=0$, i.e.\ $qW=0$.
+
+\begin{lemma}\label{lem:coords}
+Every element is $(h,w)c^i$ with $i\in\Z$. With $v=B(h)$, its left coset of
+$H$ is determined by $(i,z)$ with $z=w-iv$, subject only to
+$(i+q,z-w_0)\sim(i,z)$. A block with endpoint $\delta\in H$ followed by
+$c^\eta$ changes $(i,v,w)\mapsto(i+\eta,v+d,w+id)$ with $d=B(\delta)$, and
+$z\mapsto z-\eta(v+d)$.
+\end{lemma}
+
+\begin{proof}
+$(h,w)c^i k=(h+k,w+iB(k))c^i$ for $k\in H$, which preserves $z$; replacing
+$i$ by $i+q$ subtracts $(h_0,w_0)$. Counting, there are $q|W|=[G:H]$ classes.
+Finally $(h,w)c^i\delta c^\eta=(h+\delta,w+iB(\delta))c^{i+\eta}$.
+\end{proof}
+
+\subsection{Cyclic defect}
+
+\begin{lemma}[Cyclic defect lift]\label{lem:cyclic}
+Suppose $W$ is cyclic and some $\delta\in\Delta(\pi)$ has $u=B(\delta)$
+generating $W$. Then $\pi$ lifts, using only the transitions $\delta c$ and
+$\delta^{-1}c^{-1}$. The $c$-exponent of the last start is nonzero modulo $p$. If $W=0$ the same holds
+with transitions $\delta c$ only.
+\end{lemma}
+
+\begin{proof}
+Use $\delta^\eta$ before a join $c^\eta$; then $d=\eta u$ and, from the
+identity, $v=iu$ throughout. Put $f=z+\binom{i+1}{2}u$. By
+Lemma~\ref{lem:coords} a positive transition adds $(1,0)$ to $(i,f)$ and a
+negative one adds $(-1,-u)$. Since $q$ is odd and $qu=0$, $f$ is compatible
+with the relation $(i+q,f-w_0)\sim(i,f)$, so the transitions act as the
+translations $X=(1,0)$ and $Y=(-1,-u)$ on
+\[
+\mathcal K=(\Z\times W)/\langle(q,-w_0)\rangle,\qquad|\mathcal K|=[G:H].
+\]
+$X+Y=(0,-u)$, so $X,Y$ generate $\mathcal K$. Let $m=\ord(X)$ and
+$b=[\mathcal K:\langle X\rangle]$. Use $b$ rounds of $m-1$ positive
+transitions, separated by single negative transitions. Each round visits a
+whole $\langle X\rangle$-coset, and the $j$th round lies in the coset $jY$,
+which are distinct as $Y$ generates $\mathcal K/\langle X\rangle$. The final
+exponent is $b(m-1)-(b-1)$; since $q\mid m$ and $b$ is a power of $p$, this is
+$\equiv-1$ if $b=1$ and $\equiv 1$ otherwise. If $W=0$, $H$ is normal and
+Lemma~\ref{lem:normal} applies with final exponent $q-1\equiv-1$.
+\end{proof}
+
+\begin{lemma}[Closed coarse cycles]\label{lem:closed}
+Let $Q$ be a noncyclic group of order $p^3$, $\bar d\in Q$ of order $p$ and
+$\bar c\in Q$ with $Q=\langle\bar d,\bar c\rangle$. There are signs
+$\eta_1,\dots,\eta_{p^2}$ with $\sum\eta_\ell\equiv0\pmod p$ such that the
+partial products $g_\ell=\prod_{m<\ell}\bar d^{\eta_m}\bar c^{\eta_m}$,
+$\ell=1,\dots,p^2$, represent the $p^2$ left cosets of $\langle\bar d\rangle$
+and $g_{p^2+1}\in\langle\bar d\rangle$.
+\end{lemma}
+
+\begin{proof}
+$Q$ has class at most two and exponent $p^2$. If $\langle\bar d\rangle$ is
+normal, $Q/\langle\bar d\rangle$ is cyclic of order $p^2$; take all
+$\eta_\ell=1$. Otherwise $Q$ is nonabelian, $W=Q'$ has order $p$, $q=p$, and
+$B(\bar d)\ne0$ generates $W$. In the proof of Lemma~\ref{lem:cyclic}, if
+$w_0\ne0$ then $X$ has order $p^2$, $b=1$, and $p^2$ positive transitions close
+up ($p^2X=0$). If $w_0=0$ then $m=b=p$, and the $p$ rounds end at
+$p(p-1)X+pY=(-p,-pu)\sim(0,0)$. In all cases the sign sum is $p^2$ or
+$p(p-2)$.
+\end{proof}
+
+\subsection{The endpoint property}
+
+Say a profile $\pi$ of $\Cay(H,S_H)$ has the \emph{endpoint property} (E) if
+for every nonzero homomorphism $\lambda:H\to\F_p$ some $\delta\in\Delta(\pi)$
+has $\lambda(\delta)\ne0$.
+
+\begin{lemma}\label{lem:E}
+In the recursion, as long as every relative defect $W$ so far is cyclic,
+the constructed prefix profile of $G_j$ has property (E).
+\end{lemma}
+
+\begin{proof}
+The trivial group has (E) vacuously. At an enlargement with cyclic $W\ne0$,
+the composite of $B$ with $W\to W/pW\cong\F_p$ is a nonzero homomorphism on
+the inside group, so (E) supplies the $\delta$ required by
+Lemma~\ref{lem:cyclic}. The resulting profile depends only on the inside
+profile and the index. Let $\lambda$ be a nonzero homomorphism on
+$\langle H,c\rangle$. If $\lambda(H)=0$, then $\lambda$ kills $D$ and
+$\lambda(c)\ne0$, and the endpoint has $\lambda$-value $\lambda(c)$ times the
+final exponent, which is nonzero by Lemma~\ref{lem:cyclic}. Otherwise choose the
+last block independently (it needs no join): by (E) for $H$ some
+$\delta\in\Delta(\pi)$ has $\lambda(\delta)\ne0$, and $\delta,\delta^{-1}$
+have different $\lambda$-values as $p$ is odd, so one choice gives a nonzero
+total. The same argument applies when $W=0$.
+\end{proof}
+
+If $G'$ is cyclic, so is every subgroup's commutator subgroup and every
+$W$, and Lemmas~\ref{lem:cyclic} and~\ref{lem:E} complete the recursion. This
+proves Theorem~\ref{thm:classtwo} when $G'$ is cyclic.
+
+\subsection{Rank-two defect at order \texorpdfstring{$p^5$}{p\^{}5}}
+
+\begin{lemma}\label{lem:rank2defect}
+Let $|G|\le p^5$. If some enlargement has noncyclic $W$, then it is the last
+one, $q=p$, $|G|=p^5$, $H\cong W\cong C_p^2$, $D\cap H=1$ and $B$ is an
+isomorphism. The prefix profile of $H$ lifts.
+\end{lemma}
+
+\begin{proof}
+$|H|\ge|W|\ge p^2$ by surjectivity of $B$ (even before factoring), and
+$|\langle H,c\rangle|=q|H||W|\ge p^5$. This forces all equalities.
+
+Let $a$ be the first color of the ordering and $b$ the first color outside
+$\langle a\rangle$; the prefix path of $H$ consists of $a$-lines in the $p$
+cosets of $\langle a\rangle$ joined by $b$-steps, with $p(p-1)$ edges of color
+$a$, $p-1$ of color $b$ and none of the others. The orientations of the lines
+are free and shift the endpoint along $a$ by any element of $\F_p a$ (sums of
+$p$ signs cover all residues modulo odd $p$), and the joins may all be
+positive or all negative. Thus
+\begin{equation}\label{eq:disp}
+\Delta(\pi)\supseteq\{ua+sb:\ u\in\F_p,\ s\in\{1,-1\}\}.
+\end{equation}
+Write $d=B(\delta)=d_aB(a)+d_bB(b)$ and similarly $v,z,w_0$. Use $d_b=\eta$.
+In the coarse coordinates $(i,z_b)$ the transitions are those of
+Lemma~\ref{lem:cyclic} with $u_b=1$, which give a closed cycle of length $p^2$
+through all coarse classes: all positive if $(w_0)_b\ne0$, and otherwise $p$
+rounds of $p-1$ positive and one negative join (Lemma~\ref{lem:closed}).
+Repeat this coarse cycle $p$ times, prescribing $z_a=j$ at every start of
+repeat $j$. By Lemma~\ref{lem:coords}, $z_a\mapsto z_a-\eta(v_a+d_a)$ (plus a
+carry from $w_0$ when the phase wraps), so the free choice of $d_a$ realizes
+the prescribed value without affecting the coarse coordinates. All $p^3$
+cosets are visited.
+\end{proof}
+
+At order $p^5$, Lemma~\ref{lem:rank2defect} handles the only possible noncyclic
+defect, and (E) is not needed after it. This completes the proof of
+Theorem~\ref{thm:classtwo}.
+
+\begin{remark}
+The fixed-displacement version fails at rank-two defect: in
+$(\F_p^2\times\F_p^2)\rtimes C_p$ with $c(h,w)c^{-1}=(h,w+h)$, a single
+inside path and its reverse keep $v,w$ on one line, reaching at most $p^2$ of
+the $p^3$ cosets. At order $p^6$ the free class-two exponent-$p$ group on
+three generators has rank-two defect over a Heisenberg inside group; the
+argument above does not extend there.
+\end{remark}
+
+\begin{remark}[The order-81 example]\label{rem:order81}
+In $H_3\times C_3$ with colors $u,v,uv,a$ (G18), the only essential deletion
+is $a$, leaving the nonabelian $H_3$, and the directed abelian polytope is
+not exact there. Deletion mixing resolves it: the three connected deletions
+give $\alpha=0,\beta=80/3$, the lift of $H_3$ gives $\alpha=2,\beta=26$, and
+weights proportional to $(9,9,9,10)$ give an explicit 14-path fair traversal
+(checked by the Python suite). Theorem~\ref{thm:classtwo} covers this group
+directly.
+\end{remark}
+
+\section{Class two at higher order: rank-two drift lifts}\label{sec:ranktwo}
+
+Theorem~\ref{thm:classtwo} lifts a prefix-saturating path from $H$ to
+$\langle H,c\rangle$ when the relative defect $W=G'/(G'\cap H)$ is
+cyclic. This section settles the first noncyclic case, $W\cong C_p^2$,
+and shows that the endpoint property~(E) of Section~\ref{sec:classtwo}
+is preserved. Throughout, $p$ is odd.
+
+\begin{theorem}[G25]\label{thm:p6}
+Let $p$ be odd and $G$ a $p$-group of nilpotency class at most two.
+Suppose that for every subgroup $K\le G$ and proper subgroup $H<K$ with
+$K=\langle H,c\rangle$, the relative defect $W=K'/(K'\cap H)$ is cyclic
+or isomorphic to $C_p^2$. Then for every connected $\Cay(G,S)$ and every
+ordering of its colors there is a prefix-saturating Hamiltonian path.
+In particular $\Cay(G,S)$ has a fair traversal.
+\end{theorem}
+
+\begin{corollary}\label{cor:p6}
+For every odd prime $p$, every connected Cayley graph has a fair
+traversal on:
+\begin{enumerate}[nosep]
+\item every class-at-most-two group of order $p^6$, including the free
+  class-two exponent-$p$ group on three generators;
+\item every class-at-most-two group of arbitrary order $p^n$ with
+  $|G'|\le p^2$;
+\item every class-at-most-two group of order $p^7$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{A basis pair from Property (E)}
+
+Suppose $G=\langle H,c\rangle$ has class at most two, $H<G$, $D=G'$,
+$W=D/(D\cap H)\cong\F_p^2$, and $q=[G:HD]=p^a$ with $a\ge1$. The
+commutator map $B\colon H\to W$ is surjective in the quotient by
+$D\cap H$.
+
+\begin{lemma}[Basis pair]\label{lem:basis}
+If a profile $\pi$ on $H$ has Property~(E), there is a basis
+$(e_1,e_2)$ of $W\cong\F_p^2$ and $\delta_1,\delta_2\in\Delta(\pi)$
+with $B(\delta_1)=e_2+e_1$ and $B(\delta_2)=e_2-e_1$.
+\end{lemma}
+
+\begin{proof}
+Property~(E) prevents $B(\Delta(\pi))$ from lying in a one-dimensional
+subspace of $W$: a nonzero functional vanishing on that line pulls back
+through $B$ to a nonzero homomorphism $H\to\F_p$ vanishing on
+$\Delta(\pi)$. So $B(\Delta(\pi))$ contains two linearly independent
+vectors $w_1=B(\delta_1)$ and $w_2=B(\delta_2)$. Since $p$ is odd,
+$e_2=\tfrac12(w_1+w_2)$ and $e_1=\tfrac12(w_1-w_2)$ give a basis with
+$e_2+e_1=w_1$ and $e_2-e_1=w_2$. Reversing inside paths supplies the
+negated images.
+\end{proof}
+
+Hence for any join sign $\eta\in\{1,-1\}$ and drift sign
+$\sigma\in\{1,-1\}$ there is an inside path of profile $\pi$ with
+$B(\delta)=\sigma e_1+\eta e_2$.
+
+\subsection{The generalized coarse cycle for arbitrary \texorpdfstring{$q=p^a$}{q = p\^{}a}}
+
+Write $w_0=t_1e_1+t_2e_2$ and use the coset coordinates $(i,z_1,z_2)$
+of Section~\ref{sec:classtwo}, subject to
+$(i+q,z_1-t_1,z_2-t_2)\sim(i,z_1,z_2)$. In the coarse coordinates
+$(i,z_2)$ every transition has $d_2=\eta$, independent of $\sigma$. In
+adjusted coordinates $(i,f_2)$ with $f_2=z_2+\binom{i+1}{2}$ the
+transitions act as the translations $X=(1,0)$ and $Y=(-1,-1)$ on
+$K_2=(\Z\times\F_p)/\langle(q,-t_2)\rangle$, of order $L=qp$.
+\begin{itemize}[nosep]
+\item If $t_2\ne0$, then $X$ generates $K_2$ and $X^{qp}$ is a closed
+  directed Hamiltonian cycle of length $L=qp$ with total phase shift
+  $I_L=qp$.
+\item If $t_2=0$, then $K_2\cong\Z/q\Z\times\F_p$. The word
+  $(X^{p-1}Y)^q$ of length $L=qp$ is a closed directed Hamiltonian
+  cycle: at step $mp+r$ ($0\le m<q$, $0\le r<p$) it visits
+  $(m(p-2)+r\bmod q,\;-m\bmod p)$, which is bijective because $p\mid q$
+  determines $r\bmod p$ and $\gcd(p-2,q)=1$ determines $m\bmod q$. Its
+  total phase shift is $I_L=q(p-2)$. The naive $p$-round word
+  $p(q-1)X+pY$ fails to close for $q\ge p^2$, since its phase is
+  $-2p\not\equiv0\pmod{p^2}$.
+\end{itemize}
+In both cases $I_L=c_q\,q$ is a multiple of $q$, and each residue of the
+phase $I_{k-1}\bmod p$ occurs exactly $q\ge p$ times along the cycle.
+
+\subsection{Drift signs and Property (E)}
+
+Repeat the closed coarse cycle $p$ times with the same sign sequence
+$\sigma_1,\dots,\sigma_L\in\{1,-1\}$ in every repeat, and put
+$V_m=\sum_{k=1}^m\sigma_k\in\F_p$. If $V_L=0$ then $v_1$ returns to
+$0$ at the end of every repeat, and reducing the phase by $c_q\,q$
+shifts $z_1$ by the constant
+\[
+\Gamma\;=\;c_q t_1-\sum_{m=1}^{L}\eta_mV_m
+\;=\;c_q t_1+\sum_{k=1}^{L}I_{k-1}\sigma_k\quad\text{in $\F_p$},
+\]
+where the second equality is summation by parts using
+$\sum_m\eta_m=0$. At step $\ell$ of repeat $r$ the coarse coset
+$(i,z_2)$ is independent of $r$, while
+$z_1(r,\ell)=z_1(0,\ell)+r\Gamma$; if $\Gamma\ne0$ all $pL=qp^2$
+cosets are visited once.
+
+To arrange $\sum\sigma_k=0$ and $\Gamma\ne0$, start with all
+$\sigma_k=1$, so $\sum\sigma_k=L=qp\equiv0\pmod p$. If $\Gamma=0$,
+pick $p-1$ indices with $I_{k-1}\equiv0\pmod p$ and one with
+$I_{k-1}\equiv1\pmod p$ (each residue occurs $q\ge p$ times) and flip
+those $p$ signs to $-1$: this changes $\sum\sigma_k$ by $-2p\equiv0$
+and $\Gamma$ by $-2\ne0$.
+
+Omitting the final join $\eta_L$, the $c$-exponent of the last start is
+$pI_L-\eta_L\equiv-\eta_L\in\{1,-1\}$, nonzero modulo $p$ since
+$p\mid I_L$. The last-block argument of Section~\ref{sec:classtwo}
+then shows Property~(E) is preserved after every rank-two elementary
+abelian enlargement.
+
+\subsection{Proof of Corollary~\ref{cor:p6}}
+
+For any enlargement $H<K=\langle H,c\rangle\le G$ in a class-two
+$p$-group, $|K|=q\,|H|\,|W|$ with $q\ge p$ and $|H|\ge|W|$ by the
+surjectivity of $B$.
+\begin{enumerate}[nosep]
+\item Order $p^6$: $|W|^2\le|H||W|=|K|/q\le p^5$, so $|W|\le p^2$ and
+  every defect is cyclic or $C_p^2$.
+\item $|G'|\le p^2$: every relative defect is a subquotient of $G'$,
+  so $|W|\le p^2$.
+\item Order $p^7$: a noncyclic defect of exponent $\ge p^2$ needs
+  $q\ge p^2$ and $|W|\ge p^3$, giving $|K|\ge p^8$; so noncyclic $W$
+  is elementary abelian, and $|W|^2\le p^6$ leaves only $|W|=p^3$,
+  which forces $K=G$, $q=p$, $H\cong W\cong C_p^3$ with $B$ an
+  isomorphism. In that final enlargement the prefix-saturating path of
+  $H$ uses $p^2$ free-sign lines and $p-1$ same-sign joins, giving
+  $B(\Delta(\pi))\supseteq\{u_1e_1+u_2e_2+se_3:u_i\in\F_p,
+  s\in\{1,-1\}\}$; repeating the length-$p^2$ coarse cycle in $(i,z_3)$
+  $p^2$ times and steering $(z_1,z_2)$ to $(j_1,j_2)\in\F_p^2$ in
+  repeat $(j_1,j_2)$ visits all $p^4$ cosets.\qed
+\end{enumerate}
+
+\section{Maximal class of order \texorpdfstring{$p^4$}{p\^{}4}}\label{sec:maxclass}
+
+\begin{theorem}[G20]\label{thm:maxclass}
+For odd $p$, every connected Cayley graph on a group of order $p^4$ and class
+three is fair. With Corollary~\ref{cor:small} and the census for $p=2$, every
+connected Cayley graph of order $p^4$ is fair.
+\end{theorem}
+
+\subsection{Structure}
+
+\begin{lemma}\label{lem:maxstruct}
+Let $G$ have order $p^4$ ($p$ odd) and class three, $D=G'$, $Z=Z(G)$. Then
+$|Z|=p$, $Z=\gamma_3(G)\subset D=\Fr(G)\cong C_p^2$, $G/D\cong C_p^2$,
+$g^p\in Z$ for every $g$, $G/Z$ is the Heisenberg group of exponent $p$,
+and $A=C_G(D)$ is an abelian maximal subgroup. Every maximal subgroup other
+than $A$ has commutator subgroup $Z$.
+\end{lemma}
+
+\begin{proof}
+$G/Z$ is nonabelian, so $|G/Z|\ge p^3$ and $|Z|=p$; as $\gamma_3\ne1$ is central,
+$Z=\gamma_3$. The abelianization is noncyclic and $|D|\ge p^2$, so $|D|=p^2$,
+$G/D\cong C_p^2$ and $D=\Fr(G)$. No element has order $p^3$: its cyclic
+subgroup would be normal of index $p$ and an outside element would act by
+$x\mapsto x^{1+ap^2}$, making $G'$ of order $p$. In class three
+$[g^p,h]=[g,h]^p[g,h,g]^{\binom p2}=[g,h]^p$. If $D$ were cyclic, every
+$g^p\in D$ would lie in $pD=Z$ (a generator of $D$ would give an element of
+order $p^3$), so $[g,h]^p=[g^p,h]=1$ for all $g,h$ and the commutators,
+which generate the cyclic $D$, would all have order $p$, a contradiction.
+Hence $D\cong C_p^2$, and then $[g^p,h]=[g,h]^p=1$ gives $g^p\in Z$. The
+conjugation action of $G$ on $D$ is a nontrivial $p$-subgroup of
+$GL_2(\F_p)$, of order $p$, so $A$ has index $p$; $A/D$ is cyclic and $A$
+centralizes $D$, so $A$ is abelian. Another maximal subgroup $M\supseteq D$
+acts nontrivially on $D$ and $M'=[M,D]\subseteq[G,D]=Z$.
+\end{proof}
+
+\subsection{Sweep lifts at index \texorpdfstring{$p^2$}{p\^{}2}}
+
+The following framework is used here and in Section~\ref{sec:indexp2}. Let
+$M\trianglelefteq G$ have index $p$, $c\notin M$, $H\le M$ with $[G:H]=p^2$, and
+let $K\trianglelefteq G$, $K\subseteq H$, with $\bar M=M/K$ abelian, written
+additively. Let $T$ be conjugation by $c$ on $\bar M$ (so $T^p=1$), $w$ the
+image of $c^p$ (so $Tw=w$), and $L:\bar M\to\F_p$ a homomorphism with kernel
+$\bar H$. Then the left coset of $mc^i$ ($m\in M$, $0\le i<p$) is determined
+by its \emph{label} $(i,L(T^{-i}\bar m))$, since $mc^iH=m(c^iHc^{-i})c^i$. Put
+$\tau=L(w)$ and, for $\delta\in\Delta(\pi)$, $f_\delta(j)=L(T^j\bar\delta)$.
+
+\begin{lemma}[Trace formula]\label{lem:trace}
+Start at $1$ and apply transitions $\delta_k c^{\eta_k}$ at phases $j_k$
+(the phase being the $c$-exponent reduced to $[0,p)$). If $\omega$ is the net
+number of wraps of the phase past $p$, the label at phase $i$ is
+$\sum_kf_{\delta_k}(j_k-i)+\omega\tau$.
+\end{lemma}
+
+\begin{proof}
+$mc^j\delta c^{\pm1}=(m+T^j\bar\delta)c^{j\pm1}$, and $c^{p}=w$, $c^{-1}=w^{-1}c^{p-1}$
+modulo $K$. Apply $L\circ T^{-i}$ and use $Tw=w$.
+\end{proof}
+
+\begin{lemma}[Quadratic signs]\label{lem:quadsigns}
+Let $p$ be odd, $b,\tau\in\F_p$, $q_b(x)=x^2/2+bx$. Unless $p=5$ and
+$b=\tau=0$, there are $\varepsilon_0,\dots,\varepsilon_{p-1}\in\{\pm1\}$ with
+$s_i=\tau+\sum_j\varepsilon_jq_b(j-i)\ne0$ for all $i\in\F_p$.
+\end{lemma}
+
+\begin{proof}
+For $p=3$, $\sum_xq_b(x)=1$, so all $+1$ or all $-1$ works. Let $p\ge5$; then
+$\sum_xq_b(x)=0$. If $\tau\ne0$ take all $+1$. Let $\tau=0$. Flipping the signs
+at phases $0,d$ gives $s_i=-2[(i-d/2-b)^2-(b^2-d^2/4)]$, nonzero for all $i$ iff
+$b^2-d^2/4$ is a nonsquare. For $b=0$ and three flips at $0,1,r$ one gets
+$s_i=-3[(i-\tfrac{1+r}{3})^2+\tfrac29(r^2-r+1)]$, nonzero iff
+$-\tfrac29(r^2-r+1)$ is a nonsquare. \emph{Conic count:} if
+$g(t)=\alpha(t-t_0)^2+\mu$ with $\alpha,\mu\ne0$, then $s^2=g(t)$ has at most
+$p+1$ solutions (lines through one point of a nondegenerate conic). If $N_s$
+inputs give nonzero squares and $N_0\le2$ give zero, then $2N_s+N_0\le p+1$, so at least
+$(p-1)/2-N_0/2\ge(p-3)/2$ inputs give nonsquares. For $b\ne0$, $g(d)=b^2-d^2/4$
+has $\mu=b^2$, and $d=0$ is not a nonsquare input, so some $d\ne0$ works for
+$p\ge5$. For $b=0$, $g(r)=-\tfrac29(r^2-r+1)$ has $\mu=-1/6$; excluding
+$r\in\{0,1\}$ leaves a good $r$ when $(p-3)/2>2$, i.e.\ $p\ge11$. For $p=7$,
+$b=0$: $d=1$ works since $-1/4$ is a nonsquare modulo $7$.
+\end{proof}
+
+\noindent For $p=5$, $b=\tau=0$ we use the word of 24 signed transitions
+\[
+0\,0\,0\,0\,2\,0\,0\,0\,3\,3\,1\,0\,1\,1\,1\,3\,1\,2\,0\,2\,3\,0\,2\,1,
+\]
+where $0,1,2,3$ encode $(\varepsilon,\eta)=(+,+),(+,-),(-,+),(-,-)$ and a
+transition $\delta^\varepsilon c^\eta$ adds $\varepsilon(1,j,j^2/2)$ to
+$\bar m$ and $\eta$ to the phase $j$; the 25 labels are distinct (Lean kernel
+check). By Lemma~\ref{lem:trace} with $\tau=0$ the labels depend only on
+$f_\delta$, so the word works whenever $f_\delta=\mu q_0$, $\mu\ne0$.
+
+\begin{proposition}[Sweep lifts]\label{prop:sweep}
+In the framework above, let $\delta\in\Delta(\pi)$ (so also
+$\delta^{-1}\in\Delta(\pi)$) and suppose $f=f_\delta$ is a nonzero polynomial
+function of degree at most two with $f(0)=0$. Then $\pi$ lifts.
+\end{proposition}
+
+\begin{proof}
+If $\varepsilon_j$ are signs with $s_i=\tau+\sum_j\varepsilon_jf(j-i)\ne0$ for
+every $i$, use $p$ sweeps, each of $p$ positive joins with displacement
+$\delta^{\varepsilon_j}$ at phase $j$, omitting the last join. By
+Lemma~\ref{lem:trace} the label at phase $i$ advances by $s_i$ per sweep, so all
+$p^2$ labels occur. If $f(x)=\mu q_b(x)$ with $\mu\ne0$, Lemma~\ref{lem:quadsigns}
+for $(b,\tau/\mu)$ or the exceptional word applies. If $f(x)=\lambda x$ and
+$\tau\ne0$, all positive signs give $s_i=\tau$. If $f(x)=\lambda x$ and $\tau=0$,
+use $\varepsilon=\eta$: with $J=\sum_k\varepsilon_kj_k$ the label at phase
+$i\equiv\sum_k\varepsilon_k$ is $\lambda(J-i^2)$, and $J-i(i-1)/2$ is unchanged
+by a positive transition and decreases by one at a negative transition. Take
+$p$ levels of $p-1$ positive transitions followed by one negative
+transition; every phase occurs once at each level.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:maxclass}}
+
+We apply Proposition~\ref{prop:induction}. Let $c$ be a color with
+$H=\langle S\setminus c\rangle\ne G$. If $|H|=p^3$ then $H$ is normal
+(Lemma~\ref{lem:normal}); its Cayley graph is fair by Corollary~\ref{cor:small}.
+If $|H|=p$, Corollary~\ref{cor:orderp} settles the whole graph. Let $|H|=p^2$.
+Then $H$ is not normal: otherwise $G/H$ is cyclic, $D\subseteq H$, so $H=D$, but
+the image of $H$ in $G/D$ is a line because $\langle H,c\rangle=G$. Hence
+$H\cap D$ has order $p$. Use the prefix mixture of Theorem~\ref{thm:classtwo}
+on $H$; by (E) for $\lambda:H\to H/(H\cap D)$ every profile has some
+$\delta\in\Delta(\pi)\setminus D$.
+
+\emph{Case $Z\subseteq H$.} Take $K=Z$ and $M=HD$. In $G/Z$ (Heisenberg of
+exponent $p$) $\bar M$ is abelian of order $p^2$ and contains
+$\bar\delta$ and $N\bar\delta=[\bar c,\bar\delta]$, where $N=T-1$ satisfies
+$N^2=0$ on $\bar M$. Then $f(j)=jL(N\bar\delta)$. If $L(N\bar\delta)=0$ then
+$\bar H=\langle\bar\delta\rangle$ would be normal in $G/Z$ and $H$ normal in $G$,
+excluded. Proposition~\ref{prop:sweep} applies.
+
+\emph{Case $H\cap Z=1$.} Then $HD=A$: otherwise $(HD)'=Z$ would lie in the
+normal subgroup $H$ of index $p$ in $HD$. So $H\subseteq A$; take $K=1$, $M=A$.
+Here $N=T-1$ maps $A$ onto $D$ and $D$ onto $Z$, and $N^3=0$. Thus
+$f(j)=jL(N\delta)+\binom j2L(N^2\delta)$, and $N^2\delta$ spans $Z$ (as
+$\delta\notin D$), which is not in $\ker L=H$. So $f$ is a nonzero quadratic and
+Proposition~\ref{prop:sweep} applies. \qed
+
+\section{Order \texorpdfstring{$p^5$}{p\^{}5} and class at least three}\label{sec:higher}
+
+\begin{theorem}[G22--G24]\label{thm:higher}
+Every connected Cayley graph on a group of order $p^5$ and class at least
+three is fair.
+\end{theorem}
+
+For $p=2$ see Section~\ref{sec:small}. Let $p$ be odd and $G$ of order $p^5$
+and class at least three. Then $|G'|\ge p^2$, so $|\Fr(G)|\ge p^2$ and $G$ has
+Frattini rank $2$ or $3$. We apply Proposition~\ref{prop:induction}. Let $c$ be
+a color with $H=\langle S\setminus c\rangle\ne G$, and let $K$ be the core of $H$.
+\begin{itemize}[nosep]
+\item $|H|=1$ is impossible ($G$ is not cyclic); $|H|=p$ is settled by
+  Corollary~\ref{cor:orderp}.
+\item If $H$ is normal, Lemma~\ref{lem:normal} applies; this includes $|H|=p^4$.
+  Inside graphs are fair by Corollary~\ref{cor:small} and
+  Theorems~\ref{thm:maxclass}, \ref{thm:classtwo}.
+\item $|H|=p^3$ nonnormal: Section~\ref{sec:indexp2}.
+\item $|H|=p^2$ nonnormal: the core quotient $G/K$ has class at most two
+  (Section~\ref{sec:cq2}), or $|K|=p$ and $G/K$ has maximal class
+  (Section~\ref{sec:maxquot}), or $K=1$ and $G$ has rank three
+  (Section~\ref{sec:rank3}) or rank two (Section~\ref{sec:rank2}).
+\end{itemize}
+In the last two items we always use the prefix mixture of
+Theorem~\ref{thm:classtwo} on $H$ (Corollary~\ref{cor:small}), whose profiles
+have (E). For $|H|=p^2$ these profiles have the following displacements: if
+$H\cong C_{p^2}$, $\Delta(\pi)$ contains a generator of $H$ (if the first color
+generates $H$ the path is one line; otherwise the last line lies in a different
+coset of the order-$p$ subgroup); if $H\cong C_p^2$, \eqref{eq:disp} holds with
+$a$ the first color and $b$ the first color outside $\langle a\rangle$. For
+$p=3$ only the case $|H|=9$ nonnormal needs the census of
+Section~\ref{sec:small}; Section~\ref{sec:indexp2} holds for $p=3$. From
+Section~\ref{sec:cq2} on, $p\ge5$.
+
+\subsection{Index \texorpdfstring{$p^2$}{p\^{}2}}\label{sec:indexp2}
+
+Let $|H|=p^3$, $H$ nonnormal, $M$ a maximal subgroup containing $H$, $K$ the
+core. $M$ has $p$ orbits of size $p$ on $G/H$, each acted on by a transitive
+$p$-subgroup of $S_p$, i.e.\ by $C_p$. The kernel of this action of $M$ is
+$K$, so $\bar M=M/K$ is elementary abelian of dimension at most
+$\min(p,4)$. We are in the framework of Proposition~\ref{prop:sweep}; the
+common kernel of the forms $L\circ T^i$ is $0$, being the image of the core.
+By (E) for a nonzero form on $H/K$, each prefix profile $\pi$ has some
+$\delta\in\Delta(\pi)$ with $\bar\delta\ne0$. Write $T=1+N$; then
+$f(j)=\sum_{k\le3}\binom jkL(N^k\bar\delta)$ with $f(0)=0$, and $f\ne0$ by the
+common-kernel condition (for $p=3$, $\dim\bar M\le3$ gives $N^3=0$).
+If $\deg f\le2$, Proposition~\ref{prop:sweep} applies.
+
+If $\deg f=3$ then $N^3\bar\delta\ne0$, so $\dim\bar M=4$, $K=1$, $p\ge5$ and
+$H\cong C_p^3$. In the prefix path of $H$ let $a$ be the first color; the
+$p^2$ lines of $a$ may be reversed independently, each reversal shifting the
+endpoint by $2a$, so $\delta+\F_pa\subseteq\Delta(\pi)$. Let $g(t)=L(T^ta)$,
+of degree $d\in\{1,2,3\}$ with leading coefficient $g_d\ne0$ (as $a\ne0$,
+$g(0)=0$). Use all positive joins with displacement $\delta+u_ja$ at phase
+$j$, where $u_j=\lambda(-1)^{d-j}\binom dj$ for $j\le d$ and $u_j=0$ otherwise.
+By Lemma~\ref{lem:trace} the stride at phase $i$ is
+$\tau+\sum_xf(x)+\lambda\,d!\,g_d$, independent of $i$; choose $\lambda$ to make
+it $1$.
+
+\subsection{Core quotient of class at most two}\label{sec:cq2}
+
+Let $|H|=p^2$ and suppose $G/K$ has class at most two. Then $K\ne1$, so
+$|G/K|\le p^4$ and its relative defect $W$ is cyclic
+(Lemma~\ref{lem:rank2defect}). Apply Lemma~\ref{lem:cyclic} in $G/K$, with
+the $\delta$ supplied by (E) for the form pulled back from $\bar H$. The blocks
+still cover the cosets of $H$ in $G$.
+
+\subsection{Order-\texorpdfstring{$p$}{p} core with maximal-class quotient}\label{sec:maxquot}
+
+Let $|K|=p$ and $\bar G=G/K$ of class three; write $\bar H=\langle\bar\delta\rangle$
+(order $p$) with $\delta\in\Delta(\pi)$ (by (E)), and let $A,D,Z$ be as in
+Lemma~\ref{lem:maxstruct} for $\bar G$. The line $\bar H$ is not in $D$, since
+it generates $\bar G$ with $\bar c$. We omit bars below.
+
+\paragraph{(a) Line inside $A$ (G22).} Here $A=\langle\delta\rangle\times D\cong\F_p^3$.
+$T$ (conjugation by $c$) acts on $A$ with $N=T-1$; $N\delta\in D\setminus Z$
+(else $G'\subseteq Z$), so $\delta,N\delta,z=N^2\delta$ is a basis, and
+$c^p=\tau z$. Put $v_j=T^j\delta$; the cosets at phase $i$ are $A/\langle v_i\rangle$.
+All joins are positive, and a sweep with signs $\varepsilon_j$ translates by
+$V=\tau z+\sum_j\varepsilon_jv_j$. Let $r=p-2$, $s=p-1$, $h=(r+s)/2$. The
+\emph{ordinary} sweep has signs $\sigma$ except at the phases $r$ and $j\notin\{r,s\}$;
+the \emph{modified} sweep in addition flips $r,s$, and translates by $V+W$,
+$W=2\sigma(v_r-v_s)$. Put $t=j-h$, $u=(\sigma\tau-1/4-t^2)/2$ and let $\ell$ be
+the linear form with $\ell(v_i)=(i-h)^2+u$ (the coordinates of $v_i$ span the
+quadratics in $i$). Then $\ell(z)=2$, $\ell(W)=0$ and, using $\sum_iv_i=0$ for
+$p\ge5$, $\ell(V)=2\tau-2\sigma(1/4+t^2+2u)=0$. The $\delta$-coordinate of $V$ is
+$-4\sigma\ne0$ and that of $W\ne0$ is $0$, so $V,W$ span $\ker\ell$. If $-u$ is a
+nonsquare, $\ell(v_i)\ne0$ for all $i$, so $V,W$ project to a basis of every
+fibre $A/\langle v_i\rangle$. For $p\ge11$ choose $\sigma$ with $\sigma\tau\ne1/4$;
+the conic count gives at least $(p-3)/2>2$ inputs $t$ with $-u$ nonsquare, and
+we exclude $t=\pm1/2$. For $p=5,7$ a choice exists for each $\tau$ (Lean).
+Use $p$ rows, each of $p-1$ ordinary sweeps and one modified sweep. A row
+advances by $pV+W=W$. At phase $i$ the starts are offset $+$ column$\cdot V$ $+$
+row$\cdot W$, except at phase $s$ of the modified sweep, whose offset differs by
+$2\sigma v_r\equiv W\pmod{\langle v_s\rangle}$; there the last column shifts the
+row index by one, still a bijection. All $p^3$ cosets are visited.
+
+\paragraph{(b) Line outside $A$, $A$ of exponent $p^2$ (G22).} Now $T$ denotes
+conjugation by $\delta$ on $A$, $N=T-1$, and $c=m\delta^r$ with $m\in A\setminus D$.
+Then $N(A)=D$, $z=N^2m$ spans $Z$, $m$ has order $p^2$ and $pm\ne0$ is central.
+The coset of $x\delta^i$ ($x\in A$) is determined by $x$. Choose $e=\pm1$ with
+$\alpha=e+r\ne0$ and use displacement $\delta^{e\eta}$ at a join $c^\eta$; from
+the identity $i=\alpha t$, where $t$ is the coefficient of $m$ in $A/D$. Positive
+and negative transitions add $T^{\alpha t+e}m$ and $-T^{\alpha(t-1)}m$. Modulo
+$\langle z\rangle$ the positive increments over a full period of $t$ sum to
+$pm\in\langle z\rangle$, so they are the differences of a function $F(t)$ into
+$A/\langle z\rangle$; in the adjusted state $x-F(t)$ a positive step keeps the
+$Nm$-level and a negative step adds $eNm$. Use $p$ rows of $p-1$ positive steps
+and one negative step: this visits the $p^2$ classes of $A/\langle z\rangle$.
+Successive rows start two phases lower, so at each position the exponents of
+$T$ run over $\F_p$ across rows; since $\sum_{j\in\F_p}T^jm=pm$ for $p\ge5$, the
+full coarse cycle advances by $(p-2)pm\ne0$ in $\langle z\rangle$. Repeat it $p$
+times.
+
+\paragraph{(c) Line outside $A$, $A\cong\F_p^3$ (G24).} With $T,N,m,r,e,\alpha$ as
+in (b), use the basis $m,(N-N^2/2)m,N^2m$, in which $v_j=T^jm=(1,j,j^2/2)$, and
+write $x=(t,y,z)$. The two transitions add $v_{\alpha t+e}$ and $-v_{\alpha(t-1)}$.
+With
+\[
+F_y(t)=\alpha\tbinom t2+et,\quad
+F_z(t)=\alpha^2\tfrac{t(t-1)(2t-1)}{12}+\alpha e\tbinom t2+\tfrac t2,
+\]
+whose forward differences are the last two coordinates of $v_{\alpha t+e}$, the
+bijective coordinates $(t,U,V)=(t,(y-F_y(t))/e,(z-F_z(t))/(e\alpha))$ turn the
+transitions into
+\[
+(t,U,V)\mapsto(t+1,U,V),\qquad(t,U,V)\mapsto\bigl(t-1,U+1,V+t-1+\tfrac{e}{2\alpha}\bigr),
+\]
+which are right multiplications by $(1,0,0)$ and $(-1,1,-1+e/(2\alpha))$ in the
+Heisenberg group $(t,U,V)(s,u,v)=(t+s,U+u,V+v+tu)$. These two elements generate
+it (their images form a basis of the abelianization and their commutator
+generates the centre), so Theorem~\ref{thm:witte} gives a directed Hamiltonian
+cycle, and its vertex sequence from the identity lists all $p^3$ cosets.
+
+\subsection{Core-free, rank three (G23)}\label{sec:rank3}
+
+Let $K=1$ and $G/\Fr\cong C_p^3$. Then $D=G'=\Fr$ has order $p^2$, the class is
+three and $Z_0=[G,D]$ is central of order $p$. The image of $H$ in $G/\Fr$ is a
+plane, so $H\cong C_p^2$ and $H\cap D=1$. The map $h\mapsto[c,h]Z_0$ is a nonzero
+homomorphism $H\to D/Z_0$; let $\langle b_0\rangle$ be its kernel. Then
+$[c,b_0]\in Z_0$, so $g\mapsto[g,b_0]$ is a homomorphism $G\to Z_0$; it kills $H$
+and $\Fr=D$, and it is nonzero because $b_0$ is not central ($\langle b_0\rangle$
+is not normal). Thus $z=[c,b_0]$ generates $Z_0$ and conjugation by a prefix of
+$c$-phase $i$ sends $b_0$ to $z^ib_0$.
+
+Choose $d\in H\setminus\langle b_0\rangle$ as follows, using \eqref{eq:disp}: if
+$\langle a\rangle=\langle b_0\rangle$ take $d=b$, so $d^\eta b_0^s\in\Delta(\pi)$ for
+all $\eta=\pm1$, $s\in\F_p$ (\emph{free case}); otherwise take $d=a$ and normalize
+$b_0\equiv b\pmod{\langle a\rangle}$, so $d^\eta b_0^s\in\Delta(\pi)$ for $s=\pm1$
+(\emph{sign case}). $N_0=\langle b_0\rangle Z_0$ is normal and $Q=G/N_0$ is
+noncyclic of order $p^3$ with inside line $\langle\bar d\rangle$. Take the signs
+of Lemma~\ref{lem:closed} and the transitions $d^{\eta}b_0^{s}c^{\eta}$. The
+choice of $s$ does not change the coarse trace (cosets of $HZ_0$). Choose $s$
+with $\sum s\equiv0$: in the free case all $s=0$; in the sign case exactly $p$
+values $-1$. Then the return product has trivial image in $G/D\cong\F_p^3$ and
+lies in the coarse coset of $1$, so it lies in $D\cap HZ_0=Z_0$. Pick two blocks
+of different phases $i\ne j$ (the first two starts), with opposite $s$ in the
+sign case, and change their $s$ by $\Delta,-\Delta$ ($\Delta=1$, resp.\
+$\Delta=\pm2$). Moving the insertions to the front changes the return by
+$z^{\Delta(i-j)}\ne1$. So one of the two words returns by a generator $R$ of
+$Z_0$. Repeating it $p$ times gives starts $R^kg_\ell$, which are in distinct
+cosets of $H$ since $H\cap Z_0=1$.
+
+\subsection{Core-free, rank two (G24)}\label{sec:rank2}
+
+Let $K=1$ and $G$ of rank two, so $|\Fr|=p^3$. The image of $H$ in $G/\Fr$ is a
+line, so $K_H=H\cap\Fr=\langle d\rangle$ has order $p$, and $d$ is not central. Since
+the class is at most four $<p$, the Lazard correspondence \cite{Khukhro} applies:
+$G$ corresponds to a Lie ring $L$ on the same set, with subgroups as subrings,
+powers as additive multiples and the same lower central series $\gamma_i$. Here
+$\Fr=pL+\gamma_2$, and $x\in H\setminus K_H$ and $y=c$ generate.
+
+\begin{lemma}\label{lem:rank2struct}
+Let $Z_1$ denote the last nontrivial lower central term ($\gamma_3$ in class three,
+$\gamma_4$ in class four). Then $Z_1$ is central of order $p$, $H\cap Z_1=1$, and:
+in class three $|\gamma_2|=p^2$ and $[L,\Fr]\subseteq Z_1$; in class four
+$\Fr=\gamma_2$ is abelian of exponent $p$ and all $p$th powers are central.
+\end{lemma}
+
+\begin{proof}
+Class three: let $b=[x,y]$. If $|\gamma_3|=p^2$ then $\Fr=\gamma_2$ and
+$\gamma_2/\gamma_3$ has order $p$; $d\notin\gamma_3$ (it is not central), so
+$d\equiv\lambda b$ with $\lambda\ne0$, and $[x,d]=0$ gives $[x,b]=0$. Then
+$\gamma_3$ is generated by $[y,b]$, hence cyclic of order $p^2$, and generated by
+$[y,d]=\lambda[y,b]$, which has order $p$ as $pd=0$: contradiction. So
+$|\gamma_3|=p$. If $|\gamma_2|=p^3$ then $\gamma_2=\Fr$, and $pb=[px,y]\in\gamma_3$
+contradicts the cyclic $\gamma_2/\gamma_3$ of order $p^2$. So $|\gamma_2|=p^2$ and
+$[L,\Fr]\subseteq p\gamma_2+\gamma_3=\gamma_3$. (In class three $Z_1$ need not be
+the whole centre; only centrality is used.) Class four: $|\gamma_2|=p^3$, so
+$\Fr=\gamma_2$, abelian as $\gamma_2/\gamma_3$ is cyclic and
+$[\gamma_2,\gamma_3]\subseteq\gamma_5=0$. Choose $y_0\notin\Fr$ acting nontrivially
+on $\gamma_2/\gamma_3\to\gamma_3/\gamma_4$ and on $\gamma_3/\gamma_4\to\gamma_4$
+(this excludes at most two of the $p+1$ lines); its centralizer in $\gamma_2$ is
+$\gamma_4$, so $py_0\in\gamma_4$. With a complement $x_0$,
+$p[y_0,x_0]=[py_0,x_0]=0$, and likewise for iterated brackets, so $p\gamma_2=0$ and
+$[pL,L]=p\gamma_2=0$. In both classes $H\cap Z_1\subseteq K_H$ and $d\notin Z_1$.
+\end{proof}
+
+\paragraph{Cyclic $H$.} In class four $K_H=pH$ would be central, so the class is
+three. Let $x\in\Delta(\pi)$ be a generator of $H$; $px$ generates $K_H$. Since
+$[y,px]\ne0$, $b$ has order $p^2$ and $pb$ generates $Z_1$. The elements
+$px,py$ are independent in $\Fr/Z_1$ (bracket with $y$, resp.\ $x$), so
+$\Fr/Z_1$ is elementary and $p^2\Fr=0$. If $p^2y=0$ then $\Fr=\langle px,py\rangle+Z_1$
+would have exponent $p$, contradicting $\ord(b)=p^2$. So $g=xc$ has
+$g^{p^2}=p^2y\ne0$ and order $p^3$, and its subgroup of order $p$ is central. As
+$K=1$, $\langle g\rangle\cap H=1$; use the single transition $xc$
+(Corollary~\ref{cor:regular}).
+
+\paragraph{Elementary abelian $H$, $[G,K_H]=Z_1$ (class three, or class four with
+$d\in\gamma_3$).} As in Section~\ref{sec:rank3} choose $x$ and normalize $d$ so that
+$x^\eta d^s\in\Delta(\pi)$ for all $s$ (free) or for $s=\pm1$ (sign). $J=K_HZ_1$
+is normal of order $p^2$, $G/J$ has order $p^3$ and rank two, and its inside line
+is spanned by $\bar x$. The transitions $\bar x\bar c$ and $\bar x^{-1}\bar c^{-1}$
+generate a subgroup $R\le G/J$ of order $p^2$ meeting $\langle\bar x\rangle$
+trivially: if $G/J$ is nonabelian they span the line of $\bar x+\bar c$ in the
+Frattini quotient and their product is a nontrivial commutator, so $R$ is the
+corresponding maximal subgroup; if $G/J\cong C_{p^2}\times C_p$, $\bar c$ has
+order $p^2$ and $R=\langle\bar x\bar c\rangle$ is cyclic with its order-$p$ subgroup
+in the Frattini subgroup. Take a Witte cycle in $R$ (Theorem~\ref{thm:witte}) and
+lift it with transitions $x^\eta d^sc^\eta$. The $s$ do not change the coarse
+trace, and change the $K_H$-coordinate of the return (in $J/Z_1\cong K_H$) by
+$\sum s$. Fix opposite or zero choices at the first two starts (phases $0$ and
+$\pm1$, the phase being the coordinate of $c$ in $G/\Fr\cong\F_p^2$ modulo
+$H$); the other $p^2-2$ choices make the $K_H$-coordinate zero, since sums of
+$p^2-2\ge p-1$ signs cover all residues. Changing the two fixed choices by
+$\Delta,-\Delta$ changes the central return by $z^{\Delta(i-j)}\ne1$, where
+$z=[c,d]$: $g\mapsto[g,d]$ is a homomorphism to $Z_1$ that kills $H$ and $\Fr$.
+Repeat a word with nontrivial return $p$ times; $H\cap Z_1=1$ separates the
+repeats.
+
+\paragraph{Elementary abelian $H$, class four, $d\notin\gamma_3$.} Let $b_2=[y,x]$,
+$b_3=[y,b_2]$. As $d\equiv\lambda b_2\pmod{\gamma_3}$ with $\lambda\ne0$ and
+$[x,d]=0$, $[x,b_2]\in\gamma_4$, so $b_3$ generates $\gamma_3/\gamma_4$; Jacobi
+gives $[x,b_3]=[y,[x,b_2]]=0$, and then $[x,d]=0$ forces $[x,b_2]=0$. So
+$A=\langle x,\Fr\rangle$ is abelian of index $p$, and $T$ (conjugation by $c$) has
+$T-1$ nonzero on $\gamma_2/\gamma_3\to\gamma_3/\gamma_4$ and on
+$\gamma_3/\gamma_4\to\gamma_4$. We find allowed transitions $g=\delta c$,
+$h=\delta'c^{-1}$ with $k=hg=\delta'+T^{-1}\delta\in\gamma_3\setminus\gamma_4$. If
+the first color $a\notin K_H$, take $\delta=d\in\Delta(\pi)$ (normalized as above)
+and $\delta'=-d$: $k=(T^{-1}-1)d\in\gamma_3\setminus\gamma_4$. If $a\in K_H$ (so
+$x=b$), take $\delta=x+sd$ and $\delta'=-\delta+ud$; choose $u$ to cancel the
+$\gamma_2/\gamma_3$ component of $(T^{-1}-1)x$ (independent of $s$ since
+$(T^{-1}-1)d\in\gamma_3$), and then $s$ to make the $\gamma_3/\gamma_4$ component
+nonzero. Now $Q=\langle g,h\rangle=\langle g,k\rangle$ contains $k$ and
+$[g,k]=(T-1)k\in\gamma_4\setminus0$, hence $\gamma_3$. Also $g^p$ is central and
+lies in $\gamma_2$; as $g\notin A$ acts on $\gamma_2$ through $T$, $g^p\in\gamma_4$.
+So $Q=\langle g\rangle\gamma_3$ has order $p^3$, $Q\cap A=\gamma_3$, and
+$Q\cap H\subseteq\gamma_3\cap H=1$. Corollary~\ref{cor:regular} applies.
+
+This completes the proof of Theorem~\ref{thm:higher} for $p\ge5$, and for $p=3$
+except the nonnormal $H$ of order $9$. \qed
+
+\section{The primes 2 and 3}\label{sec:small}
+
+\paragraph{$p=2$ (G12).} A splitting lemma (checked in Lean) reduces a Cayley
+graph to its \emph{unsplit} generating sets. With GAP~4.11.1 and SmallGrp~1.4.1,
+an exhaustive search enumerated the unsplit connected generating sets of every
+non-Iwasawa group of order $22$--$32$ up to automorphism and found an exact fair
+family for each (112\,916 orbits, none unresolved), verified by an independent
+checker; Iwasawa groups are covered by the cyclic coset factorization (G10), and
+orders at most $21$ by G11. This covers orders $8,16,32$.
+
+\paragraph{$p=3$, order $243$ (G22).} GAP's SmallGrp library lists the $32$
+higher-class groups of order $243$. For each and each automorphism orbit of
+pairs $(H,\{c,c^{-1}\})$ with $|H|=9$ nonnormal and $G=\langle H,c\rangle$, a
+certificate word lifts every prefix profile of $H$, using only displacements
+available for that profile ($a$ generator for cyclic $H$; \eqref{eq:disp} for
+elementary abelian $H$, checked for each of the four first lines). The Python
+checker replays $557$ words and checks all $27$ cosets each time.
+
+\paragraph{Order $64$ (G26).} Every connected undirected Cayley graph on a
+group of order $64$ has a fair traversal. With inverse pairs as colors
+(singletons for involutions), a color of size $w$ has $nw/2$ edges on a group
+of size $n$, and it suffices to balance the expected per-edge rates by
+rational path weights. Induction on the number of colors gives a row per
+color: if deleting a color stays connected the induction hypothesis applies;
+otherwise, with $H$ generated by the remaining colors, $h=|H|$,
+$q=[G:H]$ and $d$ the inside degree, lifting a fair family on $H$ with
+$q-1$ joins gives rates $\alpha_c=2(q-1)/(nw)$ on the color's edges and
+$\beta_c=2q(h-1)/(nd)>\alpha_c$ on every other edge, since for normal $H$
+the quotient is cyclic generated by $cH$. Weighting each row by
+$1/(\beta_c-\alpha_c)$ equalizes all columns. Nonnormal deletions are
+checked directly: conjugating by $G$ does not change the question, one
+subgroup $H$ per conjugacy class (of order at most $16$) is exported from
+GAP, and for each pair $(H,c)$ a coset sweep that visits each left coset
+once lifts any inside path ending at a verified displacement $\delta$.
+Pairs not covered by sweeps fall back to endpoint-constrained inside
+certificates, deduplicated by nauty automorphisms preserving both the
+graph and the endpoint relation, and finally to full-graph fair-family
+certificates. Of the $267$ groups of order $64$: $56$ have no nonnormal
+deletion candidates, $11$ need only coset sweeps, $129$ need
+endpoint-constrained inside certificates and $71$ need at least one
+full-graph certificate; none is unresolved. In total $15\,632$ pairs
+are universally liftable and $55\,871\,856$ constrained cases reduce to
+$1\,199$ distinct endpoint problems and $186$ distinct full-graph
+certificates. The mixing identity and rate comparison are checked in
+Lean; the finite computation (GAP~4.11.1, pynauty~2.8.8.1, a C oracle)
+is not formalized, but every accepted sweep, path and integer mixture
+is verified by an independent checker and logged with SHA-256 digests.
+
+\paragraph{Higher-class groups of odd order $p^6$.} The deletion
+reduction extends as far as it does at order $p^5$: inside subgroups
+have order at most $p^5$ and are fair, normal deletions lift, and the
+case $|H|=p$ is covered by the arc-forcing bound
+$\sum_{i=1}^{5}p^{-i}<1/(p-1)\le2/(p+1)$. The core-free index-$p^2$
+case also lifts for $p\ge5$: with $H$ a hyperplane of the elementary
+abelian maximal subgroup $A\cong\F_p^5$, $T$ the conjugation by $c$
+and $L$ a linear form whose orbit has common kernel zero, the
+polynomial $g(t)=L(T^ta)$ has degree $d\le4$, and correcting the drift
+by the $d$th forward difference of the line-block reversals (each
+changing the displacement by $2a$) makes the sweep visit all cosets,
+including at $p=5$. What remains open at order $p^6$, odd $p$, is
+nonnormal $H$ of order $p^2$ or $p^3$, or order $p^4$ with nontrivial
+core.
+
+\section{Verification status and audit}\label{sec:audit}
+
+\subsection{What is checked how}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.43\textwidth}p{0.52\textwidth}@{}}
+\toprule
+Step & Status\\
+\midrule
+Prop.~\ref{prop:prefix} (prefix saturation $\Rightarrow$ convex hull) & Lean (\texttt{ProfileConvexHull.lean})\\
+Lemmas~\ref{lem:coords}--\ref{lem:rank2defect} (signed coordinates) & Lean for the coordinate identities and the product bijection (\texttt{ClassTwoTraversal.lean}); group reductions on paper; Python replays at $p=3,5$\\
+Lemma~\ref{lem:sparse} bound arithmetic & Lean (\texttt{PrimeFourthMaximal.lean}, \texttt{PrimeFifthHigherClass.lean}); the Witte lift is on paper, citing \cite{Witte,Morris}\\
+Lemma~\ref{lem:maxstruct} & paper\\
+Lemma~\ref{lem:quadsigns}, exceptional word & Lean for $p=3,5,7$ and the 24-step word; conic count on paper; new Python check for all $p\le23$ (\texttt{test\_paper\_sweeps.py})\\
+Prop.~\ref{prop:sweep} & Lean (drift identities, bijection); Python for $p\le13$\\
+Section~\ref{sec:indexp2} & finite-difference identities in Lean; reductions on paper\\
+Section~\ref{sec:maxquot}(a) & Lean (offset bijection, $p=5,7$ sign choices); Python for $p\le17$\\
+Section~\ref{sec:maxquot}(b) & Python for $p\le13$ (new); Lean for the row identities\\
+Section~\ref{sec:maxquot}(c) & Lean (coordinate change); Python for $p\le13$ (new); Witte's theorem cited\\
+Sections~\ref{sec:rank3}, \ref{sec:rank2} & Lean for the central-splice and coefficient calculations; Python replays of the rank-three splice at $p=5$; Lazard correspondence and group structure on paper\\
+Section~\ref{sec:ranktwo} & Lean for the basis pair, the coarse-cycle bijection,
+the drift identities and the exponent bounds (\texttt{PrimeSixthClassTwo.lean});
+Python replays at $p=3,5,7$ and full order-$p^6$ paths at $p=3,5$\\
+Section~\ref{sec:small} & computer census (GAP + Python + nauty + C, not Lean);
+\texttt{Order64Mix.lean} checks the order-$64$ rate comparison and mixing identity\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Audit of the paper-only reductions}
+
+We checked every reduction of G17--G26 line by line. No mathematical gap was
+found that invalidates Theorem~\ref{thm:main}. The following points were
+incomplete or imprecise in the program files and are fixed in this write-up.
+\begin{enumerate}[nosep]
+\item \emph{Notation in G24.} The rank-two reduction calls the order-$p$ term
+  $\gamma_3$ ``$Z$''. In class three it need not be the full centre: GAP lists 15
+  rank-two class-three groups of order $243$ whose centre has order $9$. The argument uses only that $\gamma_3$ is central
+  of order $p$ and meets $H$ trivially; Lemma~\ref{lem:rank2struct} states
+  this.
+\item \emph{Exhaustion of the core-free case.} G23 and G24 treat ranks three
+  and two; that no other rank occurs ($|G'|\ge p^2$ forces rank at most three)
+  was implicit. It is stated at the start of Section~\ref{sec:higher}.
+\item \emph{Closure of the coarse cycle in G23.} The fine lift needs the coarse
+  word to return to the identity coset with sign sum $0\bmod p$. This holds in
+  each case of Lemma~\ref{lem:closed} but was only asserted.
+\item \emph{Inside fairness in G19, rank-two group.} One subcase cites G17 for an
+  abelian inside group; G10 (Theorem~\ref{thm:classtwo}) is the correct source.
+  In G17 the deletion step reads ``any single color'' for ``every single color''.
+\item \emph{Quadratic count in G20.} For $b\ne0$ the existence of a flip
+  distance holds for all $p\ge5$; the program file restricts to $p\ge11$ and
+  treats $5,7$ separately. Harmless.
+\item \emph{Lean scope.} Lean checks coordinate identities, bijections, inequalities
+  and finite certificates. The group-theoretic reductions, the use of Witte's
+  theorem and of the Lazard correspondence, and the census enumeration are not
+  formalized.
+\end{enumerate}
+The general-prime sweep formulas of Sections~\ref{sec:maxclass}
+and~\ref{sec:maxquot}, which Lean checks only in characteristics $3,5,7$, are now
+replayed for all primes up to $23$ (signs) and $13$--$17$ (full coset traces).
+
+\begin{thebibliography}{9}
+\bibitem{Witte} D.~Witte, Cayley digraphs of prime-power order are Hamiltonian,
+  \emph{J. Combin. Theory Ser. B} 40 (1986), 107--112.
+\bibitem{Morris} D.~W.~Morris, 2-generated Cayley digraphs on nilpotent groups
+  have Hamiltonian paths, \emph{Contrib. Discrete Math.} 7 (2012), 41--47;
+  \href{https://arxiv.org/abs/1103.5293}{arXiv:1103.5293}.
+\bibitem{Khukhro} E.~I.~Khukhro, \emph{$p$-Automorphisms of Finite $p$-Groups},
+  London Math. Soc. Lecture Note Ser. 246, Cambridge Univ. Press, 1998, Ch.~9--10.
+\bibitem{LTS} Left to Solve, Gillibert's fair traversal question,
+  \url{https://lefttosolve.com/}.
+\bibitem{GAP} The GAP Group, \emph{GAP -- Groups, Algorithms, and
+  Programming, Version 4.11.1}, 2021, \url{https://www.gap-system.org}.
+\bibitem{nauty} B.~D.~McKay and A.~Piperno, Practical graph isomorphism,
+  II, \emph{J. Symbolic Comput.} 60 (2014), 94--112.
+\bibitem{repo} L.~Le, \emph{lnv-louis/math: Gillibert program},
+  \url{https://github.com/lnv-louis/math/tree/main/programs/gillibert}.
+\end{thebibliography}
+
+\end{document}
