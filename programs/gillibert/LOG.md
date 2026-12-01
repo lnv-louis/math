@@ -88,3 +88,15 @@
   through degree 30, which covers non-Cayley graphs through order 31.
 - Splitting does not reduce minimal generating sets, so it gives no
   general argument for non-Iwasawa groups.
+
+## 2026-12-01 — G13, census through order 47
+
+- Certified all 64891 unsplit generating-set orbits on non-Iwasawa,
+  non-dihedral groups of orders 33–47: every connected Cayley graph of
+  order at most 47 is fair.
+- Certified orbital graphs of minimal transitive groups (TransGrp 3.6)
+  for degrees 33–46 except 40: every vertex-transitive graph of order at
+  most 47 other than 32 or 40 is fair. No counterexample appeared.
+- Mixing paths of randomly thinned subgraphs replaced searches that
+  stalled on dense graphs with few edge orbits.
+

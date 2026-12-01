@@ -95,7 +95,7 @@ def exact_mixture(target, profiles):
                 for i, (f, row) in enumerate(zip(factors, rows))]
 
 
-def exact_path_family(N, colors, oracle, budgets=(2_000, 0)):
+def exact_path_family(N, colors, oracle, budgets=(2_000, 0), revisit=True):
     require(2 <= N <= 64, "the profile oracle uses 64-bit vertex masks")
     counts = Counter(colors.values())
     sizes = [counts[i] for i in range(len(counts))]
@@ -152,7 +152,7 @@ def exact_path_family(N, colors, oracle, budgets=(2_000, 0)):
                 if budget and tried == 128:
                     break
     # Revisit profiles skipped under previous separating vectors.
-    while True:
+    while revisit:
         candidate = next((p for p in compositions(N - 1, bounds)
                           if p not in checked and
                           sum(w * x for w, x in zip(dual, p)) > 0), None)
@@ -163,6 +163,7 @@ def exact_path_family(N, colors, oracle, budgets=(2_000, 0)):
             mix, dual = exact_mixture(target, paths)
             if mix is not None:
                 return mix, None
+    return None, dual
 
 
 def exact_family(n, colors, oracle):

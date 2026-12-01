@@ -105,3 +105,17 @@ shrink the problem to a family with a uniform construction. A general
 argument for non-Iwasawa groups still needs fair traversals of
 Cayley graphs with few generators, where already the Hamiltonian-path
 question is open in general.
+
+## Uniform path sampling stalls on dense orbital graphs
+
+Mixing uniformly random Hamiltonian paths fails on dense graphs with
+several edge orbits: on a Cayley graph of `SmallGroup(36,9)` with 10 edge
+orbits it found no family in 65 seconds, and an exact search on a degree-37
+orbital graph of order 44 with 3 edge orbits ran for over ten minutes.
+Random paths have nearly the same color profile, so their hull misses the
+target. Paths of subgraphs that keep each edge orbit with its own random
+density spread the profiles and found families for both graphs at once.
+The larger census is still no route to the general conjecture: no
+counterexample appeared through order 47, and order 40 needs 315842
+transitive groups.
+

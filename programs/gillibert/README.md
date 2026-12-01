@@ -12,7 +12,7 @@ of Lovász's conjecture.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | Known cases, reductions, and census sources |
 | [ATTACKS.md](ATTACKS.md) | Attack lines and their scope |
-| [RESULTS.md](RESULTS.md) | Exact census; all vertex-transitive graphs through order 31 and Cayley graphs through order 32; dihedral groups and Iwasawa groups; non-Cayley generalized Petersen graphs with `m < 2000` |
+| [RESULTS.md](RESULTS.md) | Exact census; all vertex-transitive graphs through order 31, Cayley graphs through order 47, and vertex-transitive graphs of orders 33–47 except 40; dihedral groups and Iwasawa groups; non-Cayley generalized Petersen graphs with `m < 2000` |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 

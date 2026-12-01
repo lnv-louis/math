@@ -8,6 +8,7 @@ generating sets that do not split, one per automorphism orbit.
 """
 
 import argparse
+from collections import Counter
 import json
 from multiprocessing import Pool
 from pathlib import Path
@@ -76,8 +77,44 @@ def sampled_family(n, colors, oracle, tries=400):
             return None
 
 
-def path_family(n, colors, oracle):
-    return sampled_family(n, colors, oracle) or exact_path_family(n, colors, oracle, BUDGETS)[0]
+def thinned_family(n, colors, oracle, rounds=60):
+    """Mix random Hamiltonian paths of subgraphs that keep each color with its own
+    random density, which spreads the color profiles of the paths found."""
+    k = max(colors.values()) + 1
+    sizes = [list(colors.values()).count(c) for c in range(k)]
+    target = [Fraction((n - 1) * s, len(colors)) for s in sizes]
+    output = (ctypes.c_int * n)()
+    rng = Random(repr(sorted(colors.items())))
+    paths = {}
+    for _ in range(rounds):
+        keep = [rng.choice((0.0, 0.1, 0.3, 0.6, 1.0)) for _ in range(k)]
+        if max(keep) < 1:
+            keep[rng.randrange(k)] = 1.0
+        kept = {e for e, c in colors.items() if rng.random() < keep[c]}
+        matrix = (ctypes.c_int * (n * n))(
+            *(0 if (min(u, v), max(u, v)) in kept else -1 for u in range(n) for v in range(n)))
+        if oracle(n, 1, matrix, (ctypes.c_int * 1)(n - 1), output, 20_000,
+                  rng.getrandbits(32)) != 1:
+            continue
+        path = list(output)
+        profile = [0] * k
+        for u, v in zip(path, path[1:]):
+            profile[colors[(min(u, v), max(u, v))]] += 1
+        if tuple(profile) not in paths:
+            paths[tuple(profile)] = path
+            mix, _ = exact_mixture(target, paths)
+            if mix is not None:
+                return mix
+    return None
+
+
+def path_family(n, colors, oracle, bounded=False):
+    """Cheap bounded searches first; with bounded=True, never search unboundedly."""
+    return (exact_path_family(n, colors, oracle, BUDGETS[:2], revisit=False)[0]
+            or thinned_family(n, colors, oracle)
+            or sampled_family(n, colors, oracle)
+            or exact_path_family(n, colors, oracle, BUDGETS[:-1] if bounded else BUDGETS,
+                                 revisit=not bounded)[0])
 
 
 def load(path):
@@ -124,15 +161,20 @@ def representatives(colors, outside, permutations, binary):
     return reps, labeled
 
 
-def certify(job):
-    n, i, table, automorphisms, maxes, binary, oracle_path = job
-    oracle = load_oracle(Path(oracle_path))
-    start = time.time()
+def prepare(job):
+    n, i, table, automorphisms, maxes, binary = job
     colors, outside, permutations = color_data(table, automorphisms, maxes)
     reps, labeled = representatives(colors, outside, permutations, binary)
     assert sum(size for _, size in reps) == labeled
+    return colors, [mask for mask, _ in reps], labeled
+
+
+def certify(job):
+    n, i, table, colors, masks, oracle_path, bounded = job
+    oracle = load_oracle(Path(oracle_path))
+    start = time.time()
     families, unresolved = [], []
-    for mask, _ in reps:
+    for mask in masks:
         generators = [x for j, x in enumerate(colors) if mask >> j & 1]
         edges = {(min(x, row[s]), max(x, row[s])) for x, row in enumerate(table)
                  for s in generators}
@@ -141,7 +183,7 @@ def certify(job):
         edge_colors = {e: j for j, orbit in enumerate(edge_orbits(n, edges, symmetries))
                        for e in orbit}
         began = time.time()
-        family = path_family(n, edge_colors, oracle)
+        family = path_family(n, edge_colors, oracle, bounded)
         if time.time() - began > 60:
             print(f"  slow SmallGroup({n},{i}) {generators} {time.time() - began:.0f}s", flush=True)
         if family is None:
@@ -149,7 +191,7 @@ def certify(job):
             continue
         verify(n, edges, {"generators": symmetries, "paths": family})
         families.append({"generators": generators, "paths": family})
-    return n, i, len(colors), labeled, len(reps), unresolved, families, time.time() - start
+    return n, i, unresolved, families, time.time() - start
 
 
 def main():
@@ -162,31 +204,45 @@ def main():
     parser.add_argument("--jobs", type=int, default=8)
     parser.add_argument("--skip", nargs="*", default=[], metavar="N,I",
                         help="SmallGroup ids already certified")
+    parser.add_argument("--chunk", type=int, default=50, help="orbits per worker job")
+    parser.add_argument("--bounded", action="store_true",
+                        help="report sets needing an unbounded search as unresolved")
     args = parser.parse_args()
     skip = {tuple(map(int, g.split(","))) for g in args.skip}
-    jobs = [(n, i, table, automorphisms, maxes, args.enumerator.resolve(), str(args.oracle))
-            for n, i, _, table, automorphisms, maxes in load(args.groups) if (n, i) not in skip]
-    jobs.sort(key=lambda job: -len(job[2]) * len(job[4]))
+    groups = [(n, i, table, automorphisms, maxes, args.enumerator.resolve())
+              for n, i, _, table, automorphisms, maxes in load(args.groups) if (n, i) not in skip]
     output = args.certificates.open("w") if args.certificates else None
-    total = unresolved_total = labeled_total = 0
+    stats, jobs = {}, []
+    for (n, i, table, *_), (colors, masks, labeled) in zip(groups, map(prepare, groups)):
+        stats[n, i] = [len(colors), labeled, len(masks), 0, 0, 0.0]
+        for start in range(0, len(masks), args.chunk):
+            jobs.append((n, i, table, colors, masks[start:start + args.chunk], str(args.oracle),
+                         args.bounded))
+    left = Counter((job[0], job[1]) for job in jobs)
+    unresolved_total = 0
     with Pool(args.jobs) as pool:
-        for n, i, k, labeled, reps, unresolved, families, seconds in pool.imap_unordered(certify, jobs):
-            print(f"SmallGroup({n},{i}) colors={k}: {reps - len(unresolved)}/{reps} irreducible "
-                  f"orbits ({labeled} labeled sets) {seconds:.0f}s", flush=True)
+        for n, i, unresolved, families, seconds in pool.imap_unordered(certify, jobs):
             for generators in unresolved:
-                print(f"  unresolved {generators}", flush=True)
+                print(f"  unresolved SmallGroup({n},{i}) {generators}", flush=True)
             if output:
                 for family in families:
                     output.write(json.dumps({"group": [n, i], **family},
                                             separators=(",", ":")) + "\n")
-            total += reps - len(unresolved)
+                output.flush()
+            stat = stats[n, i]
+            stat[3] += len(families)
+            stat[4] += len(unresolved)
+            stat[5] += seconds
             unresolved_total += len(unresolved)
-            labeled_total += labeled
-    print(f"{total} exact certificates; {unresolved_total} unresolved; "
-          f"{labeled_total} labeled irreducible sets")
+            left[n, i] -= 1
+            if not left[n, i]:
+                k, labeled, reps, done, bad, total = stat
+                print(f"SmallGroup({n},{i}) colors={k}: {done}/{reps} irreducible "
+                      f"orbits ({labeled} labeled sets) {total:.0f}s", flush=True)
+    print(f"{sum(s[3] for s in stats.values())} exact certificates; {unresolved_total} "
+          f"unresolved; {sum(s[1] for s in stats.values())} labeled irreducible sets")
     if unresolved_total:
         raise SystemExit(1)
-
 
 if __name__ == "__main__":
     main()
