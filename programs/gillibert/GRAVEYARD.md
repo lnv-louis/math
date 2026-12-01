@@ -184,11 +184,15 @@ fairness for all prime-fourth groups of nilpotency class at most two.
 
 ## Parabolic coset lifting assumes central commutators (class two)
 
-The parabolic coset-lifting identities in [G19](PRIME_FOURTH_CLASS_TWO.md)
-rely on commutators being central so that right steps by `c` shift the
-coset invariant linearly in the inside coordinate `y` and produce a
-quadratic invariant `h = inv + x(x+1)/2`. In the four maximal-class
-(nilpotency class three) groups of order `p⁴` (`p` odd), `[c, e]` is
-not central and a coset step couples `x`, `y`, and the second
-commutator; the class-two parabolic splice does not carry over
-directly, so those four groups stay open at order `p⁴`.
+The class-two splice of [G19](PRIME_FOURTH_CLASS_TWO.md) does not
+apply directly in maximal class. [G20](PRIME_FOURTH_MAXIMAL.md)
+uses it on the quotient by the center if the inside subgroup
+contains the center, and uses quadratic sweeps otherwise.
+
+In G20's quadratic coordinates, for `p=5` and `b=τ=0`, no
+fixed sign pattern with all positive `c)-steps gives a nonzero
+stride in every phase. Complementing signs negates the stride,
+so consider at most two flipped phases. With zero flips the
+stride vanishes everywhere; one flip gives a square with a
+root; two flips give a quadratic with square discriminant since
+`-1` is square in `F_5`. The signed-`c) certificate succeeds.

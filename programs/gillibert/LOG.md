@@ -168,4 +168,11 @@
   index bounds, three-sector simplex mixing, and both parabolic
   bijections; `test_prime_fourth_class_two.py` verifies the order-81
   certificate and all three non-modular groups at `p = 3, 5`. The
-  four maximal-class groups of order `p⁴` remain open.
+  four odd-prime maximal-class groups are outside its scope.
+
+## 2026-12-01 — G20, prime-fourth groups of maximal class
+
+- Sparse two-color Witte lifts and signed coset sweeps settle
+  the maximal-class case for every prime, completing order `p⁴`.
+- Lean checks the sweep arithmetic and the signed characteristic-five
+  certificate, where a fixed sign sweep with positive joins fails.

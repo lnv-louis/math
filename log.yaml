@@ -45,3 +45,4 @@
 - {date: 2026-12-01, event: frankl-f10, detail: "Lean small-row lemmas and an 85-cube DRAT proof extend half-frequency rigidity to eight profiles; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-01, event: frankl-f11, detail: "Lean checks a conditional one-profile reduction for pair rows and rigidity for small-row covers; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-01, event: gillibert-g19, detail: "Settled the order-81 obstruction and proved fair traversal for all prime-fourth groups of class at most two via deletion-lift mixing and parabolic coset lifting"}
+- {date: 2026-12-01, event: gillibert-g20, detail: "Completed fair traversal for all prime-fourth Cayley graphs via sparse Witte lifts and signed coset sweeps; Lean checks the characteristic-five certificate"}
