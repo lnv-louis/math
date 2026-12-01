@@ -1,5 +1,16 @@
 # Results
 
+## G21 — Fair traversal for class-two prime-fifth groups
+
+[G21](CLASS_TWO.md) proves fair traversal for every connected undirected
+Cayley graph on a group of order `p⁵` of class at most two, and on
+every class-at-most-two group of odd prime-power order with cyclic
+commutator subgroup. For odd `p`, the proof saturates all generator
+prefix bounds using signed coset blocks; at rank-two defect it varies
+the inside endpoints without changing their profile. For `p=2` the
+prime-fifth case is G12. Lean checks the signed coordinate identities
+and the independent level control.
+
 ## G20 — Fair traversal for all prime-fourth Cayley graphs
 
 [G20](PRIME_FOURTH_MAXIMAL.md) proves fair traversal in maximal

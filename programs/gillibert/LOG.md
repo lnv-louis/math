@@ -176,3 +176,12 @@
   the maximal-class case for every prime, completing order `p⁴`.
 - Lean checks the sweep arithmetic and the signed characteristic-five
   certificate, where a fixed sign sweep with positive joins fails.
+
+## 2026-12-01 — G21, class-two prime-fifth groups
+
+- Signed prefix lifts prove fair traversal in class at most two at
+  order `p⁵`, and with cyclic commutator subgroup at any odd
+  prime-power order. At rank-two defect, the fixed-displacement
+  lift fails; varying endpoints at fixed profile repairs it.
+- Lean checks the signed coset arithmetic and level control; Python
+  replays the obstruction at order 243 and twisted rank-two lifts.

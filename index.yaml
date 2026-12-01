@@ -39,6 +39,7 @@ results:
   gillibert-g17: programs/gillibert/HEISENBERG.md
   gillibert-g18: programs/gillibert/PRIME_FOURTH.md
   gillibert-g19: programs/gillibert/PRIME_FOURTH_CLASS_TWO.md
+  gillibert-g21: programs/gillibert/CLASS_TWO.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
   a073761-index-three: programs/lts-step-followup/RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible

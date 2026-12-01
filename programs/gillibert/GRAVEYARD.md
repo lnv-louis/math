@@ -196,3 +196,15 @@ so consider at most two flipped phases. With zero flips the
 stride vanishes everywhere; one flip gives a square with a
 root; two flips give a quadratic with square discriminant since
 `-1` is square in `F_5`. The signed-`c) certificate succeeds.
+
+## One inside displacement cannot span a rank-two defect
+
+In the class-two order-`p⁵` group `(F_p² × F_p²) ⋊ C_p`
+with conjugation `(h,w) ↦ (h,w+h)`, take the two inside basis
+colors and the outside color. Reusing one inside path and its
+reverse reaches at most `p²` of the `p³` left cosets, even
+with arbitrary signs on the joins: the central shifts stay in
+one line. Checked exhaustively for this lifting rule at order
+243. [G21](CLASS_TWO.md) repairs the lift by varying inside
+endpoints at fixed profile; this is not a counterexample to
+fair traversal.
