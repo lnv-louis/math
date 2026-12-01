@@ -249,3 +249,12 @@
   For higher-class odd orders, finite differences cover the core-free
   index-`p²` lifts. The reduction leaves nonnormal inside subgroups of
   order `p²`, `p³`, or `p⁴` with nontrivial core.
+
+## 2026-12-01 — G27, higher-class prime-sixth lifts
+
+- Character-sensitive families at order `p⁴` and affine-line steering
+  handle every index-`p²` deletion. Class-two core quotients also lift
+  at larger index. A modified coarse cycle handles the unitriangular
+  example where fixed-direction and short periodic sweeps fail.
+- [Order-729 certificates and remaining gaps](PRIME_SIXTH_HIGHER_CLASS.md);
+  Lean checks the key identities, not the GAP census or group reductions.
