@@ -35,7 +35,10 @@ survives in this quotient, each positive sweep advances by
 `c^p`, since `(dc)^p=c^p` there. Otherwise use
 [G20's linear splice](PRIME_FOURTH_MAXIMAL.md#if-z--h-linear-splice):
 `p` rows of `p−1` positive joins and one negative join.
-Either word traces all `p²` coarse cosets and closes.
+Either word traces all `p²` coarse cosets and closes: with all
+positive joins `(dc)^{p²}=1` since the quotient has exponent `p²`,
+and otherwise `c^p∈⟨d⟩` is central, so trivial, and the `p` splice
+rounds end in the identity coset.
 In particular the sum of the join signs is zero modulo `p`.
 
 Choose two blocks in different phases `i,j` (the phase is the
