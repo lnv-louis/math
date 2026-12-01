@@ -754,3 +754,62 @@ lake env lean -DwarningAsError=true "$proof"
 The SAT result is solver-checked, not proof-assistant-verified. Eight
 points did not finish (see the
 [graveyard](GRAVEYARD.md#f9--scaling-the-half-frequency-census)).
+
+## F10 — Half-frequency rigidity through eight profiles
+
+Every nonempty union-closed family with at most eight distinct nonempty
+occurrence profiles and no coordinate above half frequency is a block
+cube. As in F9, it suffices to show that a separating half-frequency family
+on eight points containing the full row is the power set.
+
+### Small rows
+
+[SmallRows.lean](SmallRows.lean) proves two facts for a union-closed
+family `F` with every point at most half:
+
+- **Singletons.** If `{a} ∈ F`, then `X ↦ X ∪ {a}` is a bijection from the
+  rows avoiding `a` onto the rows containing it. The rows avoiding `a` form
+  a union-closed family on the other points. It contains the full row less
+  `a`, separates the other points, and has each of them at most half
+  (`half_filter_notMem`, `erase_mem_filter`). By F9 it is the power set on
+  seven points, so `F` is the power set (`eq_powerset`). The eight-point
+  census may therefore exclude singleton rows.
+- **Pairs.** If `{a, b} ∈ F`, the rows containing both points number at
+  least the rows avoiding both: otherwise `a` and `b` together lie in more
+  than `|F|` rows. So `Y \ {a, b} ∈ F` whenever `{a, b} ⊆ Y ∈ F`
+  (`sdiff_pair_mem`).
+
+The common step is `sdiff_mem`: if a row `p` has at least as many rows
+disjoint from it as rows containing it, then `X ↦ X ∪ p` is onto the rows
+containing `p`.
+
+### Certificate
+
+[check_half_frequency_cubes.py](check_half_frequency_cubes.py) adds both
+facts to the F9 CNF as clauses. It splits the formula into 85 cubes by
+the first present pair row (28 cubes), else the first present triple row
+(56 cubes), else no row of size one to three (1 cube). Every assignment
+satisfies exactly one cube. Kissat 4 proves each cube unsatisfiable and
+drat-trim checks each DRAT proof:
+
+| Points | Variables | Clauses | Cubes | UNSAT and VERIFIED | Wall time, 5 jobs |
+|---:|---:|---:|---:|---:|---:|
+| 7 | 7,072 | 71,962 | 57 | 57 | 11 s |
+| 8 | 18,432 | 311,053 | 85 | 85 | 22 min |
+
+At eight points drat-trim used 59 CPU minutes in total; the slowest cube
+took 400 seconds to check.
+
+```sh
+pip install python-sat
+cd programs/frankl
+python3 check_half_frequency_cubes.py 8 w8
+./check_half_frequency_cubes.sh w8 5   # kissat and drat-trim on PATH
+proof="$PWD/SmallRows.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+The SAT result is solver-checked, not proof-assistant-verified. The Lean
+lemmas and F9 justify the clause families and the cube split; the
+lex-leader argument is that of F9.

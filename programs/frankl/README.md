@@ -24,3 +24,5 @@ certificates to a structural reduction: how many rows must be deleted to
 keep union closure without raising the peak frequency?
 [F9](RESULTS.md#f9--half-frequency-rigidity-through-seven-profiles) extends
 the equality-case census to seven profiles with a SAT proof.
+[F10](RESULTS.md#f10--half-frequency-rigidity-through-eight-profiles)
+reaches eight profiles with small-row lemmas and cube-and-conquer.
