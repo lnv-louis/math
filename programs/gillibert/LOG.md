@@ -185,3 +185,12 @@
   lift fails; varying endpoints at fixed profile repairs it.
 - Lean checks the signed coset arithmetic and level control; Python
   replays the obstruction at order 243 and twisted rank-two lifts.
+
+## 2026-12-01 — G22, higher-class prime-fifth groups
+
+- Settled order 243 with 557 exact index-27 lift certificates.
+  For every odd prime, covered all deletion indices except some
+  nonnormal index-`p³` cases, and proved fairness for two
+  rank-three class-three families with different central quotients.
+- Lean checks the sparse bound, finite-difference drift and
+  two-sweep arguments; GAP and Python check the order-243 census.
