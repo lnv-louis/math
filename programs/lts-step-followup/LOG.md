@@ -14,3 +14,6 @@
 - 2026-12-01: Excluded subcases of indices three and four using the
   Euler factor at 2, Lean-checked the five-count criterion, and found one
   parity-only candidate below `10^7`. See [RESULTS.md](RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup).
+- 2026-12-01: Lean-checked that mod-5 uniformity suffices when `2 ∈ ⟨10⟩`.
+  A reproducible census of 150,142 such higher-index candidates below
+  `2 × 10^8` found none equidistributed. See [RESULTS.md](RESULTS.md#a073761-when-2-is-a-power-of-10).
