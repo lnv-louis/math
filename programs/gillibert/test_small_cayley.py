@@ -1,3 +1,4 @@
+from itertools import product
 from pathlib import Path
 import shutil
 import subprocess
@@ -72,6 +73,29 @@ class DicyclicGroupTest(unittest.TestCase):
                 path.append(table[path[-1]][letters[step]])
             self.assertEqual((len(word) - word.count("y"), word.count("y")), profile)
             family.append((weight, path))
+        self.assertEqual(check_family(table, colors, family), (2, 2))
+
+
+class HeisenbergGroupTest(unittest.TestCase):
+    def test_fair_traversal_despite_zero_cycle_voltages(self):
+        elements = list(product(range(3), repeat=3))
+        index = {v: i for i, v in enumerate(elements)}
+        table = [
+            [index[((x + a) % 3, (y + b) % 3, (z + c + x * b) % 3)]
+             for a, b, c in elements]
+            for x, y, z in elements
+        ]
+        letters = {c: index[v] for c, v in zip("xXyY", [(1, 0, 0), (2, 0, 0),
+                                                        (0, 1, 0), (0, 2, 0)])}
+        colors = cayley_edges(table, letters.values())
+        word = "xxyxxyxxYxxyxxYXXYxxYxxyxx"
+        self.assertEqual(word.lower().count("x"), 18)
+        family = []
+        for w in (word, word.translate(str.maketrans("xXyY", "yYxX"))):
+            path = [0]
+            for step in w:
+                path.append(table[path[-1]][letters[step]])
+            family.append((1, path))
         self.assertEqual(check_family(table, colors, family), (2, 2))
 
 

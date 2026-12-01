@@ -119,3 +119,16 @@
   certificate for a mixed Cayley graph on `Q₁₆`.
 - A mixed cyclic prefix can miss cosets even on cyclic-base dicyclic
   groups; the mixed construction uses paths on the coset indices.
+
+## 2026-12-01 — G16, Cartesian products and central quotients
+
+- Cartesian products preserve fair traversal for finite vertex-transitive
+  factors. This gives nilpotent Cayley cases with separated generating
+  sets, including Cartesian powers of the order-eight dihedral group.
+- Every Hamiltonian cycle in the standard central quotient of the
+  order-27 Heisenberg graph has zero voltage. The directed prefix rank
+  bound is also unattainable upstairs, although the undirected graph
+  has an explicit fair family.
+- Lean checks the mixing weights and zero-voltage assertion; the
+  census checker replays the fair family. Arbitrary nilpotent and
+  p-group Cayley graphs remain open here.
