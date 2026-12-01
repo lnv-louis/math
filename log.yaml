@@ -55,3 +55,4 @@
 - {date: 2026-12-01, event: gillibert-g26, detail: "All 267 order-64 groups settled by deletion mixing and checked coset and path certificates; higher-class odd order p^6 remains open; see programs/gillibert/ORDER64.md"}
 - {date: 2026-12-01, event: gillibert-g27, detail: "Closed odd prime-sixth index-p² lifts and the unitriangular example; partial order-729 certificates and exact sweep obstructions in programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md"}
 - {date: 2026-12-01, event: frankl-f12, detail: "DRAT verifies 72 of 247 nine-profile cubes, including the case with no nonempty row of size at most four; census remains open"}
+- {date: 2026-12-01, event: gillibert-novelty, detail: "Audit distinguishes prior abelian/dihedral/product/GP Lean results from the apparently new nonabelian prime-power sweep; paper now states exact verification scope"}

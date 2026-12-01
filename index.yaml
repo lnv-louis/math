@@ -45,6 +45,8 @@ results:
   gillibert-g24: programs/gillibert/PRIME_FIFTH_RANK_TWO.md
   gillibert-g27: programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md
   gillibert-paper: programs/gillibert/paper/pgroups.pdf
+  gillibert-novelty: programs/gillibert/NOVELTY.md
+  gillibert-lean-scope: programs/gillibert/LEAN_VERIFICATION.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
   a073761-index-three: programs/lts-step-followup/RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible
