@@ -237,3 +237,15 @@
   Hamiltonian paths in the free class-two group plus general `q` and
   order-`p⁷` lifts. Open: `p = 2` at order 64, higher-class order `p⁶`,
   and non-elementary-abelian defects `W ≅ C_{p²} × C_p` (from order `p⁸`).
+
+## 2026-12-01 — G26, order 64
+
+- Fair traversal for all connected Cayley graphs on the 267 groups of
+  order 64. Deletion mixing handles unequal color sizes; GAP and exact
+  path certificates handle the nonnormal deletions.
+- A square inside `D₈ × C₂` rules out relying solely on fixed-profile
+  sweeps; the census checks full-graph certificates where needed.
+- Lean checks the strict rate inequality and the mixing identity.
+  For higher-class odd orders, finite differences cover the core-free
+  index-`p²` lifts. The reduction leaves nonnormal inside subgroups of
+  order `p²`, `p³`, or `p⁴` with nontrivial core.

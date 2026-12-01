@@ -22,3 +22,4 @@
 | G20 | [Prime-four maximal-class proof](PRIME_FOURTH_MAXIMAL.md) | Sparse two-color Witte lifts, signed coset sweeps and a characteristic-five certificate cover the remaining prime-fourth groups. |
 | G21 | [Class-two prefix lifts](CLASS_TWO.md) | Signed translations for cyclic defect and flexible endpoints for rank-two defect prove the profile polytope at odd prime-fifth order (class at most two) and for odd class-two groups with cyclic commutator subgroup. |
 | G25 | [Rank-two drift lifts](PRIME_SIXTH_CLASS_TWO.md) | Property (E) supplies a basis pair `e₂ ± e₁` in `W ≅ C_p²`; generalized coarse cycles `(X^(p-1) Y)^q` and signed cycle drift settle class two at odd orders `p⁶` and `p⁷`, and arbitrary odd order with `\|G'\| ≤ p²`. |
+| G26 | [Order-64 proof and census](ORDER64.md) | Mix per-edge deletion rates for unequal color sizes. Verify nonnormal deletion lifts by endpoint-constrained inside paths, with direct fair families when the lift is unavailable. |
