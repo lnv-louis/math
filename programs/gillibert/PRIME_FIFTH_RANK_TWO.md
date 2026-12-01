@@ -98,6 +98,11 @@ iterated brackets are killed by `p`, since
 `p[y_0,x_0]=[p y_0,x_0]=0`. Consequently `γ₂` has
 exponent `p` and all `p`th powers are central.
 
+Below, `Z` denotes this order-`p` term (`γ₃` in class three,
+`γ₄` in class four). In class three it need not be the whole
+center; the arguments use only that it is central, has order `p`,
+and meets `H` trivially.
+
 ## Cyclic inside subgroup
 
 Class four cannot occur because the order-`p` subgroup of
