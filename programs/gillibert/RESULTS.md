@@ -1,5 +1,13 @@
 # Results
 
+## G18 — Three-color Cayley graphs on `H_p × C_p`
+
+[G18](PRIME_FOURTH.md) proves fair traversal for every minimal
+generating color set on `H_p × C_p` for odd primes `p`, including
+mixed-coordinate generators. Lean checks the lifted profile bounds
+and mixing. An order-81 four-color example prevents a direct reuse
+of G17's abelian-block argument.
+
 ## G17 — Fair traversal on groups of order `p³`
 
 [G17](HEISENBERG.md) proves fair traversal for every connected undirected
