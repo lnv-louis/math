@@ -34,8 +34,8 @@ radical, which excludes `|Z(G)| = p` (rank 3 has odd dimension and
   2. `H_p * C_{p²}` (`Z ≅ C_{p²}`, `G^p = G'`, rank 3),
   3. `(C_{p²} × C_p) ⋊ C_p` (`Z ≅ C_p²`, `|G^p| = p`, `G^p ≠ G'`, rank 2).
 
-The remaining 4 groups of order `p⁴` have nilpotency class 3 (maximal
-class) and stay open.
+The remaining four odd-prime groups of order `p⁴` have nilpotency
+class three (maximal class); [G20](PRIME_FOURTH_MAXIMAL.md) covers them.
 
 ## Deletion-lift mixing
 
