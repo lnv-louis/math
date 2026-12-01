@@ -756,3 +756,93 @@ proof="$PWD/programs/sunflower/Equiv.lean"
 cd /path/to/formal-conjectures
 lake env lean -DwarningAsError=true "$proof"
 ```
+
+## S12 — Upper bounds for highly intersecting seeds
+
+**Bound.** Let `k ≥ 5`. A 3-sunflower-free `k`-uniform family whose distinct
+members meet in at least `k − 3` points has at most
+`1 + k + 3·C(k,2) + 4·C(k,3)` members, where `C(k,j)` is a binomial
+coefficient. In particular, a width-five intersecting seed of size at
+least 101 must have a pair meeting in exactly one point (the bound for
+2-intersecting families is 76). A width-six intersecting seed of size
+at least 317 must have a pair meeting in at most two points (the bound
+for 3-intersecting families is 132). These exclusions hold on arbitrary
+ground sets and do not rule out the two targets for ordinary intersecting
+families.
+
+### Cross-2-intersecting triple residues
+
+Let `H, J` be families of triples with every triple of `H` meeting every
+triple of `J` in at least two points. Suppose no pair occurs in three
+triples of `H`. If `J` is nonempty, fix `B ∈ J`. Every triple of `H`
+contains a pair of `B`, and each of its three pairs occurs at most twice.
+If `B ∈ H`, there are at most four triples, since `B` itself uses all three
+pairs. Otherwise, each triple contains exactly one pair of `B` and
+`|H| ≤ 6`.
+
+If `|H| ≥ 5`, all three pair classes are nonempty and at least two have
+size two. Any `B' ∈ J` containing at most one point of `B` meets a triple
+from a class avoiding that point in at most one point. If `B'` contains
+exactly two points of `B`, choose one of the size-two classes other than
+the class of that pair. Its two triples have different points outside
+`B`; at least one of them misses the outside point of `B'` and meets
+`B'` in only one point. Hence `B'=B`. In short, `|H| ≥ 5` forces
+`|J| ≤ 1`, and `|H| ≥ 7` forces `J` empty.
+
+### Summing the trace sizes
+
+Fix a member `A` of a nonempty family, and group the other members by
+their exact intersection `T` with `A`. On deleting `T`, the resulting
+residues are intersecting and 3-sunflower-free: disjoint residues would
+give a sunflower with `A`, and a sunflower of three residues would lift
+by adjoining `T`. If `|T| = k−1` there is at most one residue, and if
+`|T| = k−2` there are at most three (an intersecting graph without a
+three-edge star is contained in a triangle or has at most two edges).
+The full trace contributes just `A`.
+
+The remaining traces have size `k−3`. Write `n_X` for the size of the
+class with missing triple `X = A \ T`. Each `n_X ≤ 10` by the intersecting
+triple bound ([S9 in the graveyard](GRAVEYARD.md#s9--intersecting-seeds-for-substitution)).
+Join two missing triples `X,Y` by an edge when `|X∩Y| ≤ 1`. The traces
+then share at most `k−5` points, so any two members of the two classes
+must meet in at least two points outside `A`. No pair occurs in three
+residues in either class (such triples give a sunflower). The cross-2
+bound above therefore applies across every edge.
+
+Let `H = {X : n_X ≥ 5}`, and let `N(H)` be its set of neighbors. The
+cross-2 bound makes `H` independent and gives `n_Y ≤ 1` on `N(H)`.
+Relative to allowing four in every class, each `X ∈ H` adds at most six
+and each neighbor loses at least three. Thus it suffices to show
+`|N(H)| ≥ 2|H|`, apart from cases handled directly.
+
+- For `k ≥ 6`, the triples of `H` pairwise share two points. Such a
+  collection either shares a common pair or lies in a single 4-set: take
+  two triples `abc, abd`; any triple avoiding the pair `ab` must be
+  `acd` or `bcd`, excluding every `abe` with `e` outside `abcd`.
+  Hence `|H| ≤ max(4,k−2) = k−2`. If `H` is nonempty, the neighbors
+  of any one of its triples already number
+  `3·C(k−3,2) + C(k−3,3) ≥ 2(k−2)`.
+- For `k = 5`, the complements of the missing triples are pairs and
+  adjacency means disjointness of the pairs. Every pair has three
+  neighbors, and two different intersecting pairs have one common
+  neighbor. For `|H| ≤ 3`, inclusion–exclusion gives
+  `|N(H)| ≥ 3|H| − C(|H|,2) ≥ 2|H|`.
+  Otherwise `H` is the four pairs through a point (larger intersecting
+  pair families are impossible), and all six other pairs are neighbors.
+  Write `m` for the number of classes in `H` of size five or six. Any
+  nonempty neighboring class must be adjacent to one of these, because
+  a class of size at least seven has only empty neighbors. The `m`
+  classes lose at least `4m` from the cap of ten each, and the neighbors
+  contribute at most `3m` in total. The sum is at most `40 − m ≤ 40`.
+
+Thus the classes indexed by missing triples contribute at most
+`4·C(k,3)`. Adding the other trace sizes proves the bound. The argument
+uses exact-trace residues as in [Axante et al., §6.2](https://arxiv.org/html/2609.06175#S6.SS2);
+the neighbor count uses the stronger pairwise intersection of the
+original family, not a symmetry or support assumption.
+[The regression tests](test_trace_bounds.py) enumerate the cross-2
+local configurations and the trace-size relaxation at widths five and six.
+
+```sh
+python -m unittest discover -s programs/sunflower -p test_trace_bounds.py
+```

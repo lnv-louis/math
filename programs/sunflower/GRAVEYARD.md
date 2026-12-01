@@ -248,6 +248,24 @@ CP-SAT limit is per mode; time-limited incumbents and bounds may vary
 across machines. These bounds concern only the specified orbit unions
 and do not bound unrestricted families on the same ground sets.
 
+## S12 — Independent trace caps do not exclude the seed targets
+
+The [cross-trace bound](RESULTS.md#s12--upper-bounds-for-highly-intersecting-seeds)
+excludes 2-intersecting width-five and 3-intersecting width-six seeds at
+the targets 101 and 317. This does not extend to ordinary pairwise
+intersection: along the same missing-triple edges the outside
+intersection can drop below two, so the cross-2 restriction no longer
+applies.
+
+In particular the relaxation that caps each exact trace independently,
+even with link-size caps inside the anchor, still admits oversized
+numerical profiles. At width five it allows 27 members in each singleton
+trace plus the anchor (136); at width six it allows 27 in each pair trace
+plus the anchor (406). These are profiles, not sunflower-free witnesses:
+the relaxation does not check compatibility among residues of different
+traces. No general bound excluding 317/101 at width five or 1001/317 at
+width six resulted from this approach.
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)
