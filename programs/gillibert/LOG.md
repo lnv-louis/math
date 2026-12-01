@@ -214,3 +214,26 @@
   citation slips in G17 and G19.
 - [test_paper_sweeps.py](test_paper_sweeps.py) replays the general
   sweep lifts at primes up to 23, beyond Lean's characteristics 3–7.
+
+## 2026-12-01 — G25, class-two prime-sixth (and prime-seventh) drift lifts
+
+- Proved fair traversal for every connected undirected Cayley graph on
+  a class-at-most-two odd `p`-group whenever every relative defect `W`
+  is cyclic or `C_p²` ([PRIME_SIXTH_CLASS_TWO.md](PRIME_SIXTH_CLASS_TWO.md)).
+  This settles all class-two groups of odd order `p⁶` (including the
+  free class-two exponent-`p` group on three generators with `G' ≅ C_p³`)
+  and arbitrary odd prime-power order with `|G'| ≤ p²`. Adding the
+  elementary abelian `H ≅ W ≅ C_p³` steering step also settles all
+  class-two groups of odd order `p⁷`.
+- Key step: Property (E) on `H` already gives a basis `(e₁, e₂)` of
+  `W ≅ C_p²` with `e₂ ± e₁ ∈ B(Δ(π))`; repeating the generalized coarse
+  cycle `(X^(p-1) Y)^q` (`p` times) with `p`-flipped signs `σ_k` yields
+  nonzero drift `Γ` and preserves Property (E).
+- Lean (`PrimeSixthClassTwo.lean`) verifies the basis-pair extraction,
+  generalized coarse-cycle bijection, naive `q = p²` non-closure
+  obstruction, summation-by-parts drift identity, sign-flip existence,
+  coset bijection, final-phase nonvanishing, and exponent bounds;
+  `test_prime_sixth_class_two.py` replays full order-729 and order-15625
+  Hamiltonian paths in the free class-two group plus general `q` and
+  order-`p⁷` lifts. Open: `p = 2` at order 64, higher-class order `p⁶`,
+  and non-elementary-abelian defects `W ≅ C_{p²} × C_p` (from order `p⁸`).
