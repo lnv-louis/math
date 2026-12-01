@@ -6,6 +6,7 @@ programs:
   sunflower: programs/sunflower/README.md
   gillibert: programs/gillibert/README.md
   erdos-gyarfas: programs/erdos-gyarfas/README.md
+  erdos-142: programs/erdos-142/README.md
   lts-step-followup: programs/lts-step-followup/README.md
 results:
   frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
@@ -33,6 +34,9 @@ results:
   gillibert-g12: programs/gillibert/RESULTS.md#g12--splitting-generating-sets-cayley-graphs-through-order-32-and-all-vertex-transitive-graphs-through-order-31
   gillibert-g13: programs/gillibert/RESULTS.md#g13--cayley-graphs-through-order-47-and-vertex-transitive-graphs-of-orders-3347-except-40
   gillibert-g15: programs/gillibert/DICYCLIC.md
+  gillibert-g16: programs/gillibert/NILPOTENT.md
+  gillibert-g17: programs/gillibert/HEISENBERG.md
+  gillibert-g18: programs/gillibert/PRIME_FOURTH.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
   a073761-index-three: programs/lts-step-followup/RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible

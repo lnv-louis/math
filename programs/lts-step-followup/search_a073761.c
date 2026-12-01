@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <inttypes.h>
 #include <string.h>
 #include <math.h>
 #include <omp.h>
@@ -56,11 +57,54 @@ static int check(uint64_t p, uint64_t d, uint64_t N[10]) {
   return ok;
 }
 
+static uint64_t digit_pair(unsigned digit) {
+  if (digit == 0 || digit == 4 || digit == 5 || digit == 9) return 1;
+  if (digit == 1 || digit == 3 || digit == 6 || digit == 8) return UINT64_C(1) << 32;
+  return 0;
+}
+
+// Advance nine decimal places at once; the remainder product fits in 64 bits.
+static uint64_t count_pairs(uint64_t p, uint64_t half, const uint64_t table[1000]) {
+  uint64_t inv = (uint64_t)(((unsigned __int128)1 << 64) / p);
+  uint64_t h = 1, count = 0;
+  for (; half >= 9; half -= 9) {
+    uint64_t t = h * UINT64_C(1000000000);
+    uint64_t q = (uint64_t)(((unsigned __int128)t * inv) >> 64);
+    h = t - q * p;
+    // The reciprocal was rounded down, so q is at most one too small.
+    uint64_t carry = h >= p;
+    q += carry;
+    h -= carry * p;
+    unsigned block = (unsigned)q;
+    unsigned hi = block / 1000000;
+    unsigned mid = block / 1000;
+    count += table[hi] + table[mid - 1000 * hi] + table[block - 1000 * mid];
+  }
+  for (; half; half--) {
+    unsigned digit = (unsigned)(10 * h / p);
+    count += digit_pair(digit);
+    h = 10 * h - digit * p;
+  }
+  return count;
+}
+
 int main(int argc, char **argv) {
+  if (argc < 5 || argc > 6) {
+    fprintf(stderr, "usage: %s lo hi min_index max_index [parts|list|two-in-certificate]\n", argv[0]);
+    return 2;
+  }
   uint64_t LO = strtoull(argv[1], 0, 10), HI = strtoull(argv[2], 0, 10);
   int MINM = atoi(argv[3]), MAXM = atoi(argv[4]);  // index range to check
   int parts = argc > 5 && strcmp(argv[5], "parts") == 0;
-  int listall = argc > 5 && !parts;  // print every equidistributed prime (any index)
+  int cert = argc > 5 && strcmp(argv[5], "two-in-certificate") == 0;
+  int listall = argc > 5 && !parts && !cert;  // print every equidistributed prime (any index)
+  if (LO >= HI || (cert && HI > UINT64_C(1000000000))) {
+    fprintf(stderr, "require lo < hi (and hi <= 1000000000 in certificate mode)\n");
+    return 2;
+  }
+  uint64_t table[1000];
+  for (unsigned i = 0; i < 1000; i++)
+    table[i] = digit_pair(i / 100) + digit_pair(i / 10 % 10) + digit_pair(i % 10);
   uint64_t sq = (uint64_t)sqrt((double)HI) + 2;
   char *comp = calloc(sq + 1, 1);
   uint64_t *sp = malloc(sizeof(uint64_t) * (sq + 1)); int ns = 0;
@@ -81,6 +125,9 @@ int main(int argc, char **argv) {
     uint64_t *ps = malloc(sizeof(uint64_t) * (top - base) / 4 + 64); uint64_t np = 0;
     for (uint64_t n = base; n < top; n++) if (n >= 2 && !seg[n - base]) { nprime++; if (n % 10 == 1) ps[np++] = n; }
     free(seg);
+    uint64_t *orders = cert ? calloc(np, sizeof *orders) : NULL;
+    uint64_t *counts = cert ? malloc(np * sizeof *counts) : NULL;
+    if (cert && np && (!orders || !counts)) return 2;
     #pragma omp parallel for schedule(dynamic, 1) reduction(+:ncand,nchecked,steps,found,mod5_only,parity_only,both,cubic_two_in,cubic_two_out)
     for (uint64_t t = 0; t < np; t++) {
       uint64_t p = ps[t], d = p - 1, x = p - 1;
@@ -94,6 +141,16 @@ int main(int argc, char **argv) {
       #pragma omp atomic
       byidx[m < 63 ? m : 63]++;
       if ((int64_t)m < MINM || (int64_t)m > MAXM) continue;
+      if (cert) {
+        if (powmod(2, d, p) != 1) continue;
+        orders[t] = d;
+        counts[t] = count_pairs(p, d / 2, table);
+        nchecked++;
+        steps += d / 2;
+        // Both unions of digit classes have four members, and each is reflection-invariant.
+        if ((uint32_t)counts[t] == d / 5 && counts[t] >> 32 == d / 5) found++;
+        continue;
+      }
       uint64_t N[10];
       int ok = check(p, d, N);
       nchecked++; steps += d / 2;
@@ -132,7 +189,21 @@ int main(int argc, char **argv) {
         { printf("ERROR primitive root not equidistributed p=%lu\n", p); fflush(stdout); }
       }
     }
+    if (cert) {
+      for (uint64_t t = 0; t < np; t++) if (orders[t])
+        printf("%" PRIu64 " %" PRIu64 " %" PRIu32 " %" PRIu64 "\n",
+               ps[t], orders[t], (uint32_t)counts[t], counts[t] >> 32);
+      free(orders);
+      free(counts);
+    }
     free(ps);
+  }
+  if (cert) {
+    fprintf(stderr, "RANGE [%" PRIu64 ",%" PRIu64 ") primes=%" PRIu64
+            " cand(10|ord)=%" PRIu64 " checked(two in H, m in [%d,%d])=%" PRIu64
+            " steps=%" PRIu64 " survivors=%" PRIu64 "\n",
+            LO, HI, nprime, ncand, MINM, MAXM, nchecked, steps, found);
+    return fflush(stdout) == EOF || ferror(stdout);
   }
   printf("RANGE [%lu,%lu) primes=%lu cand(10|ord)=%lu checked(m in [%d,%d])=%lu steps=%lu counterexamples=%lu\n",
          LO, HI, nprime, ncand, MINM, MAXM, nchecked, steps, found);
