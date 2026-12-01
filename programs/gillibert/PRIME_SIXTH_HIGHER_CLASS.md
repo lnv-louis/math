@@ -263,3 +263,166 @@ The GAP census and certificate replay are not formalized.
 [PrimeSixthHigherClass.lean](PrimeSixthHigherClass.lean)
 checks the characteristic-five phase, fiber switches, cubic drift,
 unitriangular step identities and the periodic-word bound.
+
+## G28 — Portable order-729 certificates: 358 of 360
+
+For **358 of the 360** higher-class groups of order 729, every exported
+row is covered by an applicable G27 rule or by replayed sweeps: all 282
+groups of class three, 69 of the 71 of class four and all seven of class
+five. This supersedes the count 153 above. The two groups not certified,
+`SmallGroup(729, 41)` and `SmallGroup(729, 88)`, are open, not refuted.
+
+Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.
+
+### The G27 certificate file is positional
+
+[order729_certificates.jsonl.gz](order729_certificates.jsonl.gz) keys
+each word by its `row:profile` position and writes each letter as a
+position in a listing of `H`. Both come from `IsomorphismGroups(model, h)`
+in [order729_groups.g](order729_groups.g), whose output depends on GAP's
+random state. Observed with GAP 4.16.1 and SmallGrp 1.7.0:
+
+- the documented one-session export followed by the replay stops with a
+  `KeyError`; exporting one group per GAP process, the stored file
+  replays for 114 of the 153 certified groups;
+- changing only the random seed changes the row order and the subgroup
+  listings of some groups, while the multiplication table and the set
+  of pairs `(H as a set, c)` stay the same.
+
+So the stored words do not replay across GAP sessions. They are not
+thereby wrong: only their addressing is unstable. Whether GAP 4.11.1
+with SmallGrp 1.4.1 reproduces the stored order is unconfirmed; the
+version and the session history are both candidate explanations.
+Nothing below uses the positional file except as a source of words,
+each of which is replayed on explicit data.
+
+### Portable records
+
+[order729_portable.jsonl.gz](order729_portable.jsonl.gz) has one line
+per group: permutation generators on 729 points (the right regular
+action, point 0 the identity) and, for every row, the subgroup `H` and
+the element `c` as explicit points, the rule used, and for a sweep row
+every endpoint set with its word. A letter means: multiply by a listed
+endpoint, then by `c` or `c⁻¹`.
+
+| | Groups | Class 3 | Class 4 | Class 5 |
+| --- | ---: | ---: | ---: | ---: |
+| In the bundle | 358 | 282 | 69 | 7 |
+| Open | 2 | 0 | 2 | 0 |
+
+The 358 records hold 14,786 rows:
+
+| Rule | Index | Rows | Words |
+| --- | ---: | ---: | ---: |
+| index-`p²` theorem | 9 | 10,594 | — |
+| class-two core quotient | 27, 81 | 647 | — |
+| replayed sweeps | 27 | 2,946 | 148,605 |
+| replayed sweeps | 81 | 599 | 2,396 |
+
+Sixty-two groups have no sweep row and rest on the two G27 rules alone.
+
+### Where the words come from
+
+The 205 groups beyond G27's 153 split as 67 + 138.
+
+- **Tiered search, 67 groups.** The G27 search stopped at 12,000 nodes
+  for each of six seeds per profile. A depth-first search that prefers
+  the move with fewest onward cosets and remembers failed states was
+  run at 2·10⁵ and then 2·10⁷ nodes per profile. It closed 67 groups
+  and left 1,469 profiles without a word in the other 140. The same
+  search re-derived the words of the 39 certified groups whose stored
+  words do not replay; the other 114 records use the stored words.
+- **Periodic words, 138 groups.** A word is periodic if it is
+  `u u u …` cut to length `[G:H]−1`. Searching blocks `u` of length 1,
+  3, 9 or 27 over small subsets of the endpoint set
+  ([order729_periodic_search.py](order729_periodic_search.py)) fills
+  1,464 of the 1,469 profiles and closes 138 of the 140 groups: 71 of
+  class three, 60 of class four and seven of class five. In these 138
+  records 1,423 words are periodic fills:
+
+  | Index | Block length | Words |
+  | --- | ---: | ---: |
+  | 27 | 3 | 832 |
+  | 81 | 1 | 3 |
+  | 81 | 3 | 41 |
+  | 81 | 9 | 547 |
+
+A periodic word is an ordinary sweep word. Periodicity and the use of
+fewer endpoints only narrow the search; the record format and the
+checks are those of every other word. The bound in the unitriangular
+section still applies: a block repeated to cover `[G:H]` cosets needs a
+return product of order at least `[G:H]/|u|`.
+
+### The two open groups
+
+| Group | Class | Lower central orders | Open profiles |
+| --- | ---: | --- | ---: |
+| `SmallGroup(729, 41)` | 4 | 729, 81, 27, 3, 1 | 2 |
+| `SmallGroup(729, 88)` | 4 | 729, 27, 9, 3, 1 | 3 |
+
+In each group all five gaps lie on a single exported pair `(H, c)` with
+`H` cyclic of order nine, hence index 81, and the endpoint set is
+`{a, a⁻¹}` for a generator `a` of `H`: two of the three such sets in
+group 41, all three in group 88. Every other profile of both groups has
+a word. No obstruction is proved and no search exhausted the sweep
+tree, so these five profiles are open, not refuted; a fair traversal
+could also come from inside paths that are not prefix-saturating.
+
+### What the scripts establish
+
+All three use the Python standard library only and read the bundle
+next to them by default.
+
+- [order729_portable_check.py](order729_portable_check.py): the
+  generators give a regular group of order 729 of the stated class, at
+  least three; each `H` is a nonnormal subgroup of order 9, 27 or 81
+  with `⟨H,c⟩=G`; index-nine rows have `|H|=81`; class-two rows have
+  `γ₃(G)≤H`; on sweep rows the listed endpoint sets are exactly those
+  of all irredundant ordered prefixes of `H`, and each word has length
+  `[G:H]−1`, uses listed endpoints only and visits every left coset
+  of `H` once.
+- [order729_independent_check.py](order729_independent_check.py): a
+  second implementation sharing no code with the first. For every
+  irredundant ordered generating sequence of `H` it recomputes the
+  endpoints of all prefix-saturating block paths and requires a listed
+  endpoint set inside them whose word is a lift. Prefix saturation
+  fixes the color counts, so these endpoints are displacements of one
+  profile and the word is a lift of that profile; one such profile per
+  ordering supports a fair inside mixture by the proof of the G10
+  prefix criterion.
+- [order729_completeness.py](order729_completeness.py): enumerates all
+  subgroups of order at most 81, forms every required pair
+  `(H,{c,c⁻¹})` and merges pairs under inner automorphisms and
+  automorphisms found by search, each verified as a bijective
+  homomorphism. Every resulting class contains a row in all 358
+  records, so the rows are complete up to automorphisms found: 355
+  groups with ten found automorphisms, groups 10, 11 and 321 with
+  sixty.
+
+A record with a row deleted passes both replay checkers; only the
+completeness script catches it.
+
+None of the scripts establishes:
+
+- the G27 index-`p²` theorem and class-two core quotient rule (62
+  groups rest on them alone) or the reduction from sweeps to fairness;
+- G26's treatment of deletions to subgroups of order three, and the
+  normal deletions;
+- that a record's generators define the SmallGroup named by its id;
+- that the inventory is all 360 higher-class groups, or that the 358
+  recorded groups are pairwise nonisomorphic.
+
+```sh
+cd programs/gillibert
+python3 -m unittest test_order729_portable
+python3 order729_portable_check.py --jobs 4
+python3 order729_independent_check.py --jobs 4
+python3 order729_completeness.py --jobs 4
+python3 order729_periodic_search.py --ids 72,95
+```
+
+Expected first lines of the two replay checkers: `358 groups pass, 0
+fail; rows/words: {'index9': 10594, 'class_two_quotient': 647, 'sweeps':
+3545, 'words': 151001, 'class3': 282, 'class4': 69, 'class5': 7}` and
+`358 pass, 0 fail; …`. The completeness script ends with `358 groups
+complete, 0 not shown complete`.
