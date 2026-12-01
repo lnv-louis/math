@@ -56,3 +56,4 @@
 - {date: 2026-12-01, event: gillibert-g27, detail: "Closed odd prime-sixth index-p² lifts and the unitriangular example; partial order-729 certificates and exact sweep obstructions in programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md"}
 - {date: 2026-12-01, event: frankl-f12, detail: "DRAT verifies 72 of 247 nine-profile cubes, including the case with no nonempty row of size at most four; census remains open"}
 - {date: 2026-12-01, event: gillibert-novelty, detail: "Audit distinguishes prior abelian/dihedral/product/GP Lean results from the apparently new nonabelian prime-power sweep; paper now states exact verification scope"}
+- {date: 2026-12-01, event: gillibert-priority-correction, detail: "Owner handoff found 555tery priority for p^3 and Kao census overlap; paper and novelty audit now restrict new claims to p^4/p^5, class-two extensions, order 64, and order 729"}
