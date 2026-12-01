@@ -280,3 +280,16 @@ end at displacement `z`; both `z` and `c` are involutions, and
 one join per block is impossible. Restricting to the other profile
 cannot be fair inside. G26 therefore needs direct certificates as
 a fallback, not just better search for constrained inside paths.
+
+## One endpoint direction or short periodic words fail in `UT₄(F_p)`
+
+At order `p⁶), take `H=⟨1+E₁₂,1+E₃₄⟩` and the join
+`c=1+E₂₃`. Reusing one displacement and its inverse restricts
+the `p⁴) cosets to a subspace of at most `p³` starts, even
+with arbitrary signs on the joins. Repeating a fixed word of
+`p` transitions is also insufficient, even with several
+displacements: it can visit at most `27` starts for `p=3` and
+`p²` otherwise. [G27](PRIME_SIXTH_HIGHER_CLASS.md#an-index-p⁴-family-the-unitriangular-group)
+does lift this deletion by varying displacements at a fixed profile
+and modifying one slot of a length-`p²` coarse cycle. Neither
+obstruction is a counterexample to fair traversal.
