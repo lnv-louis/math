@@ -13,6 +13,7 @@
 | F7 | Partial kill | Every trace-measurable Gibbs certificate, including all three F4 normalizations, is bounded below by `H(T(Z)) + L_Z`. The same lighter-fiber condition is necessary; no example was found in the census or samples. [Result](RESULTS.md#f7--trace-measurable-certificates) and [graveyard](GRAVEYARD.md#f7--trace-measurable-certificates-without-lighter-fibers). |
 | F8 | Partial kill | Can a small row deletion preserve union closure without raising the peak frequency? Truncated cubes approach half from above, yet require deleting asymptotically at least a quarter of their rows. [Result](RESULTS.md#f8--closure-preserving-row-deletion) and [graveyard](GRAVEYARD.md#f8--small-nonworsening-row-deletions). |
 | F9 | Finite result | A DRAT-checked SAT certificate extends F5 to seven profiles: every half-frequency union-closed family with at most seven distinct nonempty occurrence profiles is a block cube. [Result](RESULTS.md#f9--half-frequency-rigidity-through-seven-profiles) and [graveyard](GRAVEYARD.md#f9--scaling-the-half-frequency-census). |
+| F10 | Finite result | Small-row lemmas in Lean and an 85-cube DRAT-checked SAT proof extend F9 to eight profiles. [Result](RESULTS.md#f10--half-frequency-rigidity-through-eight-profiles) and [graveyard](GRAVEYARD.md#f10--symmetry-breaking-for-the-census). |
 
 It remains open whether the tilted support deficit offsets the fiber
 correction for some trace in every low-frequency family. The general
