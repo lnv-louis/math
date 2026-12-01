@@ -58,6 +58,37 @@ preliminary OEIS, arXiv, or Palomar search. A factor would refute the
 hypothesis; the current step checker accepts `OMA.solution`, not a
 step disproof.
 
+## A394410: limits of algebraic factorization and factor tables
+
+- **Standard Aurifeuillian split.** [Brent's identity](https://maths-people.anu.edu.au/~brent/pd/rpb135.pdf)
+  gives a difference of squares at `p` for `Φ_p(p)` when
+  `p ≡ 1 (mod 4)`, not for the target `Φ_(2p)(p) = Φ_p(−p)`.
+  In fact `Φ_(2p)(pX²)` is irreducible over the rationals in this
+  case. For a primitive `2p)-th root `ζ`, the field
+  `K = ℚ(ζ) = ℚ(ζ_p)` contains `√p` by the quadratic Gauss sum,
+  but no square root of `ζ): any such root would be primitive of
+  order `4p` and have degree `2(p−1)`, twice the degree of `K`.
+  Thus `ζ/p` is not a square in `K`. A root `α` of
+  `Φ_(2p)(pX²)` with `pα² = ζ` generates an extension of
+  degree `2[K:ℚ]` since `ℚ(α)` contains `K`. This equals the
+  degree of the polynomial. The target base is `1 mod 4`.
+- **Sum-of-two-squares substitution.** The recurrence gives a
+  bivariate specialization, but the polynomial
+  `Φ_(2p)((X²+Y²)/2)` does not factor over the rationals either.
+  Over the algebraic closure, put `U = X+iY` and `V = X−iY`.
+  The factors are, up to constants, `UV−2ζ` over the primitive
+  `2p`-th roots `ζ`. Each is irreducible (linear in `U` and
+  primitive over the polynomial ring in `V)). In the original
+  coordinates, Galois acts transitively on those factors, so no
+  proper product is rational. Neither polynomial irreducibility
+  result implies primality after specialization.
+- **Published tables.** The [Cunningham tables](https://homes.cerias.purdue.edu/~ssw/cun/intro.txt)
+  cover bases 2, 3, 5, 6, 7, 10, 11 and 12, not this base.
+  Switching to the reciprocal base `c` only changes the base;
+  the exponent stays the 62-digit `p`. [OEIS A056826](https://oeis.org/A056826)
+  records the conjecture, not a factor or a certificate for
+  this quotient.
+
 ## A073761: nonvanishing is not a higher-index proof
 
 The [index-two argument](RESULTS.md) isolates a single quadratic

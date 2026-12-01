@@ -120,3 +120,39 @@ lake env lean -DwarningAsError=true "$proof"
 ```
 
 Tested with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`.
+
+# A394410: odd-square multipliers are impossible
+
+Let `p = a(10)` be the [62-digit prime](GRAVEYARD.md#a394410-cyclotomic-factor-search)
+and `Q = (p^p + 1)/(p+1) = Φ_(2p)(p)`. The known progression and
+quadratic-reciprocity test require each prime factor to have the form
+`q = 2kp + 1` with `k` even. In addition, **`k` cannot equal
+`2s²` for any odd `s`**, at any size.
+
+For any odd `p` and any `q = cp+1`, the identity `cp ≡ −1 (mod q)`
+gives `q | p^p + 1` exactly when `c^p ≡ 1 (mod q)`. If `q` is
+prime and greater than `p+1`, this also tests divisibility of `Q`
+exactly. When `c = 4s²`, a hit would give `(2s)^(2p) ≡ 1 (mod q)`.
+Since `(q−1)/2 = 2ps²`, Euler's criterion would make `2s` a square
+modulo `q`. But `q ≡ 5 (mod 8)` makes `2` a nonsquare, and Jacobi
+reciprocity gives `(s/q) = (q/s) = (1/s) = 1`: `q ≡ 1 (mod 4)`
+and `q ≡ 1 (mod s)`. This contradiction proves the exclusion.
+
+[A394410Factors.lean](A394410Factors.lean) checks the equivalences and
+exclusion for every odd base, without assuming the base is prime.
+It also checks the limit of the result: for `p = 137 ≡ 1 (mod 8)`,
+`q = 136453 = 4·249·137+1` is a prime divisor of `Q`. Thus one
+cannot exclude all odd multiples of `4p` in `q−1` by the base
+congruence alone. The odd-square exclusion is sparse: it covers
+31,941 values of `k` in the previous search range, whether or not
+their corresponding `q` is prime. It does not extend the contiguous
+bound or determine whether the target `Q` is prime.
+
+```sh
+proof="$PWD/programs/lts-step-followup/A394410Factors.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+The toolchain and Mathlib revision are the same as above. The theorems
+use only `propext`, `Classical.choice`, and `Quot.sound`.
