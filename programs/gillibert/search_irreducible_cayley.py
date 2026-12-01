@@ -118,13 +118,15 @@ def path_family(n, colors, oracle, bounded=False):
 
 
 def load(path):
-    text = Path(path).read_text().replace("\\\n", "").replace("\n", " ")
+    text = Path(path).read_text().replace("\\\n", "")
     decoder = json.JSONDecoder()
-    rest = text.lstrip()
-    while rest:
-        group, end = decoder.raw_decode(rest)
+    start = 0
+    while start < len(text):
+        if text[start].isspace():
+            start += 1
+            continue
+        group, start = decoder.raw_decode(text, start)
         yield group
-        rest = rest[end:].lstrip()
 
 
 def color_data(table, automorphisms, maxes):

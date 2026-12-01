@@ -115,7 +115,15 @@ orbital graph of order 44 with 3 edge orbits ran for over ten minutes.
 Random paths have nearly the same color profile, so their hull misses the
 target. Paths of subgraphs that keep each edge orbit with its own random
 density spread the profiles and found families for both graphs at once.
-The larger census is still no route to the general conjecture: no
-counterexample appeared through order 47, and order 40 needs 315842
-transitive groups.
 
+## An essential orbit blocks uniform orbital covers
+
+Fix a transitive group of automorphisms. If deleting one of its edge
+orbits disconnects the graph, every connected spanning union of its
+orbits contains that orbit. A positive weighted cover by such unions
+cannot cover any other edge as often unless every union in the cover
+contains every edge. This rules out a cover by proper orbital subgraphs
+for that action, not fair traversal or covers using other subgraphs.
+When no orbit is essential, deleting each orbit in turn gives a
+uniform cover. The distinction reduces the census without pruning a
+potential counterexample.

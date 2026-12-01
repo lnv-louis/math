@@ -100,3 +100,12 @@
 - Mixing paths of randomly thinned subgraphs replaced searches that
   stalled on dense graphs with few edge orbits.
 
+## 2026-12-01 — G14, the remaining orders 32 and 40
+
+- Reduced unions of pair orbits by mixing their connected single-orbit
+  deletions.
+- Replayed exact fair-traversal certificates for all 7662 reduced
+  representatives at order 32 and all 11317 at order 40.
+- With G13, this covers every connected vertex-transitive graph of
+  orders 2–47. Lean checks the mixing and orbit-balance lemmas, not the
+  enumeration or the finite certificates.
