@@ -266,11 +266,15 @@ unitriangular step identities and the periodic-word bound.
 
 ## G28 — Portable order-729 certificates: 358 of 360
 
-For **358 of the 360** higher-class groups of order 729, every exported
-row is covered by an applicable G27 rule or by replayed sweeps: all 282
-groups of class three, 69 of the 71 of class four and all seven of class
-five. This supersedes the count 153 above. The two groups not certified,
-`SmallGroup(729, 41)` and `SmallGroup(729, 88)`, are open, not refuted.
+At G28, for **358 of the 360** higher-class groups of order 729, every
+exported row was covered by an applicable G27 rule or by replayed
+sweeps: all 282 groups of class three, 69 of the 71 of class four and
+all seven of class five. This supersedes the count 153 above. The two
+groups left open at G28, `SmallGroup(729, 41)` and `SmallGroup(729, 88)`,
+are covered at [G29](#g29--the-last-two-order-729-groups-360-of-360).
+The bundle shipped here is the G29 bundle with all 360 records, and the
+tables and expected outputs below describe it; its other 358 records are
+byte-identical to those of G28.
 
 Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.
 
@@ -307,17 +311,18 @@ endpoint, then by `c` or `c⁻¹`.
 
 | | Groups | Class 3 | Class 4 | Class 5 |
 | --- | ---: | ---: | ---: | ---: |
-| In the bundle | 358 | 282 | 69 | 7 |
-| Open | 2 | 0 | 2 | 0 |
+| In the bundle at G28 | 358 | 282 | 69 | 7 |
+| Added at G29 | 2 | 0 | 2 | 0 |
+| In the bundle now | 360 | 282 | 71 | 7 |
 
-The 358 records hold 14,786 rows:
+The 360 records hold 14,901 rows (14,786 in the 358 records of G28):
 
 | Rule | Index | Rows | Words |
 | --- | ---: | ---: | ---: |
-| index-`p²` theorem | 9 | 10,594 | — |
-| class-two core quotient | 27, 81 | 647 | — |
-| replayed sweeps | 27 | 2,946 | 148,605 |
-| replayed sweeps | 81 | 599 | 2,396 |
+| index-`p²` theorem | 9 | 10,624 | — |
+| class-two core quotient | 27, 81 | 649 | — |
+| replayed sweeps | 27 | 3,001 | 152,050 |
+| replayed sweeps | 81 | 627 | 2,508 |
 
 Sixty-two groups have no sweep row and rest on the two G27 rules alone.
 
@@ -353,20 +358,20 @@ checks are those of every other word. The bound in the unitriangular
 section still applies: a block repeated to cover `[G:H]` cosets needs a
 return product of order at least `[G:H]/|u|`.
 
-### The two open groups
+### The two groups open at G28
 
-| Group | Class | Lower central orders | Open profiles |
+| Group | Class | Lower central orders | Profiles open at G28 |
 | --- | ---: | --- | ---: |
 | `SmallGroup(729, 41)` | 4 | 729, 81, 27, 3, 1 | 2 |
 | `SmallGroup(729, 88)` | 4 | 729, 27, 9, 3, 1 | 3 |
 
-In each group all five gaps lie on a single exported pair `(H, c)` with
-`H` cyclic of order nine, hence index 81, and the endpoint set is
+At G28 the gaps of each group lay on a single exported pair `(H, c)`
+with `H` cyclic of order nine, hence index 81, and the endpoint set was
 `{a, a⁻¹}` for a generator `a` of `H`: two of the three such sets in
-group 41, all three in group 88. Every other profile of both groups has
-a word. No obstruction is proved and no search exhausted the sweep
-tree, so these five profiles are open, not refuted; a fair traversal
-could also come from inside paths that are not prefix-saturating.
+group 41, all three in group 88. Every other profile of both groups had
+a word. No obstruction was shown and no search exhausted the sweep
+tree, so these five profiles were open, not refuted. Words for all five
+are recorded at [G29](#g29--the-last-two-order-729-groups-360-of-360).
 
 ### What the scripts establish
 
@@ -394,8 +399,8 @@ next to them by default.
   subgroups of order at most 81, forms every required pair
   `(H,{c,c⁻¹})` and merges pairs under inner automorphisms and
   automorphisms found by search, each verified as a bijective
-  homomorphism. Every resulting class contains a row in all 358
-  records, so the rows are complete up to automorphisms found: 355
+  homomorphism. Every resulting class contains a row in all 360
+  records, so the rows are complete up to automorphisms found: 357
   groups with ten found automorphisms, groups 10, 11 and 321 with
   sixty.
 
@@ -409,7 +414,7 @@ None of the scripts establishes:
 - G26's treatment of deletions to subgroups of order three, and the
   normal deletions;
 - that a record's generators define the SmallGroup named by its id;
-- that the inventory is all 360 higher-class groups, or that the 358
+- that the inventory is all 360 higher-class groups, or that the 360
   recorded groups are pairwise nonisomorphic.
 
 ```sh
@@ -421,8 +426,47 @@ python3 order729_completeness.py --jobs 4
 python3 order729_periodic_search.py --ids 72,95
 ```
 
-Expected first lines of the two replay checkers: `358 groups pass, 0
-fail; rows/words: {'index9': 10594, 'class_two_quotient': 647, 'sweeps':
-3545, 'words': 151001, 'class3': 282, 'class4': 69, 'class5': 7}` and
-`358 pass, 0 fail; …`. The completeness script ends with `358 groups
+Expected first lines of the two replay checkers: `360 groups pass, 0
+fail; rows/words: {'index9': 10624, 'class_two_quotient': 649, 'sweeps':
+3628, 'words': 154558, 'class3': 282, 'class4': 71, 'class5': 7}` and
+`360 pass, 0 fail; …`. The completeness script ends with `360 groups
 complete, 0 not shown complete`.
+
+## G29 — The last two order-729 groups: 360 of 360
+
+Every exported row is covered by an applicable G27 rule or by replayed
+sweeps for all 360 higher-class groups of order 729: 282 of class three,
+71 of class four and seven of class five.
+
+Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.
+
+Sixty-two groups have no sweep row and rest on the two G27 rules alone.
+Nothing in the order-729 certificates is formalized in Lean. This is a
+replayed certificate with the stated dependencies, not an unconditional
+theorem about order 729.
+
+### The five words
+
+G28 left five index-81 profiles without a word, each with endpoint set
+`{a, a⁻¹}` for a generator `a` of a cyclic `H` of order nine.
+
+| Group | Profiles | Origin of the word |
+| --- | ---: | --- |
+| `SmallGroup(729, 88)` | 3 | Depth-first search restarted with random move orders; two of the three endpoint sets share one word |
+| `SmallGroup(729, 41)` | 2 | The word already recorded for the third endpoint set of the same pair, with the two endpoint indices swapped |
+
+For group 41 the three endpoint sets are `{a, a⁻¹}`, `{a⁴, a⁻⁴}` and
+`{a⁷, a⁻⁷}`, and the maps `a ↦ a⁴`, `a ↦ a⁷` fixing `c` suggested the
+transfer. The transfer is not used as an argument: each word is stored
+with its own endpoint set and replayed on it like every other word.
+
+No search exhausted a sweep tree at any stage, and no profile was ever
+shown to have no word; the G28 gaps were limits of bounded searches.
+
+### Checks
+
+The scripts and commands are those of
+[G28](#what-the-scripts-establish), unchanged, and so are their limits.
+The 358 records of G28 are byte-identical in the new bundle. On the
+two new records the completeness script finds 78 classes for group 41
+and 37 for group 88, each containing a row.

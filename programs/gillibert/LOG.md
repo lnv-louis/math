@@ -273,3 +273,20 @@
   replace it, with two independent replay checkers and a GAP-free row
   completeness check. A deleted row is caught only by the latter.
 - Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.
+
+## 2026-12-01 — G29, the last two order-729 groups
+
+- Words were found for the five index-81 two-endpoint profiles left
+  open at G28: three in `SmallGroup(729, 88)` by depth-first search
+  restarted with random move orders, two in `SmallGroup(729, 41)` by
+  reusing the word of the third endpoint set of the same pair with the
+  endpoint indices swapped. Each word is replayed on its own profile.
+- Every exported row is covered by an applicable G27 rule or by replayed
+  sweeps for all 360 higher-class groups.
+  [The bundle](PRIME_SIXTH_HIGHER_CLASS.md#g29--the-last-two-order-729-groups-360-of-360)
+  now has 360 records; the 358 of G28 are byte-identical. The three
+  checkers are unchanged.
+- Sixty-two groups rest on the G27 rules alone, and nothing here is
+  formalized in Lean. No search was exhaustive and no profile was ever
+  shown to have no word.
+- Fairness of these groups is conditional on G27's unformalized index-p² and class-two-quotient arguments and G26's order-p deletion; SmallGroup ids and the 360-group inventory rest on GAP.

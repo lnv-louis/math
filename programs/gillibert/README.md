@@ -21,7 +21,7 @@ of Lovász's conjecture.
 | [CLASS_TWO.md](CLASS_TWO.md) | Fair traversal in class two at order `p⁵`, and at arbitrary odd prime-power order with cyclic commutator subgroup |
 | [PRIME_SIXTH_CLASS_TWO.md](PRIME_SIXTH_CLASS_TWO.md) | Rank-two drift lifts (G25): fair traversal in class two for every odd prime-power group of order `p⁶` or `p⁷` and arbitrary order with `\|G'\| ≤ p²` |
 | [ORDER64.md](ORDER64.md) | Fair traversal on all 267 groups of order 64, by deletion mixing, checked coset sweeps and path certificates |
-| [PRIME_SIXTH_HIGHER_CLASS.md](PRIME_SIXTH_HIGHER_CLASS.md) | Higher-class order `p⁶`: all index-`p²` lifts, a unitriangular index-`p⁴` lift, and portable order-729 certificates for 358 of the 360 higher-class groups |
+| [PRIME_SIXTH_HIGHER_CLASS.md](PRIME_SIXTH_HIGHER_CLASS.md) | Higher-class order `p⁶`: all index-`p²` lifts, a unitriangular index-`p⁴` lift, and portable order-729 certificates covering every exported row for all 360 higher-class groups, conditional on the G27 rules |
 | [PRIME_FIFTH_HIGHER_CLASS.md](PRIME_FIFTH_HIGHER_CLASS.md) | Higher-class order `p⁵`: all groups at `p=2,3`, general index lifts, and two class-three families |
 | [PRIME_FIFTH_INDEX_CUBE.md](PRIME_FIFTH_INDEX_CUBE.md), [PRIME_FIFTH_RANK_TWO.md](PRIME_FIFTH_RANK_TWO.md) | Remaining index-`p³` lifts at order `p⁵` (G23, G24) |
 | [paper/pgroups.pdf](paper/pgroups.pdf) ([source](paper/pgroups.tex)) | Self-contained draft of G17–G24: every Cayley graph of order `p³`, `p⁴`, `p⁵` is fair, with audit and exact verification scope |
