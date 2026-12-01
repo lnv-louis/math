@@ -34,3 +34,4 @@
 - {date: 2026-12-01, event: frankl-f8, detail: "Near-half truncated cubes require macroscopic nonworsening row deletions; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-01, event: a073761-search, detail: "No equidistributed proper decimal period for primes below 10^8; Lean digit-to-remainder lemmas; mod-5 uniformity is not enough; see programs/lts-step-followup/RESULTS.md"}
 - {date: 2026-12-01, event: a394410-odd-square-exclusion, detail: "Lean-checked reciprocal factor test excludes k = 2s² for odd s; see programs/lts-step-followup/RESULTS.md"}
+- {date: 2026-12-01, event: sunflower-s13, detail: "Neighbourhood and finite-plane searches did not beat √10; Lean checks the ten-deletion obstruction for the width-six triangle seed"}
