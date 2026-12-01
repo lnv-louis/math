@@ -251,6 +251,7 @@ classification of nonfair groups.
 
 [G23](PRIME_FIFTH_INDEX_CUBE.md) subsequently covers all core-free
 rank-three deletions and two kinds of outside-line profiles.
+[G24](PRIME_FIFTH_RANK_TWO.md) closes the remaining cases.
 
 ## The small primes
 
