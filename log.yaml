@@ -41,3 +41,4 @@
 - {date: 2026-12-01, event: erdos-142-density, detail: "Mapped quantitative AP leaves and refuted the spectral reduction's H4 with a full interval; see programs/erdos-142/LOG.md"}
 - {date: 2026-12-01, event: a073761-doubling, detail: "Lean proves mod-5 uniformity suffices when 2 lies in the period subgroup; 150,142 restricted higher-index candidates below 2 × 10^8, no survivors"}
 - {date: 2026-12-01, event: gillibert-g17, detail: "Fair traversal for all connected prime-cube Cayley graphs by splicing Heisenberg lifts and mixing plane blocks"}
+- {date: 2026-12-01, event: gillibert-g18, detail: "Fair traversal for three colors on the prime-four Heisenberg product; an order-81 essential deletion defeats the abelian-block recipe"}

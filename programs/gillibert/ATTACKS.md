@@ -17,3 +17,4 @@
 | G13 | [Finite result](RESULTS.md#g13--cayley-graphs-through-order-47-and-vertex-transitive-graphs-of-orders-3347-except-40) | Extend the G12 census to Cayley graphs through order 47 and to orbital graphs of minimal transitive groups of degrees 33–46 except 40, with cheap transitive-subgroup filters and thinned-subgraph path sampling. |
 | G16 | [Product closure and lifting obstruction](NILPOTENT.md) | Mix two Cartesian block families; a central quotient of the order-27 Heisenberg group has only zero-voltage Hamiltonian cycles. |
 | G17 | [Prime-cube proof](HEISENBERG.md) | Splice the separate Heisenberg cycle lifts and mix paths with abelian plane blocks after reducing by deletion covers. |
+| G18 | [Prime-four subclass](PRIME_FOURTH.md) | Lift Heisenberg two-color paths through an index-`p` subgroup and mix the resulting three-color profiles. |

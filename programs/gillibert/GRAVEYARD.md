@@ -166,3 +166,15 @@ line, equal positive coverage by these subgraphs is impossible:
 each covers no more line colors than other colors, even with
 multiplicities. [G17](HEISENBERG.md) instead mixes paths using
 abelian blocks with the two-color paths.
+
+## An essential deletion need not leave abelian blocks at order 81
+
+In `H_3 × C_3` take the four colors of `u,v,uv,a`, with `u,v`
+the standard Heisenberg generators and `a` the product of `u`
+with a generator of the extra factor. The only essential deletion is
+`a`, and the inside group is nonabelian. Its directed rank-feasible
+profile `(18,8,0)` is impossible by G16's stride obstruction.
+Moreover no pair consisting of `a` and one inside color generates
+the whole group. This blocks both ingredients of the direct G17
+mixing recipe, not fairness; [G18](PRIME_FOURTH.md) gives the
+coordinates, computational check, and the separate three-color proof.
