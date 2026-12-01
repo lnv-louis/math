@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FairTraversal.fair_traversal_classTwo_cyclicCommutator",
+    "FairTraversal.fair_traversal_card_prime_cube",
+    "FairTraversal.fair_traversal_card_prime_pow_four_classTwo",
+    "FairTraversal.fair_traversal_card_prime_pow_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

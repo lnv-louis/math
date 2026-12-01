@@ -1,0 +1,84 @@
+BUILD-LOG.txt
+=============
+Tree built: the Lean sources and lake files of this commit (built before the commit was made).
+Toolchain: leanprover/lean4:v4.36.0 (Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)), macOS arm64.
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842, prebuilt (not rebuilt here); lake-manifest.json unchanged.
+Before the build the project's own build directory was removed with
+  lake clean GillibertPrimePower
+so every module of this repository is compiled below. Mathlib and its dependencies are taken
+from their existing build outputs.
+
+$ lake build Challenge Solution Check
+started 2026-12-01T17:00:56Z
+✔ [18250/18312] Built FairTraversal.Defs (3.8s)
+⚠ [18252/18312] Built Challenge (3.8s)
+warning: Challenge.lean:64:8: declaration uses `sorry`
+warning: Challenge.lean:73:8: declaration uses `sorry`
+warning: Challenge.lean:81:8: declaration uses `sorry`
+warning: Challenge.lean:90:8: declaration uses `sorry`
+✔ [18255/18312] Built FairTraversal.SmallOrder (4.6s)
+✔ [18257/18312] Built FairTraversal.ProfileConvexHull (4.7s)
+✔ [18259/18312] Built FairTraversal.Paths (4.8s)
+✔ [18261/18312] Built FairTraversal.RatWeights (4.9s)
+✔ [18263/18312] Built FairTraversal.ClassTwo.Commutator (6.9s)
+✔ [18265/18312] Built FairTraversal.ClassTwo.Sweep (7.1s)
+✔ [18267/18312] Built FairTraversal.Transport (7.2s)
+✔ [18269/18312] Built FairTraversal.Cayley (7.4s)
+✔ [18271/18312] Built FairTraversal.PrimeFourth.Structure (7.7s)
+✔ [18273/18312] Built FairTraversal.BlockLift (8.1s)
+✔ [18275/18312] Built FairTraversal.PGroup.CosetCycle (8.3s)
+✔ [18277/18312] Built FairTraversal.Averaging (4.6s)
+⚠ [18279/18312] Built FairTraversal.ClassTwo.Transversal (5.1s)
+warning: FairTraversal/ClassTwo/Transversal.lean:24:87: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FairTraversal/ClassTwo/Transversal.lean:64:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18281/18312] Built FairTraversal.ClassTwo.Functional (5.1s)
+warning: FairTraversal/ClassTwo/Functional.lean:41:24: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18283/18312] Built FairTraversal.PrimeFourth.SweepLabel (4.8s)
+✔ [18285/18312] Built FairTraversal.ClassTwo.CyclicDefect (3.9s)
+⚠ [18287/18312] Built FairTraversal.Prefix (4.7s)
+warning: FairTraversal/Prefix.lean:257:51: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [18289/18312] Built FairTraversal.PrimeFourth.SweepWord (6.4s)
+warning: FairTraversal/PrimeFourth/SweepWord.lean:513:8: The instance assumption `[Fact (Nat.Prime 5)]` does not contain free variables.
+Instead of assuming it locally, please add a global instance with
+`instance : Fact (Nat.Prime 5) := ...`
+
+Note: This linter can be disabled with `set_option linter.concreteInstances false`
+✔ [18291/18312] Built FairTraversal.ClassTwo.Enlarge (3.8s)
+✔ [18293/18312] Built FairTraversal.Deletion (4.6s)
+✔ [18295/18312] Built FairTraversal.ClassTwo.Main (3.5s)
+✔ [18297/18312] Built FairTraversal.PrimeFourth.IndexSq (3.9s)
+✔ [18299/18312] Built FairTraversal.PrimeFourth.Small (3.6s)
+✔ [18301/18312] Built FairTraversal.PGroup.OrderP (5.7s)
+✔ [18303/18312] Built FairTraversal.PrimeFourth.Main (3.2s)
+✔ [18305/18312] Built FairTraversal (3.4s)
+✔ [18307/18312] Built Solution (3.4s)
+ℹ [18310/18312] Built Check (3.4s)
+info: Check.lean:94:0: 'FairTraversal.fair_traversal_classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:95:0: 'FairTraversal.fair_traversal_card_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:96:0: 'FairTraversal.fair_traversal_card_prime_pow_four_classTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:97:0: 'FairTraversal.fair_traversal_card_prime_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:98:0: 'FairTraversalCheck.classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18312 jobs).
+finished 2026-12-01T17:01:51Z

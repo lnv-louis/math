@@ -1,0 +1,28 @@
+Fair traversals of Cayley graphs of odd p-groups of class at most two
+Copyright 2026 Nguyen Vu Le
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Definitions copied from left-to-solve-palomar
+---------------------------------------------
+The definitions FairTraversal.IsFairFamily and FairTraversal.HasFairTraversal in Challenge.lean and
+FairTraversal/Defs.lean, with their docstrings, are copied verbatim from
+palomar/gillibert-fair-traversal/Challenge.lean of
+https://github.com/koolkao/left-to-solve-palomar, commit 1f63617cfa38f5b7188862cfabc0f6f6118f9733
+(Palomar entry PALOMAR-2026-11-28-000040), Copyright 2026 Ming-Chih Kao, licensed under the Apache
+License, Version 2.0. The NOTICE file of that repository begins:
+
+    left-to-solve-palomar
+    Copyright 2026 Ming-Chih Kao
+
+    Licensed under the Apache License, Version 2.0 (see LICENSE), except as stated below.
+
+and states that these definitions "were written for this entry and are covered by the Apache License
+like the rest of this repository". The remaining sections of that NOTICE concern files that are not
+used here. No other text or code of that repository is included.
+
+The conjecture
+--------------
+The Fair Traversal Conjecture is due to Luc Gillibert (note with GPT 6 Astra dated 17 November 2026,
+https://github.com/Gillibert/ConjecturesGillibert/blob/main/fair_traversal_conjecture.tex). No text
+of that note and none of its formal statements are reproduced here.
