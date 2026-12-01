@@ -109,3 +109,11 @@
   facts and the empty-row reduction.
 - Direct enumeration does not scale to seven profiles. The same SAT
   encoding did not finish at eight points in 16 minutes.
+
+## 2026-12-01 — F10, eight-profile rigidity
+
+- Lean proves that singleton rows reduce the census by one point and that
+  pair rows make `Y ↦ Y \ {a, b}` stay in the family.
+- These clauses and an 85-cube split give a DRAT-checked proof at eight
+  points. Families with no rows below size three carry the cost.
+- More lex-leader clauses slowed the solver; the bottleneck is counting.
