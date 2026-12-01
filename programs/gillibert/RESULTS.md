@@ -1,5 +1,94 @@
 # Results
 
+## G14 — The vertex-transitive census at orders 32 and 40
+
+Together with G13, this census gives fair traversals for **every
+connected vertex-transitive graph of order 2 through 47**.
+
+The connected Cayley cases were covered by G12 and G13. If a graph is
+vertex-transitive and not Cayley, a minimal transitive subgroup of its
+automorphism group cannot be regular. The graph is a union of that
+subgroup's orbits on unordered pairs. TransGrp 3.6.5 supplies the
+minimal transitive indices directly: 12033 at degree 32 (11982
+nonregular) and 1963 at degree 40 (1949 nonregular). Degree 32 needs
+the separate `trans32.tgz` data archive.
+
+### Reduction by single-orbit deletions
+
+For a fixed minimal transitive group, take a connected union of `k`
+of its pair orbits. If deleting any one orbit leaves a connected
+graph, all `k` deletions are proper spanning vertex-transitive
+subgraphs and each edge is present in exactly `k−1 > 0` of them.
+By induction on `k`, [SubgraphMixing.lean](SubgraphMixing.lean)
+reduces the census to the unions with an **essential orbit**, one
+whose deletion disconnects the graph.
+
+[`search_vt_trans.py`](search_vt_trans.py) finds the reduced set by
+enumerating possible proper components of the vertex 0. Such a
+component is a block for the group. The stabilizer of a block is
+transitive on its vertices, so a pair orbit is internal to it iff
+its neighbors of 0 all lie in it. An orbit internal to a block is
+therefore internal to every larger block containing it. Starting
+from `{0}`, adding each boundary orbit in turn while retaining
+all internal orbits enumerates all possible proper components:
+to reach the component of a target union, whenever the current
+component is smaller, choose a boundary orbit in the target union.
+The added and retained orbits are all internal to the target
+component, so the current component grows without overshooting.
+A union is connected exactly when it uses a boundary orbit of
+each such component. The code then keeps only connected masks
+having a disconnected single deletion and removes isomorphic
+duplicates with nauty. This yields 7662 representatives at order 32
+and 11317 at order 40, including some Cayley graphs. All representatives
+have exact path families, checked by replay against the orbital data.
+No representative remains unresolved.
+
+Longer sampling from thinned subgraphs was needed in the runs for
+`T32.6806.558`, `T32.6806.559`, `T40.55.205705`, `T40.167.14734`,
+`T40.167.20303`, and `T40.167.26318`. These IDs record the order,
+TransGrp index, and orbital mask, with orbit bits in export order.
+
+[Holt–Royle, Table 3](https://arxiv.org/abs/1811.09015) gives the
+total numbers up to isomorphism, separately counting Cayley graphs.
+A disconnected vertex-transitive graph is a disjoint union of copies
+of one connected vertex-transitive graph of order a proper divisor.
+Subtracting these cases gives:
+
+| Order | All VT graphs | Connected VT graphs | Connected non-Cayley VT graphs |
+| --- | ---: | ---: | ---: |
+| 32 | 677402 | 677116 | 18162 |
+| 40 | 13104170 | 13102946 | 48184 |
+
+A disjoint union of isomorphic components is Cayley if its component
+is Cayley (take a direct product with a cyclic group for the copies);
+the components of a Cayley graph are Cayley on the subgroup generated
+by its connection set.
+
+### Reproduction
+
+Install [TransGrp 3.6.5](https://www.math.colostate.edu/~hulpke/transgrp/)
+and extract `trans32.tgz` under its package directory, so it contains
+`dat32/trans32.grp`. With Python, pynauty and a C compiler:
+
+```sh
+cd programs/gillibert
+cc -std=c11 -O3 -shared -fPIC search_dihedral_exact.c -o "$HOME/path-oracle.so"
+for n in 32 40; do
+  gap -q -b -T -c "LoadPackage(\"transgrp\");; SetInfoLevel(InfoPerformance,0);; Read(\"cayley_groups.g\");;
+    Read(\"census_groups.g\");; ExportMinTransLibrary($n, MinimalTransitiveIndices($n));; QUIT;" \
+    > "$HOME/trans$n.txt"
+  python3 search_vt_trans.py "$HOME/trans$n.txt" --essential-only --bounded \
+    --retry-thinning 1200 --oracle "$HOME/path-oracle.so" --certificates "$HOME/vt$n.jsonl"
+done
+```
+
+Lean checks the general spanning-subgraph cover and the
+[orbit-balance identity](OrbitBalance.lean), not the finite census.
+The enumeration depends on TransGrp and nauty. The Python checker
+recomputes the orbits from the certified automorphism generators,
+checks each weighted Hamiltonian path, and checks the common
+edge-orbit rate using integer arithmetic.
+
 ## G13 — Cayley graphs through order 47 and vertex-transitive graphs of orders 33–47 except 40
 
 ### Cayley graphs of orders 33–47
@@ -42,9 +131,9 @@ transitive groups still gives every orbital graph.
 All 43596 graphs got exact families; none is unresolved. Orders 37, 41, 43
 and 47 are prime, so their vertex-transitive graphs are circulants.
 Hence **every connected vertex-transitive graph with at most 47 vertices
-and a number of vertices other than 32 or 40 has a fair traversal**. The
-non-Cayley graphs of orders 32 and 40 are open: this census has no
-degree-32 groups, and degree 40 has 315842 transitive groups.
+and a number of vertices other than 32 or 40 has a fair traversal**.
+This census omitted non-Cayley graphs at orders 32 and 40; G14 covers
+those orders.
 
 The search changes are speed only. The profile search first tries short
 bounded searches, then mixes Hamiltonian paths of random subgraphs that
