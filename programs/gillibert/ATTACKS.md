@@ -20,3 +20,4 @@
 | G18 | [Prime-four subclass](PRIME_FOURTH.md) | Lift Heisenberg two-color paths through an index-`p` subgroup and mix the resulting three-color profiles. |
 | G19 | [Prime-four class-two proof](PRIME_FOURTH_CLASS_TWO.md) | Mix deletion and coset-lift profiles (`(β_i − α_i)⁻¹`) with parabolic coset lifting for non-normal subgroups; proves all 11 prime-fourth groups of class at most two and settles the G18 order-81 obstruction. |
 | G20 | [Prime-four maximal-class proof](PRIME_FOURTH_MAXIMAL.md) | Sparse two-color Witte lifts, signed coset sweeps and a characteristic-five certificate cover the remaining prime-fourth groups. |
+| G21 | [Class-two prefix lifts](CLASS_TWO.md) | Signed translations for cyclic defect and flexible endpoints for rank-two defect prove the profile polytope at odd prime-fifth order (class at most two) and for odd class-two groups with cyclic commutator subgroup. |
