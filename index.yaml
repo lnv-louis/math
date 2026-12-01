@@ -42,6 +42,7 @@ results:
   gillibert-g21: programs/gillibert/CLASS_TWO.md
   gillibert-g22: programs/gillibert/PRIME_FIFTH_HIGHER_CLASS.md
   gillibert-g23: programs/gillibert/PRIME_FIFTH_INDEX_CUBE.md
+  gillibert-g24: programs/gillibert/PRIME_FIFTH_RANK_TWO.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
   a073761-index-three: programs/lts-step-followup/RESULTS.md#a073761-index-three-when-2-is-outside-the-subgroup
   a394410-odd-square-exclusion: programs/lts-step-followup/RESULTS.md#a394410-odd-square-multipliers-are-impossible

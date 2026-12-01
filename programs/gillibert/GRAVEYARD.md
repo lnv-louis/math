@@ -226,8 +226,9 @@ transitions is also zero: summing the changes in `t²` gives
 `Σ ηt=0`, and summing the source phases over all coarse vertices
 gives `Σ t=0`. Thus the affine central increments sum to zero.
 Repeating such a coarse cycle cannot reach the remaining
-cosets. This does not rule out a changing sign pairing or a
-different coset construction.
+cosets. [G24](PRIME_FIFTH_RANK_TWO.md#outside-line-quotients)
+keeps the fixed sign pairing but takes a directed Hamiltonian
+cycle in the full Heisenberg digraph, not a repeated coarse cycle.
 
 ## Repeated fixed positive sweeps miss an outside-line phase
 
