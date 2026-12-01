@@ -49,3 +49,4 @@
 - {date: 2026-12-01, event: gillibert-g21, detail: "Signed prefix lifts prove fair traversal for class-two groups of order p^5 and odd p-groups of class two with cyclic commutator subgroup"}
 - {date: 2026-12-01, event: gillibert-g22, detail: "Certified all higher-class groups of order 243 and proved general index lifts and two infinite class-three cases; some index-p^3 lifts remain open"}
 - {date: 2026-12-01, event: gillibert-g23, detail: "Closed core-free rank-three index-p^3 lifts and two outside-line profile cases; core-free rank-two and other outside-line cases remain"}
+- {date: 2026-12-01, event: gillibert-g24, detail: "Closed the remaining order-p^5 index-p^3 lifts via regular subgroups, central splices and directed Hamiltonicity; all prime-fifth Cayley graphs are fair"}

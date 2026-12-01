@@ -1,5 +1,14 @@
 # Results
 
+## G24 — Fair traversal for all prime-fifth Cayley graphs
+
+[G24](PRIME_FIFTH_RANK_TWO.md) closes the remaining index-`p³`
+lifts for `p≥5`: all outside-line profiles via a directed
+Heisenberg digraph, and core-free rank-two deletions via cyclic
+transversals, a central splice, or regular subgroups. Together
+with G21–G23 this proves fair traversal for every connected
+undirected Cayley graph of order `p⁵`, for every prime `p`.
+
 ## G23 — Further index-`p³` lifts at order `p⁵`
 
 [G23](PRIME_FIFTH_INDEX_CUBE.md) covers every core-free rank-three
@@ -7,7 +16,7 @@ deletion for `p≥5` by a two-displacement central splice. For the
 outside-line core quotient of exponent `p`, it also covers profiles
 with unrestricted projected displacement or an inverse endpoint
 pair matching the join exponent. The other outside-line profiles
-and core-free rank-two deletions remain open by this method.
+and core-free rank-two deletions are settled in G24.
 
 ## G21 — Fair traversal for class-two prime-fifth groups
 

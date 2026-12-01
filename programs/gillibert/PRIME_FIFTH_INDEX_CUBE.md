@@ -121,4 +121,5 @@ all core-free rank-three deletions) and the matching-exponent
 outside-line case now have uniform lifts, as do all outside-line
 profiles with unrestricted projected displacement. Core-free
 rank-two deletions and the other outside-line profiles are not
-settled by these arguments. No counterexample to fairness was found.
+settled by these arguments; both are settled in
+[G24](PRIME_FIFTH_RANK_TWO.md).
