@@ -15,10 +15,12 @@ approaches separate so that each can be picked up or ruled out by later work.
 | --- | --- |
 | [LITERATURE.md](LITERATURE.md) | arXiv map and known baselines |
 | [ATTACKS.md](ATTACKS.md) | Testable attack lines |
-| [RESULTS.md](RESULTS.md) | Checked results and reproduction commands, including the [six-profile census](RESULTS.md#f5--half-frequency-rigidity-through-six-profiles) |
+| [RESULTS.md](RESULTS.md) | Checked results and reproduction commands, including the [seven-profile certificate](RESULTS.md#f9--half-frequency-rigidity-through-seven-profiles) |
 | [GRAVEYARD.md](GRAVEYARD.md) | What failed and the scope of the failure |
 | [LOG.md](LOG.md) | Research record |
 
 [F8](RESULTS.md#f8--closure-preserving-row-deletion) switches from trace
 certificates to a structural reduction: how many rows must be deleted to
 keep union closure without raising the peak frequency?
+[F9](RESULTS.md#f9--half-frequency-rigidity-through-seven-profiles) extends
+the equality-case census to seven profiles with a SAT proof.

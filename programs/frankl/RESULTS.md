@@ -707,3 +707,50 @@ lake env lean -DwarningAsError=true "$proof"
 
 These examples are above half. They neither refute Frankl nor rule out
 a deletion theorem that uses the strict counterexample assumption.
+
+## F9 — Half-frequency rigidity through seven profiles
+
+A SAT certificate extends F5 by one profile. Every nonempty union-closed
+family with at most seven distinct nonempty occurrence profiles and no
+coordinate above half frequency is a block cube. By the F5 reduction it
+suffices to treat a separating family on `n ≤ 7` points whose union is
+the full row: such a block cube is the whole power set.
+
+[TightFamily.lean](TightFamily.lean) checks the two facts that make the
+census meaningful. Block cubes are union-closed with `2^d` rows, and each
+point of their support is at exactly half. A qualifying family without
+the empty row would become a strict counterexample on adjoining it.
+
+### Certificate
+
+[check_half_frequency_sat.py](check_half_frequency_sat.py) writes a CNF
+with one variable per row of the cube on `n` points. It asserts the full
+row, union closure, at most half at each point (a sequential counter), a
+row separating each pair of points, and some missing row. Lex-leader
+clauses for the transpositions of points remove symmetric copies. They
+use one row order, so the lexicographically least relabeling satisfies
+all of them. CaDiCaL proves the formula unsatisfiable and drat-trim
+checks the DRAT proof:
+
+| Points | Variables | Clauses | CaDiCaL | drat-trim |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 296 | 875 | 0.00 s | 0.06 s |
+| 5 | 912 | 3,822 | 0.01 s | 0.07 s |
+| 6 | 2,608 | 16,494 | 0.53 s | 0.44 s |
+| 7 | 7,072 | 71,283 | 29 s | 23 s |
+
+Removing the last clause leaves the power set, and the solver finds it.
+
+```sh
+pip install python-sat  # cardinality encoding
+python3 programs/frankl/check_half_frequency_sat.py 7 w7.cnf
+cadical w7.cnf w7.drat
+drat-trim w7.cnf w7.drat
+proof="$PWD/programs/frankl/TightFamily.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+The SAT result is solver-checked, not proof-assistant-verified. Eight
+points did not finish (see the
+[graveyard](GRAVEYARD.md#f9--scaling-the-half-frequency-census)).

@@ -100,3 +100,12 @@
   close to half. Lean checks the missing-point lemma and an exponential
   lower bound; a cube edge count raises the paper bound to a quarter
   asymptotically. Exhaustive widths four and five need 3 and 12 deletions.
+
+## 2026-12-01 — F9, seven-profile rigidity
+
+- Replaced trace certificates with a finite search against the equality
+  case. A DRAT-checked SAT proof shows that every half-frequency family
+  with at most seven profiles is a block cube. Lean checks the block-cube
+  facts and the empty-row reduction.
+- Direct enumeration does not scale to seven profiles. The same SAT
+  encoding did not finish at eight points in 16 minutes.
