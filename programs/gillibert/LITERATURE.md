@@ -10,6 +10,11 @@
 - Vertex-transitive generalized Petersen graphs are `k² ≡ ±1 (mod m)`
   and `GP(10,2)` (Frucht, Graver and Watkins, 1971). They are Cayley
   exactly when `k² ≡ 1` (Nedela and Škoviera, 1995).
+- [555tery's fair-traversal research log](https://github.com/555tery/quandle-orbit-series/issues/98)
+  publicly claimed the full order-`p³` case on 30 November 2026, before this
+  program, and separately claimed exponent-`p` class-two groups with
+  `|G'|=p` for `p≥5`. These are preliminary unrefereed claims, but they are
+  priority-relevant public claims.
 - [Kao's partial results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2)
   are Lean-checked and cover connected Cayley graphs of finite Abelian
   groups, Cartesian products, Cayley graphs of dihedral, dicyclic,
