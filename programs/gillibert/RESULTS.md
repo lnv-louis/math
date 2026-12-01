@@ -1,5 +1,17 @@
 # Results
 
+## G16 — Cartesian products and a central lifting obstruction
+
+[G16](NILPOTENT.md) proves fair traversal for Cartesian products of
+finite vertex-transitive graphs with fair traversals. This covers
+Cayley graphs with generators confined to already-covered direct
+factors, including Cartesian Cayley graphs on powers of the order-eight
+dihedral group. In the order-27 Heisenberg group, every Hamiltonian cycle
+of the quotient by the center has zero voltage for the two standard
+generators and their inverses. This obstructs the factor-group cycle
+lift, not fair traversal. Lean checks the mixing weights and the
+zero-voltage assertion.
+
 ## G15 — Generalized dicyclic Cayley graphs
 
 [G15](DICYCLIC.md) proves fair traversal for every connected
