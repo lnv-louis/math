@@ -109,3 +109,13 @@
 - With G13, this covers every connected vertex-transitive graph of
   orders 2–47. Lean checks the mixing and orbit-balance lemmas, not the
   enumeration or the finite certificates.
+
+## 2026-12-01 — G15, generalized dicyclic groups
+
+- Proved fair traversal for every connected undirected Cayley graph
+  on a generalized dicyclic group by mixing two coset-block families.
+- Lean checks the cyclic stride factor, outside rank bound, and
+  involution join bound. The census checker replays a two-path
+  certificate for a mixed Cayley graph on `Q₁₆`.
+- A mixed cyclic prefix can miss cosets even on cyclic-base dicyclic
+  groups; the mixed construction uses paths on the coset indices.

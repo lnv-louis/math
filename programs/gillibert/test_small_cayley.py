@@ -54,5 +54,26 @@ class AlternatingGroupTest(unittest.TestCase):
             self.assertEqual(word.lower().count(color), count)
 
 
+class DicyclicGroupTest(unittest.TestCase):
+    def test_quaternion_block_certificate(self):
+        def mul(x, y):
+            i, j = divmod(x, 2)
+            k, l = divmod(y, 2)
+            return 2 * ((i + (-1)**j * k + 4 * j * l) % 8) + (j ^ l)
+
+        table = [[mul(x, y) for y in range(16)] for x in range(16)]
+        letters = dict(r=2, R=14, y=1)
+        colors = cayley_edges(table, [letters["r"], letters["R"], 1, 9])
+        family = []
+        for weight, word, profile in [(9, "rrrrrrryrrrrrrr", (14, 1)),
+                                      (13, "yyyRyyyryyyRyyy", (3, 12))]:
+            path = [0]
+            for step in word:
+                path.append(table[path[-1]][letters[step]])
+            self.assertEqual((len(word) - word.count("y"), word.count("y")), profile)
+            family.append((weight, path))
+        self.assertEqual(check_family(table, colors, family), (2, 2))
+
+
 if __name__ == "__main__":
     unittest.main()
