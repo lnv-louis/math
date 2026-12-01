@@ -1,0 +1,90 @@
+BUILD-LOG.txt
+=============
+Tree built: commit 17ce069a13bcef5e85889bbc10e77d3a0fbe10aa (branch palomar/gillibert-class-two).
+Toolchain: leanprover/lean4:v4.36.0 (Lean (version 4.36.0, arm64-apple-darwin24.6.0), macOS arm64.
+Mathlib: fc4f59e577feb1a4956671bc04ac18aaaf8cd842, prebuilt (not rebuilt here); lake-manifest.json unchanged.
+Before the build the project's own build directory was removed with
+  lake clean GillibertPrimePower
+so every module of this repository is compiled below (21 "Built" lines). Mathlib and its
+dependencies are taken from their existing build outputs.
+
+$ lake build Challenge Solution Check
+started 2026-12-01T14:09:20Z
+⚠ [18250/18294] Built Challenge (22s)
+warning: Challenge.lean:61:8: declaration uses `sorry`
+warning: Challenge.lean:70:8: declaration uses `sorry`
+warning: Challenge.lean:78:8: declaration uses `sorry`
+✔ [18253/18294] Built FairTraversal.Defs (22s)
+✔ [18255/18294] Built FairTraversal.SmallOrder (25s)
+✔ [18257/18294] Built FairTraversal.ProfileConvexHull (25s)
+✔ [18259/18294] Built FairTraversal.Paths (26s)
+✔ [18261/18294] Built FairTraversal.RatWeights (26s)
+✔ [18263/18294] Built FairTraversal.Transport (16s)
+✔ [18265/18294] Built FairTraversal.ClassTwo.Commutator (16s)
+✔ [18267/18294] Built FairTraversal.ClassTwo.Sweep (16s)
+✔ [18269/18294] Built FairTraversal.Cayley (17s)
+✔ [18271/18294] Built FairTraversal.BlockLift (17s)
+✔ [18273/18294] Built FairTraversal.Averaging (12s)
+⚠ [18275/18294] Built FairTraversal.ClassTwo.Transversal (13s)
+warning: FairTraversal/ClassTwo/Transversal.lean:24:87: Variable name `hH` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hH
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: FairTraversal/ClassTwo/Transversal.lean:64:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [18277/18294] Built FairTraversal.ClassTwo.Functional (13s)
+warning: FairTraversal/ClassTwo/Functional.lean:41:24: Variable name `hN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18279/18294] Built FairTraversal.ClassTwo.CyclicDefect (5.9s)
+⚠ [18281/18294] Built FairTraversal.Prefix (7.2s)
+warning: FairTraversal/Prefix.lean:257:51: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [18283/18294] Built FairTraversal.ClassTwo.Enlarge (4.1s)
+✔ [18285/18294] Built FairTraversal.ClassTwo.Main (4.7s)
+✔ [18287/18294] Built FairTraversal (4.0s)
+✔ [18289/18294] Built Solution (4.6s)
+ℹ [18292/18294] Built Check (39s)
+info: Check.lean:85:0: 'FairTraversal.fair_traversal_classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:86:0: 'FairTraversal.fair_traversal_card_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:87:0: 'FairTraversal.fair_traversal_card_prime_pow_four_classTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Check.lean:88:0: 'FairTraversalCheck.classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18294 jobs).
+lake build exit code: 0
+finished 2026-12-01T14:11:52Z
+
+$ printf 'module\nimport Solution\n#print axioms ...' | lake env lean --stdin
+'FairTraversal.fair_traversal_classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairTraversal.fair_traversal_card_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairTraversal.fair_traversal_card_prime_pow_four_classTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Control: the same command on the Challenge module, whose theorems are stated with sorry,
+reports sorryAx, so the command does see proof bodies across module boundaries.
+$ printf 'module\nimport Challenge\n#print axioms ...' | lake env lean --stdin
+'FairTraversal.fair_traversal_classTwo_cyclicCommutator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FairTraversal.fair_traversal_card_prime_cube' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FairTraversal.fair_traversal_card_prime_pow_four_classTwo' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+
+Not run: lake comparator --config comparator.json (needs the bwrap sandbox, which is not
+available on macOS), and Palomar's preflight workflow (needs GitHub Actions).
