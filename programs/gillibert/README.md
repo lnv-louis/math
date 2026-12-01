@@ -24,7 +24,9 @@ of Lovász's conjecture.
 | [PRIME_SIXTH_HIGHER_CLASS.md](PRIME_SIXTH_HIGHER_CLASS.md) | Higher-class order `p⁶`: all index-`p²` lifts, a unitriangular index-`p⁴` lift, and partial order-729 certificates |
 | [PRIME_FIFTH_HIGHER_CLASS.md](PRIME_FIFTH_HIGHER_CLASS.md) | Higher-class order `p⁵`: all groups at `p=2,3`, general index lifts, and two class-three families |
 | [PRIME_FIFTH_INDEX_CUBE.md](PRIME_FIFTH_INDEX_CUBE.md), [PRIME_FIFTH_RANK_TWO.md](PRIME_FIFTH_RANK_TWO.md) | Remaining index-`p³` lifts at order `p⁵` (G23, G24) |
-| [paper/pgroups.pdf](paper/pgroups.pdf) ([source](paper/pgroups.tex)) | Self-contained draft of G17–G24: every Cayley graph of order `p³`, `p⁴`, `p⁵` is fair, with audit |
+| [paper/pgroups.pdf](paper/pgroups.pdf) ([source](paper/pgroups.tex)) | Self-contained draft of G17–G24: every Cayley graph of order `p³`, `p⁴`, `p⁵` is fair, with audit and exact verification scope |
+| [NOVELTY.md](NOVELTY.md) | Priority audit: what overlaps Kao and other public partial results, and what appears new |
+| [LEAN_VERIFICATION.md](LEAN_VERIFICATION.md) | Exact Lean verification scope: what is kernel-checked and what is not |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
@@ -46,7 +48,8 @@ of Lovász's conjecture.
 [Lean profile convex hull](ProfileConvexHull.lean) ·
 [Lean subgraph mixing](SubgraphMixing.lean) ·
 [Lean Cartesian mixing and cycle-voltage check](NilpotentTraversal.lean) ·
-[Lean Heisenberg path and mixing bounds](HeisenbergTraversal.lean) ·
+[Lean Heisenberg path and mixing bounds](HeisenbergTraversal.lean) —
+component-level checks, not a full formal proof of the graph-level `p³` theorem ·
 [Unsplit Cayley census](search_irreducible_cayley.py) ·
 [Minimal transitive census](search_vt_trans.py) ·
 [Lean class-two rank-two drift lifts](PrimeSixthClassTwo.lean)

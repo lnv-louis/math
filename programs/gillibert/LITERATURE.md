@@ -11,12 +11,15 @@
   and `GP(10,2)` (Frucht, Graver and Watkins, 1971). They are Cayley
   exactly when `k² ≡ 1` (Nedela and Škoviera, 1995).
 - [Kao's partial results](https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2)
-  cover connected Cayley graphs of finite Abelian groups and give results
-  for generalized Petersen graphs. [Further public Lean developments](https://github.com/Georgesfrance/gillibert-conjectures)
+  are Lean-checked and cover connected Cayley graphs of finite Abelian
+  groups, Cartesian products, Cayley graphs of dihedral, dicyclic,
+  generalized dihedral and generalized dicyclic groups, some index-two
+  power-map extensions, and many generalized Petersen families.
+  [Further public Lean developments](https://github.com/Georgesfrance/gillibert-conjectures)
   include generalized Petersen cases and an exact weighted-Hamiltonian-path
-  criterion. Its generalized Petersen cases include all even `m` with
-  `k² ≡ ±1`, all odd `m` with `k² ≡ 1`, and some odd families with
-  `k² ≡ −1`. Neither source resolves the general conjecture.
+  criterion. Neither source resolves the general conjecture or the full
+  prime-power sweep in `paper/pgroups.pdf`; see [NOVELTY.md](NOVELTY.md)
+  for the exact overlap and priority caveat.
 - [Master's construction](https://github.com/pmaster/math-notes/blob/e78d2222a14683c2e82893832f006c41f81e1b92/notes/fair-hamiltonian-paths/proof.md)
   gives the directed generator-count polytope and fair traversal for
   finite Dedekind groups. The linked Lean developments already prove
