@@ -244,3 +244,27 @@ so the stride in `y` is `v+td`. It vanishes at some phase if
 summed form an arithmetic progression of length `p`, giving `v=0`.
 In either case the fixed word misses all other values of `y` at a
 phase, independently of the central coordinate.
+
+## Naive `p`-round coarse cycles fail to close at `q ≥ p²`
+
+In [G21](CLASS_TWO.md#rank-two-defect-at-order-p⁵), the untwisted
+coarse cycle on `C_p × C_p` uses `p` rounds of `p − 1` positive steps
+`X = (1, 0)` and one negative step `Y = (−1, −1)`, closing because
+`p(p − 2) ≡ 0 (mod p)`. Extending this formula directly to
+`q = p²` (`K₂ ≅ C_{p²} × C_p`) as `p` rounds of `p² − 1` positive
+steps and one negative step ends at phase `p(p² − 2) ≡ −2p ≢ 0 (mod p²)`
+for every odd prime `p` (`naive_p2_nonclosure` in
+`PrimeSixthClassTwo.lean`), so it cannot be repeated to drift the
+second coordinate. [G25](PRIME_SIXTH_CLASS_TWO.md) replaces it with
+`(X^(p−1) Y)^q`, which is bijective and closes for every `q = pᵃ`.
+
+## Where class-two elementary drift lifts stop
+
+The G25 rank-two drift lift relies on odd `p` (for `2⁻¹`, `−2 ≠ 0`,
+`gcd(p − 2, q) = 1`, and the undirected prefix criterion), so `p = 2`
+at order 64 lies outside its scope (and above the G13 census at order
+47). At odd primes, a non-elementary-abelian defect `W ≅ C_{p²} × C_p`
+forces `q ≥ p²` and `|H| ≥ |W| ≥ p³`, first appearing at order `p⁸`
+(`non_elem_defect_lower_bound` in `PrimeSixthClassTwo.lean`), and
+elementary defects `C_pʳ` (`r ≥ 3`) over nonabelian `H` also lie
+beyond the current steering/drift construction.
