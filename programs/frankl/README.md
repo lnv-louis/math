@@ -32,3 +32,7 @@ covers, both without a profile bound.
 [F12](RESULTS.md#f12--partial-nine-profile-sat-census) certifies part of
 the nine-profile search, including the case with no nonempty row of size
 at most four, but leaves the census open.
+[F13](RESULTS.md#f13--tight-traces-and-three-more-nine-profile-cubes)
+refutes three more cubes by a tight-trace lemma and counting, and records
+why a lone three-point row
+[cannot be subtracted](GRAVEYARD.md#f13--subtracting-a-lone-triple-row).

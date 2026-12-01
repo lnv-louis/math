@@ -944,3 +944,90 @@ Kissat writes a DRAT proof for each UNSAT cube, and only a proof with
 `s VERIFIED` from drat-trim counts as certified. The Lean check is the
 F10 `SmallRows.lean` command above; the SAT certificates are not checked
 in Lean.
+
+## F13 — Tight traces and three more nine-profile cubes
+
+**Nine-profile rigidity remains open.** F13 refutes three quadruple cubes
+of the F12 split (`c120`, `c141`, `c176`) without a SAT solver and removes
+no triple cube: a lone three-point row admits no local certificate (see
+the [graveyard](GRAVEYARD.md#f13--subtracting-a-lone-triple-row)). After
+F13, 172 of the 247 cubes are neither DRAT-certified nor script-refuted:
+1 pair, 70 triple, and 101 quadruple cubes.
+
+The three cubes are script-checked by two independent implementations.
+They are not DRAT-certified and not Lean-certified. Only the generic
+tight-trace step below is checked in Lean.
+
+### Tight traces
+
+Let `F` be union-closed, `V` a set of points each in at most half of the
+rows, and `w ≥ 0` weights on `V`. For `Y` disjoint from `V` put
+`K_Y = {S ⊆ V : S ∪ Y ∈ F}` and
+`val_w(K) = Σ_{S ∈ K} (2 w(S) − w(V))`.
+
+**Lemma.** Each nonempty `K_Y` is union-closed and closed under union
+with every row of `F` inside `V`. If `val_w(K_Y) ≥ 0` for every `Y`, then
+`val_w(K_Y) = 0` for every `Y`; in particular the rows inside `V` form a
+family of value zero.
+
+*Proof.* `(S ∪ Y) ∪ (T ∪ Z) = (S ∪ T) ∪ (Y ∪ Z)` gives both closure
+claims (`Z = Y`, and `Z = ∅`). Grouping rows by their part outside `V`,
+`Σ_Y val_w(K_Y) = Σ_{X ∈ F} (2 w(X ∩ V) − w(V)) = Σ_{i ∈ V} w_i (2 count(i) − |F|) ≤ 0`.
+A sum of nonnegative terms that is at most zero has every term zero. ∎
+
+[TightTrace.lean](TightTrace.lean) checks the lemma for arbitrary `F`,
+`V`, `w` (`union_mem_fibre_of_subset`, `unionClosed_fibre`,
+`val_fibre_eq_zero`, `val_fibre_empty_eq_zero`). This is the equality
+case of Poonen's weight criterion for FC-families; we claim no novelty.
+
+Let `B` and `A` be rows inside `V` known present and known absent. A cube
+is refuted by `(V, w)` if
+
+1. `val_w(K) ≥ 0` for every nonempty union-closed `K ⊆ P(V)` closed
+   under union with each set of `B`, and
+2. `val_w(K) > 0` for every such `K` that contains `B` and avoids `A`.
+
+For `|V| = 1, 2` with `B` a singleton or pair row and `w = 1`, the
+value-zero families are exactly those containing `∅`, which recovers
+`sdiff_mem` of F10.
+
+### Cubes refuted
+
+Literals are derived by unit propagation on `base(9)`, a subset (up to
+auxiliary renaming) of the F12 CNF: the cardinality encodings are
+dropped, and half frequency is applied as a direct count on row
+variables.
+
+| Cube | First row | Refutation | Checked how |
+| --- | --- | --- | --- |
+| `c120` | `{0,1,2,3}` | Refuted by unit propagation (union closure, lex-leaders) then the half-frequency count: all 382 rows of size at least four are forced; point 0 lies in 219, at most 164 avoid it. | Clause propagation and an independent semantic propagator |
+| `c141` | `{0,2,3,4}` | Refuted by unit propagation (union closure, lex-leaders) then the half-frequency count: propagation alone forces 246 rows; point 2 lies in 159, at most 149 avoid it. | Clause propagation and an independent semantic propagator |
+| `c176` | `{1,2,3,4}` | Propagation forces `V = {1,…,5}` and its five 4-subsets and excludes sizes one to three. With `w = 1` the minimum value is 0 over all 1,410,686 families of condition 1 and 15 over those of condition 2. | Top-down enumeration in C and bottom-up enumeration in Python |
+
+The certificate search covers `|V| = 4, 5`, point sets with at least two
+known nonempty rows inside, and weights in `{0,…,3}`. Within that range
+no other cube outside [f12_verified_cubes.txt](f12_verified_cubes.txt)
+is refuted.
+
+### Reproduction
+
+No solver or package is needed: [pysat_stub](pysat_stub/pysat/card.py)
+stands in for python-sat and drops every cardinality encoding.
+
+```sh
+cd programs/frankl
+gcc -O2 -o check_tight_trace_types check_tight_trace_types.c
+python3 -B check_tight_trace_up.py up.json
+python3 -B check_tight_trace_local.py local.json up.json
+python3 -B check_tight_trace_verify.py up.json local.json   # 3 cubes settled: c120 c141 c176
+python3 -B check_triple_obstruction.py
+proof="$PWD/TightTrace.lean"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true "$proof"
+```
+
+`check_tight_trace_up.py` propagates the clauses of `base(9)`;
+`check_tight_trace_local.py` propagates the definitions directly and
+searches for certificates; `check_tight_trace_verify.py` accepts a cube
+only if the clause-derived literals support the claim and its own
+enumeration confirms both conditions.
