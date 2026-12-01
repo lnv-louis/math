@@ -813,3 +813,64 @@ lake env lean -DwarningAsError=true "$proof"
 The SAT result is solver-checked, not proof-assistant-verified. The Lean
 lemmas and F9 justify the clause families and the cube split; the
 lex-leader argument is that of F9.
+
+## F11 — Pair-row induction and small-row covers
+
+Work in the separating profile quotient as in F5: let `U` be the full
+row of a nonempty union-closed family `F` with every point at most half.
+[SmallRows.lean](SmallRows.lean) checks two results for arbitrary `|U|`.
+
+### Pair-row induction
+
+Let `p = {a,b} ∈ F` with `a ≠ b`, and let `G_i = {X ∈ F : i ∉ X}`. By F10, adding
+and removing `p` gives inverse bijections between rows avoiding and
+containing `p`. Rows avoiding exactly one endpoint occur once in the sum of the
+two slice counts, and rows avoiding both occur twice. The two omitted
+and double-counted classes have the same size, even when restricted to
+rows containing an outside point `i`. Thus
+
+- `|G_a| + |G_b| = |F|`. Since both endpoints are at most half in `F`,
+  both slices have size `|F|/2`.
+- For `i ∉ p`, `count(G_a,i) + count(G_b,i) = count(F,i)`. The remaining
+  endpoint is at most half in each slice: on the rows in `G_b` containing
+  `a`, erase `a` injectively via `X \ p = (X ∪ p) \ p ∈ F`.
+
+If either slice is at most half at every point, rigidity on one fewer
+profile implies rigidity of `F` (`eq_powerset_of_pair_induction`). For
+example, `G_b` is union-closed and has full row `U \ {b}`: a row
+containing `a` but not `b` exists by separation and equal slice sizes,
+and its union with `U \ p` is the required row. Subtracting `p` keeps
+separation between outside points, and `U \ p` separates each such point
+from `a`. If `G_b` is the power set, then `{a} ∈ G_b`. Erasing `a`
+from `p` gives `{b} ∈ F`, and the F10 singleton splitting lemma lifts
+the power set back to `F`.
+
+In particular, induction applies when one slice has no larger count
+than the other at every outside point, including when the counts agree.
+In a minimum-profile counterexample, both slices for **every** pair row
+must fail the half bound. The count identity then forces two distinct
+outside points: one strictly over half in `G_b` and strictly under in
+`G_a`, and one with the roles reversed (`exists_crossed_count_of_pair`).
+The remaining gap is to rule out these crossed overloads or find a
+different reduction in that case, and to handle families with no
+singleton or pair row.
+
+### Small-row cover
+
+If every point of `U` is in a singleton or pair row, then `F` is the
+power set (`eq_powerset_of_small_row_cover`). In particular, this holds
+if singleton and pair rows generate the family by unions.
+
+Suppose a point `a` has no singleton row. A covering pair `{a,b}`
+exists, and `b` has no singleton either, since erasing it from the pair
+would give `{a}`. Any different pair meeting `{a,b}` would leave one
+of those two missing singletons upon subtraction from `{a,b}`. Take a
+minimum-size row distinguishing `a` from `b`. Any outside point in it
+is covered by a small row disjoint from `{a,b}`; subtracting that row
+preserves the distinction and reduces size. So the distinguishing row
+is itself a singleton, a contradiction. Thus all singletons are present.
+Erasing a singleton from itself gives the empty row (already present
+when `U = ∅`); unions give the rest of the power set.
+
+This is a conditional structural result, not a resolution at nine
+profiles. The Lean check is the F10 `SmallRows.lean` command above.

@@ -183,3 +183,21 @@ triples.
 **Scope.** Rows of size one and two now reduce or become clauses. Families
 whose smallest nonempty row has three points carry almost all the work.
 At nine points they need a structural lemma, not more symmetry clauses.
+
+## F11 — Choosing a pair slice from endpoint balance alone
+
+**Failed approach.** Use the F10 pairing and half frequencies at the two
+endpoints to conclude that one of their avoiding slices is at most half
+everywhere.
+
+**Why it fails.** Take all subsets `X` of `{c,d}`, both alone and
+adjoined to `{a,b}). Include `X ∪ {a}` when `c ∈ X` and
+`X ∪ {b}` when `d ∈ X`. The 12 rows are union-closed, the endpoints
+occur in six rows each, and subtracting the pair preserves membership.
+Nevertheless `c` occurs in four of the six rows avoiding `b`, and
+`d` occurs in four of the six rows avoiding `a`.
+
+**Scope.** This family has `c,d` each in seven of 12 rows; it does not
+disprove the slice choice under the global half-frequency hypothesis.
+[F11](RESULTS.md#f11--pair-row-induction-and-small-row-covers) gives the
+crossed overloads a minimum-profile counterexample would have to satisfy.

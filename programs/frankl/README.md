@@ -26,3 +26,6 @@ keep union closure without raising the peak frequency?
 the equality-case census to seven profiles with a SAT proof.
 [F10](RESULTS.md#f10--half-frequency-rigidity-through-eight-profiles)
 reaches eight profiles with small-row lemmas and cube-and-conquer.
+[F11](RESULTS.md#f11--pair-row-induction-and-small-row-covers) proves a
+conditional induction step for pair rows and rigidity for small-row
+covers, both without a profile bound.
