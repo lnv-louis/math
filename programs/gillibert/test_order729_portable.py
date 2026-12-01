@@ -10,7 +10,7 @@ import order729_portable_check
 
 BUNDLE = Path(__file__).with_name("order729_portable.jsonl.gz")
 SAMPLE = {5: 3, 72: 4, 95: 5, 307: 3}  # record id: nilpotency class
-MISSING = {41, 88}
+ADDED = {41, 88}  # open at G28, recorded at G29
 
 
 def read_bundle():
@@ -52,10 +52,10 @@ class Order729PortableTest(unittest.TestCase):
     def setUpClass(cls):
         cls.ids, cls.lines = read_bundle()
 
-    def test_bundle_has_358_records(self):
-        self.assertEqual(len(self.ids), 358)
-        self.assertEqual(len(set(self.ids)), 358)
-        self.assertFalse(MISSING & set(self.ids))
+    def test_bundle_has_360_records(self):
+        self.assertEqual(len(self.ids), 360)
+        self.assertEqual(len(set(self.ids)), 360)
+        self.assertLessEqual(ADDED, set(self.ids))
         self.assertEqual(set(self.lines), set(SAMPLE))
 
     def test_portable_checker_accepts_sample(self):
