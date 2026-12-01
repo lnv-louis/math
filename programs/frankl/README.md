@@ -29,3 +29,6 @@ reaches eight profiles with small-row lemmas and cube-and-conquer.
 [F11](RESULTS.md#f11--pair-row-induction-and-small-row-covers) proves a
 conditional induction step for pair rows and rigidity for small-row
 covers, both without a profile bound.
+[F12](RESULTS.md#f12--partial-nine-profile-sat-census) certifies part of
+the nine-profile search, including the case with no nonempty row of size
+at most four, but leaves the census open.

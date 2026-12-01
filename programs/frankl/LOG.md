@@ -125,3 +125,16 @@
   obstruction when neither does.
 - Lean proves rigidity when singleton and pair rows cover the profile
   quotient. Endpoint balance alone cannot choose a good slice.
+
+## 2026-12-01 — F12, partial nine-profile SAT census
+
+- Encoded the F10/F11 reductions, including a strict outside overload
+  in each endpoint-avoiding slice of every present pair.
+- Split by the first pair, triple, or quadruple row. The initial
+  eight-worker run verified 45 of 247 cubes in 150 minutes.
+- A 75-minute sweep with a 300-second solve cap added 27 verified cubes.
+  Across both runs, 102 solves timed out, three proof checks timed out,
+  and 70 cubes were not attempted.
+- The case with no nonempty row of size at most four is certified.
+  Triple cubes were the hardest; no model was found and nine profiles
+  remain open.
