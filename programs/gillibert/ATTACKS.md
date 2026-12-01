@@ -19,3 +19,4 @@
 | G17 | [Prime-cube proof](HEISENBERG.md) | Splice the separate Heisenberg cycle lifts and mix paths with abelian plane blocks after reducing by deletion covers. |
 | G18 | [Prime-four subclass](PRIME_FOURTH.md) | Lift Heisenberg two-color paths through an index-`p` subgroup and mix the resulting three-color profiles. |
 | G19 | [Prime-four class-two proof](PRIME_FOURTH_CLASS_TWO.md) | Mix deletion and coset-lift profiles (`(β_i − α_i)⁻¹`) with parabolic coset lifting for non-normal subgroups; proves all 11 prime-fourth groups of class at most two and settles the G18 order-81 obstruction. |
+| G20 | [Prime-four maximal-class proof](PRIME_FOURTH_MAXIMAL.md) | Sparse two-color Witte lifts, signed coset sweeps and a characteristic-five certificate cover the remaining prime-fourth groups. |
