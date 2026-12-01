@@ -266,6 +266,95 @@ the relaxation does not check compatibility among residues of different
 traces. No general bound excluding 317/101 at width five or 1001/317 at
 width six resulted from this approach.
 
+## S13 — Neighbourhood search and finite-plane seeds
+
+[The CP-SAT search](search_lns.py) alternates freeing random members and freeing
+all members incident to randomly chosen points. It screens every set of the
+given width against the fixed members, then optimizes over a sample of the
+eligible sets plus the freed members. The model forbids a disjoint pair
+(intersecting mode only) or a sunflower triple. Every reported witness was
+checked on all relevant pairs and all triples.
+
+| Width | Ground size | Mode | Starting family (size) | Best found | Needed |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 17, 21 | Intersecting | S11 cyclic (75) | 75 | 101 |
+| 5 | 23 | Intersecting | Axante recurrence (74) | 74 | 101 |
+| 5 | 19 | All | Product (120) | 125 | 317 |
+| 5 | 21 | All | Product (120) | 120 | 317 |
+| 6 | 20, 24 | Intersecting | Triangle substitution (300) | 300 | 317 |
+| 6 | 24 | All | Triangle substitution (300) | 301 | 1001 |
+| 6 | 36 | All | Doubled triangle substitution (600) | 600 | 1001 |
+
+The width-five product starts with a doubled projective triple family times
+a doubled triangle. Its 125-member modification improves that starting seed
+on 19 points, not the unrestricted baseline of 128 from S11. At width six,
+one can obtain 301 by adjoining a single disjoint six-set to the intersecting
+seed. Screening all six-sets at 36 points was much slower; the table records
+two completed neighbourhoods there. These searches give no global upper bounds.
+
+**A local obstruction.** Any new six-set is disjoint from at least ten
+of the 300 triangle-substitution members, even with extra ground points.
+Sort its three block slices by size. If two have size at least three, the
+sizes are `0,3,3`; at least one triple is not in the projective seed and misses
+a seed triple, yielding at least ten disjoint members with the empty slice.
+If just one slice has size at least three, the other two have sizes at most
+one and two, respectively. They miss at least five and two projective triples,
+giving at least ten disjoint members. If all slices have size at most two,
+each misses at least two triples, giving at least twelve disjoint members.
+Thus deleting at most nine members cannot introduce any new six-set in
+intersecting mode. [Triangle.lean](Triangle.lean) checks the slice counts
+and the resulting bound `ten_disjoint_triangle_choices`. For the doubled
+seed, a new set has a disjoint member in each copy, so adding it without
+deletions creates an empty-core sunflower.
+
+[The algebraic search](search_algebraic.py) optimizes over explicit width-five
+pools, with exact values where CP-SAT reports `OPTIMAL`.
+
+| Candidate pool | Ground size | All (target 317) | Intersecting (target 101) |
+| --- | --- | --- | --- |
+| Lines of PG(2,4) | 21 | 6 (optimal) | 6 (optimal) |
+| Lines of AG(2,5) | 25 | 6 (optimal) | 5 (optimal) |
+| Graphs of degree ≤2 over F₅ | 25 | 18 (feasible) | 11 (optimal) |
+
+In PG(2,4) every line meets each of the others; no two can meet it at the
+same point without forming a sunflower. Its five points therefore give the
+cap of six, attained by the lines dual to a hyperoval. In AG(2,5), parallel
+triples as well as concurrent triples are sunflowers. In the quadratic
+pool, holding the quadratic and linear coefficients fixed gives five
+pairwise disjoint constant shifts, so at most two can be used (one in
+intersecting mode). This caps even a larger solver incumbent at 50 (25).
+
+**Reproduction.** From the repo root, with OR-Tools 9.15.6755:
+
+```sh
+lns() { python programs/sunflower/search_lns.py "$@"; }
+lns 5 17 cyclic --mode intersecting --random-seed 11
+lns 5 21 cyclic --mode intersecting --random-seed 12
+lns 5 23 axante --mode intersecting --random-seed 13
+lns 5 19 product --mode all --random-seed 21 --witness
+lns 5 21 product --mode all --random-seed 22
+lns 6 20 triangle --mode intersecting --random-seed 31
+lns 6 24 triangle --mode intersecting --random-seed 32
+lns 6 24 triangle --mode all --random-seed 41
+lns 6 36 double-triangle --mode all --random-seed 42 --rounds 2
+lns 6 20 triangle --mode intersecting --random-seed 33 --rounds 120 --pool 300 --budget .25
+lns 5 19 product --mode all --random-seed 21 --rounds 180 --pool 220
+python programs/sunflower/search_algebraic.py
+python -m unittest discover -s programs/sunflower
+```
+
+The last two LNS runs with a larger pool returned 300 and 120, respectively.
+To check the local obstruction against Mathlib in an existing
+`formal-conjectures` checkout:
+
+```sh
+proofs="$PWD/programs/sunflower"
+build="$(mktemp -d)"
+cd /path/to/formal-conjectures
+lake env lean -DwarningAsError=true --root="$proofs" -o "$build/Lift.olean" "$proofs/Lift.lean"
+LEAN_PATH="$build" lake env lean -DwarningAsError=true "$proofs/Triangle.lean"
+```
+
 ## Scope notes
 
 [S1](RESULTS.md#s1--the-three-petal-spread-constant-must-be-at-least-four)
