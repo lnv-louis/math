@@ -1,5 +1,7 @@
 # Hamiltonian cycles in Cayley graphs of order 144 and 162
 
+Paper (3 pages): [paper/orders144-162.pdf](paper/orders144-162.pdf).
+
 **Result (H1, computer-assisted).** Every connected Cayley graph on a group of order 144 or 162 has a Hamiltonian cycle.
 
 This is a case of the open conjecture that every connected Cayley graph with at least three vertices has a Hamiltonian cycle. That conjecture is related to Lovász's 1969 question on vertex-transitive graphs.
