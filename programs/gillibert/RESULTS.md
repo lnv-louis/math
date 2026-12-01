@@ -1,5 +1,13 @@
 # Results
 
+## G15 — Generalized dicyclic Cayley graphs
+
+[G15](DICYCLIC.md) proves fair traversal for every connected
+undirected Cayley graph on a finite generalized dicyclic group,
+including the dicyclic and generalized quaternion families. The
+proof replaces the census profile search with two coset-block
+families and checks the complementary ranks for the residual profiles.
+
 ## G14 — The vertex-transitive census at orders 32 and 40
 
 Together with G13, this census gives fair traversals for **every

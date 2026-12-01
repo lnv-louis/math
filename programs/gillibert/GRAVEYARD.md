@@ -127,3 +127,14 @@ for that action, not fair traversal or covers using other subgraphs.
 When no orbit is essential, deleting each orbit in turn gives a
 uniform cover. The distinction reduces the census without pruning a
 potential counterexample.
+
+## A mixed cyclic prefix can miss dicyclic cosets
+
+In `Dic_n` for `n ≥ 3`, take the colors of `y` and the rotation
+`r` generating the cyclic index-two subgroup. The power path
+`1,y,y²,y³` through `H = ⟨y⟩` ends at `p = y³`.
+Adding `r` by the G10 stride `pr` only reaches two left cosets:
+`(pr)² = y² ∈ H` and `pr ∉ H`. There are `n` cosets, so that
+path cannot extend by repeated strides. [G15](DICYCLIC.md) uses
+cyclic strides only for prefixes within a single layer of generators;
+its mixed paths use a separate Hamiltonian path on the coset indices.
