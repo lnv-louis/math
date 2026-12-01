@@ -208,3 +208,23 @@ one line. Checked exhaustively for this lifting rule at order
 243. [G21](CLASS_TWO.md) repairs the lift by varying inside
 endpoints at fixed profile; this is not a counterexample to
 fair traversal.
+
+## Fixed sign pairing can give zero central drift at index `p³`
+
+In [G22's outside-line coordinates](PRIME_FIFTH_HIGHER_CLASS.md#a-line-outside-an-abelian-maximal-subgroup-of-exponent-p²),
+take `p≥5) and the elementary abelian variant of `A`. With a
+fixed sign pairing `ε=eη` and `α=e+r≠0`, the positive-increment
+sum is zero in all of `A`. In the drift coordinates, the
+negative transition adds `e` in the first adjusted coordinate
+and an affine function of its source phase `t` in the central
+coordinate; the positive transition adds neither.
+
+In any closed coarse Hamiltonian cycle the number of negative
+transitions is zero modulo `p` by closure of the first adjusted
+coordinate. The sum of the source phases over the negative
+transitions is also zero: summing the changes in `t²` gives
+`Σ ηt=0`, and summing the source phases over all coarse vertices
+gives `Σ t=0`. Thus the affine central increments sum to zero.
+Repeating such a coarse cycle cannot reach the remaining
+cosets. This does not rule out a changing sign pairing or a
+different coset construction.
