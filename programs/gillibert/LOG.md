@@ -141,3 +141,13 @@
 - Used single-color deletions or mixed the spliced paths with
   abelian plane blocks. Lean verifies the path ordering and steps
   and the mixing inequalities.
+
+## 2026-12-01 — G18, prime-four Heisenberg product
+
+- Proved fair traversal for three-color Cayley graphs on `H_p × C_p`
+  for odd primes. Lifted G17 paths through index-`p` subgroups and
+  balanced the profiles with Lean-checked weights.
+- A checked order-81 generating set has a unique essential color
+  whose deletion leaves a nonabelian subgroup. The G17 abelian
+  rank-polytope and spanning two-color ingredients do not extend
+  directly.

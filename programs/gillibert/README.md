@@ -15,6 +15,7 @@ of Lovász's conjecture.
 | [RESULTS.md](RESULTS.md) | Exact census of connected vertex-transitive graphs through order 47; dihedral, Iwasawa, and generalized dicyclic groups; non-Cayley generalized Petersen graphs with `m < 2000` |
 | [NILPOTENT.md](NILPOTENT.md) | Cartesian product closure and an order-27 obstruction to lifting quotient cycles |
 | [HEISENBERG.md](HEISENBERG.md) | Fair traversal for all connected Cayley graphs on groups of order `p³` |
+| [PRIME_FOURTH.md](PRIME_FOURTH.md) | Three-color fair traversal on `H_p × C_p` and the limit of G17's abelian-block step |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
