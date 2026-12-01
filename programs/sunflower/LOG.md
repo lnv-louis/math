@@ -81,3 +81,9 @@
   3-intersecting width-six families. [Proof](RESULTS.md#s12--upper-bounds-for-highly-intersecting-seeds).
   No improvement over `√10` or exclusion of the general seed targets;
   [independent trace caps fail](GRAVEYARD.md#s12--independent-trace-caps-do-not-exclude-the-seed-targets).
+
+## 2026-12-01 — S13
+
+- Larger-support neighbourhood search and finite-plane pools did not beat
+  `√10`. Lean checks that a new set is disjoint from at least ten members
+  of the width-six triangle seed. [Graveyard](GRAVEYARD.md#s13--neighbourhood-search-and-finite-plane-seeds).
