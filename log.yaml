@@ -37,4 +37,9 @@
 - {date: 2026-12-01, event: sunflower-s13, detail: "Neighbourhood and finite-plane searches did not beat √10; Lean checks the ten-deletion obstruction for the width-six triangle seed"}
 - {date: 2026-12-01, event: gillibert-g15, detail: "Coset-block mixtures prove fair traversal for generalized dicyclic Cayley graphs; Lean checks stride and rank lemmas"}
 - {date: 2026-12-01, event: a073761-index-three, detail: "The Euler factor at 2 excludes subcases of indices three and four; Lean checks the five-count criterion"}
+- {date: 2026-12-01, event: gillibert-g16, detail: "Cartesian products preserve fair traversal; Lean checks the mixing weights and an order-27 zero-voltage obstruction to central cycle lifting"}
+- {date: 2026-12-01, event: erdos-142-density, detail: "Mapped quantitative AP leaves and refuted the spectral reduction's H4 with a full interval; see programs/erdos-142/LOG.md"}
+- {date: 2026-12-01, event: a073761-doubling, detail: "Lean proves mod-5 uniformity suffices when 2 lies in the period subgroup; 150,142 restricted higher-index candidates below 2 × 10^8, no survivors"}
+- {date: 2026-12-01, event: gillibert-g17, detail: "Fair traversal for all connected prime-cube Cayley graphs by splicing Heisenberg lifts and mixing plane blocks"}
+- {date: 2026-12-01, event: gillibert-g18, detail: "Fair traversal for three colors on the prime-four Heisenberg product; an order-81 essential deletion defeats the abelian-block recipe"}
 - {date: 2026-12-01, event: frankl-f10, detail: "Lean small-row lemmas and an 85-cube DRAT proof extend half-frequency rigidity to eight profiles; see programs/frankl/RESULTS.md"}

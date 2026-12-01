@@ -119,3 +119,35 @@
   certificate for a mixed Cayley graph on `Q₁₆`.
 - A mixed cyclic prefix can miss cosets even on cyclic-base dicyclic
   groups; the mixed construction uses paths on the coset indices.
+
+## 2026-12-01 — G16, Cartesian products and central quotients
+
+- Cartesian products preserve fair traversal for finite vertex-transitive
+  factors. This gives nilpotent Cayley cases with separated generating
+  sets, including Cartesian powers of the order-eight dihedral group.
+- Every Hamiltonian cycle in the standard central quotient of the
+  order-27 Heisenberg graph has zero voltage. The directed prefix rank
+  bound is also unattainable upstairs, although the undirected graph
+  has an explicit fair family.
+- Lean checks the mixing weights and zero-voltage assertion; the
+  census checker replays the fair family. Arbitrary nilpotent and
+  p-group Cayley graphs remain open here.
+
+## 2026-12-01 — G17, groups of prime-cube order
+
+- Proved fair traversal for every connected Cayley graph on a group
+  of order `p³`. In the Heisenberg case, cut and splice zero-voltage
+  lifts into one Hamiltonian path.
+- Used single-color deletions or mixed the spliced paths with
+  abelian plane blocks. Lean verifies the path ordering and steps
+  and the mixing inequalities.
+
+## 2026-12-01 — G18, prime-four Heisenberg product
+
+- Proved fair traversal for three-color Cayley graphs on `H_p × C_p`
+  for odd primes. Lifted G17 paths through index-`p` subgroups and
+  balanced the profiles with Lean-checked weights.
+- A checked order-81 generating set has a unique essential color
+  whose deletion leaves a nonabelian subgroup. The G17 abelian
+  rank-polytope and spanning two-color ingredients do not extend
+  directly.

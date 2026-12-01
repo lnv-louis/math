@@ -1,5 +1,35 @@
 # Results
 
+## G18 — Three-color Cayley graphs on `H_p × C_p`
+
+[G18](PRIME_FOURTH.md) proves fair traversal for every minimal
+generating color set on `H_p × C_p` for odd primes `p`, including
+mixed-coordinate generators. Lean checks the lifted profile bounds
+and mixing. An order-81 four-color example prevents a direct reuse
+of G17's abelian-block argument.
+
+## G17 — Fair traversal on groups of order `p³`
+
+[G17](HEISENBERG.md) proves fair traversal for every connected undirected
+Cayley graph on a group of order `p³`, for every prime `p`. In the
+Heisenberg group, splicing the zero-voltage lifts gives a Hamiltonian
+path with many steps of one color. Deletion covers reduce to one
+color outside a plane; mixing the spliced path with plane-block paths
+balances arbitrary inside colors. Lean checks the coordinate path
+ordering, joins, and residual mixing bounds.
+
+## G16 — Cartesian products and a central lifting obstruction
+
+[G16](NILPOTENT.md) proves fair traversal for Cartesian products of
+finite vertex-transitive graphs with fair traversals. This covers
+Cayley graphs with generators confined to already-covered direct
+factors, including Cartesian Cayley graphs on powers of the order-eight
+dihedral group. In the order-27 Heisenberg group, every Hamiltonian cycle
+of the quotient by the center has zero voltage for the two standard
+generators and their inverses. This obstructs the factor-group cycle
+lift, not fair traversal. Lean checks the mixing weights and the
+zero-voltage assertion.
+
 ## G15 — Generalized dicyclic Cayley graphs
 
 [G15](DICYCLIC.md) proves fair traversal for every connected
