@@ -874,3 +874,73 @@ when `U = ∅`); unions give the rest of the power set.
 
 This is a conditional structural result, not a resolution at nine
 profiles. The Lean check is the F10 `SmallRows.lean` command above.
+
+## F12 — Partial nine-profile SAT census
+
+**Nine-profile rigidity remains open.** The search found no counterexample
+and ruled out the cubes listed in [f12_verified_cubes.txt](f12_verified_cubes.txt).
+In particular, `c246` rules out the entire case with no nonempty row of size
+at most four. All cases are on the separating profile quotient.
+
+### Encoding and split
+
+[check_half_frequency_nine.py](check_half_frequency_nine.py) uses the F9
+encoding for the full row, union closure, separation, frequency at most
+half, and a missing row, with the same transposition lex-leaders. The
+following reductions apply to a minimum-profile counterexample using F10
+at eight profiles and the lemmas in [SmallRows.lean](SmallRows.lean):
+
+| Reduction | Lean lemmas |
+| --- | --- |
+| No singleton row: the avoiding slice reduces to eight profiles, then rigidity lifts. | `half_filter_notMem`, `erase_mem_filter`, `eq_powerset` |
+| Subtract any present pair from each row containing it; distinct present pairs are disjoint because subtracting an intersecting pair would leave a singleton. | `sdiff_pair_mem`, `sdiff_pair_mem_of_mem` |
+| Some profile lies in no singleton or pair row. | `eq_powerset_of_small_row_cover` |
+| Each slice avoiding one endpoint of a present pair is strictly over half at some outside profile, hence strictly under half at the other slice's witness. | `eq_powerset_of_pair_induction`, `exists_crossed_count_of_pair` |
+
+For the last reduction the CNF shares one cardinality test per ordered
+endpoint and outside profile. A slice avoiding an endpoint overloads a
+profile exactly if present candidate rows avoiding the profile plus
+absent candidate rows containing it number less than half the candidate
+rows of the slice. The opposite strict underload follows from F11's
+count identity and the global half bound, without a second counter.
+
+The first present pair, else first present triple, else first present
+quadruple, gives 36, 84, and 126 cubes respectively. The last cube has
+none of those rows. Thus the 247 cubes are disjoint and exhaustive.
+The base has 46,601 variables and 1,349,274 clauses before cube units;
+pair cubes add the overload tests, giving 184,841 variables and
+3,252,450 clauses.
+
+### Bounded results
+
+| Run | Cubes scheduled | DRAT-verified | Solve timeout | DRAT-check timeout | Not run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Initial (150 min, no solve cap) | 247 | 45 | 8 | 0 | 194 |
+| Sweep (75 min, 300 s per solve) | 194 | 27 | 94 | 3 | 70 |
+| **Combined** | **247** | **72** | **102** | **3** | **70** |
+
+The verified list covers 35 pair cubes, 14 triple cubes, 22 quadruple
+cubes, and `c246`. All eight initial timeouts were triple cubes;
+57 of the 84 triple cubes timed out across the two runs. Kissat reported
+UNSAT for `c177`, `c178`, and `c182`, but their DRAT checks did not
+finish within the sweep budget, so none counts as certified. Neither run
+found a SAT model.
+
+### Reproduction
+
+Use python-sat 1.9.dev25, Kissat 4.0.4, and drat-trim at commit
+`2e3b2dc`. The recorded runs used eight jobs. The second command
+attempts only cubes marked `not-run` in the first run, reusing any
+existing CNFs and generating the rest. Its per-cube cap applies to
+Kissat, not to proof checking.
+
+```sh
+python3 -m pip install python-sat==1.9.dev25
+python3 -B programs/frankl/check_half_frequency_nine.py w9 --jobs 8 --seconds 9000
+python3 -B programs/frankl/check_half_frequency_nine.py w9 --resume-not-run --jobs 8 --solve-seconds 300 --seconds 4500
+```
+
+Kissat writes a DRAT proof for each UNSAT cube, and only a proof with
+`s VERIFIED` from drat-trim counts as certified. The Lean check is the
+F10 `SmallRows.lean` command above; the SAT certificates are not checked
+in Lean.
