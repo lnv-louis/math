@@ -154,3 +154,15 @@ directed rank-polytope description: the rank-feasible profile `(18,8)`
 would force cyclically repeated coset blocks and a return after
 three joins. The undirected graph attains this profile using inverses.
 See [G16](NILPOTENT.md) for both obstructions and the fair certificate.
+
+## Two-color covers omit central colors
+
+On a Heisenberg group of odd prime-cube order, a connected spanning
+two-color Cayley subgraph must use colors with independent images in
+the central quotient. Such subgraphs cannot cover any central color.
+Also each such subgraph contains at most one color projecting onto
+a given line. If more than half of the colors project onto that
+line, equal positive coverage by these subgraphs is impossible:
+each covers no more line colors than other colors, even with
+multiplicities. [G17](HEISENBERG.md) instead mixes paths using
+abelian blocks with the two-color paths.

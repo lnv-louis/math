@@ -77,6 +77,23 @@ class DicyclicGroupTest(unittest.TestCase):
 
 
 class HeisenbergGroupTest(unittest.TestCase):
+    def test_spliced_lift_word(self):
+        for p in (3, 5, 7, 11, 13):
+            with self.subTest(p=p):
+                block = "u" * (p - 2) + "v" + ("u" * (p - 1) + "v") * (p - 1)
+                word = (block + "v") * (p - 1) + block
+                path = [(1, 0, 0)]
+                for step in word:
+                    x, y, z = path[-1]
+                    if step == "u":
+                        path.append(((x + 1) % p, y, z))
+                    else:
+                        path.append((x, (y + 1) % p, (z + x) % p))
+                self.assertEqual(len(path), p ** 3)
+                self.assertEqual(len(set(path)), p ** 3)
+                self.assertEqual((word.count("u"), word.count("v")),
+                                 (p ** 3 - p ** 2 - p, p ** 2 + p - 1))
+
     def test_fair_traversal_despite_zero_cycle_voltages(self):
         elements = list(product(range(3), repeat=3))
         index = {v: i for i, v in enumerate(elements)}

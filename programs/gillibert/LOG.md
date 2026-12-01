@@ -132,3 +132,12 @@
 - Lean checks the mixing weights and zero-voltage assertion; the
   census checker replays the fair family. Arbitrary nilpotent and
   p-group Cayley graphs remain open here.
+
+## 2026-12-01 — G17, groups of prime-cube order
+
+- Proved fair traversal for every connected Cayley graph on a group
+  of order `p³`. In the Heisenberg case, cut and splice zero-voltage
+  lifts into one Hamiltonian path.
+- Used single-color deletions or mixed the spliced paths with
+  abelian plane blocks. Lean verifies the path ordering and steps
+  and the mixing inequalities.
