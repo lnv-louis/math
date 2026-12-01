@@ -18,6 +18,7 @@ of Lovász's conjecture.
 | [PRIME_FOURTH.md](PRIME_FOURTH.md) | Three-color fair traversal on `H_p × C_p` and the limit of G17's abelian-block step |
 | [PRIME_FOURTH_CLASS_TWO.md](PRIME_FOURTH_CLASS_TWO.md) | Fair traversal for all prime-fourth groups of nilpotency class at most two, settling the G18 order-81 obstruction |
 | [PRIME_FOURTH_MAXIMAL.md](PRIME_FOURTH_MAXIMAL.md) | Fair traversal for all maximal-class prime-fourth groups |
+| [CLASS_TWO.md](CLASS_TWO.md) | Fair traversal in class two at order `p⁵`, and at arbitrary odd prime-power order with cyclic commutator subgroup |
 | [GRAVEYARD.md](GRAVEYARD.md) | Excluded shortcuts and scope limits |
 | [LOG.md](LOG.md) | Research record |
 
