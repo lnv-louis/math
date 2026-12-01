@@ -1,0 +1,30 @@
+name: pr-rules
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Commit emails are GitHub noreply
+        if: github.event_name == 'pull_request'
+        run: |
+          bad=$(git log --format='%h %ae %ce' "origin/${{ github.base_ref }}..${{ github.event.pull_request.head.sha }}" \
+            | awk '{ for (i = 2; i <= 3; i++) if ($i !~ /(@users\.noreply\.github\.com|^noreply@github\.com)$/) { print $1; next } }')
+          if [ -n "$bad" ]; then echo "Commits with a non-noreply author or committer email:"; echo "$bad"; exit 1; fi
+      - name: No sorry, native_decide or axiom in Lean
+        run: |
+          if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*(private |protected )?axiom\b' --include='*.lean' .; then exit 1; fi
+      - name: No conflict markers, bytecode or email addresses
+        run: |
+          if git grep -nIE '^(<<<<<<<|>>>>>>>) ' -- . ':!.github'; then exit 1; fi
+          if git ls-files | grep -E '__pycache__|\.pyc$'; then exit 1; fi
+          if git grep -nIE '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z.]{2,}' -- . ':!.github' ':!*.lean' | grep -v noreply; then exit 1; fi
+      - name: YAML records parse
+        run: python3 -c "import yaml; [yaml.safe_load(open(f)) for f in ('log.yaml', 'index.yaml', 'views.yaml')]"
