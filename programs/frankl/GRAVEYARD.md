@@ -147,3 +147,19 @@ width at least six. [Proof and checks](RESULTS.md#f8--closure-preserving-row-del
 singleton or pair, and can have odd size. They lie above half; they do
 not preclude deleting a large fraction of rows or a reduction tailored
 to strict counterexamples.
+
+## F9 — Scaling the half-frequency census
+
+**Failed approach.** Extend the F5 branch-and-bound census to seven
+profiles.
+
+**Why it fails.** Random probes of the search tree after fixing the top
+rows estimate between `5·10^5` and `5·10^13` nodes per branch. The SAT
+encoding with transposition symmetry breaking settles seven points
+instead. At eight points the same
+encoding (18,432 variables, 309,253 clauses) did not finish in 16
+minutes of single-core CaDiCaL.
+
+**Scope.** This is a compute limit, not a mathematical obstruction. Full
+symmetry breaking or cube-and-conquer may reach eight points; the half
+bound alone is known on up to twelve points.
