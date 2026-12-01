@@ -117,3 +117,11 @@
 - These clauses and an 85-cube split give a DRAT-checked proof at eight
   points. Families with no rows below size three carry the cost.
 - More lex-leader clauses slowed the solver; the bottleneck is counting.
+
+## 2026-12-01 — F11, pair-row induction
+
+- Lean proves the pair-slice count identity, the one-profile induction
+  step when either slice stays at most half, and the crossed overload
+  obstruction when neither does.
+- Lean proves rigidity when singleton and pair rows cover the profile
+  quotient. Endpoint balance alone cannot choose a good slice.
