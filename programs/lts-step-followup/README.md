@@ -6,11 +6,12 @@ excluding Erdős #142 and BSD as in that ranking.
 | File | Result |
 | --- | --- |
 | [SCREENING.md](SCREENING.md) | Availability, competing PRs, and existing results for all 17 steps |
-| [RESULTS.md](RESULTS.md) | A073761: index two is impossible; no counterexample below `10^8`; Lean remainder lemmas |
-| [GRAVEYARD.md](GRAVEYARD.md) | A394410 factor search; limits of the A073761 character argument |
+| [RESULTS.md](RESULTS.md) | A394410 odd-square multiplier exclusion; A073761 index-two proof and bounded search |
+| [GRAVEYARD.md](GRAVEYARD.md) | A394410 factor search and factorization limits; limits of the A073761 character argument |
 | [search_a394410.py](search_a394410.py) | Reproduce the segmented GMP search |
 | [search_a073761.c](search_a073761.c) | Reproduce the A073761 period search |
 | [A073761Residues.lean](A073761Residues.lean) | Lean: `Equi` as remainders modulo ten |
+| [A394410Factors.lean](A394410Factors.lean) | Lean: reciprocal factor test and odd-square exclusion |
 | [LOG.md](LOG.md) | Completed screening and checks |
 
 The index-two result is a plain-math proof, not a proof of the full Lean step.
