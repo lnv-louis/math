@@ -70,17 +70,23 @@ so the theorem holds for all $p$-groups of order at most $p^5$.
 
 \paragraph{Prior and overlapping work.}
 Theorem~\ref{thm:main} is not the first partial result on Gillibert's
-question. Kao independently gave Lean-checked proofs for finite abelian
-Cayley graphs, Cartesian products, Cayley graphs of dihedral, dicyclic,
-generalized dihedral and generalized dicyclic groups, some index-two
-power-map extensions, and several generalized Petersen families
-\cite{Kao}. Consequently the abelian groups and some small or product
-cases inside Theorem~\ref{thm:main} were already known. The contribution
-claimed here is narrower and should be stated precisely: a uniform
-prime-power treatment covering every group of order $p^3$, $p^4$ or $p^5$,
-including the nonabelian class-two, maximal-class and higher-class cases
-not covered by those earlier families. No priority claim is made for the
-abelian, dihedral, dicyclic, generalized-Petersen or product cases.
+question. Kao gave Lean-checked proofs for finite abelian Cayley graphs,
+Cartesian products, Cayley graphs of dihedral, dicyclic, generalized
+dihedral and generalized dicyclic groups, some index-two power-map
+extensions, and several generalized Petersen families, together with a
+numerical fair-traversal census of connected vertex-transitive graphs
+through order $47$ \cite{Kao}. In particular, the abelian cases and the
+small orders $8,16,27,32$ were already covered. Most importantly,
+555tery publicly claimed the same order-$p^3$ theorem on 30 November
+2026, about nineteen hours before the first proof in this program, and
+also claimed the subfamily of odd exponent-$p$ class-two groups with
+$|G'|=p$ for $p\ge5$ \cite{Tery}. No priority claim is made here for
+order $p^3$, those small orders, the abelian/dihedral/dicyclic/product
+cases, or that exponent-$p$ class-two subfamily. The apparently new
+content is the uniform treatment of order $p^4$ and order $p^5$ outside
+that subfamily, including exponent-$p^2$, maximal-class, and higher-class
+groups; the class-two extensions at orders $p^6$ and $p^7$ and with
+$|G'|\le p^2$ are in the program files rather than this paper.
 
 \paragraph{Structure of the proof.}
 For $p=2$ the orders are $8,16,32$; every connected Cayley graph of order
@@ -1020,6 +1026,9 @@ replayed for all primes up to $23$ (signs) and $13$--$17$ (full coset traces).
   conjectures of Gillibert)}, Palomar Registry
   PALOMAR-2026-11-28-000040, version 2, 29 November 2026,
   \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000040&version=2}.
+\bibitem{Tery} 555tery, Fair traversal research log, issue 98 of
+  \texttt{555tery/quandle-orbit-series}, 30 November 2026,
+  \url{https://github.com/555tery/quandle-orbit-series/issues/98}.
 \bibitem{LTS} Left to Solve, Gillibert's fair traversal question,
   \url{https://lefttosolve.com/}.
 \end{thebibliography}
