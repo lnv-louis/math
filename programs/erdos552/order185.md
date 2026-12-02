@@ -33,7 +33,7 @@ $ar=ra^{-1}$, hence a four-cycle. With only rotations the
 generating set is Abelian and has size at most two; with only
 reflections the graph is bipartite, and degree $k$ on $2m$
 vertices requires $k(k-1)\le m-1$. Thus $k\le10$ in this range.
-Other nonabelian groups were not searched.
+See the nearby Cayley search below for further nonabelian cases.
 
 Disjoint unions and gluing at one vertex cannot reach degree
 12 at this order: deleting a cut vertex leaves at least two
@@ -156,3 +156,29 @@ identity does not enumerate the defect eigenvalues as it did
 for the 2-regular case. In the irregular case the unknown
 degree-excess diagonal likewise prevents the regular spectral
 reduction.
+
+## Nearby nonabelian Cayley search
+
+`nearby_cayley185.py` tests inverse-closed generating sets for
+78 explicit nonabelian group models of orders 186–196. These
+include split extensions of cyclic groups by cyclic groups,
+the order-27 Heisenberg group times $C_7$, and several products
+with $Q_8$, $A_4$ or $S_4$. The list is not an isomorphism census
+and can include duplicates.
+
+A degree-12 Cayley host cannot work: a surviving vertex could
+lose no neighbors, so the deleted set would be a nonempty union
+of components. Each component would need at least
+$12\cdot11+1=133$ vertices, which leaves room for only one.
+Thus the search requires host degree at least 13. Translation
+reduces the four-cycle test to uniqueness of nonreturning
+two-step endpoints from the identity. The SAT variables select
+inverse-orbits, and clauses prohibit pairs of two-step walks
+with the same nonidentity endpoint.
+
+At 3,000 conflicts per solve, 31 models were UNSAT and 47
+were undecided; no host passed the Cayley stage, so the deletion
+solver was not reached. This is not a group-wide nonexistence
+result across all nearby orders. On independent small-model
+checks of orders 8, 10 and 21, every inverse-closed subset
+agreed with a direct graph four-cycle test.
