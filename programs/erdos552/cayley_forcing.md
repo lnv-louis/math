@@ -14,6 +14,18 @@ This does not assert the same for all vertex-transitive graphs.
 Write $F(j)=N/2$, the primitive irreducible
 quadratic with positive leading coefficient and no
 fixed prime divisor checked in [symmetric_forcing.md](symmetric_forcing.md).
+Its discriminant is $-7\cdot882^2$. Outside the
+primes dividing twice its leading coefficient
+or its discriminant, its root count is
+$1+\chi_{-7}(p)$, with $\chi_{-7}$ the quadratic
+Dirichlet character. Thus the Euler product
+$\Gamma_F$ in Lemke Oliver's Theorem 1 is nonzero:
+the good-prime factors differ from
+$1-\chi_{-7}(p)/p$ by $O(p^{-2})$, and the
+remaining factors are positive by the absence
+of fixed prime divisors. The character product
+converges to $1/L(1,\chi_{-7})>0$ by the prime
+number theorem in fixed progressions.
 The quantitative quadratic almost-prime theorem
 ([Lemke Oliver, *Almost-primes represented by quadratic
 polynomials*, Acta Arith. 151, Theorem 1 and its
@@ -21,8 +33,13 @@ proof in §2](https://doi.org/10.4064/aa151-3-2),
 generalizing [Iwaniec](https://doi.org/10.1007/BF01578070))
 gives $\gg X/\log X$ terms with $q\le X$ for which
 $F(j)$ is prime or a product of two distinct primes.
-The bound in §2 is $\gg x/\log x$ squarefree
-almost-prime values for $j\le x$; substitute
+The displayed statement of Theorem 1 gives
+infinitude; the stronger bound comes from the
+positive sieve lower bound in §2.3 and the
+negligible nonsquarefree contribution in §2.1
+(take $\lambda>2$ sufficiently close to two).
+Thus there are $\gg x/\log x$ such indices
+$j\le x$; substitute
 $x=\lfloor (X-740)/1764\rfloor$. It does not
 require a lower bound on the largest prime factor
 of an almost-prime value.
@@ -37,7 +54,27 @@ subgroups of $H$ are normal and hence commute.
 In these cases $H$ is abelian, acts semiregularly
 with two fibers, and the two-path bound in
 [symmetric_forcing.md](symmetric_forcing.md)
-excludes degree at least $q-1$.
+excludes degree at least $q-1$. This applies to
+the given Cayley presentation, without assuming
+its regular group is unique.
+
+Explicitly, let the inverse-closed generating
+set exclude the identity and have $a$ generators
+in $H$ and $b$ outside. Then $a\le2$:
+two different inverse pairs in the abelian
+subgroup give four distinct cycle vertices
+$1,x,xy,y$. This includes self-inverse
+generators. Each outside neighbor of the
+identity has $b-1$ neighbors in $H$ other than
+the identity, and each inside neighbor has
+$a-1$. The endpoints must be distinct, since
+two different intermediate vertices for the same
+nonreturning endpoint would give a four-cycle.
+Hence $a(a-1)+b(b-1)\le |H|-1$.
+For $q\ge740$, $a+b\ge q-1$ would give
+$b\ge q-3$ and $(q-3)(q-4)>(q^2+q)/2=|H|-1$.
+A four-cycle here need not be induced, as in
+Mathlib's `(cycleGraph 4).IsContained`.
 
 It remains to discard $r\mid p-1$. Even in this
 case an order-$p$ subgroup acts semiregularly

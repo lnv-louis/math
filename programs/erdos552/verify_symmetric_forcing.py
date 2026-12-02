@@ -146,12 +146,14 @@ def verify_progression():
                     t = (p-1)//r
                     assert (4*t*r+2)**2-2*t*(2*q+1)**2 == 14*t+4
                     if small_quotient:
+                        assert path_test
                         cayley["small_quotient"] += 1
                         almost_prime_test = True
                     else:
                         assert q < 9*r*r and r != 7 and n%(r*r) == 2*r
                         cayley["exception"] += 1
         cayley["union"] += path_test or action_test or almost_prime_test
+        cayley["solvable"] += path_test or almost_prime_test
     assert 0 < sufficient <= packing < linear < count
     print(f"j=0..{count-1}: {linear} have P+(N) >= q-1; {packing} pass the exact packing test; "
           f"{sufficient} pass its simple sufficient bound.")
@@ -163,6 +165,8 @@ def verify_progression():
           f"{cayley['exception']} remaining in this almost-prime argument.")
     print(f"Union of the tested large-prime, conjugation and almost-prime criteria: "
           f"{cayley['union']} Cayley exclusions.")
+    print(f"Union of the large-prime and almost-prime criteria: "
+          f"{cayley['solvable']} exclusions for solvable transitive actions.")
 
     q = 4268
     n = q*q+q+2
