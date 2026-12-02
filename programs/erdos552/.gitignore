@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.log
+*.pdf
+/befrs.txt
+/chen2025.txt
+/radz2026.txt
+/wsr2015.txt
+/boza-source
+/exact2409.html
+/gap_search
