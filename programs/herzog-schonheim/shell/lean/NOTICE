@@ -1,0 +1,40 @@
+K235Full.lean -- Herzog-Schoenheim (Erdos #274): the {2,3,5} shell theorem
+
+This file includes software from the following projects, each licensed under
+the Apache License, Version 2.0 (the full text is in LICENSE in this directory,
+and at http://www.apache.org/licenses/LICENSE-2.0).
+
+1. erdos274-hs-solvable
+   https://github.com/Jostamon/erdos274-hs-solvable
+   commit d701decf37c225a3e5326fade4bd92121b1f93d4
+   Copyright (c) 2026 Murali Menon.
+
+   Included: the sixteen source files marked "-- ===== <path> =====" in
+   K235Full.lean, from Defs.lean through KnownCases/Solvable/CoveringWeights.lean,
+   each with its original copyright header.
+
+   Modifications:
+   - `module`, `import` and `public import` lines removed; the Mathlib imports
+     are collected at the top of the file;
+   - `@[expose] public section` replaced by `section`, with a closing `end`
+     added at the end of each file;
+   - FiniteGroup/SolvablePrimeNormalChain.lean: the call to
+     `Subgroup.card_lt_of_lt` replaced by an argument from
+     `Subgroup.one_lt_index_of_ne_top` and `Subgroup.card_mul_index`;
+   - KnownCases/Solvable/OrbitUnionBound.lean:
+     `IsConcreteLE.not_le_iff_exists` replaced by `SetLike.not_le_iff_exists`.
+
+   Derived works: `ShellCore.sun_bound`, `ShellCore.W_up_heads_family_le'` and
+   `ShellCore.W_up_heads_nonUniv_le'` restate Menon's
+   `QuotientShadow.divisorMass_le_ncard_shadows`,
+   `SevenJoin.W_up_heads_family_le` and `SevenJoin.W_up_heads_nonUniv_le` with the
+   hypothesis that G/F is solvable in place of G solvable. The proofs are his,
+   apart from that change.
+
+2. formal-conjectures
+   https://github.com/google-deepmind/formal-conjectures
+   Copyright 2025 The Formal Conjectures Authors.
+
+   Included (through Menon's Defs.lean): the structure
+   `Erdos274.Group.ExactCovering` from FormalConjectures/ErdosProblems/274.lean.
+   The fields are unchanged; only docstrings differ.

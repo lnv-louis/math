@@ -2,6 +2,9 @@
 
 A computer-assisted check, with two independent implementations that agree.
 
+**Also here:** [a Lean-checked theorem](shell/SHELL.md) covering every group of {2,3,5}-smooth order whose
+solvable residual is A5, SL(2,5), A6, SL(2,9), 3.A6 or PerfectGroup(1920,4), for every solvable quotient.
+
 ## Statement
 
 **Herzog–Schönheim conjecture** (M. Herzog and J. Schönheim, Research problem no. 9, Canad. Math. Bull. 17 (1974), 150). If a group G is partitioned into finitely many, and at least two, cosets
