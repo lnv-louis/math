@@ -4,6 +4,7 @@ from itertools import combinations, groupby, product
 from math import isqrt
 
 from construction_screen import families, is_prime_power
+from sidon_screen import verify_witnesses
 from verify_above_polarity import noncyclic184, repair_bounds
 from verify_deficit_two_screen import gamma8, min_degree, retained_bounds
 from verify_deletion_screen import host
@@ -80,6 +81,14 @@ def runs(numbers):
         yield str(block[0]) if len(block) == 1 else f"{block[0]}–{block[-1]}"
 
 
+def baseline_uncovered(limit):
+    retained = retained_bounds()
+    retained[184] = min(map(len, noncyclic184()))
+    retained.update({n: degree for n, degree in repair_bounds().items()
+                     if degree >= isqrt(n) - 1})
+    return [n for n in range(1, limit+1) if n not in retained and not covered(n)]
+
+
 if __name__ == "__main__":
     parser = ArgumentParser(description="List orders not covered by deficit-two constructions.")
     parser.add_argument("--limit", type=int, default=3000)
@@ -88,10 +97,7 @@ if __name__ == "__main__":
         parser.error("--limit must be positive")
     check_deletions()
     print("Checked radial-line, absolute-point, and closed-neighborhood deletions on small hosts.")
-    retained = retained_bounds()
-    retained[184] = min(map(len, noncyclic184()))
-    retained.update({n: degree for n, degree in repair_bounds().items()
-                     if degree >= isqrt(n) - 1})
-    survivors = [n for n in range(1, args.limit + 1) if n not in retained and not covered(n)]
+    sidon = verify_witnesses()
+    survivors = [n for n in baseline_uncovered(args.limit) if n not in sidon]
     print(f"N=1..{args.limit}: {len(survivors)} uncovered orders in this construction screen.")
     print(", ".join(runs(survivors)))
