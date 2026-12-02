@@ -37,6 +37,22 @@ we did not replay their SAT proofs. DS1 lists $f(41)=49$.
 The [order-111 certificate](STABILITY.md#the-first-two-minimum-degree-thresholds)
 and Parsons' square-plus-one bound give $f(101)=112$.
 
+**Source audit for $f(101)=112$ and $f(91)\ge101$.**
+[Chen–Zhang–Zhang (2025)](https://doi.org/10.11845/sxjz.2024006a)
+summarize the small values through 50 in §2, Fig. 1. Their
+Theorem 2.1 gives the upper bound 112 at 101, but the
+square-plus-one equality in Theorem 2.2 requires a prime-power
+square root, and their listed exact-value families do not cover
+101 or 91. [Radziszowski's dynamic survey, revision 18](https://doi.org/10.37236/21)
+has entries through 41 in §3.3.1, Table IVa; the higher wheel
+bounds cited in §4.3(f) stop at wheel order 93 and do not
+record the improved bound at star index 91.
+The [#552 forum](https://www.erdosproblems.com/forum/discuss/552)
+mentions the prime-power families, not either numerical claim.
+Thus neither claim was found in these sources, not a claim
+of priority. The checked lower bound at 101 supplies the input
+to Boza's existing shift at 91.
+
 [check_values.py](check_values.py) prints the full value/increment table. Its
 completions are **numeric** models of the listed values, Parsons' upper
 bound, Boza's lower bound through 82 (Remark 12), Chen's and Boza's

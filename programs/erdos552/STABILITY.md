@@ -207,3 +207,77 @@ Thus not having a plane of the nominal order does not exclude
 even a degree-$q$ witness at these two orders. The structure
 bounds do not prove bounded-window completion for $k=1$ or $k=2$,
 nor exclude all graphs on orders in prime-power gaps.
+
+## What the cap vertex would force in a completion
+
+For $k=1$ and $q\ge9$, suppose $v$ has degree $q+3$. Its degree alone
+requires ambient order at least $q+2$. In any bounded-window
+completion for sufficiently large $q$, the preceding edge count
+therefore forces ambient order exactly $r=q+2$.
+
+In such a completion, the polar line $L=v^\perp$ consists exactly
+of $N_G(v)$, and none of its points are omitted. Under the polarity,
+the points $u\in L$ index the pencil of lines $u^\perp$ through $v$.
+Write $s_u$ for the number of omitted points on $u^\perp$, $a_u$ for
+the indicator that $u$ is absolute, and $b_u$ for the number of
+ambient edges from $u$ to retained vertices other than $v$ absent
+from $G$. Then
+
+$$s_u=4-\alpha_u-a_u-b_u,\qquad
+\sum_{u\in L}s_u=4q+6,\qquad
+\deg_D(v)=\sum_{u\in L}(a_u+b_u).$$
+
+Indeed, $d_G(u)=r+1-a_u-s_u-b_u$; the omitted points are all
+off $L$ and are counted once by the pencil. Substituting in the
+local two-step identity gives the last equality. Thus every pencil
+line loses at most four points, all but six lose exactly four, and
+all but six of the blocks $B_u$ are the full retained part of
+$u^\perp\setminus\{v\}$. This gives necessary conditions on a
+completion, not the intersections of the other lines.
+
+**Extra edges work in the opposite direction at a cap vertex.**
+For any fixed $\epsilon>0$, the condition
+$e(G)\ge (q-1)N/2+\epsilon q^2$ excludes bounded-window completion
+in the cap case for sufficiently large $q$: the only possible
+ambient order $q+2$ admits at most $(q-1)N/2+O(q^{3/2})$ edges.
+This does not assert existence of a cap graph with that density.
+In the absence of a cap vertex, He–Ma–Yang gives a sufficient edge
+condition for same-order completion for large even $q$. Its
+required surplus above $(q-1)N/2$ is $(q^2+N-aq)/2$, not a
+consequence of the saving test. In fact the order-$q+1$ pencil
+witnesses above have at most $qN/2+O(q^{3/2})$ edges, so the
+minimum-degree test does not even force a fixed surplus
+$\epsilon q^2$ for $\epsilon>1/2$ along those orders.
+
+**An exact condition that fills the missing incidences.** If instead
+all degrees are $q$ or $q+1$ and every nonadjacent pair has a common
+neighbour, then $G$ is a polarity graph of order $q$ ($q\ge2$).
+Indeed, $D\subseteq G$. A degree-$q$ vertex has at least $q$ missing
+pairs by the two-step count, so every incident edge is missing a
+common neighbour and every neighbour has degree $q+1$. For a
+degree-$(q+1)$ vertex the two-step count gives precisely as many
+missing pairs as it has degree-$q$ neighbours. Hence $D$ consists
+exactly of edges with one degree-$q$ endpoint. Add a loop at each
+degree-$q$ vertex and take the resulting neighbourhoods as lines.
+Each now has size $q+1$, and every pair of points is on exactly
+one line: loops add one incidence precisely on each pair in $D$.
+Symmetry gives the dual intersection axiom and the polarity.
+Two different lines, with two points chosen off their intersection
+on each, give four points with no three collinear. The saving test
+does not force these hypotheses, and a cap vertex violates the
+degree hypothesis.
+
+**A 43-vertex counterexample to the small-order window.** The
+solver-free checker above also verifies a SAT-found graph of
+minimum degree 5 and maximum degree 10, attaining the elementary
+bound $\lfloor42/4\rfloor=10$. Its root of degree 10 has four
+triangles and its two-step blocks cover 40 of the 42 other vertices
+(only the two unmatched root neighbours are missed). Yet
+the graph does not embed even non-induced into any polarity graph
+of order at most 8, whose maximum degree is at most 9. This rules
+out the proposed next-order host $\mathrm{PG}(2,7)$ and even the
+order-$q+2$ host at $q=6$. It does not contradict the asymptotic
+window bound, nor rule out larger hosts. The SAT instance fixed
+the root, its four matched pairs of neighbours, and enough private
+neighbours to attain degree 5 at each root neighbour; no
+enumeration of isomorphism classes is needed for the obstruction.

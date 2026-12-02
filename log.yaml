@@ -8,3 +8,4 @@
 - {date: 2026-12-02, event: erdos552-envelope, detail: "Polarity-pencil gap bound and deficit census to 10000; see programs/erdos552/ENVELOPE.md"}
 - {date: 2026-12-02, event: erdos552-stability, detail: "Pencil provenance and same-order polarity completion obstruction; see programs/erdos552/STABILITY.md"}
 - {date: 2026-12-02, event: erdos552-near-design, detail: "Bounded polarity completion windows and verified f(101)=112; see programs/erdos552/STABILITY.md"}
+- {date: 2026-12-02, event: erdos552-cap-vertex, detail: "Cap-vertex completion constraints, 43-vertex obstruction, and finite-value source audit; see programs/erdos552"}
