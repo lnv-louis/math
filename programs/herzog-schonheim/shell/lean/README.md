@@ -74,3 +74,13 @@ Here `ClassOK n` means `n = 5 ∨ 6 ∣ n ∨ 10 ∣ n ∨ 15 ∣ n`, and `H.rel
 ## Provenance
 
 The file header and `NOTICE` describe which parts are Murali Menon's code (Apache-2.0), which parts are adapted from it, and which parts are new. The Apache License 2.0 text is in `LICENSE`.
+
+## MixedFull.lean
+
+`MixedFull.lean` contains `K235Full.lean` verbatim (namespaces `ShellCore`, `K235`, and the credited Menon library) plus namespace `Mixed`: Lemma H (Harris on the divisor lattice), Lemma S (Sun, count form), Theorems 9′, 10 and 11 of [../MIXED.md](../MIXED.md), and the A5 instances `Mixed.a5_mixed` for [G : F] ∈ {14, 21, 28, 42}. Build it the same way:
+
+```sh
+lake env lean /path/to/MixedFull.lean
+```
+
+`#print axioms` for every headline theorem (`Mixed.mixed_product`, `Mixed.mixed_crit`, `Mixed.a5_mixed`, …) gives `propext`, `Classical.choice` and `Quot.sound` only. Four finite rational checks use `decide +kernel` (kernel reduction, no extra axiom). Not formalized: Lemma 12 and the LP certificates for r₀ > 6.
