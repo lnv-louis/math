@@ -103,3 +103,13 @@ all connected $C_4$-free graphs through order 10. These results
 constrain the degree distribution or triangle and five-cycle counts;
 they do not force a positive minimum-degree deficit on an infinite
 family.
+
+**Obstruction at the first nontrivial even square plus one.** For
+$d=4$ and $N=17$, the filtered census finds eight saturated graphs
+of minimum degree four: five are regular and three have $h=2$.
+The regular certificate in [near-extremal.tsv](near-extremal.tsv)
+has connected defect graph, as required by the
+[component quotient](spectral.md) at positive offset. The proposed
+exclusion for all even $d$ is therefore false, even if restricted
+to regular graphs. The examples do not decide whether such an
+exclusion holds for infinitely many larger even $d$.
