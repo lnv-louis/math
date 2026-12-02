@@ -163,6 +163,39 @@ such local Boza constraints allow a positive saving at $v$. This is not
 a countermodel to additional exact values (such as the finite table),
 constraints outside this block, or Ramsey graph structure.
 
+### Polarity deletions at the two target scales
+
+For a fixed order $N=n+d$, a $C_4$-free graph with minimum degree at
+least $d$ is a counterexample at that order: its complement has maximum
+degree at most $N-1-d=n-1$, so $f(n)>N$. An upper bound $f(n)\le N$
+requires ruling out **every** such graph, not just failing to construct
+one by polarity deletions.
+
+For odd prime-power $q$, remove the $q+1$ absolute points of the
+orthogonal polarity of $\mathrm{PG}(2,q)$. In coordinates the absolute
+points are the conic $xz=y^2$ for the form
+$xz'+zx'-2yy'$. Restricting a polar line to the parametrization
+$[u^2:uv:v^2]$ gives a nonzero homogeneous quadratic, so a surviving
+vertex loses at most two neighbors. The remaining $q^2$ vertices have
+minimum degree at least $q-1$. Thus $f(q^2-q+1)\ge q^2+1$,
+recovering the DS1 lower endpoint constructively. The same conclusion
+for even $q$ follows from the exact family above. These are lower,
+not upper, bounds and exclude positive saving at that argument.
+
+An order-$q$ projective polarity graph has only $q^2+q+1$ vertices, so
+at $n=q^2+q$ its subgraphs can only obstruct $d\le1$. In contrast,
+if $r=q+1$ is a prime power, the square anchor at $r^2$ and Boza with
+$b=r$ give $h(q^2+q)=h(r^2-r)\ge r$, excluding positive saving also
+at this argument. For $r$ a power of two there is a direct construction:
+use the affine graph over $\mathbb F_r$ with $y+y'=xx'$ and remove one
+vertex in the column $x=0$. Vertices in that column have degree $r-1$
+and no edges to each other; all other vertices start with degree $r$
+and lose at most one neighbor. Distinct vertices have at most one
+common neighbor by subtracting the two defining equations. This gives
+$r^2-1=(q^2+q)+q$ vertices of minimum degree at least $q$, as needed.
+Without the prime-power assumption on $q+1$, these arguments do not
+give the same bound near $q^2+q$.
+
 ## A limitation that survives Boza's pruning inequality
 
 Boza's extra graph-derived constraint still cannot force a single
