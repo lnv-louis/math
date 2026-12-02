@@ -1,0 +1,42 @@
+N,lit_lower,lit_upper,sqrt_deficit,parent_q,induced_optimum,witness_search,upper_search,lower_branches,upper_branches
+5,2,2,0.236068,2,2,SAT,counting UNSAT,2,0
+6,2,2,0.449490,2,2,SAT,counting UNSAT,1,0
+7,2,2,0.645751,2,2,SAT,root-counting UNSAT,2,0
+8,2,2,0.828427,3,2,SAT,SAT-solver UNSAT,1,1
+9,2,2,1.000000,3,2,SAT,SAT-solver UNSAT,1,2
+10,3,3,0.162278,3,3,SAT,counting UNSAT,1,0
+11,3,3,0.316625,3,2,SAT,counting UNSAT,3,0
+12,3,3,0.464102,3,3,SAT,counting UNSAT,1,0
+13,3,3,0.605551,3,3,SAT,SAT-solver UNSAT,3,1
+14,3,3,0.741657,4,3,SAT,SAT-solver UNSAT,1,1
+15,4,4,-0.127017,4,4,SAT,counting UNSAT,1,0
+16,4,4,0.000000,4,3,SAT,counting UNSAT,1,0
+17,4,4,0.123106,4,4,SAT,counting UNSAT,1,0
+18,4,4,0.242641,4,4,SAT,counting UNSAT,1,0
+19,4,4,0.358899,4,4,SAT,counting UNSAT,1,0
+20,4,4,0.472136,4,4,SAT,counting UNSAT,1,0
+21,4,4,0.582576,4,4,SAT,root-counting UNSAT,1,0
+22,4,4,0.690416,5,4,SAT,SAT-solver UNSAT,1,1
+23,4,4,0.795832,5,4,SAT,SAT-solver UNSAT,1,1
+24,4,4,0.898979,5,4,SAT,budget,1,2
+25,4,4,1.000000,5,4,SAT,budget,1,3
+26,5,5,0.099020,5,5,SAT,counting UNSAT,1,0
+27,5,5,0.196152,5,4,SAT,counting UNSAT,5,0
+28,5,5,0.291503,5,5,SAT,counting UNSAT,2,0
+29,5,5,0.385165,5,4,SAT,counting UNSAT,4,0
+30,5,5,0.477226,5,5,SAT,counting UNSAT,1,0
+31,5,5,0.567764,5,5,SAT,budget,4,1
+32,5,5,0.656854,,,SAT,budget,1,1
+33,5,5,0.744563,,,SAT,budget,4,2
+34,6,6,-0.169048,,,budget,counting UNSAT,2,0
+35,6,6,-0.083920,,,budget,counting UNSAT,3,0
+36,6,6,0.000000,,,budget,counting UNSAT,3,0
+37,6,6,0.082763,,,budget,counting UNSAT,5,0
+38,6,6,0.164414,,,budget,counting UNSAT,7,0
+39,6,6,0.244998,,,budget,counting UNSAT,11,0
+40,6,6,0.324555,,,budget,counting UNSAT,17,0
+41,6,6,0.403124,,,budget,counting UNSAT,27,0
+42,6,6,0.480741,,,budget,counting UNSAT,38,0
+43,6,6,0.557439,,,budget,root-counting UNSAT,53,0
+44,6,6,0.633250,,,SAT,SAT-solver UNSAT,27,1
+45,6,6,0.708204,,,SAT,budget,45,1

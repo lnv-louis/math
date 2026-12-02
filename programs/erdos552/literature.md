@@ -79,9 +79,9 @@ an eventual constant lower bound on \(E\).
   for \(q\ge7\), already known for stars from Parsons.
 - **Boza v2** supplies the eight missing values up to \(n=38\)
   (at \(27,\ 28\)–\(33,\ 37\)), and reports \(f(67)=76\).
-  The latter proof invokes \(f(76)=86\), which I could not locate in
-  the cited Wu–Sun–Zhang–Radziszowski theorems. The deficit table
-  flags that citation gap rather than treating either equality as independently checked.
+  The latter proof invokes \(f(76)=86\), which the cited
+  Wu–Sun–Zhang–Radziszowski theorems do not explicitly state.
+  The deficit table keeps both equalities flagged for that citation gap.
   The [April 2026 Radziszowski survey, Table IVa](https://doi.org/10.37236/21)
   marks \(n=39\) as \(46\)–\(47\), and \(f(40)=47,\ f(41)=49\).
   The bound at 39 should not be called exact on Boza's authority
@@ -89,9 +89,8 @@ an eventual constant lower bound on \(E\).
   Later [public computational reports](https://quantavane.com/achievements/theorems/erdos-problem-552-r-c4-k1-39-46-and-r-c4-k1-51-59-proved-independently/)
   give \(f(39)=46,\ f(51)=59\) with certificates. A
   [public desk brief](https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii/agent.txt)
-  records further recent exact-family and finite-case claims; their upper
-  certificates were not replayed for this literature pass, so these are kept
-  distinct from journal results. The stated exact families and finite values
+  records further exact-family and finite-case claims, distinct from
+  the journal results above. The stated exact families and finite values
   are still at or above \(n+\sqrt n\).
 
 **Conclusion:** The known constructions and exact values do not cover

@@ -3,3 +3,4 @@
 - {date: 2026-11-30, event: frankl-inclusion-matching, detail: "Cycle-edge unions refute F2; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-02, event: erdos552-extremal-barrier, detail: "Negation implies an all-order linear error in ex(N,C4); spectral barrier for polarity deletions and net-nongaining edits."}
 - {date: 2026-12-02, event: erdos552-checked-data, detail: "Small Ramsey SAT checks and six verified gap-order witnesses; repair search did not improve its baselines."}
+- {date: 2026-12-02, event: erdos552-min-degree, detail: "Exact minimum degrees through order 45; four verified witnesses beat the tested polarity-deletion optima."}
