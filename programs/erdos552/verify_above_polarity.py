@@ -52,8 +52,7 @@ def sidon_bounds():
     return bounds
 
 
-def repair_bounds():
-    bounds = {}
+def repaired_graphs():
     for row in Path(__file__).with_name("above_polarity_repairs.tsv").read_text().splitlines()[1:]:
         n, marks, deleted = row.split("\t")
         n = int(n)
@@ -70,8 +69,19 @@ def repair_bounds():
                 adj[u].remove(v)
                 adj[v].remove(u)
         assert all(len(a & b) <= 1 for a, b in combinations(adj, 2))
-        bounds[n] = min(map(len, adj))
-    return bounds
+        yield n, adj
+
+
+def repair_bounds():
+    return {n: min(map(len, adj)) for n, adj in repaired_graphs()}
+
+
+def check_order185():
+    adj = dict(repaired_graphs())[188]
+    removed = {0, 2, 26}
+    assert all(not (adj[u] & adj[v]) for u, v in combinations(removed, 2))
+    kept = [row - removed for u, row in enumerate(adj) if u not in removed]
+    assert len(kept) == 185 and min(map(len, kept)) == 11
 
 
 def check_er13():
@@ -96,10 +106,12 @@ if __name__ == "__main__":
     assert bounds == {184: 11, 197: 12, 199: 12, 201: 12, 203: 12,
                       204: 12, 205: 12, 206: 12, 208: 12}
     assert repair_bounds() == {188: 12, 189: 12, 191: 12}
+    check_order185()
     check_rooted184(noncyclic184())
     check_er13()
     print("N=184: checked a 12-regular C4-free noncyclic sum graph and all 184 rooted layouts.")
     print("N=184: checked a C4-free cyclic sum graph of minimum degree 11.")
     print("N=197,199,201,203,204,205,206,208: checked minimum-degree-12 witnesses.")
     print("N=188,189,191: checked repaired sum graphs of minimum degree 12.")
+    print("N=185: checked minimum degree 11 after deleting 0, 2, 26 from the order-188 repair.")
     print("ER_13: checked defect pairs, absolute-point incidences, and the t=0..4 obstruction thresholds.")
