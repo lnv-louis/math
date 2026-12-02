@@ -10,6 +10,7 @@ EXACT.update({
     39: 46, 40: 47, 41: 49, 42: 49, 43: 51, 45: 53, 47: 55, 48: 56, 49: 57, 50: 58, 51: 59,
     **{n: n + 9 for n in (55, *range(57, 69), 70)},
     **{n: n + 10 for n in range(73, 83)},
+    101: 112,
 })
 LIMIT = 92
 
@@ -26,6 +27,8 @@ def models(limit=LIMIT, exact=EXACT):
             upper = min(upper, 93)
         if n == 87:
             lower = max(lower, 97)
+        if n == 91 and exact.get(101, 0) >= 112:
+            lower = max(lower, 101)
         a = bisect_left(f, n) - 1
         if a >= 1:
             upper = min(upper, 2 * n - a)
@@ -51,7 +54,9 @@ def census():
         for n in jumps:
             jumps[n].add(f[n + 1] - f[n])
     assert count
-    assert {n: min(s) for n, s in values.items() if len(s) == 1} == EXACT
+    assert {n: min(s) for n, s in values.items() if len(s) == 1} == {
+        n: value for n, value in EXACT.items() if n <= LIMIT
+    }
     assert [n for n, s in jumps.items() if s == {0}] == [1, 41]
     assert [n for n, s in jumps.items() if s == {2}] == [2, 6, 10, 20, 27, 40, 42]
     return count, values, jumps

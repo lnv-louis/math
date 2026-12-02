@@ -83,7 +83,8 @@ It combines the pencil bound, the $q^2-1$-vertex affine polarity
 subgraph $\Gamma_q$ of minimum degree $q-1$ (the Zhang–Chen–Cheng
 construction, giving $f(q^2-q)\ge q^2$), and the lower sides of the
 near-square families in the [source table](README.md#infinite-families-near-squares).
-It also uses the exact values in the ledger, Boza's lower bound through
+It also uses the exact values in the ledger (including
+[$f(101)=112$](STABILITY.md#the-first-two-minimum-degree-thresholds)), Boza's lower bound through
 82, and the Noviani–Baskoro wheel lower bounds through star index 92.
 The wheel in those bounds has one more vertex than the star's number
 of leaves. Füredi-type extremal edge counts do not imply lower
@@ -116,7 +117,7 @@ The peaks grow with gap size in this range. They occur shortly
 after the left prime-power square (offsets of order $p$ in this table),
 not near the middle of the entire gap between squares. In particular
 the largest peak is only 47 indices past $89^2$, in a block of length
-1488. There are 7040 positive deficits, 4688 at least 1, 3021 at
+1488. There are 7038 positive deficits, 4688 at least 1, 3021 at
 least 2, and 1864 at least 3. The first positive deficit is still 83.
 
 ## What an upper bound would need

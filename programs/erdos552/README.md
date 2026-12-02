@@ -34,13 +34,18 @@ we did not replay their SAT proofs. DS1 lists $f(41)=49$.
 | 55, 57–68, 70 | $n+9$ |
 | 73–82 | $n+10$ |
 
+The [order-111 certificate](STABILITY.md#the-first-two-minimum-degree-thresholds)
+and Parsons' square-plus-one bound give $f(101)=112$.
+
 [check_values.py](check_values.py) prints the full value/increment table. Its
 completions are **numeric** models of the listed values, Parsons' upper
 bound, Boza's lower bound through 82 (Remark 12), Chen's and Boza's
 inequalities, the spectral upper bound at 83, and the lower bounds
 from [Noviani–Baskoro, Theorem 1.2](https://doi.org/10.19184/ijc.2016.1.1.2)
 for 83–92. The latter bounds are $f(n)\ge n+9$, with $f(87)\ge97$;
-their wheel parameter counts vertices, so $m=n+1$. They are not graph
+their wheel parameter counts vertices, so $m=n+1$. Boza's shift with
+$(a,b)=(91,10)$ and $f(101)=112$ also gives $f(91)\ge101$.
+The completions are not graph
 existence claims for the modeled values. Using $n$ for the left end of a step:
 
 | $f(n+1)-f(n)$ | $n$ (through 91) |
