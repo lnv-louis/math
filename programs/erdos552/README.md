@@ -4,6 +4,9 @@
 [Part (ii)](https://www.erdosproblems.com/552) asks whether for every real $c>0$
 there are infinitely many $n$ with $f(n)\le n+\sqrt n-c$.
 
+See [the lower-bound envelope](ENVELOPE.md) for the 10,000-row deficit
+census and the polarity-pencil bound in terms of prime-power gaps.
+
 ## Checked values and increments
 
 The consecutive exact values from [OEIS A006672](https://oeis.org/A006672),

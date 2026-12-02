@@ -74,6 +74,33 @@ theorem saving_le_after_square {f : ℕ → ℕ} (mono : Monotone f)
   push_cast
   linarith
 
+theorem deficit_le_of_pencil_bound {n q h : ℕ} (hq : 2 ≤ q)
+    (lower : (n - 1) / (q - 1) ≤ h) :
+    Real.sqrt (n : ℝ) - (h : ℝ) ≤
+      ((q : ℝ) + 1) * ((q : ℝ) - Real.sqrt (n : ℝ)) / ((q : ℝ) - 1) := by
+  have hq' : (2 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hp : 0 < (q : ℝ) - 1 := by linarith
+  have hdiv := (Nat.div_lt_iff_lt_mul (by omega : 0 < q - 1)).mp
+    (Nat.lt_succ_of_le lower)
+  rw [Nat.succ_eq_add_one] at hdiv
+  have hb : n ≤ (h + 1) * (q - 1) := by omega
+  have hbCast : (n : ℝ) ≤ (((h + 1) * (q - 1) : ℕ) : ℝ) := by exact_mod_cast hb
+  have hb' : (n : ℝ) ≤ ((h : ℝ) + 1) * ((q : ℝ) - 1) := by
+    simpa only [Nat.cast_mul, Nat.cast_add, Nat.cast_one, Nat.cast_sub (by omega : 1 ≤ q)]
+      using hbCast
+  have hsq := Real.sq_sqrt (Nat.cast_nonneg n)
+  apply (le_div_iff₀ hp).2
+  nlinarith [sq_nonneg ((q : ℝ) - Real.sqrt (n : ℝ))]
+
+theorem infinite_deficit_of_infinite_savings {L f : ℕ → ℝ} (bound : ∀ n, L n ≤ f n)
+    {c : ℝ} (savings : Set.Infinite {n : ℕ | f n ≤ (n : ℝ) + Real.sqrt n - c}) :
+    Set.Infinite {n : ℕ | c ≤ (n : ℝ) + Real.sqrt n - L n} := by
+  apply savings.mono
+  intro n hn
+  change f n ≤ (n : ℝ) + Real.sqrt n - c at hn
+  change c ≤ (n : ℝ) + Real.sqrt n - L n
+  linarith [bound n]
+
 theorem square_block_lower_of_anchor_band {h : ℕ → ℕ} (bound : BozaBound h)
     {q : ℕ} (hq : 2 ≤ q)
     (anchors : ∀ m, q ^ 2 - q + 1 ≤ m → m ≤ q ^ 2 + 1 → q + 1 ≤ h m)
