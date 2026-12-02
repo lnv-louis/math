@@ -12,6 +12,8 @@ Thus deficit one is **not ruled out** by this screen at 100–112
 and 144–158. Deficit two is not ruled out at 144 alone. These are
 lower bounds on minimum degree, not upper bounds or claims that
 any of the remaining candidates actually has a deficit.
+The [expanded deficit-two screen](deficit_two_screen.md)
+improves the bound at 144 to $\mu(144)\ge11$.
 
 Every row comes from induced deletion in $\Gamma_{11}$,
 $\Gamma_{13}$, or the orthogonal polarity graph over $\mathbb F_{13}$.

@@ -74,3 +74,36 @@ asks for the exact Ramsey function. The [public review](https://fairtallylabs.co
 of the accepted finite-search reformulation says it gives no
 formula or bound; its acceptance neither proves the square
 classification nor supplies a positive constant for (ii).
+
+## Arbitrary graph orders and the endpoint
+
+Write $P(c)$ for the fixed-$c$ assertion in (ii). For any order
+$N$, the largest star size forced in the complement of every
+$N$-vertex $C_4$-free graph is $m=N-\mu(N)-1$, provided $m\ge1$.
+In particular $P(c)$ is equivalent to having
+infinitely many orders $N$ with $m\ge1$ and
+$m+\sqrt m-N\ge c$. Indeed, such orders give $s(m)\le N$ and
+unbounded $m$ by the two-path degree bound. Conversely, for
+each qualifying $n$ take $N=\lfloor n+\sqrt n-c\rfloor$.
+Then $s(n)\le N$, so $m\ge n$, and $m+\sqrt m-N\ge c$.
+
+Let $d=\lfloor\sqrt N\rfloor$. If $\mu(N)\le d-2$, use
+$n=N-d+1$. The saving is
+$1+\sqrt{N-d+1}-d>1/2$, since
+$N-d+1\ge d^2-d+1>(d-1/2)^2$.
+Thus infinitely many deficit-two orders imply $P(c)$ for
+every $0<c\le1/2$, without restricting to squares.
+
+Conversely, if $P(1/2)$ holds, for each qualifying $n$ take
+$N=\lfloor n+\sqrt n-1/2\rfloor$ and $k=N-n$.
+For large $n$, $k\ge0$ and $n\ge(k+1/2)^2$, so
+$N=n+k\ge k^2+2k+1/4$. By integrality $N\ge(k+1)^2$.
+Since $\mu(N)\le k-1$, this gives $\mu(N)\le\lfloor\sqrt N\rfloor-2$
+at infinitely many orders. Hence the equivalence holds at
+$c=1/2$ (and for the conjunction over $0<c\le1/2$).
+For an individual $c<1/2$, the reverse implication does not
+follow from this bookkeeping: at $N=d^2+2d$, a bound
+$\mu(N)\le d-1$ would give $n=d^2+d$ and savings
+$\sqrt{d^2+d}-d$ tending to $1/2$ from below. This is an
+arithmetic illustration, not a claim of deficit one at those
+orders.
