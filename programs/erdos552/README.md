@@ -345,6 +345,8 @@ nonexistence gives $f(83)=92$, the first positive saving.
 The [local LP and two-edge moment tests](RELAXATIONS.md) do not
 exclude the order-92 witness or any of 31 strict-saving targets
 through star index 150 that survive the lower-envelope test.
+At order 92 a stronger finite flag SDP, with vanishing four-cycle
+moments and exact two-root PSD constraints, is also feasible.
 
 **Degree constraints.** Distinct nonbacktracking two-step walks from
 $v$ have distinct endpoints. Thus $8d(v)\le91$ and $d(v)\in\{9,10,11\}$.

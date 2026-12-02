@@ -72,3 +72,67 @@ feasibility certificate and the SDP eigenvalue check also
 use exact arithmetic:
 
     python3 programs/erdos552/check_relaxations.py
+
+## Four-vertex flag SDP
+
+Add a probability for each labelled induced graph on four distinct
+vertices. Impose nonnegativity, normalization, permutation invariance,
+and zero mass for any graph containing a four-cycle. Thus every
+four-edge $C_4$ monomial has expectation zero, including in the presence
+of additional edges. The lower-order marginals give the edge, wedge,
+and disjoint-edge moments in the earlier edge covariance block, and
+match the corresponding edge, wedge, and triangle totals of the local
+LP. We require positivity of the edge moment matrix, not that an
+arbitrary candidate graph be regular.
+
+For each fully specified triple, the expected degree of each labelled
+vertex, conditional on that triple, must lie between $d$ and the degree
+cap. Compute it by adding the degree inside the triple to $N-3$
+times the chance of adjacency to the fourth vertex. The same
+calculation bounds the conditional expected codegree of each pair
+by one. These are linear constraints in the four-vertex probabilities,
+written without dividing by the triple's mass.
+
+For a pair of ordered roots, the flag of a third vertex is its two
+adjacency bits to the roots. For each root adjacency $a\in\{0,1\}$,
+let $P_i$ and $P_{ij}$ be the joint probabilities of root adjacency
+$a$ and, respectively, flag $i$ on one free vertex or flags $i,j$
+on two distinct free vertices. Put $m=N-2$. The matrix
+
+$$ M_{ij}=m(m-1)P_{ij}+m\,\mathbf1_{i=j}P_i $$
+
+must be positive semidefinite: it is the expectation of the outer
+product of the four flag counts, weighted by the root adjacency
+indicator. The diagonal term corrects the distinct-sample probabilities
+to include repeat draws. This is a finite flag relaxation, not the
+full order-two edge Lasserre matrix (whose entries can involve up to
+eight vertices).
+
+**Exact feasibility at $(92,9)$.** It suffices to exhibit a
+triangle-free, degree-9 moment vector. On four labelled vertices its
+non-induced moments, for the empty pattern, edge, wedge, two disjoint
+edges, star, and path respectively, are
+
+$$1,\quad p,\quad q,\quad r,\quad q(d-2)/(N-3),\quad q(d-1)/(N-3),$$
+
+where $p,q,r$ are as above. All patterns containing a cycle get
+moment zero. The star count comes from three neighbours of a root;
+the path count is the nonbacktracking three-step count under
+triangle-freeness. Inclusion–exclusion gives nonnegative induced
+masses with 38 positive labelled patterns and minimum positive mass
+$4/5785$. The triple degree constraints hold with equality at $d=9$.
+The common-neighbour count of two nonadjacent roots has mean $36/41$
+conditional on nonadjacency, below its cap of one.
+
+In flag order $00,10,01,11$, put
+$v_c=(m-2(d-a)+c,d-a-c,d-a-c,c)^T$. The two exact PSD certificates
+are $M=\sum_{c=0}^1 w_c v_c v_c^T$. For nonadjacent roots the weights
+are $(10/91,72/91)$, and for adjacent roots they are $(9/91,0)$.
+The local LP uses the constant degree-9, triangle-free profile.
+These compatible vectors certify feasibility of the stated relaxation,
+not existence of a graph.
+
+Reproduce the exact checks, including direct enumeration of the
+5-cycle control:
+
+    python3 programs/erdos552/check_flags.py
