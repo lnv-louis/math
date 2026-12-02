@@ -487,3 +487,70 @@ Two further polarity warm starts reached total deficit 3 and
 their checkpoints were fed automatically into the same repair
 pipeline. Each new checkpoint's joint 48-vertex mask was
 also UNSAT; no degree-12 witness has emerged.
+
+### Jointly choosing a polarity core and both attachments
+
+`polarity_attachments185.py` allows arbitrary deletions of edges
+of `ER_13`, fixes every old nonedge, and chooses both new
+neighborhoods simultaneously. If an old vertex $v$ had original
+degree $d(v)$ and has $a(v)$ new neighbors, then at most
+$d(v)-12+a(v)$ old edges at $v$ can be deleted. For either
+attachment set, at most one old neighbor of $v$ may remain both
+adjacent to $v$ and attached to that root. Hence the original
+neighbors of $v$ contain at most $1+d(v)-12+a(v)$ members of
+each attachment set. The CNF uses this bound in addition to
+enforcing degrees and all possible new four-cycles. It covers
+both choices for the edge between the roots. Six runs compared
+unrestricted old-edge trimming, a cap of 16 old deletions, and
+requiring one new root to reach degree 13. All six reached their
+150-second budget without a decision. In particular this does
+not exclude even the fixed-old-nonedge family.
+
+### Cyclic voltage lifts of simple circulant quotients
+
+`voltage185.py` assigns arbitrary voltages modulo 5 to the
+edges of a simple 37-vertex quotient; the resulting graphs are
+not required to be Cayley graphs. For prescribed distinct
+quotient endpoints, the voltages of the two-step paths must be
+distinct. If two coincide, one can follow their lifts from the
+same vertex to the same endpoint, forming a four-cycle. In a
+simple base, a four-cycle in the lift necessarily projects to
+a four-cycle: immediate backtracking along a single lifted
+matching would repeat a lift vertex. Consequently pairwise
+distinct two-step voltages also suffice.
+
+A lift preserves degrees. The suggested simple 5-vertex
+quotient over `Z_37` has degree at most 4, and a simple
+C4-free 37-vertex quotient has minimum degree at most 6 by
+the two-path bound. For the cyclic 5-lift over a general
+37-vertex quotient, the base may contain four-cycles, but any
+pair has at most five common neighbors.
+
+Of the 18,564 degree-12 circulants on 37 vertices, only 156
+satisfy this common-neighbor cap. Multiplying all offsets by
+a unit gives 10 representatives. For each pair with exactly
+five common neighbors, the five path voltages must be all of
+`Z_5`, so their sum is zero. Normalize a spanning tree's
+voltages to zero and row-reduce these linear equations. In
+cases 3, 5, 7, 8 and 9 they force a collision between two
+particular paths, proving these bases cannot lift. SAT also
+refuted cases 1, 2 and 4 in the 120-second pilot, and case 6
+on follow-up (1,824,165 conflicts). Only case 0, with offsets
+$\{\pm1,\pm2,\pm3,\pm9,\pm12,\pm16\}$, remains open; it
+reached the 240-second budget without a decision. All conclusions
+concern the chosen circulant bases and cyclic voltages, not
+arbitrary lifts.
+
+To test nearby deletion hosts at 190 and 195, enumerate simple
+circulant bases on 38 and 39 vertices, respectively. None of
+the degree-13 or degree-14 bases at 38, nor any degree-14
+base at 39, meets the five-common-neighbor cap. Higher degrees
+reduce to one of those cases by dropping pairs of offsets.
+An even-order base of odd degree includes the antipodal
+offset. Thus any such C4-free lift with minimum degree at
+least 12 is exactly 12-regular. It is connected: every component
+of minimum degree 12 has order at least 133, and two such
+components do not fit at 190 or 195. Deleting a nonempty proper
+set therefore loses an edge at a surviving vertex and cannot
+leave minimum degree 12. No deletion host exists in these two
+circulant five-lift families.
