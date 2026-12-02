@@ -7,3 +7,4 @@
 - [Exact minimum degrees](min-degree.md): literature inversion, independent SAT checks, and exhaustive comparisons with the selected polarity parents.
 - [Polarity parent comparison](polarity-parents.md): plane and polarity classes through order 9, saved-witness embeddings, and an order-27 obstruction through parent order 16.
 - [Sidon sum graphs](sidon-sum.md): exact small abelian-group data, checked gap-order witnesses, and a conditional obstruction to the all-order route.
+- [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
