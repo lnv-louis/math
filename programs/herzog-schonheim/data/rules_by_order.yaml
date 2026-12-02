@@ -1,0 +1,86 @@
+# Per-order clearing rule (referee rerun, own code). R1 = full divisor filter (d>=3, sum 1/d=1, pairwise gcd>1,
+# MS Thm B on 3-/4-subsets, MS Prop 4.7 on 5-subsets): vprof.py. R2 = same filter on {h*l : h | r, l in Idx(F)}
+# for every perfect F, |F| divides n: vrefine.py. R3 = fibre count (no Sun). R4 = fibre count + Sun Thm 3.1 in G/F.
+# author_match: my profile counts equal the author's.
+# At 1440, 2160, 2880, 3240, 4032 and 4320, R2-R4 clear only nonsolvable G. Solvable G there rest on Menon (arXiv 2611.11002).
+1440: {rule: R2, R1_profiles: 223, R2_profiles: 0, reproduced: yes, author_match: yes}
+1500: {rule: R1, profiles: 0, reproduced: yes}
+1512: {rule: R1, profiles: 0, reproduced: yes}
+1560: {rule: R1, profiles: 0, reproduced: yes}
+1620: {rule: R1, profiles: 0, reproduced: yes}
+1680: {rule: R1, profiles: 0, reproduced: yes}
+1740: {rule: R1, profiles: 0, reproduced: yes}
+1800: {rule: R1, profiles: 0, reproduced: yes}
+1848: {rule: R1, profiles: 0, reproduced: yes}
+1860: {rule: R1, profiles: 0, reproduced: yes}
+1920: {rule: R1, profiles: 0, reproduced: yes}
+1980: {rule: R1, profiles: 0, reproduced: yes}
+2016: {rule: R1, profiles: 0, reproduced: yes}
+2040: {rule: R1, profiles: 0, reproduced: yes}
+2100: {rule: R1, profiles: 0, reproduced: yes}
+2160: {rule: R2, R1_profiles: 347, R2_profiles: 0, reproduced: yes, author_match: yes}
+2184: {rule: R1, profiles: 0, reproduced: yes}
+2220: {rule: R1, profiles: 0, reproduced: yes}
+2280: {rule: R1, profiles: 0, reproduced: yes}
+2340: {rule: R1, profiles: 0, reproduced: yes}
+2352: {rule: R1, profiles: 0, reproduced: yes}
+2400: {rule: R1, profiles: 0, reproduced: yes}
+2448: {rule: R1, profiles: 0, reproduced: yes}
+2460: {rule: R1, profiles: 0, reproduced: yes}
+2520: {rule: R1, profiles: 0, reproduced: yes}
+2580: {rule: R1, profiles: 0, reproduced: yes}
+2640: {rule: R1, profiles: 0, reproduced: yes}
+2688: {rule: R1, profiles: 0, reproduced: yes}
+2700: {rule: R1, profiles: 0, reproduced: yes}
+2760: {rule: R1, profiles: 0, reproduced: yes}
+2820: {rule: R1, profiles: 0, reproduced: yes}
+2856: {rule: R1, profiles: 0, reproduced: yes}
+2880: {rule: R2+R3, R2_survivors: '68 (F=A5)', all_contain: [4,6,8,12,16,18], hand_cert: '21+8+4=33 univ cosets; 18 forces h=3, 16 cosets > 15', reproduced: yes}
+2940: {rule: R1, profiles: 0, reproduced: yes}
+3000: {rule: R1, profiles: 0, reproduced: yes}
+3024: {rule: R1, profiles: 0, reproduced: yes}
+3060: {rule: R1, profiles: 0, reproduced: yes}
+3120: {rule: R1, profiles: 0, reproduced: yes}
+3180: {rule: R1, profiles: 0, reproduced: yes}
+3192: {rule: R1, profiles: 0, reproduced: yes}
+3240: {rule: R2, R1_profiles: 124, R2_profiles: 0, reproduced: yes, author_match: yes}
+3276: {rule: R1, profiles: 0, reproduced: yes}
+3300: {rule: R1, profiles: 0, reproduced: yes}
+3360: {rule: R1, profiles: 0, reproduced: yes}
+3420: {rule: R1, profiles: 0, reproduced: yes}
+3480: {rule: R1, profiles: 0, reproduced: yes}
+3528: {rule: R1, profiles: 0, reproduced: yes}
+3540: {rule: R1, profiles: 0, reproduced: yes}
+3600: {rule: R1, profiles: 0, reproduced: yes}
+3660: {rule: R1, profiles: 0, reproduced: yes}
+3696: {rule: R1, profiles: 0, reproduced: yes}
+3720: {rule: R1, profiles: 0, reproduced: yes}
+3780: {rule: R1, profiles: 0, reproduced: yes}
+3840: {rule: R1, profiles: 0, reproduced: yes}
+3864: {rule: R1, profiles: 0, reproduced: yes}
+3900: {rule: R1, profiles: 0, reproduced: yes}
+3960: {rule: R1, profiles: 0, reproduced: yes}
+4020: {rule: R1, profiles: 0, reproduced: yes}
+4032: {rule: R2, R1_profiles: 748, R2_profiles: 0, reproduced: yes, author_match: yes}
+4080: {rule: R1, profiles: 0, reproduced: yes}
+4140: {rule: R1, profiles: 0, reproduced: yes}
+4200: {rule: R1, profiles: 0, reproduced: yes}
+4260: {rule: R1, profiles: 0, reproduced: yes}
+4320: {rule: R2+R4, R2_survivors: '1 (F=A5) + 1 (F=SL(2,5)), same profile', hand_cert: 'A5: 3,6,9,12,18 univ, so t<=18; 45 forces h=9; 48 has h in {8,4}, h=4 gives |4Z+9Z|=24>18, so h=8, so t>=|8Z+9Z|=16; then 24 is non-univ with h=4 (h=2: 36 cosets), giving 24>18. SL(2,5): t<=9; 24 forces h=4, 45 forces h=9; |4Z+9Z|=12 in Z36 > 9', reproduced: yes}
+4368: {rule: R1, profiles: 0, reproduced: yes}
+4380: {rule: R1, profiles: 0, reproduced: yes}
+4440: {rule: R1, profiles: 0, reproduced: yes}
+4500: {rule: R1, profiles: 0, reproduced: yes}
+4536: {rule: R1, profiles: 0, reproduced: yes}
+4560: {rule: R1, profiles: 0, reproduced: yes}
+4620: {rule: R1, profiles: 0, reproduced: yes}
+4680: {rule: R1, profiles: 0, reproduced: yes}
+4704: {rule: R1, profiles: 0, reproduced: yes}
+4740: {rule: R1, profiles: 0, reproduced: yes}
+4800: {rule: R1, profiles: 0, reproduced: yes}
+4860: {rule: R1, profiles: 0, reproduced: yes}
+4872: {rule: R1, profiles: 0, reproduced: yes}
+4896: {rule: R1, profiles: 0, reproduced: yes}
+4920: {rule: R1, profiles: 0, reproduced: yes}
+4980: {rule: R1, profiles: 0, reproduced: yes}
+1440_crosscheck: {groups: 93, subgroup_of_order_45: none, all_223_profiles_contain: 32, reproduced: yes}
