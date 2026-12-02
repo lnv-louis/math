@@ -1,0 +1,28 @@
+target: Theorem A, reason/attempt.md §1 (lines 25-135)
+referee: non-author, 2026-12-02
+overall: PASS
+items:
+  1_lemma_A1:
+    status: PASS
+    evidence: "|Aut(F)| = 120, 120, 1440 (GAP, aut.log): {2,3,5}-numbers, so p-elements (p>=7) centralise F. C_G(F) cap F = Z(F) abelian; C_G(F)/Z(F) embeds in G/F, solvable. F cap F_p <= Z(F) (|Z| = 1, 2, 1). (G/N)^(inf) = FN/N. Menon 4.1 needs no solvability."
+  2_lemma_K:
+    status: PASS
+    evidence: "Steps checked. (2) x_jL_j cap yN = y'(L_j cap N); after y^-1 it is a left coset in N. (4) Sum swap is exact for M a common multiple of all l_j. (5) The images are cosets of L_jN/N of index h_j; empty families give 0 on both sides. (6) l_jZ/M x h_jZ/M has index l_jh_j; Sun holds in the abelian group (Z/M)^2. kappa = min over ALL nonempty families: repeated indices and non-covering families are allowed, as K needs."
+  3_kappa_values:
+    status: PASS
+    evidence: "Own code (export.g, kappa_ref.py; author code not opened). Exact: kappa(A5) = 7/8 with 5 antichains below 1, as the author found. kappa(SL(2,5)) = 7/8 with 13 below 1; kappa(S5) = 7/8. Controls: S4 gives 1; A5 (12,20,30) gives union 7. Threshold mode: kappa(A6) >= 7/8 (108 antichains; 104 by Bonferroni with max|L cap K|, 4 by DFS, 9.4e7 nodes). It finds the failing family at 89/100. Antichain reduction valid: the minimal-index subfamily keeps dens and has a smaller union."
+  4_prop_5_1_prime:
+    status: PASS
+    evidence: "Menon Prop 5.1 uses: Def 3.1 and the identity |U X_i| = r nu (partition only, no solvability); Lemmas 4.1 and 4.2 on F (4.2 needs only F solvable plus the 4.1 property); Lemma 3.2 with I = J via Sun in G/F (Thm 2.4) and Lemma 2.5; distinct indices. Solvability enters only in Thm 2.4 on G/F and Lemma 4.2 on F (Menon Remark 7.1). There is no minimality. The weak form W(U) <= Pi nu/kappa is correct."
+  5_lemma_5_2_prime:
+    status: PASS
+    evidence: "cp_ref.py, exact Fractions for 11<=p<=300: max 0.5881573 at p=13; p=5 gives 421/432. Upper bound for 300<p<729: <= 0.0357. Menon 5.2 gives c_pPi < 0.794 < 7/8 for p>=256. Rechecked: the final constants, the (8) polynomial identity, and Pi_p^3 <= (35/8)^3(2p+17)/17 for p<729. Flag: 'kappa(A6) >= 3/5 suffices' was unproved, since Menon gives only < 0.794. The referee tail M(T) <= 0.501 for p>=729 now gives sup = 0.5882. Moot: kappa(A6) >= 7/8."
+  6_induction:
+    status: PASS
+    evidence: "N = F_p != 1. (G/N)^(inf) = FN/N = F/(F cap N): this is F, or A5 when F = SL(2,5) and Z <= N. 7 does not divide |G/N| < |G|. kappa(G/N) >= kappa(F-bar) = 7/8 > c_pPi. Parts containing N descend with the same distinct indices; H_i >= FN >= F. Base: Theorem 6 ({2,3,5}-smooth). (*) holds for all three cores (index lists in the kappa logs)."
+  7_falsification:
+    status: PASS
+    evidence: "weaksun_ref.g (seeds 4101-4104): uniform plus hill-climb from the bad antichains and their x11 lifts. A5xC11: 33750 families, 1202 below 1, 0 below 7/8, min 7/8. SL(2,5)xC11: 32000, 853, 0, 7/8. S5xC11: 32000, 441, 0, 9/10. A5x(C11:C5): 8750, 387, 0, 9/10. On the last two the climb stalled at 9/10, above the known 7/8 (the lifted witness). Distinct-index partitions: none exist at orders 660 and 1320 (Margolis-Schnabel). For order 3300, none constructed and none searched."
+honest_claim: "Let G be finite with G^(inf) = F in {A5, SL(2,5), A6} and 7 not dividing |G|. Then every part of every distinct-index coset partition of G contains F. Hence G is HS when [G:F] < 1440, and for all [G:F] given Menon Thm 1.2. This rests on: Sun 2004 Thm 3.1 (H=1); Menon 2.5, 4.1, 4.2 and the Prop 5.1 count (proofs re-read here); SHELL Theorem 6 (Lean); and the kappa computations (Python, reproduced independently here, not formalised)."
+weakest_point: "kappa(A6) >= 7/8 is certified only by an unformalised Python search (Bonferroni plus DFS). Menon's preprint is unrefereed. Lemma 4.2 and the Prop 5.1 count were re-read here, and the (8) tail inputs were rechecked here. The process deviation: one heredoc was used to append checks to cp_ref.py (in this folder only). No test can exercise the conclusion, since no distinct-index partitions exist at testable orders."
+files: [export.g, export.log, kappa_ref.py, kappa_exact.log, kappa_s5.log, kappa_a6_78.log, kappa_thresh_controls.log, cp_ref.py, cp_ref.log, aut.g, aut.log, weaksun_ref.g, weaksun_lib.g, weaksun_ref.log, weaksun_ref2.g, weaksun_ref2.log]

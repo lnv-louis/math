@@ -1,0 +1,24 @@
+group S4 order 24 subgroups 30 indices [2, 3, 4, 6, 8, 12, 24] antichains 13
+RESULT S4 kappa = 1 (1.000000); antichains below 1: 0; nodes 321
+group A5 order 60 subgroups 59 indices [5, 6, 10, 12, 15, 20, 30, 60] antichains 25
+  antichain (12, 20, 30) min_union 7 n*dens 8 ratio 7/8 (0.87500)
+  antichain (12, 15, 20) min_union 9 n*dens 10 ratio 9/10 (0.90000)
+  antichain (10, 12, 15) min_union 11 n*dens 12 ratio 11/12 (0.91667)
+  antichain (6, 15, 20) min_union 13 n*dens 14 ratio 13/14 (0.92857)
+  antichain (6, 10, 15) min_union 15 n*dens 16 ratio 15/16 (0.93750)
+RESULT A5 kappa = 7/8 (0.875000); antichains below 1: 5; nodes 19452
+group SL25 order 120 subgroups 76 indices [5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120] antichains 49
+  antichain (12, 20, 30) min_union 14 n*dens 16 ratio 7/8 (0.87500)
+  antichain (12, 15, 20) min_union 18 n*dens 20 ratio 9/10 (0.90000)
+  antichain (24, 30, 40) min_union 9 n*dens 10 ratio 9/10 (0.90000)
+  antichain (10, 12, 15) min_union 22 n*dens 24 ratio 11/12 (0.91667)
+  antichain (20, 24, 30) min_union 11 n*dens 12 ratio 11/12 (0.91667)
+  antichain (6, 15, 20) min_union 26 n*dens 28 ratio 13/14 (0.92857)
+  antichain (12, 30, 40) min_union 13 n*dens 14 ratio 13/14 (0.92857)
+  antichain (15, 24, 40) min_union 13 n*dens 14 ratio 13/14 (0.92857)
+  antichain (6, 10, 15) min_union 30 n*dens 32 ratio 15/16 (0.93750)
+  antichain (15, 20, 24) min_union 15 n*dens 16 ratio 15/16 (0.93750)
+  antichain (12, 15, 40) min_union 17 n*dens 18 ratio 17/18 (0.94444)
+  antichain (10, 15, 24) min_union 19 n*dens 20 ratio 19/20 (0.95000)
+  antichain (6, 15, 40) min_union 25 n*dens 26 ratio 25/26 (0.96154)
+RESULT SL25 kappa = 7/8 (0.875000); antichains below 1: 13; nodes 177451

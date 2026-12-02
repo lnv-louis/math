@@ -1,0 +1,5 @@
+A5xC2 |L|=120 families=30000 ratio<1: 5 fails(<7/8)=0 min ratio=11/12
+A5xS3 |L|=360 families=30000 ratio<1: 5 fails(<7/8)=0 min ratio=19/20
+S5xC2 |L|=240 families=30000 ratio<1: 0 fails(<7/8)=0 min ratio=1
+SL(2,5)xC3 |L|=360 families=30000 ratio<1: 13 fails(<7/8)=0 min ratio=9/10
+A5xC7 |L|=420 families=30000 ratio<1: 89 fails(<7/8)=0 min ratio=7/8

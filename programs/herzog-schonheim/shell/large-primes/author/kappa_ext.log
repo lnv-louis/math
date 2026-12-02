@@ -1,0 +1,31 @@
+A5xC2 order 120 subgroups 164
+  (12, 20, 30): min_union=14 |X|dens=16 ratio=7/8
+  (24, 40, 60): min_union=7 |X|dens=8 ratio=7/8
+  (12, 15, 20): min_union=18 |X|dens=20 ratio=9/10
+  (24, 30, 40): min_union=9 |X|dens=10 ratio=9/10
+  (10, 12, 15): min_union=22 |X|dens=24 ratio=11/12
+  (20, 24, 30): min_union=11 |X|dens=12 ratio=11/12
+  (6, 15, 20): min_union=26 |X|dens=28 ratio=13/14
+  (12, 30, 40): min_union=13 |X|dens=14 ratio=13/14
+  (15, 24, 40): min_union=13 |X|dens=14 ratio=13/14
+  (6, 10, 15): min_union=30 |X|dens=32 ratio=15/16
+  (15, 20, 24): min_union=15 |X|dens=16 ratio=15/16
+  (12, 15, 40): min_union=17 |X|dens=18 ratio=17/18
+  (10, 15, 24): min_union=19 |X|dens=20 ratio=19/20
+  (6, 15, 40): min_union=25 |X|dens=26 ratio=25/26
+  antichains=52 below_1=14 kappa=7/8 (0.8750)
+SL25 order 120 subgroups 76
+  (12, 20, 30): min_union=14 |X|dens=16 ratio=7/8
+  (12, 15, 20): min_union=18 |X|dens=20 ratio=9/10
+  (24, 30, 40): min_union=9 |X|dens=10 ratio=9/10
+  (10, 12, 15): min_union=22 |X|dens=24 ratio=11/12
+  (20, 24, 30): min_union=11 |X|dens=12 ratio=11/12
+  (6, 15, 20): min_union=26 |X|dens=28 ratio=13/14
+  (12, 30, 40): min_union=13 |X|dens=14 ratio=13/14
+  (15, 24, 40): min_union=13 |X|dens=14 ratio=13/14
+  (6, 10, 15): min_union=30 |X|dens=32 ratio=15/16
+  (15, 20, 24): min_union=15 |X|dens=16 ratio=15/16
+  (12, 15, 40): min_union=17 |X|dens=18 ratio=17/18
+  (10, 15, 24): min_union=19 |X|dens=20 ratio=19/20
+  (6, 15, 40): min_union=25 |X|dens=26 ratio=25/26
+  antichains=49 below_1=13 kappa=7/8 (0.8750)

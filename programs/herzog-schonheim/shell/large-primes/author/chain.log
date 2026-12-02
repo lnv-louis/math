@@ -1,0 +1,12 @@
+
+A5xC11 |G|=660 p=11 |N|=11 r=|G/N|=60 trials=150 with J<>[]: 150 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.1378787878787879 c*Pi/kappa=0.4517648093033509
+S5xC11 |G|=1320 p=11 |N|=11 r=|G/N|=120 trials=120 with J<>[]: 120 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.2007575757575757 c*Pi/kappa=0.4517648093033509
+A5xC13 |G|=780 p=13 |N|=13 r=|G/N|=60 trials=120 with J<>[]: 120 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.1318681318681319 c*Pi/kappa=0.5237764756944444
+A5x(C11:C5) |G|=3300 p=11 |N|=11 r=|G/N|=300 trials=80 with J<>[]: 80 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.16 c*Pi/kappa=0.4517648093033509
+SL(2,5)xC11 |G|=1320 p=11 |N|=11 r=|G/N|=120 trials=80 with J<>[]: 80 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.1893939393939394 c*Pi/kappa=0.4517648093033509
+A5xC22 |G|=1320 p=11 |N|=11 r=|G/N|=120 trials=100 with J<>[]: 100 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.1954545454545455 c*Pi/kappa=0.4517648093033509
+-- p = 7 (informational: c*Pi/kappa > 1, no claim) --
+A5xC7 |G|=420 p=7 |N|=7 r=|G/N|=60 trials=120 with J<>[]: 120 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.2857142857142857 c*Pi/kappa=1.256153180482069
+S5xC7 |G|=840 p=7 |N|=7 r=|G/N|=120 trials=100 with J<>[]: 100 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.2551020408163265 c*Pi/kappa=1.256153180482069
+A5x(C7:C3) |G|=1260 p=7 |N|=7 r=|G/N|=180 trials=80 with J<>[]: 80 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.257936507936508 c*Pi/kappa=1.256153180482069
+A5xC14 |G|=840 p=7 |N|=7 r=|G/N|=120 trials=100 with J<>[]: 99 fails=0 min Sun ratio in G/N=1 max W(V)/nu=0.2448979591836735 c*Pi/kappa=1.256153180482069

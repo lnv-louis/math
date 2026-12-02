@@ -1,0 +1,16 @@
+p=5 c_pPi=421/432 ~ 0.974537
+p=7 c_pPi=26708957/24300000 ~ 1.099134
+p=11 c_pPi=23153990460008543/50206343685120000 ~ 0.461177
+p=13 c_pPi=366957024990851027237840906107/623909630054674888674140160000 ~ 0.588157
+top5 (p>=11, p<729): p=13:0.588157, p=11:0.461177, p=31:0.459542, p=17:0.346394, p=19:0.328079
+max over 11<=p<=300 (exact) = 0.588157 at p=13; < 7/8: True
+max upper bound over 300<p<729 = 0.035620
+p=13 exact value 366957024990851027237840906107/623909630054674888674140160000 = 0.5881573345
+all 11<=p<729 below 0.5883: True; below 3/5: True
+tail M(9)=0.50138 M(10)=0.43732 M(20)=0.18865; M decreasing for T>=1 (each term (T+2)/T^k decreasing)
+tail bound p>=729 below 0.5883: True; float margin 0.0868
+sanity T=7: max actual 0.03022 <= M(T)=0.70312: True
+sanity T=8: max actual 0.02155 <= M(T)=0.58618: True
+Menon p>=256: (833/576)^3*529/4352 = 0.36765 < 1/2: True; cube root 1/2 = 0.79370 < 7/8: True
+(35/8)*(17/10)*(7/36) = 1.44618 = 833/576: True
+Menon (8): polynomial identity holds (9 points, degree<=7), RHS coefficients positive; Pi_p^3 <= (35/8)^3(2p+17)/17 for all primes 11<=p<729: True

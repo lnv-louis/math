@@ -1,0 +1,3 @@
+group A6 order 360 subgroups 501 indices [6, 10, 15, 20, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360] antichains 108
+tau 7/8: antichains settled by Bonferroni 104, by DFS 4, DFS nodes 93718494
+RESULT A6 kappa >= 7/8: YES

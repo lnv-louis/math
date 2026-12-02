@@ -1,0 +1,22 @@
+A5 order 60 subgroups 59
+  (12, 20, 30): min_union=7 |X|dens=8 ratio=7/8
+  (12, 15, 20): min_union=9 |X|dens=10 ratio=9/10
+  (10, 12, 15): min_union=11 |X|dens=12 ratio=11/12
+  (6, 15, 20): min_union=13 |X|dens=14 ratio=13/14
+  (6, 10, 15): min_union=15 |X|dens=16 ratio=15/16
+  antichains=25 below_1=5 kappa=7/8 (0.8750)
+S5 order 120 subgroups 156
+  (24, 40, 60): min_union=7 |X|dens=8 ratio=7/8
+  (24, 30, 40): min_union=9 |X|dens=10 ratio=9/10
+  (20, 24, 30): min_union=11 |X|dens=12 ratio=11/12
+  (12, 30, 40): min_union=13 |X|dens=14 ratio=13/14
+  (15, 24, 40): min_union=13 |X|dens=14 ratio=13/14
+  (12, 20, 30): min_union=15 |X|dens=16 ratio=15/16
+  (15, 20, 24): min_union=15 |X|dens=16 ratio=15/16
+  (12, 15, 40): min_union=17 |X|dens=18 ratio=17/18
+  (10, 15, 24): min_union=19 |X|dens=20 ratio=19/20
+  (12, 15, 20): min_union=19 |X|dens=20 ratio=19/20
+  (10, 12, 15): min_union=23 |X|dens=24 ratio=23/24
+  (6, 15, 40): min_union=25 |X|dens=26 ratio=25/26
+  (6, 15, 20): min_union=27 |X|dens=28 ratio=27/28
+  antichains=52 below_1=13 kappa=7/8 (0.8750)
