@@ -16,3 +16,4 @@
 - {date: 2026-12-02, event: erdos552-min-degree-extension, detail: "Forty exact values at orders 46–143; all 98 deficits below two; order 50 beats orthogonal deletion at q=7,8."}
 - {date: 2026-12-02, event: erdos552-lean-ramsey-star, detail: "Lean formalizes the Ramsey-star minimum-degree equivalence and the rounded-order and one-vertex-loss lemmas."}
 - {date: 2026-12-02, event: erdos552-girth-five, detail: "Known cage amalgams give order asymptotic to twice degree squared; near-Moore families would contradict Erdős–Simonovits."}
+- {date: 2026-12-02, event: erdos552-semiplanes, detail: "Baker's two polarity classes give degree six on 45 points; spectral bounds limit semiplane deletions and amalgams."}
