@@ -235,3 +235,35 @@ steps, found no witness. The best verified four-cycle-free
 iterates had total deficit four from the order-184 seed and
 eleven from the order-188 seed, down from 12 and 29 respectively.
 A deficit is a sum over vertices, not an upper bound on $\mu$.
+
+## Exact neighborhood repair of the deficit-four checkpoints
+
+In both best order-184-seeded checkpoints the entire deficit
+is at vertex 184, of degree eight. Inserting an edge at that
+vertex closes a four-cycle for every one of its 176 nonneighbors.
+The first checkpoint has 2–8 three-edge paths to each such
+nonneighbor and the second has 3–8. For a fixed endpoint pair
+these paths are edge-disjoint: sharing a first or last edge
+would give two common neighbors for a pair, and sharing an
+internal edge in reverse order would give two common neighbors
+for the endpoints. Thus an insertion to a given nonneighbor
+forces at least that many deletions from the checkpoint.
+
+Even replacing the full neighborhood of vertex 184 does not
+help while the induced graph on the other vertices is fixed.
+Its new neighbors must form a clique of the defect graph of
+that induced graph, and conversely any such clique can be its
+neighborhood without introducing a four-cycle. The current
+neighborhood gives a clique of size eight; an exact bitset
+clique test in `repair185.py --inspect` excludes size nine
+on both checkpoints.
+
+`repair185.py` also allows edges inside a sampled neighborhood
+to change, keeping all other edges and nonedges fixed. All
+80 such problems on the two checkpoints, with region sizes
+16, 24, 32, 48 and 64, were restricted UNSAT. The boundary
+variant additionally frees all cross-region edges: 1 of its
+48 cases (region sizes 8, 12, 16 and 22) was restricted UNSAT,
+and 47 reached the conflict budget. No witness was found.
+These experiments apply only to the sampled checkpoints
+and masks; they do not exclude minimum degree 12.
