@@ -82,3 +82,56 @@ nor four-cycles, versus the conjectured coefficient \(1/(2\sqrt2)\).
 second-order lower bound but do not resolve that leading term.
 This limitation concerns girth at least five; it does not
 exclude near-square-degree graphs with triangles.
+
+## Gap-order seed comparison
+
+The [verified table](cage-seeds.csv) compares the best of 24
+deletion samples and eight 120,000-proposal edge-repair runs
+per order/parent pair against the [polarity baselines](gap-results.csv).
+The parents are two House of Graphs records and type L amalgams.
+The latter use the incidence condition \(x\cdot y=1\) on
+two copies of the nonzero vectors over \(\mathbb F_q\).
+Within each scalar-multiple class they add the edges
+\(x\sim gx\) on one side and \(y\sim g^2y\) on the other,
+where \(g\) generates \(\mathbb F_q^\times\). For the tested
+primes \(q=11,17,19,29\), the cycles have length at least
+five and the two sets of ratios \(\{g,g^{-1}\}\) and
+\(\{g^2,g^{-2}\}\) are disjoint, as required in the type L
+construction. The repair phase preserves \(C_4\)-freeness
+but need not preserve triangle-freeness.
+
+| Target \(N\) | \(\sqrt N\) | Best seeded \(\delta\) | Polarity baseline \(\delta\) | Seeded deficit |
+|---:|---:|---:|---:|---:|
+| 196 | 14 | 11 | 11 | 3 |
+| 225 | 15 | 12 | 14 | 3 |
+| 576 | 24 | 19 | 22 | 5 |
+| 1156 | 34 | 22 | 30 | 12 |
+| 1225 | 35 | 23 | 32 | 12 |
+| 1296 | 36 | 24 | 34 | 12 |
+
+At \(196\) the repaired amalgam ties the degree baseline but
+has fewer edges (1159 versus 1286). The 19-regular type L
+amalgam at \(576\) needs no deletion; its repairs improve the
+edge count but not the minimum degree. No seed improves the
+polarity baseline. The nine comparisons are heuristic lower
+bounds, not optimality claims.
+
+To reproduce, set `src` to the absolute directory containing
+this note and run in a separate working directory:
+
+    for graph in k12_g5_n203.g6 k13_g5_n226.g6; do
+        curl -fLO "https://houseofgraphs.org/data/cages/$graph"
+    done
+    python3 "$src/cage_seeds.py" .
+    clang++ -O3 -std=c++20 -Wall -Wextra -pedantic "$src/gap_search.cpp" -o gap_search
+    for case in '196 L11' '196 k12_g5_n203' '225 L11' '225 k13_g5_n226' \
+                '576 L17' '576 L19' '1156 L29' '1225 L29' '1296 L29'; do
+        set -- $case
+        ./gap_search --edge-seed "$2.edges" "$1" 24 120000 "$1-$2"
+    done
+    python3 "$src/cage_seeds.py" . --baseline "$src/gap-results.csv" |
+        diff "$src/cage-seeds.csv" -
+
+The verifier checks all six parents for regularity and girth
+at least five, and the 18 emitted witnesses for \(C_4\)-freeness,
+degree counts, minimum degree, and edge count.

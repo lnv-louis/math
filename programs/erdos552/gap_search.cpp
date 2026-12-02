@@ -221,7 +221,34 @@ void write(const std::string &name, const Graph &g) {
         for (int v : g.neighbors[u]) if (u < v) out << u << ' ' << v << '\n';
 }
 
+int search_edge_seed(char **argv) {
+    std::ifstream input(argv[2]);
+    int order=0, u, v;
+    int n = std::stoi(argv[3]), trials = std::stoi(argv[4]), steps = std::stoi(argv[5]);
+    if (!(input >> order) || n < 2 || n > order || trials < 1 || steps < 1) return 2;
+    Graph parent(order);
+    while (input >> u) {
+        if (!(input >> v) || u < 0 || u >= v || v >= order || parent.adjacency[u][v])
+            return 2;
+        parent.edit(u,v,true);
+    }
+    if (!input.eof()) return 2;
+    RNG rng(5520500+n+order);
+    std::vector<Graph> seeds;
+    for (int i = 0; i < trials; ++i) seeds.push_back(seed(parent,n,rng,i%8!=0));
+    std::sort(seeds.begin(), seeds.end(), [](const Graph &a, const Graph &b) {
+        return a.score() > b.score();
+    });
+    auto base = seeds.front(), best = base;
+    for (int i = 0; i < std::min(8,trials); ++i) improve(seeds[i],best,rng,steps);
+    std::string prefix = argv[6];
+    write(prefix+"-baseline.edges",base);
+    write(prefix+"-edited.edges",best);
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc == 7 && std::string(argv[1]) == "--edge-seed") return search_edge_seed(argv);
     if (argc != 5) return 2;
     int n = std::stoi(argv[1]), q = std::stoi(argv[2]);
     int trials = std::stoi(argv[3]), steps = std::stoi(argv[4]);

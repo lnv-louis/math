@@ -17,3 +17,4 @@
 - {date: 2026-12-02, event: erdos552-lean-ramsey-star, detail: "Lean formalizes the Ramsey-star minimum-degree equivalence and the rounded-order and one-vertex-loss lemmas."}
 - {date: 2026-12-02, event: erdos552-girth-five, detail: "Known cage amalgams give order asymptotic to twice degree squared; near-Moore families would contradict Erdős–Simonovits."}
 - {date: 2026-12-02, event: erdos552-semiplanes, detail: "Baker's two polarity classes give degree six on 45 points; spectral bounds limit semiplane deletions and amalgams."}
+- {date: 2026-12-02, event: erdos552-cage-seeds, detail: "Nine verified girth-five seeded comparisons tie the polarity degree at order 196 and trail it at five larger orders."}
