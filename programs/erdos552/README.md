@@ -170,6 +170,12 @@ bounds add $q^2-q+2$. In particular there is no positive saving on
 these covered sets, but the first nonsquare index $v=(q-1)^2+1$
 precedes the shifted band since $q-T-2>0$.
 
+At the omitted shifted index $n=q^2-q-T+1$, the next index has
+$h(n+1)\ge q$, so $h(n)\ge q-1$. Since $n\le q^2-q<(q-1/2)^2$,
+the saving there is strictly less than $1/2$. More generally this bound
+holds whenever $n\le q^2-q$ and either $n+q$ or $n+q+1$ is a high
+anchor. It does not extend to the uncovered left gap.
+
 The local inputs cannot fill that left gap. On $[(q-1)^2,q^2+1]$ set
 $h=q$ by default, set $h=q+1$ at the high anchors, and set $h(v)=q-1$.
 This satisfies the odd anchor families and the two DS1 bounds there,
@@ -180,6 +186,14 @@ at $a=v$. There $v+q=q^2-q+2<q^2-T$ and $h(v+q)=q$. Thus even all
 such local Boza constraints allow a positive saving at $v$. This is not
 a countermodel to additional exact values (such as the finite table),
 constraints outside this block, or Ramsey graph structure.
+
+### Fixed offsets above prime-power squares
+
+For a prime power $q$ and $t\ge1$, monotonicity and the anchor at
+$q^2+1$ give $f(q^2+t)\ge q^2+q+2$. Using
+$\sqrt{q^2+t}-q\le t/(2q)$, the saving is at most
+$t-2+t/(2q)$. Thus fixed or bounded offsets above these squares
+cannot yield growing savings. At $t=2$ the bound tends to zero.
 
 ### Polarity deletions at the two target scales
 
@@ -309,8 +323,8 @@ This is a countermodel to an implication from those inputs, not a
 claim about which sequence comes from graphs or a disproof of #552(ii).
 
 [JumpCounting.lean](JumpCounting.lean) checks the implication from the
-high anchor band, maximum closure, the square-root baseline, and the
-superlevel localization for integer walks. To reproduce:
+high anchor band, the two local saving bounds, maximum closure, the
+square-root baseline, and superlevel localization for integer walks. To reproduce:
 `python3 programs/erdos552/check_values.py`; evaluate the Lean file with
 `lake env lean -DwarningAsError=true /absolute/path/to/JumpCounting.lean`
 from the Left to Solve pinned Formal Conjectures checkout (Lean 4.33.1).

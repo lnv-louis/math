@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.Tactic
 
@@ -33,6 +34,45 @@ theorem bozaBound_max {g h : ℕ → ℕ} (hg : BozaBound g) (hh : BozaBound h) 
   rcases hh a b ha hb with hha | hhb
   · exact Or.inl (hha.trans (le_max_right ..))
   exact Or.inr (max_le hgb hhb)
+
+theorem lower_of_shifted_anchor {h : ℕ → ℕ} (bound : BozaBound h)
+    {n q : ℕ} (hn : 0 < n) (hq : 0 < q) (anchor : q + 1 ≤ h (n + q)) : q ≤ h n := by
+  rcases bound n q hn hq with hlow | hhigh
+  · exact hlow
+  · omega
+
+theorem saving_lt_half_of_shifted_anchor {h : ℕ → ℕ} (bound : BozaBound h)
+    {n q : ℕ} (hn : 0 < n) (hq : 0 < q) (hbelow : n + q ≤ q ^ 2)
+    (step : h (n + 1) ≤ h n + 1)
+    (anchor : q + 1 ≤ h (n + q) ∨ q + 1 ≤ h (n + q + 1)) :
+    Real.sqrt (n : ℝ) - (h n : ℝ) < 1 / 2 := by
+  have hfloor : q ≤ h n + 1 := by
+    rcases anchor with ha | ha
+    · exact (lower_of_shifted_anchor bound hn hq ha).trans (Nat.le_succ _)
+    · exact (lower_of_shifted_anchor bound (Nat.succ_pos n) hq (by
+        simpa [Nat.add_right_comm n 1 q] using ha)).trans step
+  have hfloor' : (q : ℝ) ≤ (h n : ℝ) + 1 := by exact_mod_cast hfloor
+  have hbelow' : (n : ℝ) + (q : ℝ) ≤ (q : ℝ) ^ 2 := by exact_mod_cast hbelow
+  have hq' : (1 : ℝ) ≤ (q : ℝ) := by exact_mod_cast hq
+  have hs : Real.sqrt (n : ℝ) < (q : ℝ) - 1 / 2 := by
+    apply (Real.sqrt_lt' (by linarith)).2
+    nlinarith
+  linarith
+
+theorem saving_le_after_square {f : ℕ → ℕ} (mono : Monotone f)
+    {q t : ℕ} (hq : 0 < q) (ht : 1 ≤ t) (anchor : q ^ 2 + q + 2 ≤ f (q ^ 2 + 1)) :
+    ((q ^ 2 + t : ℕ) : ℝ) + Real.sqrt ((q ^ 2 + t : ℕ) : ℝ) - (f (q ^ 2 + t) : ℝ) ≤
+      (t : ℝ) - 2 + (t : ℝ) / (2 * (q : ℝ)) := by
+  have hp : (0 : ℝ) < (q : ℝ) := by exact_mod_cast hq
+  have hb := anchor.trans (mono (Nat.add_le_add_left ht (q ^ 2)))
+  have hb' : (q : ℝ) ^ 2 + (q : ℝ) + 2 ≤ (f (q ^ 2 + t) : ℝ) := by exact_mod_cast hb
+  have hs : Real.sqrt ((q : ℝ) ^ 2 + (t : ℝ)) ≤ (q : ℝ) + (t : ℝ) / (2 * (q : ℝ)) := by
+    apply (Real.sqrt_le_left (by positivity)).2
+    have he : 2 * (q : ℝ) * ((t : ℝ) / (2 * (q : ℝ))) = (t : ℝ) := by
+      field_simp
+    nlinarith [sq_nonneg ((t : ℝ) / (2 * (q : ℝ)))]
+  push_cast
+  linarith
 
 theorem square_block_lower_of_anchor_band {h : ℕ → ℕ} (bound : BozaBound h)
     {q : ℕ} (hq : 2 ≤ q)

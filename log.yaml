@@ -3,3 +3,4 @@
 - {date: 2026-11-30, event: frankl-inclusion-matching, detail: "Cycle-edge unions refute F2; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-02, event: erdos552-jumps, detail: "No saving before power-of-two squares; see programs/erdos552/README.md"}
 - {date: 2026-12-02, event: erdos552-followup, detail: "Odd-square shift gap, polarity deletion bounds and SAT checks; see programs/erdos552/README.md"}
+- {date: 2026-12-02, event: erdos552-square-audit, detail: "Spectral checks, stationary step at 41, and local saving bounds; see programs/erdos552/README.md"}
