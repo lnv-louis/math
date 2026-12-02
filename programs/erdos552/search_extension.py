@@ -7,7 +7,7 @@ from time import monotonic
 from pysat.card import CardEnc, EncType
 from pysat.formula import CNF, IDPool
 
-from search_graph import solve, verified
+from search_graph import forbid_repeated_wedges, solve, verified
 
 
 def polarity_from_plane(rows, absolute_count):
@@ -82,28 +82,7 @@ def extension(order, degree, core_size, core_edges):
                 cnf.extend(CardEnc.atleast(options, deficit, vpool=variables,
                                             encoding=EncType.seqcounter).clauses)
 
-    wedges = {}
-    for row in rows:
-        for (a, x), (b, y) in combinations(sorted(row.items()), 2):
-            wedges.setdefault((a, b), []).append((x, y))
-    for pairs in wedges.values():
-        fixed = sum(x is True and y is True for x, y in pairs)
-        if fixed > 1:
-            cnf.append([])
-        elif fixed:
-            cnf.extend([-v for v in pair if v is not True] for pair in pairs
-                       if any(v is not True for v in pair))
-        elif len(pairs) > 1:
-            centers = []
-            for x, y in pairs:
-                if x is True or y is True:
-                    centers.append(y if x is True else x)
-                else:
-                    z = variables.id()
-                    cnf.append([-x, -y, z])
-                    centers.append(z)
-            cnf.extend(CardEnc.atmost(centers, 1, vpool=variables,
-                                       encoding=EncType.seqcounter).clauses)
+    forbid_repeated_wedges(cnf, variables, rows)
 
     def extract(model):
         return sorted([*core_edges, *(e for e, var in free.items() if var in model)])

@@ -18,7 +18,32 @@ def verified(order, degree, edges):
     assert all(len(a & b) <= 1 for a, b in combinations(neighbors, 2))
 
 
-def unrestricted(order, degree, matching):
+def forbid_repeated_wedges(cnf, variables, rows):
+    wedges = {}
+    for row in rows:
+        for (a, x), (b, y) in combinations(sorted(row.items()), 2):
+            wedges.setdefault((a, b), []).append((x, y))
+    for pairs in wedges.values():
+        fixed = sum(x is True and y is True for x, y in pairs)
+        if fixed > 1:
+            cnf.append([])
+        elif fixed:
+            cnf.extend([-v for v in pair if v is not True] for pair in pairs
+                       if any(v is not True for v in pair))
+        elif len(pairs) > 1:
+            centers = []
+            for x, y in pairs:
+                if x is True or y is True:
+                    centers.append(y if x is True else x)
+                else:
+                    z = variables.id()
+                    cnf.append([-x, -y, z])
+                    centers.append(z)
+            cnf.extend(CardEnc.atmost(centers, 1, vpool=variables,
+                                      encoding=EncType.seqcounter).clauses)
+
+
+def unrestricted(order, degree, matching, *, wedges=False):
     variables = IDPool()
     edges = {pair: variables.id(pair) for pair in combinations(range(order), 2)}
 
@@ -56,11 +81,19 @@ def unrestricted(order, degree, matching):
             if upper < len(free):
                 cnf.extend(CardEnc.atmost(free, upper, vpool=variables,
                                            encoding=EncType.seqcounter).clauses)
-    for a, b, c, d in combinations(range(order), 4):
-        for cycle in ((a, b, c, d), (a, b, d, c), (a, c, b, d)):
-            row = [edge(u, v) for u, v in zip(cycle, cycle[1:] + cycle[:1])]
-            if not any(fixed.get(var) is False for var in row):
-                cnf.append([-var for var in row if var not in fixed])
+    if wedges:
+        rows = [dict() for _ in range(order)]
+        for (u, v), var in edges.items():
+            value = fixed.get(var, var)
+            if value is not False:
+                rows[u][v] = rows[v][u] = value
+        forbid_repeated_wedges(cnf, variables, rows)
+    else:
+        for a, b, c, d in combinations(range(order), 4):
+            for cycle in ((a, b, c, d), (a, b, d, c), (a, c, b, d)):
+                row = [edge(u, v) for u, v in zip(cycle, cycle[1:] + cycle[:1])]
+                if not any(fixed.get(var) is False for var in row):
+                    cnf.append([-var for var in row if var not in fixed])
     return cnf, lambda model: [pair for pair, var in edges.items() if var in model]
 
 

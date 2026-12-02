@@ -11,3 +11,4 @@
 - {date: 2026-12-02, event: erdos552-cap-vertex, detail: "Cap-vertex completion constraints, 43-vertex obstruction, and finite-value source audit; see programs/erdos552"}
 - {date: 2026-12-02, event: erdos552-punctured-repairs, detail: "Secant bounds for repairs of polarity cores and gap-window checks; see programs/erdos552/REPAIRS.md"}
 - {date: 2026-12-02, event: erdos552-spectral-budget, detail: "Spectral trace criteria and strict-saving regularity barrier; see programs/erdos552/SPECTRAL.md"}
+- {date: 2026-12-02, event: erdos552-local-relaxations, detail: "Exact feasibility certificates and unrestricted cubing; see programs/erdos552/RELAXATIONS.md"}

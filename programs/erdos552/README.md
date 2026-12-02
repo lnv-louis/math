@@ -342,6 +342,10 @@ The remaining question for $f(83)$ is whether a $C_4$-free graph $G$
 on 92 vertices has minimum degree at least 9. A witness gives $f(83)=93$;
 nonexistence gives $f(83)=92$, the first positive saving.
 
+The [local LP and two-edge moment tests](RELAXATIONS.md) do not
+exclude the order-92 witness or any of 31 strict-saving targets
+through star index 150 that survive the lower-envelope test.
+
 **Degree constraints.** Distinct nonbacktracking two-step walks from
 $v$ have distinct endpoints. Thus $8d(v)\le91$ and $d(v)\in\{9,10,11\}$.
 Write $x,y,z$ for the counts of these degrees. Theorem 1 of
@@ -422,6 +426,27 @@ python3 programs/erdos552/search_extension.py pg29.txt \
 An UNSAT answer excludes only the specified retained core, not all
 order-92 graphs. The wedge encoding was cross-checked against direct
 enumeration of all induced cores and degree thresholds on 1–5 vertices.
+
+**Unrestricted cube-and-conquer.** [search_cubes.py](search_cubes.py)
+uses the degree-9 root and private-neighbour labels of the earlier
+SAT encoding. Such a root exists: $92\cdot10/2=460$ exceeds the
+459-edge cap. The script covers matching sizes 0 through 4 and
+forbids repeated wedges with the same endpoints instead of listing
+four-cycles. It probes both signs of sampled edge variables with unit
+propagation, drops contradictory branches, and submits the remaining
+cubes to CaDiCaL workers. A conflict budget exhaustion leaves the cube
+open; all cubes must be excluded to obtain unrestricted UNSAT.
+
+```sh
+python3 programs/erdos552/search_cubes.py --self-test
+python3 programs/erdos552/search_cubes.py --jobs 12 --depth 3 \
+  --conflicts 100000 --passes 0
+```
+
+The parallel driver uses POSIX fork and reuses each worker's solvers.
+Passes double the conflict budget for unresolved cubes. The driver
+checks SAT witnesses directly but does not export independently
+checkable UNSAT proof logs.
 
 **General offset.** At order $N=q^2+q+2$ and degree $q$, the star
 argument is $n=q^2+2$. For prime powers $q$, Parsons and monotonicity
