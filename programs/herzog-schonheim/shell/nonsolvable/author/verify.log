@@ -1,0 +1,2 @@
+CERT groups 53, closed pairs 206, constants not independently rechecked: []
+VERIFY PASS: partition, cover, c0, c_k, gamma (gcd brute force), closures

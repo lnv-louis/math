@@ -1,0 +1,14 @@
+seed 274
+n=4896 F=4896#1 S1: M=[18, 102, 136, 153] GP=43/612 Pi_P=51/16 product=43/192 ok=True
+n=5760 F=120#1 T6: (*)=True primes(n)=[2, 3, 5] ok=True
+n=4080 F=60#1 T11S: r=68 (*)=True Crit R=453/680 ok=True (Theorem 10; no prime condition)
+n=5040 F=120#1 T10: r=42 (*)=True Crit R=559/630 ok=True (Theorem 10; no prime condition)
+n=2640 F=1320#1 S1: M=[11, 12] GP=1/6 Pi_P=33/8 product=11/16 ok=True
+n=6480 F=1080#1 S1: M=[6, 10, 15] GP=4/15 Pi_P=15/4 product=1 ok=True
+n=2160 F=720#1 S1: M=[6, 10, 15] GP=4/15 Pi_P=15/4 product=1 ok=True
+n=2160 F=120#1 T6: (*)=True primes(n)=[2, 3, 5] ok=True
+n=6480 F=720#1 S1: M=[6, 10, 15] GP=4/15 Pi_P=15/4 product=1 ok=True
+n=6552 F=1092#1 S1: M=[14, 78, 91] GP=8/91 Pi_P=91/24 product=1/3 ok=True
+n=3840 F=3840#6 T6: (*)=True primes(n)=[2, 3, 5] ok=True
+n=4860 F=4860#2 T6: (*)=True primes(n)=[2, 3, 5] ok=True
+n=5040 F=60#1 T11LP: r=84 (*)=True Crit R=559/630 ok=True (Theorem 10; no prime condition)

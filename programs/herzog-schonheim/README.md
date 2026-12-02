@@ -8,6 +8,8 @@ solvable residual is A5, SL(2,5), A6, SL(2,9), 3.A6 or PerfectGroup(1920,4), for
 perfect central covers, under a prime condition (Theorem S in Lean; row constants on paper).
 [LARGEPRIMES.md](shell/LARGEPRIMES.md) removes the prime condition for A5, SL(2,5) and A6 except at the prime 7:
 if 7 does not divide |G|, every part contains the core (Theorem L; paper plus exact computation, refereed).
+[NONSOLVABLE.md](shell/NONSOLVABLE.md): every **non-solvable** group of order ≤ 6719 is HS, structurally and without Menon
+(Theorem N; Theorem S certificates for all 308 (order, core) pairs; paper lemmas plus exact computation, refereed).
 
 ## Statement
 

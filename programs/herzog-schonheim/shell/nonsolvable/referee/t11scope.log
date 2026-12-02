@@ -1,0 +1,95 @@
+n=1560 F=60#1 T11S r=26 r0=2 m=13 S=[2] c=2/3 sigma/m=14/13 product=28/39 CritR=497/780 c_S(own)=2/3 table=2/3 ok=True
+n=1560 F=120#1 T11S r=13 r0=1 m=13 S=[] c=71/120 sigma/m=14/13 product=497/780 CritR=497/780 c_S(own)=71/120 table=71/120 ok=True
+n=1740 F=60#1 T11S r=29 r0=1 m=29 S=[] c=31/60 sigma/m=30/29 product=31/58 CritR=31/58 c_S(own)=31/60 table=31/60 ok=True
+n=1860 F=60#1 T11S r=31 r0=1 m=31 S=[] c=31/60 sigma/m=32/31 product=8/15 CritR=8/15 c_S(own)=31/60 table=31/60 ok=True
+n=1980 F=60#1 T11S r=33 r0=3 m=11 S=[3] c=7/10 sigma/m=12/11 product=42/55 CritR=23/33 c_S(own)=7/10 table=7/10 ok=True
+n=2040 F=60#1 T11S r=34 r0=2 m=17 S=[2] c=2/3 sigma/m=18/17 product=12/17 CritR=213/340 c_S(own)=2/3 table=2/3 ok=True
+n=2040 F=120#1 T11S r=17 r0=1 m=17 S=[] c=71/120 sigma/m=18/17 product=213/340 CritR=213/340 c_S(own)=71/120 table=71/120 ok=True
+n=2100 F=60#1 T11S r=35 r0=5 m=7 S=[5] c=7/12 sigma/m=8/7 product=2/3 CritR=114/175 c_S(own)=7/12 table=7/12 ok=True
+n=2220 F=60#1 T11S r=37 r0=1 m=37 S=[] c=31/60 sigma/m=38/37 product=589/1110 CritR=589/1110 c_S(own)=31/60 table=31/60 ok=True
+n=2280 F=60#1 T11S r=38 r0=2 m=19 S=[2] c=2/3 sigma/m=20/19 product=40/57 CritR=71/114 c_S(own)=2/3 table=2/3 ok=True
+n=2280 F=120#1 T11S r=19 r0=1 m=19 S=[] c=71/120 sigma/m=20/19 product=71/114 CritR=71/114 c_S(own)=71/120 table=71/120 ok=True
+n=2340 F=60#1 T11S r=39 r0=3 m=13 S=[3] c=7/10 sigma/m=14/13 product=49/65 CritR=161/234 c_S(own)=7/10 table=7/10 ok=True
+n=2460 F=60#1 T11S r=41 r0=1 m=41 S=[] c=31/60 sigma/m=42/41 product=217/410 CritR=217/410 c_S(own)=31/60 table=31/60 ok=True
+n=2520 F=360#1 T11S r=7 r0=1 m=7 S=[] c=11/20 sigma/m=8/7 product=22/35 CritR=22/35 c_S(own)=11/20 table=11/20 ok=True
+n=2580 F=60#1 T11S r=43 r0=1 m=43 S=[] c=31/60 sigma/m=44/43 product=341/645 CritR=341/645 c_S(own)=31/60 table=31/60 ok=True
+n=2640 F=60#1 T11S r=44 r0=4 m=11 S=[2] c=2/3 sigma/m=12/11 product=8/11 CritR=151/220 c_S(own)=2/3 table=2/3 ok=True
+n=2640 F=120#1 T11S r=22 r0=2 m=11 S=[2] c=2/3 sigma/m=12/11 product=8/11 CritR=151/220 c_S(own)=2/3 table=2/3 ok=True
+n=2760 F=60#1 T11S r=46 r0=2 m=23 S=[2] c=2/3 sigma/m=24/23 product=16/23 CritR=71/115 c_S(own)=2/3 table=2/3 ok=True
+n=2760 F=120#1 T11S r=23 r0=1 m=23 S=[] c=71/120 sigma/m=24/23 product=71/115 CritR=71/115 c_S(own)=71/120 table=71/120 ok=True
+n=2820 F=60#1 T11S r=47 r0=1 m=47 S=[] c=31/60 sigma/m=48/47 product=124/235 CritR=124/235 c_S(own)=31/60 table=31/60 ok=True
+n=2940 F=60#1 T11S r=49 r0=1 m=49 S=[] c=31/60 sigma/m=57/49 product=589/980 CritR=589/980 c_S(own)=31/60 table=31/60 ok=True
+n=3060 F=60#1 T11S r=51 r0=3 m=17 S=[3] c=7/10 sigma/m=18/17 product=63/85 CritR=23/34 c_S(own)=7/10 table=7/10 ok=True
+n=3120 F=60#1 T11S r=52 r0=4 m=13 S=[2] c=2/3 sigma/m=14/13 product=28/39 CritR=1057/1560 c_S(own)=2/3 table=2/3 ok=True
+n=3120 F=120#1 T11S r=26 r0=2 m=13 S=[2] c=2/3 sigma/m=14/13 product=28/39 CritR=1057/1560 c_S(own)=2/3 table=2/3 ok=True
+n=3180 F=60#1 T11S r=53 r0=1 m=53 S=[] c=31/60 sigma/m=54/53 product=279/530 CritR=279/530 c_S(own)=31/60 table=31/60 ok=True
+n=3300 F=60#1 T11S r=55 r0=5 m=11 S=[5] c=7/12 sigma/m=12/11 product=7/11 CritR=171/275 c_S(own)=7/12 table=7/12 ok=True
+n=3360 F=60#1 T11S r=56 r0=8 m=7 S=[2] c=2/3 sigma/m=8/7 product=16/21 CritR=311/420 c_S(own)=2/3 table=2/3 ok=True
+n=3420 F=60#1 T11S r=57 r0=3 m=19 S=[3] c=7/10 sigma/m=20/19 product=14/19 CritR=115/171 c_S(own)=7/10 table=7/10 ok=True
+n=3480 F=60#1 T11S r=58 r0=2 m=29 S=[2] c=2/3 sigma/m=30/29 product=20/29 CritR=71/116 c_S(own)=2/3 table=2/3 ok=True
+n=3480 F=120#1 T11S r=29 r0=1 m=29 S=[] c=71/120 sigma/m=30/29 product=71/116 CritR=71/116 c_S(own)=71/120 table=71/120 ok=True
+n=3540 F=60#1 T11S r=59 r0=1 m=59 S=[] c=31/60 sigma/m=60/59 product=31/59 CritR=31/59 c_S(own)=31/60 table=31/60 ok=True
+n=3660 F=60#1 T11S r=61 r0=1 m=61 S=[] c=31/60 sigma/m=62/61 product=961/1830 CritR=961/1830 c_S(own)=31/60 table=31/60 ok=True
+n=3720 F=60#1 T11S r=62 r0=2 m=31 S=[2] c=2/3 sigma/m=32/31 product=64/93 CritR=284/465 c_S(own)=2/3 table=2/3 ok=True
+n=3720 F=120#1 T11S r=31 r0=1 m=31 S=[] c=71/120 sigma/m=32/31 product=284/465 CritR=284/465 c_S(own)=71/120 table=71/120 ok=True
+n=3780 F=60#1 T11S r=63 r0=9 m=7 S=[3] c=7/10 sigma/m=8/7 product=4/5 CritR=734/945 c_S(own)=7/10 table=7/10 ok=True
+n=3900 F=60#1 T11S r=65 r0=5 m=13 S=[5] c=7/12 sigma/m=14/13 product=49/78 CritR=399/650 c_S(own)=7/12 table=7/12 ok=True
+n=3960 F=60#1 T11S r=66 r0=6 m=11 S=[2, 3] c=9/10 sigma/m=12/11 product=54/55 CritR=263/330 c_S(own)=9/10 table=9/10 ok=True
+n=3960 F=120#1 T11S r=33 r0=3 m=11 S=[3] c=4/5 sigma/m=12/11 product=48/55 CritR=263/330 c_S(own)=4/5 table=4/5 ok=True
+n=3960 F=360#1 T11S r=11 r0=1 m=11 S=[] c=11/20 sigma/m=12/11 product=3/5 CritR=3/5 c_S(own)=11/20 table=11/20 ok=True
+n=4020 F=60#1 T11S r=67 r0=1 m=67 S=[] c=31/60 sigma/m=68/67 product=527/1005 CritR=527/1005 c_S(own)=31/60 table=31/60 ok=True
+n=4080 F=60#1 T11S r=68 r0=4 m=17 S=[2] c=2/3 sigma/m=18/17 product=12/17 CritR=453/680 c_S(own)=2/3 table=2/3 ok=True
+n=4080 F=120#1 T11S r=34 r0=2 m=17 S=[2] c=2/3 sigma/m=18/17 product=12/17 CritR=453/680 c_S(own)=2/3 table=2/3 ok=True
+n=4140 F=60#1 T11S r=69 r0=3 m=23 S=[3] c=7/10 sigma/m=24/23 product=84/115 CritR=2/3 c_S(own)=7/10 table=7/10 ok=True
+n=4200 F=60#1 T11S r=70 r0=10 m=7 S=[2, 5] c=3/4 sigma/m=8/7 product=6/7 CritR=391/525 c_S(own)=3/4 table=3/4 ok=True
+n=4200 F=120#1 T11S r=35 r0=5 m=7 S=[5] c=2/3 sigma/m=8/7 product=16/21 CritR=391/525 c_S(own)=2/3 table=2/3 ok=True
+n=4260 F=60#1 T11S r=71 r0=1 m=71 S=[] c=31/60 sigma/m=72/71 product=186/355 CritR=186/355 c_S(own)=31/60 table=31/60 ok=True
+n=4380 F=60#1 T11S r=73 r0=1 m=73 S=[] c=31/60 sigma/m=74/73 product=1147/2190 CritR=1147/2190 c_S(own)=31/60 table=31/60 ok=True
+n=4440 F=60#1 T11S r=74 r0=2 m=37 S=[2] c=2/3 sigma/m=38/37 product=76/111 CritR=1349/2220 c_S(own)=2/3 table=2/3 ok=True
+n=4440 F=120#1 T11S r=37 r0=1 m=37 S=[] c=71/120 sigma/m=38/37 product=1349/2220 CritR=1349/2220 c_S(own)=71/120 table=71/120 ok=True
+n=4560 F=60#1 T11S r=76 r0=4 m=19 S=[2] c=2/3 sigma/m=20/19 product=40/57 CritR=151/228 c_S(own)=2/3 table=2/3 ok=True
+n=4560 F=120#1 T11S r=38 r0=2 m=19 S=[2] c=2/3 sigma/m=20/19 product=40/57 CritR=151/228 c_S(own)=2/3 table=2/3 ok=True
+n=4620 F=60#1 T11S r=77 r0=1 m=77 S=[] c=31/60 sigma/m=96/77 product=248/385 CritR=248/385 c_S(own)=31/60 table=31/60 ok=True
+n=4680 F=60#1 T11S r=78 r0=6 m=13 S=[2, 3] c=9/10 sigma/m=14/13 product=63/65 CritR=1841/2340 c_S(own)=9/10 table=9/10 ok=True
+n=4680 F=120#1 T11S r=39 r0=3 m=13 S=[3] c=4/5 sigma/m=14/13 product=56/65 CritR=1841/2340 c_S(own)=4/5 table=4/5 ok=True
+n=4680 F=360#1 T11S r=13 r0=1 m=13 S=[] c=11/20 sigma/m=14/13 product=77/130 CritR=77/130 c_S(own)=11/20 table=11/20 ok=True
+n=4740 F=60#1 T11S r=79 r0=1 m=79 S=[] c=31/60 sigma/m=80/79 product=124/237 CritR=124/237 c_S(own)=31/60 table=31/60 ok=True
+n=4920 F=60#1 T11S r=82 r0=2 m=41 S=[2] c=2/3 sigma/m=42/41 product=28/41 CritR=497/820 c_S(own)=2/3 table=2/3 ok=True
+n=4920 F=120#1 T11S r=41 r0=1 m=41 S=[] c=71/120 sigma/m=42/41 product=497/820 CritR=497/820 c_S(own)=71/120 table=71/120 ok=True
+n=4980 F=60#1 T11S r=83 r0=1 m=83 S=[] c=31/60 sigma/m=84/83 product=217/415 CritR=217/415 c_S(own)=31/60 table=31/60 ok=True
+n=5040 F=60#1 T11LP r=84 r0=12 m=7 S=[2, 3] c=559/720 sigma/m=8/7 product=559/630 CritR=559/630 LP constant c(F,r0) cited from MIXED.md s3 (c(A5,12)=559/720); Crit R=559/630 = product ok=True
+n=5040 F=720#1 T11S r=7 r0=1 m=7 S=[] c=23/40 sigma/m=8/7 product=23/35 CritR=23/35 c_S(own)=23/40 table=None ok=True
+n=5100 F=60#1 T11S r=85 r0=5 m=17 S=[5] c=7/12 sigma/m=18/17 product=21/34 CritR=513/850 c_S(own)=7/12 table=7/12 ok=True
+n=5160 F=60#1 T11S r=86 r0=2 m=43 S=[2] c=2/3 sigma/m=44/43 product=88/129 CritR=781/1290 c_S(own)=2/3 table=2/3 ok=True
+n=5160 F=120#1 T11S r=43 r0=1 m=43 S=[] c=71/120 sigma/m=44/43 product=781/1290 CritR=781/1290 c_S(own)=71/120 table=71/120 ok=True
+n=5220 F=60#1 T11S r=87 r0=3 m=29 S=[3] c=7/10 sigma/m=30/29 product=21/29 CritR=115/174 c_S(own)=7/10 table=7/10 ok=True
+n=5280 F=60#1 T11S r=88 r0=8 m=11 S=[2] c=2/3 sigma/m=12/11 product=8/11 CritR=311/440 c_S(own)=2/3 table=2/3 ok=True
+n=5280 F=120#1 T11S r=44 r0=4 m=11 S=[2] c=2/3 sigma/m=12/11 product=8/11 CritR=311/440 c_S(own)=2/3 table=2/3 ok=True
+n=5340 F=60#1 T11S r=89 r0=1 m=89 S=[] c=31/60 sigma/m=90/89 product=93/178 CritR=93/178 c_S(own)=31/60 table=31/60 ok=True
+n=5460 F=60#1 T11S r=91 r0=1 m=91 S=[] c=31/60 sigma/m=16/13 product=124/195 CritR=124/195 c_S(own)=31/60 table=31/60 ok=True
+n=5520 F=60#1 T11S r=92 r0=4 m=23 S=[2] c=2/3 sigma/m=24/23 product=16/23 CritR=151/230 c_S(own)=2/3 table=2/3 ok=True
+n=5520 F=120#1 T11S r=46 r0=2 m=23 S=[2] c=2/3 sigma/m=24/23 product=16/23 CritR=151/230 c_S(own)=2/3 table=2/3 ok=True
+n=5580 F=60#1 T11S r=93 r0=3 m=31 S=[3] c=7/10 sigma/m=32/31 product=112/155 CritR=184/279 c_S(own)=7/10 table=7/10 ok=True
+n=5640 F=60#1 T11S r=94 r0=2 m=47 S=[2] c=2/3 sigma/m=48/47 product=32/47 CritR=142/235 c_S(own)=2/3 table=2/3 ok=True
+n=5640 F=120#1 T11S r=47 r0=1 m=47 S=[] c=71/120 sigma/m=48/47 product=142/235 CritR=142/235 c_S(own)=71/120 table=71/120 ok=True
+n=5700 F=60#1 T11S r=95 r0=5 m=19 S=[5] c=7/12 sigma/m=20/19 product=35/57 CritR=3/5 c_S(own)=7/12 table=7/12 ok=True
+n=5820 F=60#1 T11S r=97 r0=1 m=97 S=[] c=31/60 sigma/m=98/97 product=1519/2910 CritR=1519/2910 c_S(own)=31/60 table=31/60 ok=True
+n=5880 F=60#1 T11S r=98 r0=2 m=49 S=[2] c=2/3 sigma/m=57/49 product=38/49 CritR=1349/1960 c_S(own)=2/3 table=2/3 ok=True
+n=5880 F=120#1 T11S r=49 r0=1 m=49 S=[] c=71/120 sigma/m=57/49 product=1349/1960 CritR=1349/1960 c_S(own)=71/120 table=71/120 ok=True
+n=5940 F=60#1 T11S r=99 r0=9 m=11 S=[3] c=7/10 sigma/m=12/11 product=42/55 CritR=367/495 c_S(own)=7/10 table=7/10 ok=True
+n=6060 F=60#1 T11S r=101 r0=1 m=101 S=[] c=31/60 sigma/m=102/101 product=527/1010 CritR=527/1010 c_S(own)=31/60 table=31/60 ok=True
+n=6120 F=60#1 T11S r=102 r0=6 m=17 S=[2, 3] c=9/10 sigma/m=18/17 product=81/85 CritR=263/340 c_S(own)=9/10 table=9/10 ok=True
+n=6120 F=120#1 T11S r=51 r0=3 m=17 S=[3] c=4/5 sigma/m=18/17 product=72/85 CritR=263/340 c_S(own)=4/5 table=4/5 ok=True
+n=6120 F=360#1 T11S r=17 r0=1 m=17 S=[] c=11/20 sigma/m=18/17 product=99/170 CritR=99/170 c_S(own)=11/20 table=11/20 ok=True
+n=6180 F=60#1 T11S r=103 r0=1 m=103 S=[] c=31/60 sigma/m=104/103 product=806/1545 CritR=806/1545 c_S(own)=31/60 table=31/60 ok=True
+n=6240 F=60#1 T11S r=104 r0=8 m=13 S=[2] c=2/3 sigma/m=14/13 product=28/39 CritR=2177/3120 c_S(own)=2/3 table=2/3 ok=True
+n=6240 F=120#1 T11S r=52 r0=4 m=13 S=[2] c=2/3 sigma/m=14/13 product=28/39 CritR=2177/3120 c_S(own)=2/3 table=2/3 ok=True
+n=6300 F=60#1 T11S r=105 r0=15 m=7 S=[3, 5] c=25/32 sigma/m=8/7 product=25/28 CritR=4/5 c_S(own)=25/32 table=25/32 ok=True
+n=6360 F=60#1 T11S r=106 r0=2 m=53 S=[2] c=2/3 sigma/m=54/53 product=36/53 CritR=639/1060 c_S(own)=2/3 table=2/3 ok=True
+n=6360 F=120#1 T11S r=53 r0=1 m=53 S=[] c=71/120 sigma/m=54/53 product=639/1060 CritR=639/1060 c_S(own)=71/120 table=71/120 ok=True
+n=6420 F=60#1 T11S r=107 r0=1 m=107 S=[] c=31/60 sigma/m=108/107 product=279/535 CritR=279/535 c_S(own)=31/60 table=31/60 ok=True
+n=6540 F=60#1 T11S r=109 r0=1 m=109 S=[] c=31/60 sigma/m=110/109 product=341/654 CritR=341/654 c_S(own)=31/60 table=31/60 ok=True
+n=6600 F=60#1 T11S r=110 r0=10 m=11 S=[2, 5] c=3/4 sigma/m=12/11 product=9/11 CritR=391/550 c_S(own)=3/4 table=3/4 ok=True
+n=6600 F=120#1 T11S r=55 r0=5 m=11 S=[5] c=2/3 sigma/m=12/11 product=8/11 CritR=391/550 c_S(own)=2/3 table=2/3 ok=True
+n=6660 F=60#1 T11S r=111 r0=3 m=37 S=[3] c=7/10 sigma/m=38/37 product=133/185 CritR=437/666 c_S(own)=7/10 table=7/10 ok=True
+T11 scope failures: [] (of 94)
