@@ -25,6 +25,38 @@ bias the next choice toward low-degree vertices or start with a
 dense algebraic seed. The cited results give no square-root degree
 guarantee for those variants.
 
+## Degree-favoring experiment
+
+At each of six gap orders, compare uniform legal-edge selection
+against choosing a lowest-degree vertex with any legal partner,
+then a lowest-degree legal partner (breaking ties uniformly).
+Both runs start empty and stop only when no legal edge remains.
+The table gives the best minimum degree across eight runs in
+each mode. The [per-run CSV](degree-process.csv) includes edge
+counts, maximum degrees and triangle coverage.
+
+| Order | Best uniform \(\delta\) | Best degree-favoring \(\delta\) | Recorded deletion \(\delta\) |
+|---:|---:|---:|---:|
+| 196 | 8 | 9 | 11 |
+| 225 | 8 | 9 | 14 |
+| 576 | 12 | 13 | 22 |
+| 1156 | 16 | 17 | 30 |
+| 1225 | 16 | 18 | 32 |
+| 1296 | 16 | 18 | 34 |
+
+The degree-biased rule improves the best uniform degree by one
+or two at every tested order, but still trails every recorded
+polarity-deletion graph. These are finite comparisons, not a
+bound on the biased process. The
+[triangle-covered seed experiments](witness-growth.md)
+also use the degree-favoring rule once the initial seed is fixed.
+
+    clang++ -O3 -std=c++20 -Wall -Wextra -pedantic degree_process.cpp -o degree_process
+    python3 verify_degree_process.py ./degree_process uniform balance
+
+An independent graph-only check verifies four-cycle freeness,
+the reported degrees and that every nonedge closes a four-cycle.
+
 ## Random deletion from an algebraic parent does reach the leading term
 
 [Burr–Erdős–Faudree–Rousseau–Schelp, Theorem 2](https://www.renyi.hu/~p_erdos/1989-32.pdf)
