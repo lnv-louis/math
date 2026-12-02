@@ -22,6 +22,8 @@ Hence every group of {2,3,5}-smooth order whose solvable residual is A5, SL(2,5)
 
 *Proof of the corollaries.* (i) By Theorem 6, F ≤ H_i for every i. F is normal, so F ≤ core(H_i) for every i, and F ≤ ⋂ core(H_i) = 1. But F ≠ 1: G/F is solvable and G is not. (ii), (iii) Suppose a coset partition with k ≥ 2 has distinct indices. By Theorem 6 every H_i contains F. Then the images g_iH_i/F, which are cosets of H_i/F, partition G/F, and their indices [G/F : H_i/F] = [G : H_i] are distinct. G/F is solvable of order r. If r < 1440, this contradicts Margolis–Schnabel Theorem A. For every r, it contradicts Menon's Theorem 1.2. The groups in the last sentence are perfect, so G is not solvable and G/F is solvable. Condition (\*) for them is the GAP computation in §7. □
 
+**Mixed quotients.** [MIXED.md](MIXED.md) extends this to quotients that mix 2, 3, 5 with primes ≥ 7 (Theorems 9′, 10, 11; Lean: `lean/MixedFull.lean`).
+
 **Theorem 9 (paper proof only, not in Lean).** In §6. It needs no (\*), and it allows primes ≥ 7 in [G : F].
 
 ## 2. Setting and definitions
