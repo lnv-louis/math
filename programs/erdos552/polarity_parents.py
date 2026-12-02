@@ -14,10 +14,11 @@ from exact_min_degree import verify
 
 
 def field_table(q):
-    if q in (4, 8, 9):
+    if q in (4, 8, 9, 16):
         p, degree, constant, linear = {4: (2, 2, 1, 1),
                                        8: (2, 3, 1, 1),
-                                       9: (3, 2, 1, 0)}[q]
+                                       9: (3, 2, 1, 0),
+                                       16: (2, 4, 1, 1)}[q]
     else:
         return lambda a, b: (a+b) % q, lambda a, b: a*b % q
 
