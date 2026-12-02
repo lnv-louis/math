@@ -12,3 +12,4 @@
 - [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
 - [Random-greedy bounds](random-greedy.md): the uniform process stops below square-root degree; random deletion from a plane achieves the all-order leading term.
 - [Partial planes](partial-planes.md): two exact polarity completions from structured uncovered pairs, and how the order-27 witness differs.
+- [Witness growth](witness-growth.md): a fibre blow-up obstruction and checked triangle-covered constructions at gap orders.
