@@ -214,7 +214,7 @@ with direct graph enumeration at every degree threshold on 2–6 vertices.
 
 | $n$ | Test order $N$ | Result |
 | --- | --- | --- |
-| 39 | 46 | In the unrestricted search, root matching of size 2 was UNSAT; size 3 timed out. These are the only feasible sizes. |
+| 39 | 46 | In our unrestricted SAT run, root matching size 2 was UNSAT and size 3 timed out. The spectral check below closes both cases. |
 | 39, 42, 44, 46 | 46, 49, 51, 53 respectively | No induced subgraph of the order-7 projective polarity graph has the required minimum degree 7. |
 
 The restricted answers were cross-checked by closing deletion sets
@@ -227,7 +227,7 @@ size 11 gave sizes 0, 1, 3, and 5 only, excluding the required deletion
 counts 11, 8, 6, and 4. The six order-49, 174-edge $C_4$-free graphs in
 the [Afzaly–McKay data](https://users.cecs.anu.edu.au/~bdm/data/extremal.html)
 all have minimum degree 6 and do not witness $f(42)>49$ either.
-No new Ramsey value follows from these restricted failures or the timeout.
+No Ramsey upper bound follows from these restricted failures or the timeout.
 
 To reproduce the SAT checks, install `python-sat` (tested with
 `1.9.dev25`) and run, for example:
@@ -236,6 +236,44 @@ To reproduce the SAT checks, install `python-sat` (tested with
 python3 programs/erdos552/search_graph.py 39 46 --seconds 120
 python3 programs/erdos552/search_graph.py 42 49 --polarity 7
 ```
+
+### Exact spectral checks at 39 and 51
+
+The subsequent [public, not yet peer-reviewed spectral proof](https://github.com/zach7036/c4-star-ramsey/tree/86a1c5055eea5e3891b2eeaea6c7ee1b3977bd33)
+gives $f(39)=46$, $f(51)=59$, and $f(83)\le93$. We checked the numerical
+certificates independently with [check_spectral.py](check_spectral.py),
+using only integer and rational arithmetic. The lower bounds at 39
+and 51 also have explicit graph witnesses and were checked directly.
+
+At order 46, minimum degree 7 forces 7-regularity. The root has two or
+three incident triangles. Two would leave no vertices outside the
+distance-two ball. In the distance-two cell of a matched neighbor,
+each of the five vertices would have to meet one vertex in every
+cell except the partner cell, hence exactly one within its own cell.
+This would give a perfect matching on five vertices. Thus every vertex
+has three incident triangles, and the edges in no triangle form a
+perfect matching. Writing $B$ for the cubic graph of pairs with no
+common neighbor gives $A^2=6I+J-B$, so the nonprincipal adjacency
+eigenvalues lie in $[-3,-\sqrt3]\cup[\sqrt3,3]$. The degree-five
+moment is $2\kappa-615$, where $0\le\kappa\le46$ counts vertices whose
+two distance-at-least-three vertices are adjacent. The check bounds
+the positive eigenvalue count between $4234009/200000$ and
+$4361769/200000$ using the cited dual polynomials and exact Bernstein
+coefficients on rational subintervals. There is no integer in this
+interval. This avoids rerunning the larger SAT cases. A [separate
+public LRAT computation](https://github.com/suitedaces/ramsey-c4-star39/tree/d20470914e9f496e4b4fd47c4bcc38f6f832da6b)
+also reports $f(39)=46$; we did not replay its proofs.
+
+At orders 59 and 93 the same degree count forces regularity of degree
+8 and 10 respectively. The deficiency graph $B$ is then a union of
+cycles. For every irrational cycle eigenvalue $\mu=2\cos(2\pi a/d)$,
+the check computes the field norm of $k-1-\mu$ at $k=8,10$ by factoring
+the recurrence $V_0=2$, $V_1=x$, $V_d=xV_{d-1}-V_{d-2}$ at $x=k-1$
+over the divisor orders of $d$. The nonsquare norm forces the two
+signs of $\sqrt{k-1-\mu}$ to contribute equally to the trace. The
+rational $\mu$ can give only $\pm3$ or equal sign pairs, so the trace
+off the all-ones direction must be divisible by 3, not $-8$ or $-10$.
+This proves the upper bounds; the order-93 bound does not decide $f(83)$.
 
 ## A limitation that survives Boza's pruning inequality
 
