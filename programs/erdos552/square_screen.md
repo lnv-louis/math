@@ -107,3 +107,15 @@ $\mu(N)\le d-1$ would give $n=d^2+d$ and savings
 $\sqrt{d^2+d}-d$ tending to $1/2$ from below. This is an
 arithmetic illustration, not a claim of deficit one at those
 orders.
+
+[HalfSaving.lean](HalfSaving.lean) proves the $c=1/2$
+equivalence as
+`Erdos552.infinitely_many_deficit_two_iff_half_saving`.
+It uses Mathlib's `(cycleGraph 4).IsContained`, proves the
+strict complement-star threshold as
+`Erdos552.complement_star_iff_degree_lt`, and expresses each
+bound directly by quantifying over `SimpleGraph (Fin N)`.
+On the Ramsey side, an integer order witnessing the bound
+must not exceed the real half-saving threshold. From the
+same Mathlib revision as [Structure.lean](structure.md), run
+`lake env lean /absolute/path/to/math/programs/erdos552/HalfSaving.lean`.
