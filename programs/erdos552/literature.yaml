@@ -1,0 +1,23 @@
+problem: https://www.erdosproblems.com/552
+parsons:
+  source: https://doi.org/10.1090/S0002-9947-1975-0396317-X
+  upper: "R(C4,K1,n) <= n + ceil(sqrt(n)) + 1"
+  prime_power_equalities: "R(C4,K1,q^2) = q^2+q+1; R(C4,K1,q^2+1) = q^2+q+2"
+lower_bound:
+  source: https://www.erdosproblems.com/bibs/BEFRS89
+  attribution: "Burr, Erdős, Faudree, Rousseau, and Schelp (1989), as summarized in Erdős #552"
+  statement: "R(C4,K1,n) >= n + sqrt(n) - 6 n^(11/40)"
+zhang_chen_cheng:
+  sources: ["https://doi.org/10.1016/j.ffa.2016.11.012", "https://doi.org/10.1016/j.disc.2016.12.005"]
+  status: "Exact values near prime-power squares; n+ceil(sqrt(n))+{0,1} for every n>=2 is a speculation, not a theorem."
+furedi:
+  source: https://doi.org/10.1006/jctb.1996.0052
+  statement: "For integer q>=14, ex(q^2+q+1,C4) <= q(q+1)^2/2, with equality for prime powers."
+polarity_stability:
+  source: https://arxiv.org/html/1912.00986v4
+  statement: "He–Ma–Yang, Thm. 1.3: at N=q^2+q+1, even q, the sufficient edge threshold for containment in a unique polarity graph is q(q+1)^2/2 - q/2 + o(q)."
+  limitation: "Minimum degree q guarantees only q(q^2+q+1)/2 edges, q^2/2 below the extremal edge count. This does not supply the stability hypothesis, even at its exact order."
+nearby_turan_bounds:
+  source: https://arxiv.org/html/2107.11601v3
+  statement: "Ma–Yang, Thms. 1.3 and 1.5: upper bounds for small linear offsets on either side of q^2+q+1."
+  limitation: "The stated bounds in those ranges are above qN/2, so they do not rule out minimum degree q=floor(sqrt(N))."
