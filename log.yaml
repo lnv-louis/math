@@ -10,3 +10,4 @@
 - {date: 2026-12-02, event: erdos552-order27, detail: "The saved order-27 witness does not embed in order-17 polarities, classical order 19, or GQ(2,4) collinearity."}
 - {date: 2026-12-02, event: erdos552-summary, detail: "Consolidated construction ranges, checked obstructions, exact data, and open cases."}
 - {date: 2026-12-02, event: erdos552-random-greedy, detail: "Uniform process reaches cube-root-scale degree; random polarity deletion reaches the all-order square-root leading term."}
+- {date: 2026-12-02, event: erdos552-partial-planes, detail: "Exact equal-part leaves force polarity completions at two near-square orders; the order-27 leave is nontransitive."}

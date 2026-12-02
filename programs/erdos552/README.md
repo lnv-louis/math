@@ -11,3 +11,4 @@
 - [Sidon sum graphs](sidon-sum.md): exact small abelian-group data, checked gap-order witnesses, and a conditional obstruction to the all-order route.
 - [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
 - [Random-greedy bounds](random-greedy.md): the uniform process stops below square-root degree; random deletion from a plane achieves the all-order leading term.
+- [Partial planes](partial-planes.md): two exact polarity completions from structured uncovered pairs, and how the order-27 witness differs.
