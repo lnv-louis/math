@@ -148,6 +148,10 @@ for square-shift polynomials falls short of $3/2$.
 No transfer of these exponents to this residue class is
 being assumed.
 
+For Cayley graphs, [an almost-prime argument](cayley_forcing.md)
+does give infinitely many deficit-two orders on this
+progression without improving the largest-prime-factor bound.
+
 **Central-involution obstruction.** If $q$ is a
 positive multiple of four, no graph with the same
 order and minimum degree exactly $q-1$ can be

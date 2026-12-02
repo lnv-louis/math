@@ -111,6 +111,7 @@ def verify_progression():
     assert 3 not in {(x+y)%9 for x in squares9 for y in squares9}
     assert 7 not in {(x+y)%49 for x in squares49 for y in squares49}
     linear = packing = sufficient = 0
+    cayley = Counter()
     for j in range(count):
         q = 740+1764*j
         n = q*q+q+2
@@ -121,11 +122,47 @@ def verify_progression():
         p = max(factors)
         fibers = n//p
         linear += p >= q-1
-        packing += p > q+3 and excess(q,fibers) > 0
-        sufficient += (fibers+3)**2 <= q+10
+        path_test = p > q+3 and excess(q,fibers) > 0
+        small_quotient = (fibers+3)**2 <= q+10
+        packing += path_test
+        sufficient += small_quotient
+        cayley["normal_sylow"] += p > q+3
+        action_test = p > 4*q-1 and gcd(fibers,p-1) == 2
+        if action_test:
+            assert 2*fibers < q-1
+        cayley["action"] += action_test
+        cayley["extra_action"] += action_test and not path_test
+        almost_prime_test = False
+        if sum(factors.values()) == len(factors) <= 3:
+            if len(factors) == 2:
+                cayley["prime"] += 1
+                almost_prime_test = True
+            else:
+                _,r,p = sorted(factors)
+                if (p-1)%r:
+                    cayley["abelian"] += 1
+                    almost_prime_test = True
+                else:
+                    t = (p-1)//r
+                    assert (4*t*r+2)**2-2*t*(2*q+1)**2 == 14*t+4
+                    if small_quotient:
+                        cayley["small_quotient"] += 1
+                        almost_prime_test = True
+                    else:
+                        assert q < 9*r*r and r != 7 and n%(r*r) == 2*r
+                        cayley["exception"] += 1
+        cayley["union"] += path_test or action_test or almost_prime_test
     assert 0 < sufficient <= packing < linear < count
     print(f"j=0..{count-1}: {linear} have P+(N) >= q-1; {packing} pass the exact packing test; "
           f"{sufficient} pass its simple sufficient bound.")
+    print(f"j=0..{count-1}: {cayley['normal_sylow']} have p > q+3; "
+          f"{cayley['action']} meet the conjugation-action criterion "
+          f"({cayley['extra_action']} beyond the packing test).")
+    print(f"Squarefree almost-prime cases: {cayley['prime']} prime, {cayley['abelian']} abelian semiprime, "
+          f"{cayley['small_quotient']} exceptional semiprime handled by small quotient, "
+          f"{cayley['exception']} remaining in this almost-prime argument.")
+    print(f"Union of the tested large-prime, conjugation and almost-prime criteria: "
+          f"{cayley['union']} Cayley exclusions.")
 
     q = 4268
     n = q*q+q+2
@@ -140,8 +177,23 @@ def verify_progression():
           "the odd-order index-two subgroup of every regular group is cyclic.")
 
 
+def verify_lift_profile():
+    q = 740+50*1764
+    p,m = 14278723,554
+    assert p > q+3 and p*m == q*q+q+2
+    assert factor(p,primes_through(isqrt(p)+100)) == {p: 1}
+    row = [0]+[160+(48 <= h <= 506) for h in range(1,m)]
+    assert sum(row) == q-1 and row[1:] == row[:0:-1]
+    paths = [sum(row[g]*row[(h-g)%m] for g in range(m)) for h in range(m)]
+    returning, off_diagonal = paths[0]-sum(row), max(paths[1:])
+    assert returning <= p-1 and off_diagonal <= p
+    print(f"j=50 quotient profile: {returning} nonreturning paths in the starting fiber; "
+          f"at most {off_diagonal} in any other fiber; p={p}.")
+
+
 if __name__ == "__main__":
     verify_primes()
     verify_arithmetic()
     verify_involution()
     verify_progression()
+    verify_lift_profile()
