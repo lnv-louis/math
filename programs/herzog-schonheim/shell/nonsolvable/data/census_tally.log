@@ -1,0 +1,10 @@
+yaml ok: 758 non-S1 entries
+   1  top=10080  extra prime
+  40  top=168  extra prime
+   1  top=360  extra prime
+   7  top=360  maximal index X not ClassOK
+  10  top=3600  lattice index
+  19  top=60  extra prime
+   3  top=60  lattice index
+ 146  top=60  maximal index X not ClassOK
+total 227

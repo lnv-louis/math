@@ -1,0 +1,25 @@
+# Non-author referee verdict on claim (C): non-solvable G, 1440 <= |G| <= 6719, every distinct-index part contains G^(inf).
+# Own scripts here: lat.g (GAP), ref_check.py, crit.py, t11scope.py, lsbtest.py, spot.py; logs *.log. No author code run or imported.
+# Process note: one no-op `python3 -B -c "pass"` was run by mistake (python -c was not allowed); it touched nothing.
+overall: PASS
+items:
+  1_coverage:
+    status: PASS
+    evidence: "lat.g: NumberPerfectGroups(m) <> fail for all m <= 6719 (FAILORDERS []); 49 perfect F, full lattices. 308 pairs (n,F), 1440<=n<=6719. Own GP closes 117 by S1 (Pi over primes(n)); the other 191 equal the census n<=6719 entries as sets (0 missing, 0 extra): T6 42, T10 7, T11S 93, T11LP 1, OPEN 48. All 48 OPEN pairs appear in a CERT closes list with P = primes(n)."
+  2_proofs:
+    status: PASS
+    evidence: "Re-derived. Lemma X: X_b+e within E+max(g_b,t), within U+t (t in Sigma_0, E in U) or E+t in X_b' (same class); no cross-class containment used. Lemma J: A+b+e within U+t since b+e>=t, A in U; (A+b)n(B+c) contains (AnB)+lcm since lcm>=b,c; W(AnB)>=W(A)+W(B)-W(U) from AuB in U; delta<=(1-w(e))w(m), W(AnB)>=0 give the trade. w(e)=gcd(t,b,c)/t correct. Assembly W(K)<=W(XuK_kuK_j)+sum W(K_i minus X) valid; constants >= 0."
+  3_hypotheses:
+    status: PASS
+    evidence: "For all 20 certificate F used at n<=6719: class members partition own Lambda(F) exactly, disjoint; each Sigma_k = divisibility-minimal members (so every lambda dominates a shift); LSB from Corollary/Lemma J (E_k in U); gamma recomputed over class sets with simultaneous pairwise non-coprime representatives from actual members. Pi_P(c0+gamma) = 1 (A5/A6 types) or 5/6 (L3(2)). Strictness step CORES.md s3 step 2 checked: V finite, K contains v(h_i0)+s+N e_p, so nu < W(K); equality allowed."
+  4_recompute:
+    status: PASS
+    evidence: "All 20 F (incl. 960#1, 960#2, 1920#1, 168#1, 336#1, 3600#1, 3000#1, also 1920#2-7, 3840#1-5,7, 4860#1, 5760#1): own GP recursion and own Lemma X give c0 and every non-J c_k equal to the certificate (none below); J pairs: Sigma singletons, t in Sigma_0, w(e) 1/5 and 1/3, delta = delta_max 1/60 and 1/120. gamma 3/20, 1/12, 1/6, 1/5, 11/120 match. Controls GP{6,10,15}=4/15, GP(A8)=61/280. 0 mismatches (ref_check.log)."
+  5_nonsplit:
+    status: PASS
+    evidence: "10 random (spot.log, seed 274) plus all: 117 S1 by own GP; 42 T6 with (*) on own lattice (incl. 3840#6, 4860#2), n {2,3,5}-smooth; 101 T10/T11 by brute-force Crit (all up-set triples), max R = 559/630 < 1. T11 cited scope too (t11scope.log, 94/94): r0*m=r, gcd(m,30)=1, S != {2,3,5}, sigma recomputed, own Lemma-12 c_S = cited = MIXED.md table, R <= product. T11LP (5040, A5) c(A5,12) cited, but Crit R = 559/630 direct."
+  6_falsification:
+    status: PASS
+    evidence: "lsbtest.py seed 6719, exact weights by divisor counting (Pi*dens), not the authors' closed form. Seven shapes (168#1, 336#1 at P={2,3,5,7}; 960#1, 5760#1, 3600#1, 3000#1, 4860#1), 1500 random + all principal E_k patterns each: 0 violations, max ratio 1. Lemma J exhaustive box (50 antichains, 24162 triples) for both J shapes: 0 violations; 11 generic (b,c,t) at delta_max: 0. Negatives fail: delta=2 delta_max (21 viol; box 445), 16 peeled vs class 6 (59), constants x19/20 (234)."
+honest_claim: "N = 6719: every NON-SOLVABLE finite group of order <= 6719 is HS (orders < 1440 by Margolis-Schnabel; 1440..6719 by (C), quotient order <= 111 < 1440). Solvable groups of order 1440..6719 are not covered. Rests on: Margolis-Schnabel; completeness and correctness of GAP's perfect-groups library and ConjugacyClassesSubgroups; Lean Theorem S, Theorem 6, Theorem 10 (Lean not re-run by this referee); paper-only Lemmas X, J (re-derived here) and GP (prior referee; own GP code agrees). n = 6720 stays open (960#1, 960#2 at P = {2,3,5,7}, Lemma LB)."
+weakest_point: "39 of the 48 split closures at n <= 6719 (all A5/A6 types; 35 via Lemma J) sit exactly at Pi(c0+gamma) = 1 and depend on the strictness step and on paper-only Lemma J/X/GP (no Lean instance of any certificate LSB). Lambda(F) comes from one software source (GAP lattice), though author and referee runs agree."

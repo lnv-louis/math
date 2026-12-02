@@ -1,0 +1,15 @@
+seed 27416 trials 2000
+CERT Sigma0=[14, 24] c0=3/28 classes=[[8], [7]] ck=['1/12', '1/14'] F=['168#1', '336#1', '1344#1', '1344#2', '2688#1', '2688#2', '2688#3']: violations 0, max ratio 1
+   NC1 (x19/20): violations 298/400 max ratio 1.0526
+CERT Sigma0=[6] c0=1/6 classes=[[10], [15]] ck=['1/15', '1/30'] F=['2160#1']: violations 0, max ratio 1
+   NC1 (x19/20): violations 389/400 max ratio 1.0526
+CERT Sigma0=[10] c0=1/10 classes=[[5], [6], [15]] ck=['1/10', '2/15', '1/30'] F=['3000#1', '3600#1', '7200#1', '7200#2', '7500#1', '7500#2', '14400#1', '15000#1', '15000#2', '15000#3']: violations 0, max ratio 1
+   NC1 (x19/20): violations 342/400 max ratio 1.0526
+CERT Sigma0=[15] c0=1/15 classes=[[81], [5], [6], [10]] ck=['4/405', '2/15', '2/15', '1/15'] F=['4860#1', '9720#1', '9720#3', '14580#1']: violations 0, max ratio 1
+   NC1 (x19/20): violations 311/400 max ratio 1.0526
+CERT+J Sigma0=[6] c0=7/40 classes=[[16], [10], [15]] ck=['1/30', '7/120', '1/30'] F=['5760#1', '11520#1', '11520#2', '11520#3', '17280#1']: violations 0, max ratio 1
+   NC1 (x19/20): violations 309/400 max ratio 1.0526 ; NC3 (delta doubled): violations 28/400 max ratio 1.0323
+CERT+J Sigma0=[10] c0=7/60 classes=[[16], [5], [6], [15]] ck=['1/30', '1/10', '7/60', '1/30'] F=['960#1', '960#2', '1920#1', '1920#2', '1920#3', '1920#5', '1920#6', '1920#7', '3840#1', '3840#2', '3840#3', '3840#4', '3840#5', '3840#7', '7680#1', '7680#2', '7680#3', '7680#4', '7680#5', '15360#1', '15360#2', '15360#3', '15360#4', '15360#5', '15360#6', '15360#7']: violations 0, max ratio 1
+   NC1 (x19/20): violations 139/400 max ratio 1.0526 ; NC3 (delta doubled): violations 28/400 max ratio 1.0667
+LEMMA J generic: 464 random (b,c,t) x 4 draws, delta = delta_max: violations 0, max ratio 1
+ALL CERT SHAPES AND LEMMA J: PASS

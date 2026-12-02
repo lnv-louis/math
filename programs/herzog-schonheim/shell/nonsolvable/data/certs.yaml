@@ -1,0 +1,989 @@
+# Class-split certificates for Theorem S (CORES.md; Lean ShellGen.shell_general), split.py + report.py.
+# Lambda(F) = all proper subgroup indices (GAP full lattice: census/lattice_*.log, split/lat*.log).
+# Classes are unions of prime supports; Sigma_k = minimal elements of Lambda_k; Pi over P = primes(n).
+# Rules: (i) Lemma GP; (ii) cross-class peel (lemma.md Lemma X), discount only vs Sigma_0 and earlier
+# blocks of the same class; (iii) union bound across classes.  gamma exact over all class sets S.
+# (J) Lemma J (lemma.md): one pair of one-shift classes peeled jointly; c0 = GP(Sigma_0) + delta, pair constants
+# (1-w(e))/b - delta, (1-w(e))/c - delta (joint.py); used only for F not closed by (i)-(iii).  gamma unchanged (gcd).
+# L = max dens(T), T pairwise non-coprime in Lambda: lower bound on c0+gamma for EVERY LSB (lemma.md Lemma LB).
+# closes: Pi_P*(c0+gamma) <= 1 needs Pi_P <= Pi_max = 1/(c0+gamma).
+groups:
+  - id: "168#1"
+    name: "L3(2)"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 21, 24, 28, 42, 56, 84, 168]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 56, 84, 168], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 1680, r: 10, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 2520, r: 15, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 3360, r: 20, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 4200, r: 25, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 5040, r: 30, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 5880, r: 35, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 6720, r: 40, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 7560, r: 45, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 8400, r: 50, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 9240, r: 55, P: [2, 3, 5, 7, 11], PiPc: "11/12"}, {n: 10080, r: 60, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 10920, r: 65, P: [2, 3, 5, 7, 13], PiPc: "65/72"}, {n: 11760, r: 70, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 12600, r: 75, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 13440, r: 80, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 14280, r: 85, P: [2, 3, 5, 7, 17], PiPc: "85/96"}, {n: 15120, r: 90, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 15960, r: 95, P: [2, 3, 5, 7, 19], PiPc: "95/108"}, {n: 16800, r: 100, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 17640, r: 105, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 18480, r: 110, P: [2, 3, 5, 7, 11], PiPc: "11/12"}, {n: 19320, r: 115, P: [2, 3, 5, 7, 23], PiPc: "115/132"}]
+  - id: "336#1"
+    name: "L3(2) 2^1 = SL(2,7)"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 16, 21, 24, 28, 42, 48, 56, 84, 112, 168, 336]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 48, 56, 84, 112, 168, 336], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 16], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 1680, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 3360, r: 10, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 5040, r: 15, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 6720, r: 20, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 8400, r: 25, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 10080, r: 30, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 11760, r: 35, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 13440, r: 40, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 15120, r: 45, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 16800, r: 50, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 18480, r: 55, P: [2, 3, 5, 7, 11], PiPc: "11/12"}]
+  - id: "960#1"
+    name: "A5 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 480, 960]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 960], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 2880, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 4800, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 8640, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 10, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 12, P: [2, 3, 5], PiPc: "1"}, {n: 14400, r: 15, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 16, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 18, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 20, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 6720, P: [2, 3, 5, 7], PiPc: "7/6"}, {n: 10560, P: [2, 3, 5, 11], PiPc: "11/10"}, {n: 12480, P: [2, 3, 5, 13], PiPc: "13/12"}, {n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}, {n: 16320, P: [2, 3, 5, 17], PiPc: "17/16"}, {n: 18240, P: [2, 3, 5, 19], PiPc: "19/18"}]
+  - id: "960#2"
+    name: "A5 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 480, 960]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 960], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 2880, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 4800, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 8640, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 10, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 12, P: [2, 3, 5], PiPc: "1"}, {n: 14400, r: 15, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 16, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 18, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 20, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 6720, P: [2, 3, 5, 7], PiPc: "7/6"}, {n: 10560, P: [2, 3, 5, 11], PiPc: "11/10"}, {n: 12480, P: [2, 3, 5, 13], PiPc: "13/12"}, {n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}, {n: 16320, P: [2, 3, 5, 17], PiPc: "17/16"}, {n: 18240, P: [2, 3, 5, 19], PiPc: "19/18"}]
+  - id: "1344#1"
+    name: "L3(2) 2^3"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 21, 24, 28, 42, 56, 64, 84, 112, 168, 192, 224, 336, 448, 672, 1344]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 56, 84, 112, 168, 192, 224, 336, 448, 672, 1344], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 64], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 6720, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 13440, r: 10, P: [2, 3, 5, 7], PiPc: "5/6"}]
+  - id: "1344#2"
+    name: "L3(2) N 2^3"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 21, 24, 28, 42, 56, 64, 84, 112, 168, 192, 224, 336, 448, 672, 1344]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 56, 84, 112, 168, 192, 224, 336, 448, 672, 1344], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 64], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 6720, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}, {n: 13440, r: 10, P: [2, 3, 5, 7], PiPc: "5/6"}]
+  - id: "1920#1"
+    name: "A5 2^4 E 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "1920#2"
+    name: "A5 2^4 E N 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "1920#3"
+    name: "A5 2^1 x 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "1920#5"
+    name: "A5 2^1 x 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "1920#6"
+    name: "A5 2^4' C N 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "1920#7"
+    name: "A5 2^4' C 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 32, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 960, 1920]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1920], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 384], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 1920, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 3840, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 5760, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 9600, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 6, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 8, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 9, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 10, P: [2, 3, 5], PiPc: "1"}]
+    open_left: [{n: 13440, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "2160#1"
+    name: "A6 3^1 x 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 15, 18, 20, 30, 36, 40, 45, 60, 72, 80, 90, 108, 120, 135, 144, 180, 216, 240, 270, 360, 432, 540, 720, 1080, 2160]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 18, 30, 36, 60, 72, 90, 108, 120, 144, 180, 216, 240, 270, 360, 432, 540, 720, 1080, 2160], Sigma: [6], c: "1/6", rule: "(i) Lemma GP: chain{6}"}
+      - {k: 1, supports: ['2,5'], members: [10, 20, 40, 80], Sigma: [10], c: "1/15", rule: "(ii) cross-class peel: [10(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,5'], members: [15, 45, 135], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/10", S: [1, 2]}
+    closes: []
+    open_left: [{n: 15120, P: [2, 3, 5, 7], PiPc: "7/6"}]
+  - id: "2688#1"
+    name: "L3(2) 2^1 x 2^3"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 16, 21, 24, 28, 42, 48, 56, 64, 84, 112, 128, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 48, 56, 84, 112, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 16, 64, 128], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 13440, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}]
+  - id: "2688#2"
+    name: "L3(2) 2^3 E 2^1"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 16, 21, 24, 28, 42, 48, 56, 64, 84, 112, 128, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 48, 56, 84, 112, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 16, 64, 128], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 13440, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}]
+  - id: "2688#3"
+    name: "L3(2) 2^1 x N 2^3"
+    P_F: [2, 3, 7]
+    Lambda: [7, 8, 14, 16, 21, 24, 28, 42, 48, 56, 64, 84, 112, 128, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688]
+    L: "5/28"
+    L_T: [8, 14]
+    c0_plus_gamma: "4/21"
+    Pi_max: "21/4"
+    Pi_PF_times: "2/3"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,7', '2,3,7'], members: [14, 24, 28, 42, 48, 56, 84, 112, 168, 192, 224, 336, 384, 448, 672, 896, 1344, 2688], Sigma: [14, 24], c: "3/28", rule: "(i) Lemma GP: 2*chain{7,12}"}
+      - {k: 1, supports: ['2'], members: [8, 16, 64, 128], Sigma: [8], c: "1/12", rule: "(ii) cross-class peel: [8(1-1/3)] vs Sigma_0"}
+      - {k: 2, supports: ['3,7', '7'], members: [7, 21], Sigma: [7], c: "1/14", rule: "(ii) cross-class peel: [7(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/12", S: [1]}
+    closes: [{n: 13440, r: 5, P: [2, 3, 5, 7], PiPc: "5/6"}]
+  - id: "3000#1"
+    name: "A5 2^1 5^2"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 25, 30, 40, 60, 120, 125, 150, 250, 300, 375, 500, 600, 750, 1000, 1500, 3000]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 120, 150, 250, 300, 500, 600, 750, 1000, 1500, 3000], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25, 125], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 375], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 3000, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 6000, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 9000, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 12000, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 15000, r: 5, P: [2, 3, 5], PiPc: "1"}, {n: 18000, r: 6, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3600#1"
+    name: "A5 x A5"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 25, 30, 36, 50, 60, 72, 75, 90, 100, 120, 144, 150, 180, 200, 225, 240, 300, 360, 400, 450, 600, 720, 900, 1200, 1800, 3600]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 50, 60, 90, 100, 120, 150, 180, 200, 240, 300, 360, 400, 450, 600, 720, 900, 1200, 1800, 3600], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 36, 72, 144], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 225], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 3600, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7200, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 10800, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 14400, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 18000, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#1"
+    name: "A5 ( 2^4 E 2^1 A ) C 2^1 I"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#2"
+    name: "A5 ( 2^4 E 2^1 A ) C 2^1 II"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#3"
+    name: "A5 2^4 E ( 2^1 x 2^1 )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#4"
+    name: "A5 2^4 E ( 2^1 x N 2^1 )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#5"
+    name: "A5 2^1 x ( 2^4 E 2^1 )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "3840#7"
+    name: "A5 2^1 x ( 2^4' C 2^1 )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 60, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1920, 3840]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 3840], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 96, 192, 384, 768], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 3840, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 7680, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 4, P: [2, 3, 5], PiPc: "1"}, {n: 19200, r: 5, P: [2, 3, 5], PiPc: "1"}]
+  - id: "4860#1"
+    name: "A5 3^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 30, 45, 60, 81, 90, 135, 180, 270, 405, 486, 540, 810, 972, 1215, 1620, 2430, 4860]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['3,5', '2,3,5'], members: [15, 30, 45, 60, 90, 135, 180, 270, 405, 540, 810, 1215, 1620, 2430, 4860], Sigma: [15], c: "1/15", rule: "(i) Lemma GP: chain{15}"}
+      - {k: 1, supports: ['3'], members: [81], Sigma: [81], c: "4/405", rule: "(ii) cross-class peel: [81(1-1/5)] vs Sigma_0"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "2/15", rule: "(ii) cross-class peel: [5(1-1/3)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 486, 972], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 4, supports: ['2,5'], members: [10, 20], Sigma: [10], c: "1/15", rule: "(ii) cross-class peel: [10(1-1/3)] vs Sigma_0"}
+    gamma: {value: "1/5", S: [2, 4]}
+    closes: [{n: 4860, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 9720, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 14580, r: 3, P: [2, 3, 5], PiPc: "1"}, {n: 19440, r: 4, P: [2, 3, 5], PiPc: "1"}]
+  - id: "5760#1"
+    name: "A6 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 15, 16, 20, 30, 36, 40, 45, 60, 72, 80, 90, 96, 120, 160, 180, 240, 320, 360, 480, 576, 640, 720, 960, 1152, 1440, 1920, 2880, 5760]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 30, 36, 60, 72, 90, 96, 120, 180, 240, 360, 480, 576, 720, 960, 1152, 1440, 1920, 2880, 5760], Sigma: [6], c: "7/40", rule: "(i) Lemma GP: chain{6} + delta=1/120 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/16 - delta, delta=1/120"}
+      - {k: 2, supports: ['2,5'], members: [10, 20, 40, 80, 160, 320, 640], Sigma: [10], c: "7/120", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/10 - delta, delta=1/120"}
+      - {k: 3, supports: ['3,5'], members: [15, 45], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "11/120", S: [1, 2]}
+    lemma_J: {pair: [1, 2], b: 16, c: 10, t: 6, w_e: "1/3", m: 80, delta: "1/120", delta_max: "1/120", c0_GP: "1/6"}
+    closes: [{n: 5760, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 11520, r: 2, P: [2, 3, 5], PiPc: "1"}, {n: 17280, r: 3, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7200#1"
+    name: "A5 2^1 x A5"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 25, 30, 36, 40, 50, 60, 72, 75, 90, 100, 120, 144, 150, 180, 200, 225, 240, 288, 300, 360, 400, 450, 480, 600, 720, 800, 900, 1200, 1440, 1800, 2400, 3600, 7200]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 50, 60, 90, 100, 120, 150, 180, 200, 240, 300, 360, 400, 450, 480, 600, 720, 800, 900, 1200, 1440, 1800, 2400, 3600, 7200], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24, 36, 72, 144, 288], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 225], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 7200, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 14400, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7200#2"
+    name: "( A5 N x A5 N ) 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 25, 30, 36, 50, 60, 72, 75, 90, 100, 120, 144, 150, 180, 200, 225, 240, 288, 300, 360, 400, 450, 480, 600, 720, 800, 900, 1200, 1440, 1800, 2400, 3600, 7200]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 50, 60, 90, 100, 120, 150, 180, 200, 240, 300, 360, 400, 450, 480, 600, 720, 800, 900, 1200, 1440, 1800, 2400, 3600, 7200], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 36, 72, 144, 288], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 225], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 7200, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 14400, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7500#1"
+    name: "A5 5^3"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 30, 50, 60, 75, 100, 125, 150, 250, 300, 375, 500, 625, 750, 1250, 1500, 1875, 2500, 3750, 7500]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 50, 60, 100, 150, 250, 300, 500, 750, 1250, 1500, 2500, 3750, 7500], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 125, 625], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 375, 1875], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 7500, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15000, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7500#2"
+    name: "A5 N 5^3"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 30, 50, 60, 75, 100, 150, 250, 300, 375, 500, 625, 750, 1250, 1500, 1875, 2500, 3750, 7500]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 50, 60, 100, 150, 250, 300, 500, 750, 1250, 1500, 2500, 3750, 7500], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 625], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 375, 1875], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 7500, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15000, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7680#1"
+    name: "A5 ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 128, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3840, 7680]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 7680], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64, 128], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 7680, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7680#2"
+    name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 I"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3840, 7680]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 7680], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 7680, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7680#3"
+    name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 II"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3840, 7680]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 7680], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 7680, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7680#4"
+    name: "A5 2^1 x ( 2^4 E 2^1 A ) C 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3840, 7680]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 7680], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 7680, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "7680#5"
+    name: "A5 2^1 x ( 2^4 E ( 2^1 x 2^1 ) )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3840, 7680]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 7680], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 7680, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 15360, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "9720#1"
+    name: "A5 2^1 x 3^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 30, 40, 45, 60, 81, 90, 120, 135, 180, 270, 360, 405, 486, 540, 810, 972, 1080, 1215, 1620, 1944, 2430, 3240, 4860, 9720]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['3,5', '2,3,5'], members: [15, 30, 45, 60, 90, 120, 135, 180, 270, 360, 405, 540, 810, 1080, 1215, 1620, 2430, 3240, 4860, 9720], Sigma: [15], c: "1/15", rule: "(i) Lemma GP: chain{15}"}
+      - {k: 1, supports: ['3'], members: [81], Sigma: [81], c: "4/405", rule: "(ii) cross-class peel: [81(1-1/5)] vs Sigma_0"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "2/15", rule: "(ii) cross-class peel: [5(1-1/3)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 486, 972, 1944], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 4, supports: ['2,5'], members: [10, 20, 40], Sigma: [10], c: "1/15", rule: "(ii) cross-class peel: [10(1-1/3)] vs Sigma_0"}
+    gamma: {value: "1/5", S: [2, 4]}
+    closes: [{n: 9720, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 19440, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "9720#3"
+    name: "A5 2^1 3^4"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 30, 40, 45, 60, 81, 90, 120, 135, 180, 270, 360, 405, 486, 540, 810, 972, 1080, 1215, 1620, 1944, 2430, 3240, 4860, 9720]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['3,5', '2,3,5'], members: [15, 30, 45, 60, 90, 120, 135, 180, 270, 360, 405, 540, 810, 1080, 1215, 1620, 2430, 3240, 4860, 9720], Sigma: [15], c: "1/15", rule: "(i) Lemma GP: chain{15}"}
+      - {k: 1, supports: ['3'], members: [81], Sigma: [81], c: "4/405", rule: "(ii) cross-class peel: [81(1-1/5)] vs Sigma_0"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "2/15", rule: "(ii) cross-class peel: [5(1-1/3)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 486, 972, 1944], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 4, supports: ['2,5'], members: [10, 20, 40], Sigma: [10], c: "1/15", rule: "(ii) cross-class peel: [10(1-1/3)] vs Sigma_0"}
+    gamma: {value: "1/5", S: [2, 4]}
+    closes: [{n: 9720, r: 1, P: [2, 3, 5], PiPc: "1"}, {n: 19440, r: 2, P: [2, 3, 5], PiPc: "1"}]
+  - id: "10080#1"
+    name: "A5 x L3(2)"
+    P_F: [2, 3, 5, 7]
+    Lambda: [5, 6, 7, 8, 10, 12, 14, 15, 20, 21, 24, 28, 30, 35, 40, 42, 48, 56, 60, 70, 80, 84, 96, 105, 120, 126, 140, 144, 160, 168, 210, 240, 252, 280, 288, 315, 336, 360, 420, 480, 504, 560, 630, 672, 720, 840, 1008, 1120, 1260, 1440, 1680, 2016, 2520, 3360, 5040, 10080]
+    L: "23/70"
+    L_T: [6, 8, 10, 14]
+    status: IMPOSSIBLE  # Pi_{P(F)}*L = 23/16 > 1: no Theorem S certificate for any P (Lemma LB)
+    closes: []
+  - id: "11520#1"
+    name: "A6 2^4 E 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 12, 15, 16, 20, 30, 32, 36, 40, 45, 60, 72, 80, 90, 96, 120, 144, 160, 180, 192, 240, 320, 360, 480, 576, 640, 720, 960, 1152, 1280, 1440, 1920, 2304, 2880, 3840, 5760, 11520]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 12, 30, 36, 60, 72, 90, 96, 120, 144, 180, 192, 240, 360, 480, 576, 720, 960, 1152, 1440, 1920, 2304, 2880, 3840, 5760, 11520], Sigma: [6], c: "7/40", rule: "(i) Lemma GP: chain{6} + delta=1/120 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/16 - delta, delta=1/120"}
+      - {k: 2, supports: ['2,5'], members: [10, 20, 40, 80, 160, 320, 640, 1280], Sigma: [10], c: "7/120", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/10 - delta, delta=1/120"}
+      - {k: 3, supports: ['3,5'], members: [15, 45], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "11/120", S: [1, 2]}
+    lemma_J: {pair: [1, 2], b: 16, c: 10, t: 6, w_e: "1/3", m: 80, delta: "1/120", delta_max: "1/120", c0_GP: "1/6"}
+    closes: [{n: 11520, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "11520#2"
+    name: "A6 2^4 E N 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 15, 16, 20, 30, 36, 40, 45, 60, 72, 80, 90, 96, 120, 144, 160, 180, 240, 320, 360, 480, 576, 640, 720, 960, 1152, 1280, 1440, 1920, 2304, 2880, 3840, 5760, 11520]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 30, 36, 60, 72, 90, 96, 120, 144, 180, 240, 360, 480, 576, 720, 960, 1152, 1440, 1920, 2304, 2880, 3840, 5760, 11520], Sigma: [6], c: "7/40", rule: "(i) Lemma GP: chain{6} + delta=1/120 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/16 - delta, delta=1/120"}
+      - {k: 2, supports: ['2,5'], members: [10, 20, 40, 80, 160, 320, 640, 1280], Sigma: [10], c: "7/120", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/10 - delta, delta=1/120"}
+      - {k: 3, supports: ['3,5'], members: [15, 45], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "11/120", S: [1, 2]}
+    lemma_J: {pair: [1, 2], b: 16, c: 10, t: 6, w_e: "1/3", m: 80, delta: "1/120", delta_max: "1/120", c0_GP: "1/6"}
+    closes: [{n: 11520, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "11520#3"
+    name: "A6 2^1 x 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 15, 16, 20, 30, 36, 40, 45, 60, 72, 80, 90, 96, 120, 144, 160, 180, 240, 320, 360, 480, 576, 640, 720, 960, 1152, 1280, 1440, 1920, 2304, 2880, 3840, 5760, 11520]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 30, 36, 60, 72, 90, 96, 120, 144, 180, 240, 360, 480, 576, 720, 960, 1152, 1440, 1920, 2304, 2880, 3840, 5760, 11520], Sigma: [6], c: "7/40", rule: "(i) Lemma GP: chain{6} + delta=1/120 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/16 - delta, delta=1/120"}
+      - {k: 2, supports: ['2,5'], members: [10, 20, 40, 80, 160, 320, 640, 1280], Sigma: [10], c: "7/120", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/10 - delta, delta=1/120"}
+      - {k: 3, supports: ['3,5'], members: [15, 45], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "11/120", S: [1, 2]}
+    lemma_J: {pair: [1, 2], b: 16, c: 10, t: 6, w_e: "1/3", m: 80, delta: "1/120", delta_max: "1/120", c0_GP: "1/6"}
+    closes: [{n: 11520, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "14400#1"
+    name: "A5 2^1 x A5 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 25, 30, 36, 40, 50, 60, 72, 75, 90, 100, 120, 144, 150, 180, 200, 225, 240, 288, 300, 360, 400, 450, 480, 576, 600, 720, 800, 900, 960, 1200, 1440, 1600, 1800, 2400, 2880, 3600, 4800, 7200, 14400]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 50, 60, 90, 100, 120, 150, 180, 200, 240, 300, 360, 400, 450, 480, 600, 720, 800, 900, 960, 1200, 1440, 1600, 1800, 2400, 2880, 3600, 4800, 7200, 14400], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24, 36, 72, 144, 288, 576], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 225], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 14400, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "14520#1"
+    name: "A5 2^1 11^2"
+    P_F: [2, 3, 5, 11]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120, 121, 132, 264, 605, 660, 726, 1210, 1320, 1452, 1815, 2420, 2904, 3630, 4840, 7260, 14520]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    status: IMPOSSIBLE  # Pi_{P(F)}*L = 11/10 > 1: no Theorem S certificate for any P (Lemma LB)
+    closes: []
+  - id: "14580#1"
+    name: "A5 3^4' E 3^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 18, 20, 30, 36, 45, 60, 81, 90, 135, 180, 243, 270, 405, 486, 540, 810, 972, 1215, 1458, 1620, 2430, 2916, 3645, 4860, 7290, 14580]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['3,5', '2,3,5'], members: [15, 30, 45, 60, 90, 135, 180, 270, 405, 540, 810, 1215, 1620, 2430, 3645, 4860, 7290, 14580], Sigma: [15], c: "1/15", rule: "(i) Lemma GP: chain{15}"}
+      - {k: 1, supports: ['3'], members: [81, 243], Sigma: [81], c: "4/405", rule: "(ii) cross-class peel: [81(1-1/5)] vs Sigma_0"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "2/15", rule: "(ii) cross-class peel: [5(1-1/3)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 18, 36, 486, 972, 1458, 2916], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 4, supports: ['2,5'], members: [10, 20], Sigma: [10], c: "1/15", rule: "(ii) cross-class peel: [10(1-1/3)] vs Sigma_0"}
+    gamma: {value: "1/5", S: [2, 4]}
+    closes: [{n: 14580, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15000#1"
+    name: "A5 2^1 x 5^3"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 30, 40, 50, 60, 75, 100, 120, 125, 150, 200, 250, 300, 375, 500, 600, 625, 750, 1000, 1250, 1500, 1875, 2500, 3000, 3750, 5000, 7500, 15000]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 50, 60, 100, 120, 150, 200, 250, 300, 500, 600, 750, 1000, 1250, 1500, 2500, 3000, 3750, 5000, 7500, 15000], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 125, 625], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 375, 1875], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 15000, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15000#2"
+    name: "A5 2^1 x N 5^3"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 30, 40, 50, 60, 75, 100, 120, 150, 200, 250, 300, 375, 500, 600, 625, 750, 1000, 1250, 1500, 1875, 2500, 3000, 3750, 5000, 7500, 15000]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 50, 60, 100, 120, 150, 200, 250, 300, 500, 600, 750, 1000, 1250, 1500, 2500, 3000, 3750, 5000, 7500, 15000], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 625], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 75, 375, 1875], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 15000, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15000#3"
+    name: "A5 2^1 5^2 C 5^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 20, 24, 25, 30, 40, 60, 120, 125, 150, 250, 300, 375, 500, 600, 625, 750, 1000, 1250, 1500, 1875, 2500, 3000, 3750, 5000, 7500, 15000]
+    L: "4/15"
+    L_T: [6, 10, 15]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 120, 150, 250, 300, 500, 600, 750, 1000, 1250, 1500, 2500, 3000, 3750, 5000, 7500, 15000], Sigma: [10], c: "1/10", rule: "(i) Lemma GP: chain{10}"}
+      - {k: 1, supports: ['5'], members: [5, 25, 125, 625], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 2, supports: ['2,3'], members: [6, 12, 24], Sigma: [6], c: "2/15", rule: "(ii) cross-class peel: [6(1-1/5)] vs Sigma_0"}
+      - {k: 3, supports: ['3,5'], members: [15, 375, 1875], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "1/6", S: [2, 3]}
+    closes: [{n: 15000, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#1"
+    name: "A5 ( 2^4 E ( 2^1 A x 2^1 A ) ) C ( 2^1 x 2^1 )"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 128, 160, 192, 240, 256, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64, 128, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#2"
+    name: "A5 2^1 x ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 128, 160, 192, 240, 320, 384, 480, 640, 768, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 32, 64, 128], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 24, 48, 96, 192, 384, 768, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#3"
+    name: "A5 2^4 x 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 256, 320, 480, 640, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#4"
+    name: "A5 2^4 C 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 256, 320, 480, 640, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#5"
+    name: "A5 2^4 x 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 256, 320, 480, 640, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#6"
+    name: "A5 2^4' x 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 256, 320, 480, 640, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "15360#7"
+    name: "A5 2^4' A 2^4'"
+    P_F: [2, 3, 5]
+    Lambda: [5, 6, 10, 12, 15, 16, 20, 30, 40, 60, 80, 96, 120, 160, 192, 240, 256, 320, 480, 640, 960, 1280, 1536, 1920, 2560, 3072, 3840, 5120, 7680, 15360]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,5', '2,3,5'], members: [10, 20, 30, 40, 60, 80, 120, 160, 240, 320, 480, 640, 960, 1280, 1920, 2560, 3840, 5120, 7680, 15360], Sigma: [10], c: "7/60", rule: "(i) Lemma GP: chain{10} + delta=1/60 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16, 256], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/16 - delta, delta=1/60"}
+      - {k: 2, supports: ['5'], members: [5], Sigma: [5], c: "1/10", rule: "(ii) cross-class peel: [5(1-1/2)] vs Sigma_0"}
+      - {k: 3, supports: ['2,3'], members: [6, 12, 96, 192, 1536, 3072], Sigma: [6], c: "7/60", rule: "(J) joint peel: Lemma J pair (16,6) vs t=10: (1-1/5)/6 - delta, delta=1/60"}
+      - {k: 4, supports: ['3,5'], members: [15], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "3/20", S: [1, 3]}
+    lemma_J: {pair: [1, 3], b: 16, c: 6, t: 10, w_e: "1/5", m: 48, delta: "1/60", delta_max: "1/60", c0_GP: "1/10"}
+    closes: [{n: 15360, r: 1, P: [2, 3, 5], PiPc: "1"}]
+  - id: "17280#1"
+    name: "A6 3^1 x 2^4"
+    P_F: [2, 3, 5]
+    Lambda: [6, 10, 15, 16, 18, 20, 30, 36, 40, 45, 60, 72, 80, 90, 96, 108, 120, 135, 160, 180, 216, 240, 270, 288, 320, 360, 480, 540, 576, 640, 720, 960, 1080, 1152, 1440, 1728, 1920, 2160, 2880, 3456, 4320, 5760, 8640, 17280]
+    L: "4/15"
+    L_T: [6, 10, 16]
+    c0_plus_gamma: "4/15"
+    Pi_max: "15/4"
+    Pi_PF_times: "1"
+    status: CERT
+    classes:
+      - {k: 0, supports: ['2,3', '2,3,5'], members: [6, 18, 30, 36, 60, 72, 90, 96, 108, 120, 180, 216, 240, 270, 288, 360, 480, 540, 576, 720, 960, 1080, 1152, 1440, 1728, 1920, 2160, 2880, 3456, 4320, 5760, 8640, 17280], Sigma: [6], c: "7/40", rule: "(i) Lemma GP: chain{6} + delta=1/120 (Lemma J)"}
+      - {k: 1, supports: ['2'], members: [16], Sigma: [16], c: "1/30", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/16 - delta, delta=1/120"}
+      - {k: 2, supports: ['2,5'], members: [10, 20, 40, 80, 160, 320, 640], Sigma: [10], c: "7/120", rule: "(J) joint peel: Lemma J pair (16,10) vs t=6: (1-1/3)/10 - delta, delta=1/120"}
+      - {k: 3, supports: ['3,5'], members: [15, 45, 135], Sigma: [15], c: "1/30", rule: "(ii) cross-class peel: [15(1-1/2)] vs Sigma_0"}
+    gamma: {value: "11/120", S: [1, 2]}
+    lemma_J: {pair: [1, 2], b: 16, c: 10, t: 6, w_e: "1/3", m: 80, delta: "1/120", delta_max: "1/120", c0_GP: "1/6"}
+    closes: [{n: 17280, r: 1, P: [2, 3, 5], PiPc: "1"}]

@@ -1,0 +1,804 @@
+# HS census, 1440 <= n <= 20000, every perfect F with |F| | n (census.py). Rules in order: S1, T6, MIXED
+# (T10, T11S, T11LP, T9'), SLICE, else OPEN. Entries: every pair not closed by S1.
+# S2_advisory: CORES.md Corollary S2 (not a closing rule here).
+summary:
+  library_complete: "NumberPerfectGroups(m) <> fail for all m <= 20160"
+  perfect_orders_le_20000: [60, 120, 168, 336, 360, 504, 660, 720, 960, 1080, 1092, 1320, 1344, 1920, 2160, 2184, 2448, 2520, 2688, 3000, 3420, 3600, 3840, 4080, 4860, 4896, 5040, 5376, 5616, 5760, 6048, 6072, 6840, 7200, 7500, 7560, 7680, 7800, 7920, 9720, 9828, 10080, 10752, 11520, 12144, 12180, 14400, 14520, 14580, 14880, 15000, 15120, 15360, 15600, 16464, 17280, 19656]
+  orders_with_perfect_divisor: 417
+  pairs: 1164
+  closed: {S1: 406, T10: 10, T11LP: 10, T11S: 414, T6: 97}
+  open: 227
+  range_5001_20000: {orders_with_perfect_divisor: 337, pairs: 958, closed: {S1: 332, T10: 5, T11LP: 10, T11S: 355, T6: 64}, open: 192, open_F: ['168#1', '336#1', '960#1', '960#2', '1344#1', '1344#2', '1920#1', '1920#2', '1920#3', '1920#5', '1920#6', '1920#7', '2160#1', '2688#1', '2688#2', '2688#3', '3000#1', '3600#1', '3840#1', '3840#2', '3840#3', '3840#4', '3840#5', '3840#7', '4860#1', '5760#1', '7200#1', '7200#2', '7500#1', '7500#2', '7680#1', '7680#2', '7680#3', '7680#4', '7680#5', '9720#1', '9720#3', '10080#1', '11520#1', '11520#2', '11520#3', '14400#1', '14520#1', '14580#1', '15000#1', '15000#2', '15000#3', '15360#1', '15360#2', '15360#3', '15360#4', '15360#5', '15360#6', '15360#7', '17280#1']}
+  mixed_by_F: {"T10 120#1": 4, "T10 360#1": 4, "T10 60#1": 2, "T11LP 120#1": 3, "T11LP 60#1": 7, "T11S 1080#1": 5, "T11S 120#1": 114, "T11S 1920#4": 1, "T11S 360#1": 26, "T11S 60#1": 258, "T11S 720#1": 10}
+  T6_by_F: {"60#1": 43, "120#1": 34, "1920#4": 9, "3840#6": 5, "4860#2": 4, "9720#2": 2}
+  r_ge_1440: 0
+  control_table_yaml: PASS
+  control_perf_consts_log: "106/106 match (id, M, cPi)"
+  largest_clean_N: 1679
+  smallest_open: {n: 1680, F: ['168#1 L3(2)', '336#1 L3(2) 2^1 = SL(2,7)']}
+  smallest_open_above_5000: {n: 5040, F: ['168#1 L3(2)', '336#1 L3(2) 2^1 = SL(2,7)']}
+  open_closed_by_S2_advisory: 22
+  largest_clean_N_if_S2_added: 1679
+  smallest_open_if_S2_added: {n: 1680, F: ['336#1 L3(2) 2^1 = SL(2,7)']}
+  open_F: {"168#1": 22, "336#1": 11, "960#1": 19, "960#2": 19, "1344#1": 2, "1344#2": 2, "1920#1": 10, "1920#2": 10, "1920#3": 10, "1920#5": 10, "1920#6": 10, "1920#7": 10, "2160#1": 1, "2688#1": 1, "2688#2": 1, "2688#3": 1, "3000#1": 6, "3600#1": 5, "3840#1": 5, "3840#2": 5, "3840#3": 5, "3840#4": 5, "3840#5": 5, "3840#7": 5, "4860#1": 4, "5760#1": 3, "7200#1": 2, "7200#2": 2, "7500#1": 2, "7500#2": 2, "7680#1": 2, "7680#2": 2, "7680#3": 2, "7680#4": 2, "7680#5": 2, "9720#1": 2, "9720#3": 2, "10080#1": 1, "11520#1": 1, "11520#2": 1, "11520#3": 1, "14400#1": 1, "14520#1": 1, "14580#1": 1, "15000#1": 1, "15000#2": 1, "15000#3": 1, "15360#1": 1, "15360#2": 1, "15360#3": 1, "15360#4": 1, "15360#5": 1, "15360#6": 1, "15360#7": 1, "17280#1": 1}
+  open_pairs: [[1680, "168#1"], [1680, "336#1"], [1920, "960#1"], [1920, "960#2"], [1920, "1920#1"], [1920, "1920#2"], [1920, "1920#3"], [1920, "1920#5"], [1920, "1920#6"], [1920, "1920#7"], [2520, "168#1"], [2880, "960#1"], [2880, "960#2"], [3000, "3000#1"], [3360, "168#1"], [3360, "336#1"], [3600, "3600#1"], [3840, "960#1"], [3840, "960#2"], [3840, "1920#1"], [3840, "1920#2"], [3840, "1920#3"], [3840, "1920#5"], [3840, "1920#6"], [3840, "1920#7"], [3840, "3840#1"], [3840, "3840#2"], [3840, "3840#3"], [3840, "3840#4"], [3840, "3840#5"], [3840, "3840#7"], [4200, "168#1"], [4800, "960#1"], [4800, "960#2"], [4860, "4860#1"], [5040, "168#1"], [5040, "336#1"], [5760, "960#1"], [5760, "960#2"], [5760, "1920#1"], [5760, "1920#2"], [5760, "1920#3"], [5760, "1920#5"], [5760, "1920#6"], [5760, "1920#7"], [5760, "5760#1"], [5880, "168#1"], [6000, "3000#1"], [6720, "168#1"], [6720, "336#1"], [6720, "960#1"], [6720, "960#2"], [6720, "1344#1"], [6720, "1344#2"], [7200, "3600#1"], [7200, "7200#1"], [7200, "7200#2"], [7500, "7500#1"], [7500, "7500#2"], [7560, "168#1"], [7680, "960#1"], [7680, "960#2"], [7680, "1920#1"], [7680, "1920#2"], [7680, "1920#3"], [7680, "1920#5"], [7680, "1920#6"], [7680, "1920#7"], [7680, "3840#1"], [7680, "3840#2"], [7680, "3840#3"], [7680, "3840#4"], [7680, "3840#5"], [7680, "3840#7"], [7680, "7680#1"], [7680, "7680#2"], [7680, "7680#3"], [7680, "7680#4"], [7680, "7680#5"], [8400, "168#1"], [8400, "336#1"], [8640, "960#1"], [8640, "960#2"], [9000, "3000#1"], [9240, "168#1"], [9600, "960#1"], [9600, "960#2"], [9600, "1920#1"], [9600, "1920#2"], [9600, "1920#3"], [9600, "1920#5"], [9600, "1920#6"], [9600, "1920#7"], [9720, "4860#1"], [9720, "9720#1"], [9720, "9720#3"], [10080, "168#1"], [10080, "336#1"], [10080, "10080#1"], [10560, "960#1"], [10560, "960#2"], [10800, "3600#1"], [10920, "168#1"], [11520, "960#1"], [11520, "960#2"], [11520, "1920#1"], [11520, "1920#2"], [11520, "1920#3"], [11520, "1920#5"], [11520, "1920#6"], [11520, "1920#7"], [11520, "3840#1"], [11520, "3840#2"], [11520, "3840#3"], [11520, "3840#4"], [11520, "3840#5"], [11520, "3840#7"], [11520, "5760#1"], [11520, "11520#1"], [11520, "11520#2"], [11520, "11520#3"], [11760, "168#1"], [11760, "336#1"], [12000, "3000#1"], [12480, "960#1"], [12480, "960#2"], [12600, "168#1"], [13440, "168#1"], [13440, "336#1"], [13440, "960#1"], [13440, "960#2"], [13440, "1344#1"], [13440, "1344#2"], [13440, "1920#1"], [13440, "1920#2"], [13440, "1920#3"], [13440, "1920#5"], [13440, "1920#6"], [13440, "1920#7"], [13440, "2688#1"], [13440, "2688#2"], [13440, "2688#3"], [14280, "168#1"], [14400, "960#1"], [14400, "960#2"], [14400, "3600#1"], [14400, "7200#1"], [14400, "7200#2"], [14400, "14400#1"], [14520, "14520#1"], [14580, "4860#1"], [14580, "14580#1"], [15000, "3000#1"], [15000, "7500#1"], [15000, "7500#2"], [15000, "15000#1"], [15000, "15000#2"], [15000, "15000#3"], [15120, "168#1"], [15120, "336#1"], [15120, "2160#1"], [15360, "960#1"], [15360, "960#2"], [15360, "1920#1"], [15360, "1920#2"], [15360, "1920#3"], [15360, "1920#5"], [15360, "1920#6"], [15360, "1920#7"], [15360, "3840#1"], [15360, "3840#2"], [15360, "3840#3"], [15360, "3840#4"], [15360, "3840#5"], [15360, "3840#7"], [15360, "7680#1"], [15360, "7680#2"], [15360, "7680#3"], [15360, "7680#4"], [15360, "7680#5"], [15360, "15360#1"], [15360, "15360#2"], [15360, "15360#3"], [15360, "15360#4"], [15360, "15360#5"], [15360, "15360#6"], [15360, "15360#7"], [15960, "168#1"], [16320, "960#1"], [16320, "960#2"], [16800, "168#1"], [16800, "336#1"], [17280, "960#1"], [17280, "960#2"], [17280, "1920#1"], [17280, "1920#2"], [17280, "1920#3"], [17280, "1920#5"], [17280, "1920#6"], [17280, "1920#7"], [17280, "5760#1"], [17280, "17280#1"], [17640, "168#1"], [18000, "3000#1"], [18000, "3600#1"], [18240, "960#1"], [18240, "960#2"], [18480, "168#1"], [18480, "336#1"], [19200, "960#1"], [19200, "960#2"], [19200, "1920#1"], [19200, "1920#2"], [19200, "1920#3"], [19200, "1920#5"], [19200, "1920#6"], [19200, "1920#7"], [19200, "3840#1"], [19200, "3840#2"], [19200, "3840#3"], [19200, "3840#4"], [19200, "3840#5"], [19200, "3840#7"], [19320, "168#1"], [19440, "4860#1"], [19440, "9720#1"], [19440, "9720#3"]]
+control:
+  - "A5: M [5, 6] match=True; table c is the Theorem 6 split (cPi=1), GP(M)*Pi=5/4 (single class fails, as stated)"
+  - "PSL(2,7): M=[7, 8] c=1/4 cPi=7/8 match=True"
+  - "A6: M=[6, 10, 15] c=4/15 cPi=1 match=True"
+  - "PSL(2,8): M=[9, 28] c=1/7 cPi=1/2 match=True"
+  - "PSL(2,11): M=[11, 12] c=1/6 cPi=11/16 match=True"
+  - "PSL(2,13): M=[14, 78, 91] c=8/91 cPi=1/3 match=True"
+  - "PSL(2,17): M=[18, 102, 136, 153] c=43/612 cPi=43/192 match=True"
+  - "A7: M=[7, 15] c=1/5 cPi=7/8 match=True"
+  - "PSL(2,19): M=[20, 57, 190] c=13/190 cPi=13/48 match=True"
+  - "PSL(2,16): M=[17, 120] c=1/15 cPi=17/64 match=True"
+  - "PSL(3,3): M=[13, 144] c=1/12 cPi=13/48 match=True"
+  - "PSU(3,3): M=[28, 36, 63] c=1/14 cPi=1/4 match=True"
+  - "PSL(2,23): M=[24, 253, 276] c=13/276 cPi=13/80 match=True"
+  - "PSL(2,25): M=[26, 65, 300] c=16/325 cPi=1/5 match=True"
+  - "M11: M=[11, 12] c=1/6 cPi=11/16 match=True"
+  - "PSL(2,27): M=[28, 351, 378, 819] c=893/22113 cPi=893/5832 match=True"
+  - "PSL(2,29): M=[30, 203, 435] c=17/435 cPi=17/96 match=True"
+  - "PSL(2,31): M=[32, 248, 465, 620] c=91/2480 cPi=91/640 match=True"
+  - "A8: M=[8, 15, 28, 35] c=61/280 cPi=61/64 match=True"
+  - "PSL(3,4): M=[21, 56, 120] c=1/15 cPi=7/24 match=True"
+pairs:
+  - {n: 1440, F: "60#1", name: "A5", r: 24, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1440, F: "120#1", name: "A5 2^1", r: 12, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1500, F: "60#1", name: "A5", r: 25, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1560, F: "60#1", name: "A5", r: 26, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 1560, F: "120#1", name: "A5 2^1", r: 13, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=13 c_S=71/120 sigma(m)/m=14/13 product=497/780 (peel.log)"}
+  - {n: 1620, F: "60#1", name: "A5", r: 27, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1680, F: "60#1", name: "A5", r: 28, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=28 in the R(F,r)<1 table"}
+  - {n: 1680, F: "120#1", name: "A5 2^1", r: 14, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=14 in the R(F,r)<1 table"}
+  - {n: 1680, F: "168#1", name: "L3(2)", r: 10, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2])=5/7 -> 6/7"}
+  - {n: 1680, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 1740, F: "60#1", name: "A5", r: 29, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=29 c_S=31/60 sigma(m)/m=30/29 product=31/58 (peel.log)"}
+  - {n: 1800, F: "60#1", name: "A5", r: 30, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1800, F: "120#1", name: "A5 2^1", r: 15, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1860, F: "60#1", name: "A5", r: 31, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=31 c_S=31/60 sigma(m)/m=32/31 product=8/15 (peel.log)"}
+  - {n: 1920, F: "60#1", name: "A5", r: 32, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1920, F: "120#1", name: "A5 2^1", r: 16, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1920, F: "960#1", name: "A5 2^4", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "960#2", name: "A5 2^4'", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#1", name: "A5 2^4 E 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#2", name: "A5 2^4 E N 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#3", name: "A5 2^1 x 2^4", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#4", name: "A5 2^1 E 2^4", r: 1, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 1920, F: "1920#5", name: "A5 2^1 x 2^4'", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#6", name: "A5 2^4' C N 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1920, F: "1920#7", name: "A5 2^4' C 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 1980, F: "60#1", name: "A5", r: 33, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=11 c_S=7/10 sigma(m)/m=12/11 product=42/55 (peel.log)"}
+  - {n: 2040, F: "60#1", name: "A5", r: 34, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 2040, F: "120#1", name: "A5 2^1", r: 17, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=17 c_S=71/120 sigma(m)/m=18/17 product=213/340 (peel.log)"}
+  - {n: 2100, F: "60#1", name: "A5", r: 35, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=7 c_S=7/12 sigma(m)/m=8/7 product=2/3 (peel.log)"}
+  - {n: 2160, F: "60#1", name: "A5", r: 36, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2160, F: "120#1", name: "A5 2^1", r: 18, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2220, F: "60#1", name: "A5", r: 37, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=37 c_S=31/60 sigma(m)/m=38/37 product=589/1110 (peel.log)"}
+  - {n: 2280, F: "60#1", name: "A5", r: 38, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 2280, F: "120#1", name: "A5 2^1", r: 19, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=19 c_S=71/120 sigma(m)/m=20/19 product=71/114 (peel.log)"}
+  - {n: 2340, F: "60#1", name: "A5", r: 39, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=13 c_S=7/10 sigma(m)/m=14/13 product=49/65 (peel.log)"}
+  - {n: 2400, F: "60#1", name: "A5", r: 40, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2400, F: "120#1", name: "A5 2^1", r: 20, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2460, F: "60#1", name: "A5", r: 41, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=41 c_S=31/60 sigma(m)/m=42/41 product=217/410 (peel.log)"}
+  - {n: 2520, F: "60#1", name: "A5", r: 42, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=42 in the R(F,r)<1 table"}
+  - {n: 2520, F: "120#1", name: "A5 2^1", r: 21, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=21 in the R(F,r)<1 table"}
+  - {n: 2520, F: "168#1", name: "L3(2)", r: 15, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[3])=33/56 -> 99/140"}
+  - {n: 2520, F: "360#1", name: "A6", r: 7, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=7 c_S=11/20 sigma(m)/m=8/7 product=22/35 (peel.log)"}
+  - {n: 2580, F: "60#1", name: "A5", r: 43, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=43 c_S=31/60 sigma(m)/m=44/43 product=341/645 (peel.log)"}
+  - {n: 2640, F: "60#1", name: "A5", r: 44, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 2640, F: "120#1", name: "A5 2^1", r: 22, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 2700, F: "60#1", name: "A5", r: 45, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2760, F: "60#1", name: "A5", r: 46, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 2760, F: "120#1", name: "A5 2^1", r: 23, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=23 c_S=71/120 sigma(m)/m=24/23 product=71/115 (peel.log)"}
+  - {n: 2820, F: "60#1", name: "A5", r: 47, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=47 c_S=31/60 sigma(m)/m=48/47 product=124/235 (peel.log)"}
+  - {n: 2880, F: "60#1", name: "A5", r: 48, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2880, F: "120#1", name: "A5 2^1", r: 24, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 2880, F: "960#1", name: "A5 2^4", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 2880, F: "960#2", name: "A5 2^4'", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 2940, F: "60#1", name: "A5", r: 49, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=49 c_S=31/60 sigma(m)/m=57/49 product=589/980 (peel.log)"}
+  - {n: 3000, F: "60#1", name: "A5", r: 50, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3000, F: "120#1", name: "A5 2^1", r: 25, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3000, F: "3000#1", name: "A5 2^1 5^2", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 3060, F: "60#1", name: "A5", r: 51, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=17 c_S=7/10 sigma(m)/m=18/17 product=63/85 (peel.log)"}
+  - {n: 3120, F: "60#1", name: "A5", r: 52, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 3120, F: "120#1", name: "A5 2^1", r: 26, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 3180, F: "60#1", name: "A5", r: 53, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=53 c_S=31/60 sigma(m)/m=54/53 product=279/530 (peel.log)"}
+  - {n: 3240, F: "60#1", name: "A5", r: 54, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3240, F: "120#1", name: "A5 2^1", r: 27, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3300, F: "60#1", name: "A5", r: 55, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=11 c_S=7/12 sigma(m)/m=12/11 product=7/11 (peel.log)"}
+  - {n: 3360, F: "60#1", name: "A5", r: 56, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 3360, F: "120#1", name: "A5 2^1", r: 28, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=28 in the R(F,r)<1 table"}
+  - {n: 3360, F: "168#1", name: "L3(2)", r: 20, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2])=5/7 -> 6/7"}
+  - {n: 3360, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 10, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 3420, F: "60#1", name: "A5", r: 57, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=19 c_S=7/10 sigma(m)/m=20/19 product=14/19 (peel.log)"}
+  - {n: 3480, F: "60#1", name: "A5", r: 58, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 3480, F: "120#1", name: "A5 2^1", r: 29, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=29 c_S=71/120 sigma(m)/m=30/29 product=71/116 (peel.log)"}
+  - {n: 3540, F: "60#1", name: "A5", r: 59, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=59 c_S=31/60 sigma(m)/m=60/59 product=31/59 (peel.log)"}
+  - {n: 3600, F: "60#1", name: "A5", r: 60, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3600, F: "120#1", name: "A5 2^1", r: 30, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3600, F: "3600#1", name: "A5 x A5", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 3660, F: "60#1", name: "A5", r: 61, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=61 c_S=31/60 sigma(m)/m=62/61 product=961/1830 (peel.log)"}
+  - {n: 3720, F: "60#1", name: "A5", r: 62, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 3720, F: "120#1", name: "A5 2^1", r: 31, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=31 c_S=71/120 sigma(m)/m=32/31 product=284/465 (peel.log)"}
+  - {n: 3780, F: "60#1", name: "A5", r: 63, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=7 c_S=7/10 sigma(m)/m=8/7 product=4/5 (peel.log)"}
+  - {n: 3840, F: "60#1", name: "A5", r: 64, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3840, F: "120#1", name: "A5 2^1", r: 32, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3840, F: "960#1", name: "A5 2^4", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "960#2", name: "A5 2^4'", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#1", name: "A5 2^4 E 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#2", name: "A5 2^4 E N 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#3", name: "A5 2^1 x 2^4", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#4", name: "A5 2^1 E 2^4", r: 2, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3840, F: "1920#5", name: "A5 2^1 x 2^4'", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#6", name: "A5 2^4' C N 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "1920#7", name: "A5 2^4' C 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3840, F: "3840#6", name: "A5 2^1 E 2^4 E 2^1", r: 1, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 3840, F: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 3900, F: "60#1", name: "A5", r: 65, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=13 c_S=7/12 sigma(m)/m=14/13 product=49/78 (peel.log)"}
+  - {n: 3960, F: "60#1", name: "A5", r: 66, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 3960, F: "120#1", name: "A5 2^1", r: 33, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=11 c_S=4/5 sigma(m)/m=12/11 product=48/55 (peel.log)"}
+  - {n: 3960, F: "360#1", name: "A6", r: 11, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=11 c_S=11/20 sigma(m)/m=12/11 product=3/5 (peel.log)"}
+  - {n: 4020, F: "60#1", name: "A5", r: 67, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=67 c_S=31/60 sigma(m)/m=68/67 product=527/1005 (peel.log)"}
+  - {n: 4080, F: "60#1", name: "A5", r: 68, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 4080, F: "120#1", name: "A5 2^1", r: 34, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 4140, F: "60#1", name: "A5", r: 69, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=23 c_S=7/10 sigma(m)/m=24/23 product=84/115 (peel.log)"}
+  - {n: 4200, F: "60#1", name: "A5", r: 70, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=7 c_S=3/4 sigma(m)/m=8/7 product=6/7 (peel.log)"}
+  - {n: 4200, F: "120#1", name: "A5 2^1", r: 35, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 4200, F: "168#1", name: "L3(2)", r: 25, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 217/200; refined c_S(S=[])=11/21 -> 341/525"}
+  - {n: 4260, F: "60#1", name: "A5", r: 71, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=71 c_S=31/60 sigma(m)/m=72/71 product=186/355 (peel.log)"}
+  - {n: 4320, F: "60#1", name: "A5", r: 72, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4320, F: "120#1", name: "A5 2^1", r: 36, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4380, F: "60#1", name: "A5", r: 73, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=73 c_S=31/60 sigma(m)/m=74/73 product=1147/2190 (peel.log)"}
+  - {n: 4440, F: "60#1", name: "A5", r: 74, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=37 c_S=2/3 sigma(m)/m=38/37 product=76/111 (peel.log)"}
+  - {n: 4440, F: "120#1", name: "A5 2^1", r: 37, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=37 c_S=71/120 sigma(m)/m=38/37 product=1349/2220 (peel.log)"}
+  - {n: 4500, F: "60#1", name: "A5", r: 75, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4560, F: "60#1", name: "A5", r: 76, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 4560, F: "120#1", name: "A5 2^1", r: 38, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 4620, F: "60#1", name: "A5", r: 77, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=77 c_S=31/60 sigma(m)/m=96/77 product=248/385 (peel.log)"}
+  - {n: 4680, F: "60#1", name: "A5", r: 78, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 4680, F: "120#1", name: "A5 2^1", r: 39, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=13 c_S=4/5 sigma(m)/m=14/13 product=56/65 (peel.log)"}
+  - {n: 4680, F: "360#1", name: "A6", r: 13, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=13 c_S=11/20 sigma(m)/m=14/13 product=77/130 (peel.log)"}
+  - {n: 4740, F: "60#1", name: "A5", r: 79, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=79 c_S=31/60 sigma(m)/m=80/79 product=124/237 (peel.log)"}
+  - {n: 4800, F: "60#1", name: "A5", r: 80, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4800, F: "120#1", name: "A5 2^1", r: 40, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4800, F: "960#1", name: "A5 2^4", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 4800, F: "960#2", name: "A5 2^4'", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 4860, F: "60#1", name: "A5", r: 81, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4860, F: "4860#1", name: "A5 3^4'", r: 1, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 4860, F: "4860#2", name: "A5 N 3^4'", r: 1, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 4920, F: "60#1", name: "A5", r: 82, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=41 c_S=2/3 sigma(m)/m=42/41 product=28/41 (peel.log)"}
+  - {n: 4920, F: "120#1", name: "A5 2^1", r: 41, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=41 c_S=71/120 sigma(m)/m=42/41 product=497/820 (peel.log)"}
+  - {n: 4980, F: "60#1", name: "A5", r: 83, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=83 c_S=31/60 sigma(m)/m=84/83 product=217/415 (peel.log)"}
+  - {n: 5040, F: "60#1", name: "A5", r: 84, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=12 m=7 c(F,r0)=559/720 sigma(m)/m=8/7 product=559/630"}
+  - {n: 5040, F: "120#1", name: "A5 2^1", r: 42, cPi_n: "35/24", rule: T10, why: "MIXED.md Theorem 10: r=42 in the R(F,r)<1 table"}
+  - {n: 5040, F: "168#1", name: "L3(2)", r: 30, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2, 3])=45/56 -> 27/28"}
+  - {n: 5040, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 15, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 5040, F: "360#1", name: "A6", r: 14, cPi_n: "7/6", rule: T10, why: "MIXED.md Theorem 10: r=14 in the R(F,r)<1 table"}
+  - {n: 5040, F: "720#1", name: "A6 2^1", r: 7, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=7 c_S=23/40 sigma(m)/m=8/7 product=23/35 (peel.log)"}
+  - {n: 5100, F: "60#1", name: "A5", r: 85, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=17 c_S=7/12 sigma(m)/m=18/17 product=21/34 (peel.log)"}
+  - {n: 5160, F: "60#1", name: "A5", r: 86, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=43 c_S=2/3 sigma(m)/m=44/43 product=88/129 (peel.log)"}
+  - {n: 5160, F: "120#1", name: "A5 2^1", r: 43, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=43 c_S=71/120 sigma(m)/m=44/43 product=781/1290 (peel.log)"}
+  - {n: 5220, F: "60#1", name: "A5", r: 87, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=29 c_S=7/10 sigma(m)/m=30/29 product=21/29 (peel.log)"}
+  - {n: 5280, F: "60#1", name: "A5", r: 88, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 5280, F: "120#1", name: "A5 2^1", r: 44, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 5340, F: "60#1", name: "A5", r: 89, cPi_n: "445/352", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=89 c_S=31/60 sigma(m)/m=90/89 product=93/178 (peel.log)"}
+  - {n: 5400, F: "60#1", name: "A5", r: 90, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 5400, F: "120#1", name: "A5 2^1", r: 45, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 5460, F: "60#1", name: "A5", r: 91, cPi_n: "455/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=91 c_S=31/60 sigma(m)/m=16/13 product=124/195 (peel.log)"}
+  - {n: 5520, F: "60#1", name: "A5", r: 92, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 5520, F: "120#1", name: "A5 2^1", r: 46, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 5580, F: "60#1", name: "A5", r: 93, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=31 c_S=7/10 sigma(m)/m=32/31 product=112/155 (peel.log)"}
+  - {n: 5640, F: "60#1", name: "A5", r: 94, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=47 c_S=2/3 sigma(m)/m=48/47 product=32/47 (peel.log)"}
+  - {n: 5640, F: "120#1", name: "A5 2^1", r: 47, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=47 c_S=71/120 sigma(m)/m=48/47 product=142/235 (peel.log)"}
+  - {n: 5700, F: "60#1", name: "A5", r: 95, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=19 c_S=7/12 sigma(m)/m=20/19 product=35/57 (peel.log)"}
+  - {n: 5760, F: "60#1", name: "A5", r: 96, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 5760, F: "120#1", name: "A5 2^1", r: 48, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 5760, F: "960#1", name: "A5 2^4", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "960#2", name: "A5 2^4'", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#1", name: "A5 2^4 E 2^1", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#2", name: "A5 2^4 E N 2^1", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#3", name: "A5 2^1 x 2^4", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#4", name: "A5 2^1 E 2^4", r: 3, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 5760, F: "1920#5", name: "A5 2^1 x 2^4'", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#6", name: "A5 2^4' C N 2^1", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "1920#7", name: "A5 2^4' C 2^1", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 5760, F: "5760#1", name: "A6 2^4", r: 1, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 5820, F: "60#1", name: "A5", r: 97, cPi_n: "485/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=97 c_S=31/60 sigma(m)/m=98/97 product=1519/2910 (peel.log)"}
+  - {n: 5880, F: "60#1", name: "A5", r: 98, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=49 c_S=2/3 sigma(m)/m=57/49 product=38/49 (peel.log)"}
+  - {n: 5880, F: "120#1", name: "A5 2^1", r: 49, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=49 c_S=71/120 sigma(m)/m=57/49 product=1349/1960 (peel.log)"}
+  - {n: 5880, F: "168#1", name: "L3(2)", r: 35, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[7])=7/12 -> 7/10"}
+  - {n: 5940, F: "60#1", name: "A5", r: 99, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=11 c_S=7/10 sigma(m)/m=12/11 product=42/55 (peel.log)"}
+  - {n: 6000, F: "60#1", name: "A5", r: 100, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 6000, F: "120#1", name: "A5 2^1", r: 50, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 6000, F: "3000#1", name: "A5 2^1 5^2", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 6060, F: "60#1", name: "A5", r: 101, cPi_n: "101/80", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=101 c_S=31/60 sigma(m)/m=102/101 product=527/1010 (peel.log)"}
+  - {n: 6120, F: "60#1", name: "A5", r: 102, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=17 c_S=9/10 sigma(m)/m=18/17 product=81/85 (peel.log)"}
+  - {n: 6120, F: "120#1", name: "A5 2^1", r: 51, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=17 c_S=4/5 sigma(m)/m=18/17 product=72/85 (peel.log)"}
+  - {n: 6120, F: "360#1", name: "A6", r: 17, cPi_n: "17/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=17 c_S=11/20 sigma(m)/m=18/17 product=99/170 (peel.log)"}
+  - {n: 6180, F: "60#1", name: "A5", r: 103, cPi_n: "515/408", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=103 c_S=31/60 sigma(m)/m=104/103 product=806/1545 (peel.log)"}
+  - {n: 6240, F: "60#1", name: "A5", r: 104, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 6240, F: "120#1", name: "A5 2^1", r: 52, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 6300, F: "60#1", name: "A5", r: 105, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=7 c_S=25/32 sigma(m)/m=8/7 product=25/28 (peel.log)"}
+  - {n: 6360, F: "60#1", name: "A5", r: 106, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=53 c_S=2/3 sigma(m)/m=54/53 product=36/53 (peel.log)"}
+  - {n: 6360, F: "120#1", name: "A5 2^1", r: 53, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=53 c_S=71/120 sigma(m)/m=54/53 product=639/1060 (peel.log)"}
+  - {n: 6420, F: "60#1", name: "A5", r: 107, cPi_n: "535/424", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=107 c_S=31/60 sigma(m)/m=108/107 product=279/535 (peel.log)"}
+  - {n: 6480, F: "60#1", name: "A5", r: 108, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 6480, F: "120#1", name: "A5 2^1", r: 54, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 6540, F: "60#1", name: "A5", r: 109, cPi_n: "545/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=109 c_S=31/60 sigma(m)/m=110/109 product=341/654 (peel.log)"}
+  - {n: 6600, F: "60#1", name: "A5", r: 110, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=11 c_S=3/4 sigma(m)/m=12/11 product=9/11 (peel.log)"}
+  - {n: 6600, F: "120#1", name: "A5 2^1", r: 55, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 6660, F: "60#1", name: "A5", r: 111, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=37 c_S=7/10 sigma(m)/m=38/37 product=133/185 (peel.log)"}
+  - {n: 6720, F: "60#1", name: "A5", r: 112, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 6720, F: "120#1", name: "A5 2^1", r: 56, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 6720, F: "168#1", name: "L3(2)", r: 40, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2])=5/7 -> 6/7"}
+  - {n: 6720, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 20, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 6720, F: "960#1", name: "A5 2^4", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 6720, F: "960#2", name: "A5 2^4'", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 6720, F: "1344#1", name: "L3(2) 2^3", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 6720, F: "1344#2", name: "L3(2) N 2^3", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 6780, F: "60#1", name: "A5", r: 113, cPi_n: "565/448", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=113 c_S=31/60 sigma(m)/m=114/113 product=589/1130 (peel.log)"}
+  - {n: 6840, F: "60#1", name: "A5", r: 114, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=19 c_S=9/10 sigma(m)/m=20/19 product=18/19 (peel.log)"}
+  - {n: 6840, F: "120#1", name: "A5 2^1", r: 57, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=19 c_S=4/5 sigma(m)/m=20/19 product=16/19 (peel.log)"}
+  - {n: 6840, F: "360#1", name: "A6", r: 19, cPi_n: "19/18", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=19 c_S=11/20 sigma(m)/m=20/19 product=11/19 (peel.log)"}
+  - {n: 6900, F: "60#1", name: "A5", r: 115, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=23 c_S=7/12 sigma(m)/m=24/23 product=14/23 (peel.log)"}
+  - {n: 6960, F: "60#1", name: "A5", r: 116, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 6960, F: "120#1", name: "A5 2^1", r: 58, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 7020, F: "60#1", name: "A5", r: 117, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=13 c_S=7/10 sigma(m)/m=14/13 product=49/65 (peel.log)"}
+  - {n: 7080, F: "60#1", name: "A5", r: 118, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=59 c_S=2/3 sigma(m)/m=60/59 product=40/59 (peel.log)"}
+  - {n: 7080, F: "120#1", name: "A5 2^1", r: 59, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=59 c_S=71/120 sigma(m)/m=60/59 product=71/118 (peel.log)"}
+  - {n: 7140, F: "60#1", name: "A5", r: 119, cPi_n: "595/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=119 c_S=31/60 sigma(m)/m=144/119 product=372/595 (peel.log)"}
+  - {n: 7200, F: "60#1", name: "A5", r: 120, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7200, F: "120#1", name: "A5 2^1", r: 60, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7200, F: "3600#1", name: "A5 x A5", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 7200, F: "7200#1", name: "A5 2^1 x A5", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 7200, F: "7200#2", name: "( A5 N x A5 N ) 2^1", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 7260, F: "60#1", name: "A5", r: 121, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=121 c_S=31/60 sigma(m)/m=133/121 product=4123/7260 (peel.log)"}
+  - {n: 7320, F: "60#1", name: "A5", r: 122, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=61 c_S=2/3 sigma(m)/m=62/61 product=124/183 (peel.log)"}
+  - {n: 7320, F: "120#1", name: "A5 2^1", r: 61, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=61 c_S=71/120 sigma(m)/m=62/61 product=2201/3660 (peel.log)"}
+  - {n: 7380, F: "60#1", name: "A5", r: 123, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=41 c_S=7/10 sigma(m)/m=42/41 product=147/205 (peel.log)"}
+  - {n: 7440, F: "60#1", name: "A5", r: 124, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 7440, F: "120#1", name: "A5 2^1", r: 62, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 7500, F: "60#1", name: "A5", r: 125, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7500, F: "7500#1", name: "A5 5^3", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 125 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 7500, F: "7500#2", name: "A5 N 5^3", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [625] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 7560, F: "60#1", name: "A5", r: 126, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=18 m=7 c(F,r0)=839/1080 sigma(m)/m=8/7 product=839/945"}
+  - {n: 7560, F: "120#1", name: "A5 2^1", r: 63, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=7 c_S=4/5 sigma(m)/m=8/7 product=32/35 (peel.log)"}
+  - {n: 7560, F: "168#1", name: "L3(2)", r: 45, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[3])=33/56 -> 99/140"}
+  - {n: 7560, F: "360#1", name: "A6", r: 21, cPi_n: "7/6", rule: T10, why: "MIXED.md Theorem 10: r=21 in the R(F,r)<1 table"}
+  - {n: 7560, F: "1080#1", name: "A6 3^1", r: 7, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=7 c_S=19/30 sigma(m)/m=8/7 product=76/105 (peel.log)"}
+  - {n: 7620, F: "60#1", name: "A5", r: 127, cPi_n: "635/504", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=127 c_S=31/60 sigma(m)/m=128/127 product=992/1905 (peel.log)"}
+  - {n: 7680, F: "60#1", name: "A5", r: 128, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7680, F: "120#1", name: "A5 2^1", r: 64, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7680, F: "960#1", name: "A5 2^4", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "960#2", name: "A5 2^4'", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#1", name: "A5 2^4 E 2^1", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#2", name: "A5 2^4 E N 2^1", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#3", name: "A5 2^1 x 2^4", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#4", name: "A5 2^1 E 2^4", r: 4, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7680, F: "1920#5", name: "A5 2^1 x 2^4'", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#6", name: "A5 2^4' C N 2^1", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "1920#7", name: "A5 2^4' C 2^1", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "3840#6", name: "A5 2^1 E 2^4 E 2^1", r: 2, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 7680, F: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "7680#1", name: "A5 ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "7680#2", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 I", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "7680#3", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 II", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "7680#4", name: "A5 2^1 x ( 2^4 E 2^1 A ) C 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7680, F: "7680#5", name: "A5 2^1 x ( 2^4 E ( 2^1 x 2^1 ) )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 7740, F: "60#1", name: "A5", r: 129, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=43 c_S=7/10 sigma(m)/m=44/43 product=154/215 (peel.log)"}
+  - {n: 7800, F: "60#1", name: "A5", r: 130, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=13 c_S=3/4 sigma(m)/m=14/13 product=21/26 (peel.log)"}
+  - {n: 7800, F: "120#1", name: "A5 2^1", r: 65, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 7860, F: "60#1", name: "A5", r: 131, cPi_n: "131/104", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=131 c_S=31/60 sigma(m)/m=132/131 product=341/655 (peel.log)"}
+  - {n: 7920, F: "60#1", name: "A5", r: 132, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 7920, F: "120#1", name: "A5 2^1", r: 66, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 7920, F: "360#1", name: "A6", r: 22, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=11 c_S=23/30 sigma(m)/m=12/11 product=46/55 (peel.log)"}
+  - {n: 7920, F: "720#1", name: "A6 2^1", r: 11, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=11 c_S=23/40 sigma(m)/m=12/11 product=69/110 (peel.log)"}
+  - {n: 7980, F: "60#1", name: "A5", r: 133, cPi_n: "665/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=133 c_S=31/60 sigma(m)/m=160/133 product=248/399 (peel.log)"}
+  - {n: 8040, F: "60#1", name: "A5", r: 134, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=67 c_S=2/3 sigma(m)/m=68/67 product=136/201 (peel.log)"}
+  - {n: 8040, F: "120#1", name: "A5 2^1", r: 67, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=67 c_S=71/120 sigma(m)/m=68/67 product=1207/2010 (peel.log)"}
+  - {n: 8100, F: "60#1", name: "A5", r: 135, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 8160, F: "60#1", name: "A5", r: 136, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 8160, F: "120#1", name: "A5 2^1", r: 68, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 8220, F: "60#1", name: "A5", r: 137, cPi_n: "685/544", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=137 c_S=31/60 sigma(m)/m=138/137 product=713/1370 (peel.log)"}
+  - {n: 8280, F: "60#1", name: "A5", r: 138, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=23 c_S=9/10 sigma(m)/m=24/23 product=108/115 (peel.log)"}
+  - {n: 8280, F: "120#1", name: "A5 2^1", r: 69, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=23 c_S=4/5 sigma(m)/m=24/23 product=96/115 (peel.log)"}
+  - {n: 8280, F: "360#1", name: "A6", r: 23, cPi_n: "23/22", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=23 c_S=11/20 sigma(m)/m=24/23 product=66/115 (peel.log)"}
+  - {n: 8340, F: "60#1", name: "A5", r: 139, cPi_n: "695/552", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=139 c_S=31/60 sigma(m)/m=140/139 product=217/417 (peel.log)"}
+  - {n: 8400, F: "60#1", name: "A5", r: 140, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=20 m=7 c_S=3/4 sigma(m)/m=8/7 product=6/7 (peel.log)"}
+  - {n: 8400, F: "120#1", name: "A5 2^1", r: 70, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=7 c_S=3/4 sigma(m)/m=8/7 product=6/7 (peel.log)"}
+  - {n: 8400, F: "168#1", name: "L3(2)", r: 50, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 217/200; refined c_S(S=[2])=5/7 -> 31/35"}
+  - {n: 8400, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 25, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 217/200"}
+  - {n: 8460, F: "60#1", name: "A5", r: 141, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=47 c_S=7/10 sigma(m)/m=48/47 product=168/235 (peel.log)"}
+  - {n: 8520, F: "60#1", name: "A5", r: 142, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=71 c_S=2/3 sigma(m)/m=72/71 product=48/71 (peel.log)"}
+  - {n: 8520, F: "120#1", name: "A5 2^1", r: 71, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=71 c_S=71/120 sigma(m)/m=72/71 product=3/5 (peel.log)"}
+  - {n: 8580, F: "60#1", name: "A5", r: 143, cPi_n: "143/96", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=143 c_S=31/60 sigma(m)/m=168/143 product=434/715 (peel.log)"}
+  - {n: 8640, F: "60#1", name: "A5", r: 144, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 8640, F: "120#1", name: "A5 2^1", r: 72, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 8640, F: "960#1", name: "A5 2^4", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 8640, F: "960#2", name: "A5 2^4'", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 8700, F: "60#1", name: "A5", r: 145, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=29 c_S=7/12 sigma(m)/m=30/29 product=35/58 (peel.log)"}
+  - {n: 8760, F: "60#1", name: "A5", r: 146, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=73 c_S=2/3 sigma(m)/m=74/73 product=148/219 (peel.log)"}
+  - {n: 8760, F: "120#1", name: "A5 2^1", r: 73, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=73 c_S=71/120 sigma(m)/m=74/73 product=2627/4380 (peel.log)"}
+  - {n: 8820, F: "60#1", name: "A5", r: 147, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=49 c_S=7/10 sigma(m)/m=57/49 product=57/70 (peel.log)"}
+  - {n: 8880, F: "60#1", name: "A5", r: 148, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=37 c_S=2/3 sigma(m)/m=38/37 product=76/111 (peel.log)"}
+  - {n: 8880, F: "120#1", name: "A5 2^1", r: 74, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=37 c_S=2/3 sigma(m)/m=38/37 product=76/111 (peel.log)"}
+  - {n: 8940, F: "60#1", name: "A5", r: 149, cPi_n: "745/592", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=149 c_S=31/60 sigma(m)/m=150/149 product=155/298 (peel.log)"}
+  - {n: 9000, F: "60#1", name: "A5", r: 150, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9000, F: "120#1", name: "A5 2^1", r: 75, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9000, F: "3000#1", name: "A5 2^1 5^2", r: 3, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 9060, F: "60#1", name: "A5", r: 151, cPi_n: "151/120", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=151 c_S=31/60 sigma(m)/m=152/151 product=1178/2265 (peel.log)"}
+  - {n: 9120, F: "60#1", name: "A5", r: 152, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 9120, F: "120#1", name: "A5 2^1", r: 76, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 9180, F: "60#1", name: "A5", r: 153, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=17 c_S=7/10 sigma(m)/m=18/17 product=63/85 (peel.log)"}
+  - {n: 9240, F: "60#1", name: "A5", r: 154, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=77 c_S=2/3 sigma(m)/m=96/77 product=64/77 (peel.log)"}
+  - {n: 9240, F: "120#1", name: "A5 2^1", r: 77, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=77 c_S=71/120 sigma(m)/m=96/77 product=284/385 (peel.log)"}
+  - {n: 9240, F: "168#1", name: "L3(2)", r: 55, cPi_n: "77/64", rule: OPEN, why: "S1: c*Pi_n=77/64 > 1; T6: prime [7, 11] in n; MIXED/SLICE: F not in scope", S2: "closes: main 63/55; refined c_S(S=[])=11/21 -> 24/35"}
+  - {n: 9300, F: "60#1", name: "A5", r: 155, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=31 c_S=7/12 sigma(m)/m=32/31 product=56/93 (peel.log)"}
+  - {n: 9360, F: "60#1", name: "A5", r: 156, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 9360, F: "120#1", name: "A5 2^1", r: 78, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 9360, F: "360#1", name: "A6", r: 26, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=13 c_S=23/30 sigma(m)/m=14/13 product=161/195 (peel.log)"}
+  - {n: 9360, F: "720#1", name: "A6 2^1", r: 13, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=13 c_S=23/40 sigma(m)/m=14/13 product=161/260 (peel.log)"}
+  - {n: 9420, F: "60#1", name: "A5", r: 157, cPi_n: "785/624", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=157 c_S=31/60 sigma(m)/m=158/157 product=2449/4710 (peel.log)"}
+  - {n: 9480, F: "60#1", name: "A5", r: 158, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=79 c_S=2/3 sigma(m)/m=80/79 product=160/237 (peel.log)"}
+  - {n: 9480, F: "120#1", name: "A5 2^1", r: 79, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=79 c_S=71/120 sigma(m)/m=80/79 product=142/237 (peel.log)"}
+  - {n: 9540, F: "60#1", name: "A5", r: 159, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=53 c_S=7/10 sigma(m)/m=54/53 product=189/265 (peel.log)"}
+  - {n: 9600, F: "60#1", name: "A5", r: 160, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9600, F: "120#1", name: "A5 2^1", r: 80, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9600, F: "960#1", name: "A5 2^4", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "960#2", name: "A5 2^4'", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#1", name: "A5 2^4 E 2^1", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#2", name: "A5 2^4 E N 2^1", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#3", name: "A5 2^1 x 2^4", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#4", name: "A5 2^1 E 2^4", r: 5, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9600, F: "1920#5", name: "A5 2^1 x 2^4'", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#6", name: "A5 2^4' C N 2^1", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9600, F: "1920#7", name: "A5 2^4' C 2^1", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 9660, F: "60#1", name: "A5", r: 161, cPi_n: "805/528", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=161 c_S=31/60 sigma(m)/m=192/161 product=496/805 (peel.log)"}
+  - {n: 9720, F: "60#1", name: "A5", r: 162, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9720, F: "120#1", name: "A5 2^1", r: 81, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9720, F: "4860#1", name: "A5 3^4'", r: 2, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 9720, F: "4860#2", name: "A5 N 3^4'", r: 2, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9720, F: "9720#1", name: "A5 2^1 x 3^4'", r: 1, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 9720, F: "9720#2", name: "A5 2^1 x N 3^4'", r: 1, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 9720, F: "9720#3", name: "A5 2^1 3^4", r: 1, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 9780, F: "60#1", name: "A5", r: 163, cPi_n: "815/648", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=163 c_S=31/60 sigma(m)/m=164/163 product=1271/2445 (peel.log)"}
+  - {n: 9840, F: "60#1", name: "A5", r: 164, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=41 c_S=2/3 sigma(m)/m=42/41 product=28/41 (peel.log)"}
+  - {n: 9840, F: "120#1", name: "A5 2^1", r: 82, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=41 c_S=2/3 sigma(m)/m=42/41 product=28/41 (peel.log)"}
+  - {n: 9900, F: "60#1", name: "A5", r: 165, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=11 c_S=25/32 sigma(m)/m=12/11 product=75/88 (peel.log)"}
+  - {n: 9960, F: "60#1", name: "A5", r: 166, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=83 c_S=2/3 sigma(m)/m=84/83 product=56/83 (peel.log)"}
+  - {n: 9960, F: "120#1", name: "A5 2^1", r: 83, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=83 c_S=71/120 sigma(m)/m=84/83 product=497/830 (peel.log)"}
+  - {n: 10020, F: "60#1", name: "A5", r: 167, cPi_n: "835/664", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=167 c_S=31/60 sigma(m)/m=168/167 product=434/835 (peel.log)"}
+  - {n: 10080, F: "60#1", name: "A5", r: 168, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=24 m=7 c(F,r0)=1151/1440 sigma(m)/m=8/7 product=1151/1260"}
+  - {n: 10080, F: "120#1", name: "A5 2^1", r: 84, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=12 m=7 c(F,r0)=1151/1440 sigma(m)/m=8/7 product=1151/1260"}
+  - {n: 10080, F: "168#1", name: "L3(2)", r: 60, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2, 3])=45/56 -> 27/28"}
+  - {n: 10080, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 30, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 10080, F: "360#1", name: "A6", r: 28, cPi_n: "7/6", rule: T10, why: "MIXED.md Theorem 10: r=28 in the R(F,r)<1 table"}
+  - {n: 10080, F: "720#1", name: "A6 2^1", r: 14, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=7 c_S=23/30 sigma(m)/m=8/7 product=92/105 (peel.log)"}
+  - {n: 10080, F: "10080#1", name: "A5 x L3(2)", r: 1, cPi_n: "17/8", rule: OPEN, why: "S1: c*Pi_n=17/8 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 17/8"}
+  - {n: 10140, F: "60#1", name: "A5", r: 169, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=169 c_S=31/60 sigma(m)/m=183/169 product=1891/3380 (peel.log)"}
+  - {n: 10200, F: "60#1", name: "A5", r: 170, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=17 c_S=3/4 sigma(m)/m=18/17 product=27/34 (peel.log)"}
+  - {n: 10200, F: "120#1", name: "A5 2^1", r: 85, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 10260, F: "60#1", name: "A5", r: 171, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=19 c_S=7/10 sigma(m)/m=20/19 product=14/19 (peel.log)"}
+  - {n: 10320, F: "60#1", name: "A5", r: 172, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=43 c_S=2/3 sigma(m)/m=44/43 product=88/129 (peel.log)"}
+  - {n: 10320, F: "120#1", name: "A5 2^1", r: 86, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=43 c_S=2/3 sigma(m)/m=44/43 product=88/129 (peel.log)"}
+  - {n: 10380, F: "60#1", name: "A5", r: 173, cPi_n: "865/688", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=173 c_S=31/60 sigma(m)/m=174/173 product=899/1730 (peel.log)"}
+  - {n: 10440, F: "60#1", name: "A5", r: 174, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=29 c_S=9/10 sigma(m)/m=30/29 product=27/29 (peel.log)"}
+  - {n: 10440, F: "120#1", name: "A5 2^1", r: 87, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=29 c_S=4/5 sigma(m)/m=30/29 product=24/29 (peel.log)"}
+  - {n: 10440, F: "360#1", name: "A6", r: 29, cPi_n: "29/28", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=29 c_S=11/20 sigma(m)/m=30/29 product=33/58 (peel.log)"}
+  - {n: 10500, F: "60#1", name: "A5", r: 175, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=25 m=7 c_S=7/12 sigma(m)/m=8/7 product=2/3 (peel.log)"}
+  - {n: 10560, F: "60#1", name: "A5", r: 176, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 10560, F: "120#1", name: "A5 2^1", r: 88, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=11 c_S=2/3 sigma(m)/m=12/11 product=8/11 (peel.log)"}
+  - {n: 10560, F: "960#1", name: "A5 2^4", r: 11, cPi_n: "121/80", rule: OPEN, why: "S1: c*Pi_n=121/80 > 1; T6: prime [11] in n; MIXED/SLICE: F not in scope", S2: "no: main 3/2"}
+  - {n: 10560, F: "960#2", name: "A5 2^4'", r: 11, cPi_n: "121/80", rule: OPEN, why: "S1: c*Pi_n=121/80 > 1; T6: prime [11] in n; MIXED/SLICE: F not in scope", S2: "no: main 3/2"}
+  - {n: 10620, F: "60#1", name: "A5", r: 177, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=59 c_S=7/10 sigma(m)/m=60/59 product=42/59 (peel.log)"}
+  - {n: 10680, F: "60#1", name: "A5", r: 178, cPi_n: "445/352", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=89 c_S=2/3 sigma(m)/m=90/89 product=60/89 (peel.log)"}
+  - {n: 10680, F: "120#1", name: "A5 2^1", r: 89, cPi_n: "445/352", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=89 c_S=71/120 sigma(m)/m=90/89 product=213/356 (peel.log)"}
+  - {n: 10740, F: "60#1", name: "A5", r: 179, cPi_n: "895/712", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=179 c_S=31/60 sigma(m)/m=180/179 product=93/179 (peel.log)"}
+  - {n: 10800, F: "60#1", name: "A5", r: 180, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 10800, F: "120#1", name: "A5 2^1", r: 90, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 10800, F: "3600#1", name: "A5 x A5", r: 3, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 10860, F: "60#1", name: "A5", r: 181, cPi_n: "181/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=181 c_S=31/60 sigma(m)/m=182/181 product=2821/5430 (peel.log)"}
+  - {n: 10920, F: "60#1", name: "A5", r: 182, cPi_n: "455/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=91 c_S=2/3 sigma(m)/m=16/13 product=32/39 (peel.log)"}
+  - {n: 10920, F: "120#1", name: "A5 2^1", r: 91, cPi_n: "455/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=91 c_S=71/120 sigma(m)/m=16/13 product=142/195 (peel.log)"}
+  - {n: 10920, F: "168#1", name: "L3(2)", r: 65, cPi_n: "455/384", rule: OPEN, why: "S1: c*Pi_n=455/384 > 1; T6: prime [7, 13] in n; MIXED/SLICE: F not in scope", S2: "closes: main 147/130; refined c_S(S=[])=11/21 -> 44/65"}
+  - {n: 10980, F: "60#1", name: "A5", r: 183, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=61 c_S=7/10 sigma(m)/m=62/61 product=217/305 (peel.log)"}
+  - {n: 11040, F: "60#1", name: "A5", r: 184, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 11040, F: "120#1", name: "A5 2^1", r: 92, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 11100, F: "60#1", name: "A5", r: 185, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=37 c_S=7/12 sigma(m)/m=38/37 product=133/222 (peel.log)"}
+  - {n: 11160, F: "60#1", name: "A5", r: 186, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=31 c_S=9/10 sigma(m)/m=32/31 product=144/155 (peel.log)"}
+  - {n: 11160, F: "120#1", name: "A5 2^1", r: 93, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=31 c_S=4/5 sigma(m)/m=32/31 product=128/155 (peel.log)"}
+  - {n: 11160, F: "360#1", name: "A6", r: 31, cPi_n: "31/30", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=31 c_S=11/20 sigma(m)/m=32/31 product=88/155 (peel.log)"}
+  - {n: 11220, F: "60#1", name: "A5", r: 187, cPi_n: "187/128", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=187 c_S=31/60 sigma(m)/m=216/187 product=558/935 (peel.log)"}
+  - {n: 11280, F: "60#1", name: "A5", r: 188, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=47 c_S=2/3 sigma(m)/m=48/47 product=32/47 (peel.log)"}
+  - {n: 11280, F: "120#1", name: "A5 2^1", r: 94, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=47 c_S=2/3 sigma(m)/m=48/47 product=32/47 (peel.log)"}
+  - {n: 11340, F: "60#1", name: "A5", r: 189, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=27 m=7 c_S=7/10 sigma(m)/m=8/7 product=4/5 (peel.log)"}
+  - {n: 11400, F: "60#1", name: "A5", r: 190, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=19 c_S=3/4 sigma(m)/m=20/19 product=15/19 (peel.log)"}
+  - {n: 11400, F: "120#1", name: "A5 2^1", r: 95, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 11460, F: "60#1", name: "A5", r: 191, cPi_n: "191/152", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=191 c_S=31/60 sigma(m)/m=192/191 product=496/955 (peel.log)"}
+  - {n: 11520, F: "60#1", name: "A5", r: 192, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 11520, F: "120#1", name: "A5 2^1", r: 96, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 11520, F: "960#1", name: "A5 2^4", r: 12, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "960#2", name: "A5 2^4'", r: 12, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#1", name: "A5 2^4 E 2^1", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#2", name: "A5 2^4 E N 2^1", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#3", name: "A5 2^1 x 2^4", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#4", name: "A5 2^1 E 2^4", r: 6, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 11520, F: "1920#5", name: "A5 2^1 x 2^4'", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#6", name: "A5 2^4' C N 2^1", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "1920#7", name: "A5 2^4' C 2^1", r: 6, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "3840#6", name: "A5 2^1 E 2^4 E 2^1", r: 3, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 11520, F: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", r: 3, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 11520, F: "5760#1", name: "A6 2^4", r: 2, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 11520, F: "11520#1", name: "A6 2^4 E 2^1", r: 1, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 11520, F: "11520#2", name: "A6 2^4 E N 2^1", r: 1, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 11520, F: "11520#3", name: "A6 2^1 x 2^4", r: 1, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 11580, F: "60#1", name: "A5", r: 193, cPi_n: "965/768", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=193 c_S=31/60 sigma(m)/m=194/193 product=3007/5790 (peel.log)"}
+  - {n: 11640, F: "60#1", name: "A5", r: 194, cPi_n: "485/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=97 c_S=2/3 sigma(m)/m=98/97 product=196/291 (peel.log)"}
+  - {n: 11640, F: "120#1", name: "A5 2^1", r: 97, cPi_n: "485/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=97 c_S=71/120 sigma(m)/m=98/97 product=3479/5820 (peel.log)"}
+  - {n: 11700, F: "60#1", name: "A5", r: 195, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=13 c_S=25/32 sigma(m)/m=14/13 product=175/208 (peel.log)"}
+  - {n: 11760, F: "60#1", name: "A5", r: 196, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=49 c_S=2/3 sigma(m)/m=57/49 product=38/49 (peel.log)"}
+  - {n: 11760, F: "120#1", name: "A5 2^1", r: 98, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=49 c_S=2/3 sigma(m)/m=57/49 product=38/49 (peel.log)"}
+  - {n: 11760, F: "168#1", name: "L3(2)", r: 70, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2, 7])=7/9 -> 14/15"}
+  - {n: 11760, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 35, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 11820, F: "60#1", name: "A5", r: 197, cPi_n: "985/784", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=197 c_S=31/60 sigma(m)/m=198/197 product=1023/1970 (peel.log)"}
+  - {n: 11880, F: "60#1", name: "A5", r: 198, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=18 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 11880, F: "120#1", name: "A5 2^1", r: 99, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=11 c_S=4/5 sigma(m)/m=12/11 product=48/55 (peel.log)"}
+  - {n: 11880, F: "360#1", name: "A6", r: 33, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=11 c_S=27/40 sigma(m)/m=12/11 product=81/110 (peel.log)"}
+  - {n: 11880, F: "1080#1", name: "A6 3^1", r: 11, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=11 c_S=19/30 sigma(m)/m=12/11 product=38/55 (peel.log)"}
+  - {n: 11940, F: "60#1", name: "A5", r: 199, cPi_n: "995/792", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=199 c_S=31/60 sigma(m)/m=200/199 product=310/597 (peel.log)"}
+  - {n: 12000, F: "60#1", name: "A5", r: 200, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 12000, F: "120#1", name: "A5 2^1", r: 100, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 12000, F: "3000#1", name: "A5 2^1 5^2", r: 4, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 12060, F: "60#1", name: "A5", r: 201, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=67 c_S=7/10 sigma(m)/m=68/67 product=238/335 (peel.log)"}
+  - {n: 12120, F: "60#1", name: "A5", r: 202, cPi_n: "101/80", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=101 c_S=2/3 sigma(m)/m=102/101 product=68/101 (peel.log)"}
+  - {n: 12120, F: "120#1", name: "A5 2^1", r: 101, cPi_n: "101/80", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=101 c_S=71/120 sigma(m)/m=102/101 product=1207/2020 (peel.log)"}
+  - {n: 12180, F: "60#1", name: "A5", r: 203, cPi_n: "145/96", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=203 c_S=31/60 sigma(m)/m=240/203 product=124/203 (peel.log)"}
+  - {n: 12240, F: "60#1", name: "A5", r: 204, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=17 c_S=9/10 sigma(m)/m=18/17 product=81/85 (peel.log)"}
+  - {n: 12240, F: "120#1", name: "A5 2^1", r: 102, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=17 c_S=9/10 sigma(m)/m=18/17 product=81/85 (peel.log)"}
+  - {n: 12240, F: "360#1", name: "A6", r: 34, cPi_n: "17/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=17 c_S=23/30 sigma(m)/m=18/17 product=69/85 (peel.log)"}
+  - {n: 12240, F: "720#1", name: "A6 2^1", r: 17, cPi_n: "17/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=17 c_S=23/40 sigma(m)/m=18/17 product=207/340 (peel.log)"}
+  - {n: 12300, F: "60#1", name: "A5", r: 205, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=41 c_S=7/12 sigma(m)/m=42/41 product=49/82 (peel.log)"}
+  - {n: 12360, F: "60#1", name: "A5", r: 206, cPi_n: "515/408", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=103 c_S=2/3 sigma(m)/m=104/103 product=208/309 (peel.log)"}
+  - {n: 12360, F: "120#1", name: "A5 2^1", r: 103, cPi_n: "515/408", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=103 c_S=71/120 sigma(m)/m=104/103 product=923/1545 (peel.log)"}
+  - {n: 12420, F: "60#1", name: "A5", r: 207, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=23 c_S=7/10 sigma(m)/m=24/23 product=84/115 (peel.log)"}
+  - {n: 12480, F: "60#1", name: "A5", r: 208, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 12480, F: "120#1", name: "A5 2^1", r: 104, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=13 c_S=2/3 sigma(m)/m=14/13 product=28/39 (peel.log)"}
+  - {n: 12480, F: "960#1", name: "A5 2^4", r: 13, cPi_n: "143/96", rule: OPEN, why: "S1: c*Pi_n=143/96 > 1; T6: prime [13] in n; MIXED/SLICE: F not in scope", S2: "no: main 77/52"}
+  - {n: 12480, F: "960#2", name: "A5 2^4'", r: 13, cPi_n: "143/96", rule: OPEN, why: "S1: c*Pi_n=143/96 > 1; T6: prime [13] in n; MIXED/SLICE: F not in scope", S2: "no: main 77/52"}
+  - {n: 12540, F: "60#1", name: "A5", r: 209, cPi_n: "209/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=209 c_S=31/60 sigma(m)/m=240/209 product=124/209 (peel.log)"}
+  - {n: 12600, F: "60#1", name: "A5", r: 210, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=30 m=7 c(F,r0)=719/900 sigma(m)/m=8/7 product=1438/1575"}
+  - {n: 12600, F: "120#1", name: "A5 2^1", r: 105, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=15 m=7 c(F,r0)=719/900 sigma(m)/m=8/7 product=1438/1575"}
+  - {n: 12600, F: "168#1", name: "L3(2)", r: 75, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 217/200; refined c_S(S=[3])=33/56 -> 1023/1400"}
+  - {n: 12600, F: "360#1", name: "A6", r: 35, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=7 c_S=61/96 sigma(m)/m=8/7 product=61/84 (peel.log)"}
+  - {n: 12660, F: "60#1", name: "A5", r: 211, cPi_n: "211/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=211 c_S=31/60 sigma(m)/m=212/211 product=1643/3165 (peel.log)"}
+  - {n: 12720, F: "60#1", name: "A5", r: 212, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=53 c_S=2/3 sigma(m)/m=54/53 product=36/53 (peel.log)"}
+  - {n: 12720, F: "120#1", name: "A5 2^1", r: 106, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=53 c_S=2/3 sigma(m)/m=54/53 product=36/53 (peel.log)"}
+  - {n: 12780, F: "60#1", name: "A5", r: 213, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=71 c_S=7/10 sigma(m)/m=72/71 product=252/355 (peel.log)"}
+  - {n: 12840, F: "60#1", name: "A5", r: 214, cPi_n: "535/424", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=107 c_S=2/3 sigma(m)/m=108/107 product=72/107 (peel.log)"}
+  - {n: 12840, F: "120#1", name: "A5 2^1", r: 107, cPi_n: "535/424", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=107 c_S=71/120 sigma(m)/m=108/107 product=639/1070 (peel.log)"}
+  - {n: 12900, F: "60#1", name: "A5", r: 215, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=43 c_S=7/12 sigma(m)/m=44/43 product=77/129 (peel.log)"}
+  - {n: 12960, F: "60#1", name: "A5", r: 216, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 12960, F: "120#1", name: "A5 2^1", r: 108, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 13020, F: "60#1", name: "A5", r: 217, cPi_n: "217/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=217 c_S=31/60 sigma(m)/m=256/217 product=64/105 (peel.log)"}
+  - {n: 13080, F: "60#1", name: "A5", r: 218, cPi_n: "545/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=109 c_S=2/3 sigma(m)/m=110/109 product=220/327 (peel.log)"}
+  - {n: 13080, F: "120#1", name: "A5 2^1", r: 109, cPi_n: "545/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=109 c_S=71/120 sigma(m)/m=110/109 product=781/1308 (peel.log)"}
+  - {n: 13140, F: "60#1", name: "A5", r: 219, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=73 c_S=7/10 sigma(m)/m=74/73 product=259/365 (peel.log)"}
+  - {n: 13200, F: "60#1", name: "A5", r: 220, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=20 m=11 c_S=3/4 sigma(m)/m=12/11 product=9/11 (peel.log)"}
+  - {n: 13200, F: "120#1", name: "A5 2^1", r: 110, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=11 c_S=3/4 sigma(m)/m=12/11 product=9/11 (peel.log)"}
+  - {n: 13260, F: "60#1", name: "A5", r: 221, cPi_n: "1105/768", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=221 c_S=31/60 sigma(m)/m=252/221 product=651/1105 (peel.log)"}
+  - {n: 13320, F: "60#1", name: "A5", r: 222, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=37 c_S=9/10 sigma(m)/m=38/37 product=171/185 (peel.log)"}
+  - {n: 13320, F: "120#1", name: "A5 2^1", r: 111, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=37 c_S=4/5 sigma(m)/m=38/37 product=152/185 (peel.log)"}
+  - {n: 13320, F: "360#1", name: "A6", r: 37, cPi_n: "37/36", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=37 c_S=11/20 sigma(m)/m=38/37 product=209/370 (peel.log)"}
+  - {n: 13380, F: "60#1", name: "A5", r: 223, cPi_n: "1115/888", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=223 c_S=31/60 sigma(m)/m=224/223 product=1736/3345 (peel.log)"}
+  - {n: 13440, F: "60#1", name: "A5", r: 224, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=32 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 13440, F: "120#1", name: "A5 2^1", r: 112, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=7 c_S=2/3 sigma(m)/m=8/7 product=16/21 (peel.log)"}
+  - {n: 13440, F: "168#1", name: "L3(2)", r: 80, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2])=5/7 -> 6/7"}
+  - {n: 13440, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 40, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13440, F: "960#1", name: "A5 2^4", r: 14, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "960#2", name: "A5 2^4'", r: 14, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1344#1", name: "L3(2) 2^3", r: 10, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13440, F: "1344#2", name: "L3(2) N 2^3", r: 10, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13440, F: "1920#1", name: "A5 2^4 E 2^1", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1920#2", name: "A5 2^4 E N 2^1", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1920#3", name: "A5 2^1 x 2^4", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1920#4", name: "A5 2^1 E 2^4", r: 7, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=7 c_S=1231/1920 sigma(m)/m=8/7 product=1231/1680 (peel.log)"}
+  - {n: 13440, F: "1920#5", name: "A5 2^1 x 2^4'", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1920#6", name: "A5 2^4' C N 2^1", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "1920#7", name: "A5 2^4' C 2^1", r: 7, cPi_n: "77/48", rule: OPEN, why: "S1: c*Pi_n=77/48 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 11/7"}
+  - {n: 13440, F: "2688#1", name: "L3(2) 2^1 x 2^3", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13440, F: "2688#2", name: "L3(2) 2^3 E 2^1", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13440, F: "2688#3", name: "L3(2) 2^1 x N 2^3", r: 5, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 13500, F: "60#1", name: "A5", r: 225, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 13560, F: "60#1", name: "A5", r: 226, cPi_n: "565/448", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=113 c_S=2/3 sigma(m)/m=114/113 product=76/113 (peel.log)"}
+  - {n: 13560, F: "120#1", name: "A5 2^1", r: 113, cPi_n: "565/448", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=113 c_S=71/120 sigma(m)/m=114/113 product=1349/2260 (peel.log)"}
+  - {n: 13620, F: "60#1", name: "A5", r: 227, cPi_n: "1135/904", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=227 c_S=31/60 sigma(m)/m=228/227 product=589/1135 (peel.log)"}
+  - {n: 13680, F: "60#1", name: "A5", r: 228, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=19 c_S=9/10 sigma(m)/m=20/19 product=18/19 (peel.log)"}
+  - {n: 13680, F: "120#1", name: "A5 2^1", r: 114, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=19 c_S=9/10 sigma(m)/m=20/19 product=18/19 (peel.log)"}
+  - {n: 13680, F: "360#1", name: "A6", r: 38, cPi_n: "19/18", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=19 c_S=23/30 sigma(m)/m=20/19 product=46/57 (peel.log)"}
+  - {n: 13680, F: "720#1", name: "A6 2^1", r: 19, cPi_n: "19/18", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=19 c_S=23/40 sigma(m)/m=20/19 product=23/38 (peel.log)"}
+  - {n: 13740, F: "60#1", name: "A5", r: 229, cPi_n: "1145/912", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=229 c_S=31/60 sigma(m)/m=230/229 product=713/1374 (peel.log)"}
+  - {n: 13800, F: "60#1", name: "A5", r: 230, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=23 c_S=3/4 sigma(m)/m=24/23 product=18/23 (peel.log)"}
+  - {n: 13800, F: "120#1", name: "A5 2^1", r: 115, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=23 c_S=2/3 sigma(m)/m=24/23 product=16/23 (peel.log)"}
+  - {n: 13860, F: "60#1", name: "A5", r: 231, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=77 c_S=7/10 sigma(m)/m=96/77 product=48/55 (peel.log)"}
+  - {n: 13920, F: "60#1", name: "A5", r: 232, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 13920, F: "120#1", name: "A5 2^1", r: 116, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 13980, F: "60#1", name: "A5", r: 233, cPi_n: "1165/928", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=233 c_S=31/60 sigma(m)/m=234/233 product=1209/2330 (peel.log)"}
+  - {n: 14040, F: "60#1", name: "A5", r: 234, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=18 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 14040, F: "120#1", name: "A5 2^1", r: 117, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=13 c_S=4/5 sigma(m)/m=14/13 product=56/65 (peel.log)"}
+  - {n: 14040, F: "360#1", name: "A6", r: 39, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=13 c_S=27/40 sigma(m)/m=14/13 product=189/260 (peel.log)"}
+  - {n: 14040, F: "1080#1", name: "A6 3^1", r: 13, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=13 c_S=19/30 sigma(m)/m=14/13 product=133/195 (peel.log)"}
+  - {n: 14100, F: "60#1", name: "A5", r: 235, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=47 c_S=7/12 sigma(m)/m=48/47 product=28/47 (peel.log)"}
+  - {n: 14160, F: "60#1", name: "A5", r: 236, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=59 c_S=2/3 sigma(m)/m=60/59 product=40/59 (peel.log)"}
+  - {n: 14160, F: "120#1", name: "A5 2^1", r: 118, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=59 c_S=2/3 sigma(m)/m=60/59 product=40/59 (peel.log)"}
+  - {n: 14220, F: "60#1", name: "A5", r: 237, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=79 c_S=7/10 sigma(m)/m=80/79 product=56/79 (peel.log)"}
+  - {n: 14280, F: "60#1", name: "A5", r: 238, cPi_n: "595/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=119 c_S=2/3 sigma(m)/m=144/119 product=96/119 (peel.log)"}
+  - {n: 14280, F: "120#1", name: "A5 2^1", r: 119, cPi_n: "595/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=119 c_S=71/120 sigma(m)/m=144/119 product=426/595 (peel.log)"}
+  - {n: 14280, F: "168#1", name: "L3(2)", r: 85, cPi_n: "595/512", rule: OPEN, why: "S1: c*Pi_n=595/512 > 1; T6: prime [7, 17] in n; MIXED/SLICE: F not in scope", S2: "closes: main 189/170; refined c_S(S=[])=11/21 -> 396/595"}
+  - {n: 14340, F: "60#1", name: "A5", r: 239, cPi_n: "1195/952", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=239 c_S=31/60 sigma(m)/m=240/239 product=124/239 (peel.log)"}
+  - {n: 14400, F: "60#1", name: "A5", r: 240, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 14400, F: "120#1", name: "A5 2^1", r: 120, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 14400, F: "960#1", name: "A5 2^4", r: 15, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 14400, F: "960#2", name: "A5 2^4'", r: 15, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 14400, F: "3600#1", name: "A5 x A5", r: 4, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 14400, F: "7200#1", name: "A5 2^1 x A5", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 14400, F: "7200#2", name: "( A5 N x A5 N ) 2^1", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 14400, F: "14400#1", name: "A5 2^1 x A5 2^1", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 14460, F: "60#1", name: "A5", r: 241, cPi_n: "241/192", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=241 c_S=31/60 sigma(m)/m=242/241 product=3751/7230 (peel.log)"}
+  - {n: 14520, F: "60#1", name: "A5", r: 242, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=121 c_S=2/3 sigma(m)/m=133/121 product=266/363 (peel.log)"}
+  - {n: 14520, F: "120#1", name: "A5 2^1", r: 121, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=121 c_S=71/120 sigma(m)/m=133/121 product=9443/14520 (peel.log)"}
+  - {n: 14520, F: "14520#1", name: "A5 2^1 11^2", r: 1, cPi_n: "123/88", rule: OPEN, why: "S1: c*Pi_n=123/88 > 1; T6: prime [11] in n; MIXED/SLICE: F not in scope", S2: "no: main 123/88"}
+  - {n: 14580, F: "60#1", name: "A5", r: 243, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 14580, F: "4860#1", name: "A5 3^4'", r: 3, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 14580, F: "4860#2", name: "A5 N 3^4'", r: 3, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 14580, F: "14580#1", name: "A5 3^4' E 3^1", r: 1, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 14640, F: "60#1", name: "A5", r: 244, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=61 c_S=2/3 sigma(m)/m=62/61 product=124/183 (peel.log)"}
+  - {n: 14640, F: "120#1", name: "A5 2^1", r: 122, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=61 c_S=2/3 sigma(m)/m=62/61 product=124/183 (peel.log)"}
+  - {n: 14700, F: "60#1", name: "A5", r: 245, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=49 c_S=7/12 sigma(m)/m=57/49 product=19/28 (peel.log)"}
+  - {n: 14760, F: "60#1", name: "A5", r: 246, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=41 c_S=9/10 sigma(m)/m=42/41 product=189/205 (peel.log)"}
+  - {n: 14760, F: "120#1", name: "A5 2^1", r: 123, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=41 c_S=4/5 sigma(m)/m=42/41 product=168/205 (peel.log)"}
+  - {n: 14760, F: "360#1", name: "A6", r: 41, cPi_n: "41/40", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=41 c_S=11/20 sigma(m)/m=42/41 product=231/410 (peel.log)"}
+  - {n: 14820, F: "60#1", name: "A5", r: 247, cPi_n: "1235/864", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=247 c_S=31/60 sigma(m)/m=280/247 product=434/741 (peel.log)"}
+  - {n: 14880, F: "60#1", name: "A5", r: 248, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 14880, F: "120#1", name: "A5 2^1", r: 124, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 14940, F: "60#1", name: "A5", r: 249, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=83 c_S=7/10 sigma(m)/m=84/83 product=294/415 (peel.log)"}
+  - {n: 15000, F: "60#1", name: "A5", r: 250, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15000, F: "120#1", name: "A5 2^1", r: 125, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15000, F: "3000#1", name: "A5 2^1 5^2", r: 5, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15000, F: "7500#1", name: "A5 5^3", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 125 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15000, F: "7500#2", name: "A5 N 5^3", r: 2, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [625] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15000, F: "15000#1", name: "A5 2^1 x 5^3", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 125 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15000, F: "15000#2", name: "A5 2^1 x N 5^3", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [625] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15000, F: "15000#3", name: "A5 2^1 5^2 C 5^1", r: 1, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 15060, F: "60#1", name: "A5", r: 251, cPi_n: "251/200", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=251 c_S=31/60 sigma(m)/m=252/251 product=651/1255 (peel.log)"}
+  - {n: 15120, F: "60#1", name: "A5", r: 252, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=36 m=7 c(F,r0)=1783/2160 sigma(m)/m=8/7 product=1783/1890"}
+  - {n: 15120, F: "120#1", name: "A5 2^1", r: 126, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=18 m=7 c(F,r0)=1783/2160 sigma(m)/m=8/7 product=1783/1890"}
+  - {n: 15120, F: "168#1", name: "L3(2)", r: 90, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[2, 3])=45/56 -> 27/28"}
+  - {n: 15120, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 45, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 21/20"}
+  - {n: 15120, F: "360#1", name: "A6", r: 42, cPi_n: "7/6", rule: T10, why: "MIXED.md Theorem 10: r=42 in the R(F,r)<1 table"}
+  - {n: 15120, F: "720#1", name: "A6 2^1", r: 21, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=7 c_S=169/240 sigma(m)/m=8/7 product=169/210 (peel.log)"}
+  - {n: 15120, F: "1080#1", name: "A6 3^1", r: 14, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=7 c_S=77/90 sigma(m)/m=8/7 product=44/45 (peel.log)"}
+  - {n: 15120, F: "2160#1", name: "A6 3^1 x 2^1", r: 7, cPi_n: "7/6", rule: OPEN, why: "S1: c*Pi_n=7/6 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 8/7"}
+  - {n: 15180, F: "60#1", name: "A5", r: 253, cPi_n: "23/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=253 c_S=31/60 sigma(m)/m=288/253 product=744/1265 (peel.log)"}
+  - {n: 15240, F: "60#1", name: "A5", r: 254, cPi_n: "635/504", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=127 c_S=2/3 sigma(m)/m=128/127 product=256/381 (peel.log)"}
+  - {n: 15240, F: "120#1", name: "A5 2^1", r: 127, cPi_n: "635/504", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=127 c_S=71/120 sigma(m)/m=128/127 product=1136/1905 (peel.log)"}
+  - {n: 15300, F: "60#1", name: "A5", r: 255, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=17 c_S=25/32 sigma(m)/m=18/17 product=225/272 (peel.log)"}
+  - {n: 15360, F: "60#1", name: "A5", r: 256, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15360, F: "120#1", name: "A5 2^1", r: 128, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15360, F: "960#1", name: "A5 2^4", r: 16, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "960#2", name: "A5 2^4'", r: 16, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#1", name: "A5 2^4 E 2^1", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#2", name: "A5 2^4 E N 2^1", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#3", name: "A5 2^1 x 2^4", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#4", name: "A5 2^1 E 2^4", r: 8, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15360, F: "1920#5", name: "A5 2^1 x 2^4'", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#6", name: "A5 2^4' C N 2^1", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "1920#7", name: "A5 2^4' C 2^1", r: 8, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "3840#6", name: "A5 2^1 E 2^4 E 2^1", r: 4, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 15360, F: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", r: 4, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "7680#1", name: "A5 ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "7680#2", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 I", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "7680#3", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 II", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "7680#4", name: "A5 2^1 x ( 2^4 E 2^1 A ) C 2^1", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "7680#5", name: "A5 2^1 x ( 2^4 E ( 2^1 x 2^1 ) )", r: 2, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#1", name: "A5 ( 2^4 E ( 2^1 A x 2^1 A ) ) C ( 2^1 x 2^1 )", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#2", name: "A5 2^1 x ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#3", name: "A5 2^4 x 2^4", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#4", name: "A5 2^4 C 2^4'", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#5", name: "A5 2^4 x 2^4'", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#6", name: "A5 2^4' x 2^4'", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15360, F: "15360#7", name: "A5 2^4' A 2^4'", r: 1, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 15420, F: "60#1", name: "A5", r: 257, cPi_n: "1285/1024", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=257 c_S=31/60 sigma(m)/m=258/257 product=1333/2570 (peel.log)"}
+  - {n: 15480, F: "60#1", name: "A5", r: 258, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=43 c_S=9/10 sigma(m)/m=44/43 product=198/215 (peel.log)"}
+  - {n: 15480, F: "120#1", name: "A5 2^1", r: 129, cPi_n: "215/168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=43 c_S=4/5 sigma(m)/m=44/43 product=176/215 (peel.log)"}
+  - {n: 15480, F: "360#1", name: "A6", r: 43, cPi_n: "43/42", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=43 c_S=11/20 sigma(m)/m=44/43 product=121/215 (peel.log)"}
+  - {n: 15540, F: "60#1", name: "A5", r: 259, cPi_n: "1295/864", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=259 c_S=31/60 sigma(m)/m=304/259 product=2356/3885 (peel.log)"}
+  - {n: 15600, F: "60#1", name: "A5", r: 260, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=20 m=13 c_S=3/4 sigma(m)/m=14/13 product=21/26 (peel.log)"}
+  - {n: 15600, F: "120#1", name: "A5 2^1", r: 130, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=13 c_S=3/4 sigma(m)/m=14/13 product=21/26 (peel.log)"}
+  - {n: 15660, F: "60#1", name: "A5", r: 261, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=29 c_S=7/10 sigma(m)/m=30/29 product=21/29 (peel.log)"}
+  - {n: 15720, F: "60#1", name: "A5", r: 262, cPi_n: "131/104", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=131 c_S=2/3 sigma(m)/m=132/131 product=88/131 (peel.log)"}
+  - {n: 15720, F: "120#1", name: "A5 2^1", r: 131, cPi_n: "131/104", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=131 c_S=71/120 sigma(m)/m=132/131 product=781/1310 (peel.log)"}
+  - {n: 15780, F: "60#1", name: "A5", r: 263, cPi_n: "1315/1048", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=263 c_S=31/60 sigma(m)/m=264/263 product=682/1315 (peel.log)"}
+  - {n: 15840, F: "60#1", name: "A5", r: 264, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=24 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 15840, F: "120#1", name: "A5 2^1", r: 132, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=11 c_S=9/10 sigma(m)/m=12/11 product=54/55 (peel.log)"}
+  - {n: 15840, F: "360#1", name: "A6", r: 44, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=11 c_S=23/30 sigma(m)/m=12/11 product=46/55 (peel.log)"}
+  - {n: 15840, F: "720#1", name: "A6 2^1", r: 22, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=11 c_S=23/30 sigma(m)/m=12/11 product=46/55 (peel.log)"}
+  - {n: 15900, F: "60#1", name: "A5", r: 265, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=53 c_S=7/12 sigma(m)/m=54/53 product=63/106 (peel.log)"}
+  - {n: 15960, F: "60#1", name: "A5", r: 266, cPi_n: "665/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=133 c_S=2/3 sigma(m)/m=160/133 product=320/399 (peel.log)"}
+  - {n: 15960, F: "120#1", name: "A5 2^1", r: 133, cPi_n: "665/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=133 c_S=71/120 sigma(m)/m=160/133 product=284/399 (peel.log)"}
+  - {n: 15960, F: "168#1", name: "L3(2)", r: 95, cPi_n: "665/576", rule: OPEN, why: "S1: c*Pi_n=665/576 > 1; T6: prime [7, 19] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/19; refined c_S(S=[])=11/21 -> 88/133"}
+  - {n: 16020, F: "60#1", name: "A5", r: 267, cPi_n: "445/352", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=89 c_S=7/10 sigma(m)/m=90/89 product=63/89 (peel.log)"}
+  - {n: 16080, F: "60#1", name: "A5", r: 268, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=67 c_S=2/3 sigma(m)/m=68/67 product=136/201 (peel.log)"}
+  - {n: 16080, F: "120#1", name: "A5 2^1", r: 134, cPi_n: "335/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=67 c_S=2/3 sigma(m)/m=68/67 product=136/201 (peel.log)"}
+  - {n: 16140, F: "60#1", name: "A5", r: 269, cPi_n: "1345/1072", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=269 c_S=31/60 sigma(m)/m=270/269 product=279/538 (peel.log)"}
+  - {n: 16200, F: "60#1", name: "A5", r: 270, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 16200, F: "120#1", name: "A5 2^1", r: 135, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 16260, F: "60#1", name: "A5", r: 271, cPi_n: "271/216", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=271 c_S=31/60 sigma(m)/m=272/271 product=2108/4065 (peel.log)"}
+  - {n: 16320, F: "60#1", name: "A5", r: 272, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 16320, F: "120#1", name: "A5 2^1", r: 136, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=17 c_S=2/3 sigma(m)/m=18/17 product=12/17 (peel.log)"}
+  - {n: 16320, F: "960#1", name: "A5 2^4", r: 17, cPi_n: "187/128", rule: OPEN, why: "S1: c*Pi_n=187/128 > 1; T6: prime [17] in n; MIXED/SLICE: F not in scope", S2: "no: main 99/68"}
+  - {n: 16320, F: "960#2", name: "A5 2^4'", r: 17, cPi_n: "187/128", rule: OPEN, why: "S1: c*Pi_n=187/128 > 1; T6: prime [17] in n; MIXED/SLICE: F not in scope", S2: "no: main 99/68"}
+  - {n: 16380, F: "60#1", name: "A5", r: 273, cPi_n: "455/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=91 c_S=7/10 sigma(m)/m=16/13 product=56/65 (peel.log)"}
+  - {n: 16440, F: "60#1", name: "A5", r: 274, cPi_n: "685/544", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=137 c_S=2/3 sigma(m)/m=138/137 product=92/137 (peel.log)"}
+  - {n: 16440, F: "120#1", name: "A5 2^1", r: 137, cPi_n: "685/544", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=137 c_S=71/120 sigma(m)/m=138/137 product=1633/2740 (peel.log)"}
+  - {n: 16500, F: "60#1", name: "A5", r: 275, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=25 m=11 c_S=7/12 sigma(m)/m=12/11 product=7/11 (peel.log)"}
+  - {n: 16560, F: "60#1", name: "A5", r: 276, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=23 c_S=9/10 sigma(m)/m=24/23 product=108/115 (peel.log)"}
+  - {n: 16560, F: "120#1", name: "A5 2^1", r: 138, cPi_n: "115/88", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=23 c_S=9/10 sigma(m)/m=24/23 product=108/115 (peel.log)"}
+  - {n: 16560, F: "360#1", name: "A6", r: 46, cPi_n: "23/22", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=23 c_S=23/30 sigma(m)/m=24/23 product=4/5 (peel.log)"}
+  - {n: 16560, F: "720#1", name: "A6 2^1", r: 23, cPi_n: "23/22", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=23 c_S=23/40 sigma(m)/m=24/23 product=3/5 (peel.log)"}
+  - {n: 16620, F: "60#1", name: "A5", r: 277, cPi_n: "1385/1104", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=277 c_S=31/60 sigma(m)/m=278/277 product=4309/8310 (peel.log)"}
+  - {n: 16680, F: "60#1", name: "A5", r: 278, cPi_n: "695/552", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=139 c_S=2/3 sigma(m)/m=140/139 product=280/417 (peel.log)"}
+  - {n: 16680, F: "120#1", name: "A5 2^1", r: 139, cPi_n: "695/552", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=139 c_S=71/120 sigma(m)/m=140/139 product=497/834 (peel.log)"}
+  - {n: 16740, F: "60#1", name: "A5", r: 279, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=31 c_S=7/10 sigma(m)/m=32/31 product=112/155 (peel.log)"}
+  - {n: 16800, F: "60#1", name: "A5", r: 280, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=40 m=7 c_S=3/4 sigma(m)/m=8/7 product=6/7 (peel.log)"}
+  - {n: 16800, F: "120#1", name: "A5 2^1", r: 140, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=20 m=7 c_S=3/4 sigma(m)/m=8/7 product=6/7 (peel.log)"}
+  - {n: 16800, F: "168#1", name: "L3(2)", r: 100, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 217/200; refined c_S(S=[2])=5/7 -> 31/35"}
+  - {n: 16800, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 50, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "no: main 217/200"}
+  - {n: 16860, F: "60#1", name: "A5", r: 281, cPi_n: "281/224", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=281 c_S=31/60 sigma(m)/m=282/281 product=1457/2810 (peel.log)"}
+  - {n: 16920, F: "60#1", name: "A5", r: 282, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=47 c_S=9/10 sigma(m)/m=48/47 product=216/235 (peel.log)"}
+  - {n: 16920, F: "120#1", name: "A5 2^1", r: 141, cPi_n: "235/184", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=47 c_S=4/5 sigma(m)/m=48/47 product=192/235 (peel.log)"}
+  - {n: 16920, F: "360#1", name: "A6", r: 47, cPi_n: "47/46", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=47 c_S=11/20 sigma(m)/m=48/47 product=132/235 (peel.log)"}
+  - {n: 16980, F: "60#1", name: "A5", r: 283, cPi_n: "1415/1128", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=283 c_S=31/60 sigma(m)/m=284/283 product=2201/4245 (peel.log)"}
+  - {n: 17040, F: "60#1", name: "A5", r: 284, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=71 c_S=2/3 sigma(m)/m=72/71 product=48/71 (peel.log)"}
+  - {n: 17040, F: "120#1", name: "A5 2^1", r: 142, cPi_n: "71/56", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=71 c_S=2/3 sigma(m)/m=72/71 product=48/71 (peel.log)"}
+  - {n: 17100, F: "60#1", name: "A5", r: 285, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=19 c_S=25/32 sigma(m)/m=20/19 product=125/152 (peel.log)"}
+  - {n: 17160, F: "60#1", name: "A5", r: 286, cPi_n: "143/96", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=143 c_S=2/3 sigma(m)/m=168/143 product=112/143 (peel.log)"}
+  - {n: 17160, F: "120#1", name: "A5 2^1", r: 143, cPi_n: "143/96", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=143 c_S=71/120 sigma(m)/m=168/143 product=497/715 (peel.log)"}
+  - {n: 17220, F: "60#1", name: "A5", r: 287, cPi_n: "287/192", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=287 c_S=31/60 sigma(m)/m=48/41 product=124/205 (peel.log)"}
+  - {n: 17280, F: "60#1", name: "A5", r: 288, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 17280, F: "120#1", name: "A5 2^1", r: 144, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 17280, F: "960#1", name: "A5 2^4", r: 18, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "960#2", name: "A5 2^4'", r: 18, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#1", name: "A5 2^4 E 2^1", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#2", name: "A5 2^4 E N 2^1", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#3", name: "A5 2^1 x 2^4", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#4", name: "A5 2^1 E 2^4", r: 9, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 17280, F: "1920#5", name: "A5 2^1 x 2^4'", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#6", name: "A5 2^4' C N 2^1", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "1920#7", name: "A5 2^4' C 2^1", r: 9, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 17280, F: "5760#1", name: "A6 2^4", r: 3, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 17280, F: "17280#1", name: "A6 3^1 x 2^4", r: 1, cPi_n: "9/8", rule: OPEN, why: "S1: c*Pi_n=9/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 9/8"}
+  - {n: 17340, F: "60#1", name: "A5", r: 289, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=289 c_S=31/60 sigma(m)/m=307/289 product=9517/17340 (peel.log)"}
+  - {n: 17400, F: "60#1", name: "A5", r: 290, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=29 c_S=3/4 sigma(m)/m=30/29 product=45/58 (peel.log)"}
+  - {n: 17400, F: "120#1", name: "A5 2^1", r: 145, cPi_n: "145/112", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=29 c_S=2/3 sigma(m)/m=30/29 product=20/29 (peel.log)"}
+  - {n: 17460, F: "60#1", name: "A5", r: 291, cPi_n: "485/384", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=97 c_S=7/10 sigma(m)/m=98/97 product=343/485 (peel.log)"}
+  - {n: 17520, F: "60#1", name: "A5", r: 292, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=73 c_S=2/3 sigma(m)/m=74/73 product=148/219 (peel.log)"}
+  - {n: 17520, F: "120#1", name: "A5 2^1", r: 146, cPi_n: "365/288", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=73 c_S=2/3 sigma(m)/m=74/73 product=148/219 (peel.log)"}
+  - {n: 17580, F: "60#1", name: "A5", r: 293, cPi_n: "1465/1168", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=293 c_S=31/60 sigma(m)/m=294/293 product=1519/2930 (peel.log)"}
+  - {n: 17640, F: "60#1", name: "A5", r: 294, cPi_n: "35/24", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=6 m=49 c(F,r0)=263/360 sigma(m)/m=57/49 product=4997/5880"}
+  - {n: 17640, F: "120#1", name: "A5 2^1", r: 147, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=49 c_S=4/5 sigma(m)/m=57/49 product=228/245 (peel.log)"}
+  - {n: 17640, F: "168#1", name: "L3(2)", r: 105, cPi_n: "35/32", rule: OPEN, why: "S1: c*Pi_n=35/32 > 1; T6: prime [7] in n; MIXED/SLICE: F not in scope", S2: "closes: main 21/20; refined c_S(S=[3, 7])=21/32 -> 63/80"}
+  - {n: 17640, F: "360#1", name: "A6", r: 49, cPi_n: "7/6", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=49 c_S=11/20 sigma(m)/m=57/49 product=627/980 (peel.log)"}
+  - {n: 17700, F: "60#1", name: "A5", r: 295, cPi_n: "295/232", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=59 c_S=7/12 sigma(m)/m=60/59 product=35/59 (peel.log)"}
+  - {n: 17760, F: "60#1", name: "A5", r: 296, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=37 c_S=2/3 sigma(m)/m=38/37 product=76/111 (peel.log)"}
+  - {n: 17760, F: "120#1", name: "A5 2^1", r: 148, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=37 c_S=2/3 sigma(m)/m=38/37 product=76/111 (peel.log)"}
+  - {n: 17820, F: "60#1", name: "A5", r: 297, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=27 m=11 c_S=7/10 sigma(m)/m=12/11 product=42/55 (peel.log)"}
+  - {n: 17880, F: "60#1", name: "A5", r: 298, cPi_n: "745/592", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=149 c_S=2/3 sigma(m)/m=150/149 product=100/149 (peel.log)"}
+  - {n: 17880, F: "120#1", name: "A5 2^1", r: 149, cPi_n: "745/592", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=149 c_S=71/120 sigma(m)/m=150/149 product=355/596 (peel.log)"}
+  - {n: 17940, F: "60#1", name: "A5", r: 299, cPi_n: "1495/1056", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=299 c_S=31/60 sigma(m)/m=336/299 product=868/1495 (peel.log)"}
+  - {n: 18000, F: "60#1", name: "A5", r: 300, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 18000, F: "120#1", name: "A5 2^1", r: 150, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 18000, F: "3000#1", name: "A5 2^1 5^2", r: 6, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (maximal index 25 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 18000, F: "3600#1", name: "A5 x A5", r: 5, cPi_n: "5/4", rule: OPEN, why: "S1: c*Pi_n=5/4 > 1; T6: (*) fails (lattice index [25] not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 5/4"}
+  - {n: 18060, F: "60#1", name: "A5", r: 301, cPi_n: "215/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=301 c_S=31/60 sigma(m)/m=352/301 product=2728/4515 (peel.log)"}
+  - {n: 18120, F: "60#1", name: "A5", r: 302, cPi_n: "151/120", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=151 c_S=2/3 sigma(m)/m=152/151 product=304/453 (peel.log)"}
+  - {n: 18120, F: "120#1", name: "A5 2^1", r: 151, cPi_n: "151/120", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=151 c_S=71/120 sigma(m)/m=152/151 product=1349/2265 (peel.log)"}
+  - {n: 18180, F: "60#1", name: "A5", r: 303, cPi_n: "101/80", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=101 c_S=7/10 sigma(m)/m=102/101 product=357/505 (peel.log)"}
+  - {n: 18240, F: "60#1", name: "A5", r: 304, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=16 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 18240, F: "120#1", name: "A5 2^1", r: 152, cPi_n: "95/72", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=19 c_S=2/3 sigma(m)/m=20/19 product=40/57 (peel.log)"}
+  - {n: 18240, F: "960#1", name: "A5 2^4", r: 19, cPi_n: "209/144", rule: OPEN, why: "S1: c*Pi_n=209/144 > 1; T6: prime [19] in n; MIXED/SLICE: F not in scope", S2: "no: main 55/38"}
+  - {n: 18240, F: "960#2", name: "A5 2^4'", r: 19, cPi_n: "209/144", rule: OPEN, why: "S1: c*Pi_n=209/144 > 1; T6: prime [19] in n; MIXED/SLICE: F not in scope", S2: "no: main 55/38"}
+  - {n: 18300, F: "60#1", name: "A5", r: 305, cPi_n: "61/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=61 c_S=7/12 sigma(m)/m=62/61 product=217/366 (peel.log)"}
+  - {n: 18360, F: "60#1", name: "A5", r: 306, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=18 m=17 c_S=9/10 sigma(m)/m=18/17 product=81/85 (peel.log)"}
+  - {n: 18360, F: "120#1", name: "A5 2^1", r: 153, cPi_n: "85/64", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=17 c_S=4/5 sigma(m)/m=18/17 product=72/85 (peel.log)"}
+  - {n: 18360, F: "360#1", name: "A6", r: 51, cPi_n: "17/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=17 c_S=27/40 sigma(m)/m=18/17 product=243/340 (peel.log)"}
+  - {n: 18360, F: "1080#1", name: "A6 3^1", r: 17, cPi_n: "17/16", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=17 c_S=19/30 sigma(m)/m=18/17 product=57/85 (peel.log)"}
+  - {n: 18420, F: "60#1", name: "A5", r: 307, cPi_n: "1535/1224", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=307 c_S=31/60 sigma(m)/m=308/307 product=2387/4605 (peel.log)"}
+  - {n: 18480, F: "60#1", name: "A5", r: 308, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=77 c_S=2/3 sigma(m)/m=96/77 product=64/77 (peel.log)"}
+  - {n: 18480, F: "120#1", name: "A5 2^1", r: 154, cPi_n: "77/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=77 c_S=2/3 sigma(m)/m=96/77 product=64/77 (peel.log)"}
+  - {n: 18480, F: "168#1", name: "L3(2)", r: 110, cPi_n: "77/64", rule: OPEN, why: "S1: c*Pi_n=77/64 > 1; T6: prime [7, 11] in n; MIXED/SLICE: F not in scope", S2: "closes: main 63/55; refined c_S(S=[2])=5/7 -> 72/77"}
+  - {n: 18480, F: "336#1", name: "L3(2) 2^1 = SL(2,7)", r: 55, cPi_n: "77/64", rule: OPEN, why: "S1: c*Pi_n=77/64 > 1; T6: prime [7, 11] in n; MIXED/SLICE: F not in scope", S2: "no: main 63/55"}
+  - {n: 18540, F: "60#1", name: "A5", r: 309, cPi_n: "515/408", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=103 c_S=7/10 sigma(m)/m=104/103 product=364/515 (peel.log)"}
+  - {n: 18600, F: "60#1", name: "A5", r: 310, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=10 m=31 c_S=3/4 sigma(m)/m=32/31 product=24/31 (peel.log)"}
+  - {n: 18600, F: "120#1", name: "A5 2^1", r: 155, cPi_n: "31/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=31 c_S=2/3 sigma(m)/m=32/31 product=64/93 (peel.log)"}
+  - {n: 18660, F: "60#1", name: "A5", r: 311, cPi_n: "311/248", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=311 c_S=31/60 sigma(m)/m=312/311 product=806/1555 (peel.log)"}
+  - {n: 18720, F: "60#1", name: "A5", r: 312, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=24 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 18720, F: "120#1", name: "A5 2^1", r: 156, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=12 m=13 c_S=9/10 sigma(m)/m=14/13 product=63/65 (peel.log)"}
+  - {n: 18720, F: "360#1", name: "A6", r: 52, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=13 c_S=23/30 sigma(m)/m=14/13 product=161/195 (peel.log)"}
+  - {n: 18720, F: "720#1", name: "A6 2^1", r: 26, cPi_n: "13/12", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=13 c_S=23/30 sigma(m)/m=14/13 product=161/195 (peel.log)"}
+  - {n: 18780, F: "60#1", name: "A5", r: 313, cPi_n: "1565/1248", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=313 c_S=31/60 sigma(m)/m=314/313 product=4867/9390 (peel.log)"}
+  - {n: 18840, F: "60#1", name: "A5", r: 314, cPi_n: "785/624", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=157 c_S=2/3 sigma(m)/m=158/157 product=316/471 (peel.log)"}
+  - {n: 18840, F: "120#1", name: "A5 2^1", r: 157, cPi_n: "785/624", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=157 c_S=71/120 sigma(m)/m=158/157 product=5609/9420 (peel.log)"}
+  - {n: 18900, F: "60#1", name: "A5", r: 315, cPi_n: "35/24", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=45 m=7 c_S=25/32 sigma(m)/m=8/7 product=25/28 (peel.log)"}
+  - {n: 18960, F: "60#1", name: "A5", r: 316, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=79 c_S=2/3 sigma(m)/m=80/79 product=160/237 (peel.log)"}
+  - {n: 18960, F: "120#1", name: "A5 2^1", r: 158, cPi_n: "395/312", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=79 c_S=2/3 sigma(m)/m=80/79 product=160/237 (peel.log)"}
+  - {n: 19020, F: "60#1", name: "A5", r: 317, cPi_n: "1585/1264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=317 c_S=31/60 sigma(m)/m=318/317 product=1643/3170 (peel.log)"}
+  - {n: 19080, F: "60#1", name: "A5", r: 318, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=6 m=53 c_S=9/10 sigma(m)/m=54/53 product=243/265 (peel.log)"}
+  - {n: 19080, F: "120#1", name: "A5 2^1", r: 159, cPi_n: "265/208", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=53 c_S=4/5 sigma(m)/m=54/53 product=216/265 (peel.log)"}
+  - {n: 19080, F: "360#1", name: "A6", r: 53, cPi_n: "53/52", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=53 c_S=11/20 sigma(m)/m=54/53 product=297/530 (peel.log)"}
+  - {n: 19140, F: "60#1", name: "A5", r: 319, cPi_n: "319/224", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=319 c_S=31/60 sigma(m)/m=360/319 product=186/319 (peel.log)"}
+  - {n: 19200, F: "60#1", name: "A5", r: 320, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19200, F: "120#1", name: "A5 2^1", r: 160, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19200, F: "960#1", name: "A5 2^4", r: 20, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "960#2", name: "A5 2^4'", r: 20, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#1", name: "A5 2^4 E 2^1", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#2", name: "A5 2^4 E N 2^1", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#3", name: "A5 2^1 x 2^4", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#4", name: "A5 2^1 E 2^4", r: 10, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19200, F: "1920#5", name: "A5 2^1 x 2^4'", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#6", name: "A5 2^4' C N 2^1", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "1920#7", name: "A5 2^4' C 2^1", r: 10, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19200, F: "3840#6", name: "A5 2^1 E 2^4 E 2^1", r: 5, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19200, F: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", r: 5, cPi_n: "11/8", rule: OPEN, why: "S1: c*Pi_n=11/8 > 1; T6: (*) fails (maximal index 16 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 11/8"}
+  - {n: 19260, F: "60#1", name: "A5", r: 321, cPi_n: "535/424", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=107 c_S=7/10 sigma(m)/m=108/107 product=378/535 (peel.log)"}
+  - {n: 19320, F: "60#1", name: "A5", r: 322, cPi_n: "805/528", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=161 c_S=2/3 sigma(m)/m=192/161 product=128/161 (peel.log)"}
+  - {n: 19320, F: "120#1", name: "A5 2^1", r: 161, cPi_n: "805/528", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=161 c_S=71/120 sigma(m)/m=192/161 product=568/805 (peel.log)"}
+  - {n: 19320, F: "168#1", name: "L3(2)", r: 115, cPi_n: "805/704", rule: OPEN, why: "S1: c*Pi_n=805/704 > 1; T6: prime [7, 23] in n; MIXED/SLICE: F not in scope", S2: "closes: main 126/115; refined c_S(S=[])=11/21 -> 528/805"}
+  - {n: 19380, F: "60#1", name: "A5", r: 323, cPi_n: "1615/1152", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=323 c_S=31/60 sigma(m)/m=360/323 product=186/323 (peel.log)"}
+  - {n: 19440, F: "60#1", name: "A5", r: 324, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19440, F: "120#1", name: "A5 2^1", r: 162, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19440, F: "4860#1", name: "A5 3^4'", r: 4, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 19440, F: "4860#2", name: "A5 N 3^4'", r: 4, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19440, F: "9720#1", name: "A5 2^1 x 3^4'", r: 2, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 19440, F: "9720#2", name: "A5 2^1 x N 3^4'", r: 2, cPi_n: "5/4", rule: T6, why: "primes(n)=[2, 3, 5]; (*) by full lattice"}
+  - {n: 19440, F: "9720#3", name: "A5 2^1 3^4", r: 2, cPi_n: "137/108", rule: OPEN, why: "S1: c*Pi_n=137/108 > 1; T6: (*) fails (maximal index 81 not ClassOK); MIXED/SLICE: F not in scope", S2: "no: main 137/108"}
+  - {n: 19500, F: "60#1", name: "A5", r: 325, cPi_n: "65/48", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=25 m=13 c_S=7/12 sigma(m)/m=14/13 product=49/78 (peel.log)"}
+  - {n: 19560, F: "60#1", name: "A5", r: 326, cPi_n: "815/648", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=163 c_S=2/3 sigma(m)/m=164/163 product=328/489 (peel.log)"}
+  - {n: 19560, F: "120#1", name: "A5 2^1", r: 163, cPi_n: "815/648", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=163 c_S=71/120 sigma(m)/m=164/163 product=2911/4890 (peel.log)"}
+  - {n: 19620, F: "60#1", name: "A5", r: 327, cPi_n: "545/432", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=3 m=109 c_S=7/10 sigma(m)/m=110/109 product=77/109 (peel.log)"}
+  - {n: 19680, F: "60#1", name: "A5", r: 328, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=8 m=41 c_S=2/3 sigma(m)/m=42/41 product=28/41 (peel.log)"}
+  - {n: 19680, F: "120#1", name: "A5 2^1", r: 164, cPi_n: "41/32", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=41 c_S=2/3 sigma(m)/m=42/41 product=28/41 (peel.log)"}
+  - {n: 19740, F: "60#1", name: "A5", r: 329, cPi_n: "1645/1104", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=329 c_S=31/60 sigma(m)/m=384/329 product=992/1645 (peel.log)"}
+  - {n: 19800, F: "60#1", name: "A5", r: 330, cPi_n: "11/8", rule: T11LP, why: "MIXED.md Theorem 11, LP certificate: r0=30 m=11 c(F,r0)=719/900 sigma(m)/m=12/11 product=719/825"}
+  - {n: 19800, F: "120#1", name: "A5 2^1", r: 165, cPi_n: "11/8", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=15 m=11 c_S=57/64 sigma(m)/m=12/11 product=171/176 (peel.log)"}
+  - {n: 19800, F: "360#1", name: "A6", r: 55, cPi_n: "11/10", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=5 m=11 c_S=61/96 sigma(m)/m=12/11 product=61/88 (peel.log)"}
+  - {n: 19860, F: "60#1", name: "A5", r: 331, cPi_n: "331/264", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=1 m=331 c_S=31/60 sigma(m)/m=332/331 product=2573/4965 (peel.log)"}
+  - {n: 19920, F: "60#1", name: "A5", r: 332, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=4 m=83 c_S=2/3 sigma(m)/m=84/83 product=56/83 (peel.log)"}
+  - {n: 19920, F: "120#1", name: "A5 2^1", r: 166, cPi_n: "415/328", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=2 m=83 c_S=2/3 sigma(m)/m=84/83 product=56/83 (peel.log)"}
+  - {n: 19980, F: "60#1", name: "A5", r: 333, cPi_n: "185/144", rule: T11S, why: "MIXED.md Theorem 11 + Lemma 12: r0=9 m=37 c_S=7/10 sigma(m)/m=38/37 product=133/185 (peel.log)"}

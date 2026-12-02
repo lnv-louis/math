@@ -1,0 +1,105 @@
+# Perfect F, |F| <= 20000 (GAP perfect-groups library, perf1.log). M = divisibility-minimal maximal
+# indices; c = GP(M) (Lemma GP, cores/consts.py exact search, |M| <= 4 for all F); cPi over primes(|F|).
+# star = SHELL.md (*): true/false by full lattice (lattice_*.log), or false by a maximal index.
+groups:
+  - {id: "60#1", name: "A5", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "120#1", name: "A5 2^1", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "168#1", name: "L3(2)", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "336#1", name: "L3(2) 2^1 = SL(2,7)", Z: 2, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "360#1", name: "A6", Z: 1, M: [6, 10, 15], c: "4/15", cPi: "1", how: "GP search (consts.py), |M|=3; cert [6 | 10(1-1/3) | 15(1-1/2)]", star: true}
+  - {id: "504#1", name: "L2(8)", Z: 1, M: [9, 28], c: "1/7", cPi: "1/2", how: "GP search (consts.py), |M|=2; cert chain{9,28}", star: false}
+  - {id: "660#1", name: "L2(11)", Z: 1, M: [11, 12], c: "1/6", cPi: "11/16", how: "GP search (consts.py), |M|=2; cert chain{11,12}", star: false}
+  - {id: "720#1", name: "A6 2^1", Z: 2, M: [6, 10, 15], c: "4/15", cPi: "1", how: "GP search (consts.py), |M|=3; cert [6 | 10(1-1/3) | 15(1-1/2)]", star: true}
+  - {id: "960#1", name: "A5 2^4", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "960#2", name: "A5 2^4'", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1080#1", name: "A6 3^1", Z: 3, M: [6, 10, 15], c: "4/15", cPi: "1", how: "GP search (consts.py), |M|=3; cert [6 | 10(1-1/3) | 15(1-1/2)]", star: true}
+  - {id: "1092#1", name: "L2(13)", Z: 1, M: [14, 78, 91], c: "8/91", cPi: "1/3", how: "GP search (consts.py), |M|=3; cert [14 | 78(1-1/7) | 91(1-1/2)]", star: false}
+  - {id: "1320#1", name: "L2(11) 2^1 = SL(2,11)", Z: 2, M: [11, 12], c: "1/6", cPi: "11/16", how: "GP search (consts.py), |M|=2; cert chain{11,12}", star: false}
+  - {id: "1344#1", name: "L3(2) 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "1344#2", name: "L3(2) N 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "1920#1", name: "A5 2^4 E 2^1", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1920#2", name: "A5 2^4 E N 2^1", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1920#3", name: "A5 2^1 x 2^4", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1920#4", name: "A5 2^1 E 2^4", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "1920#5", name: "A5 2^1 x 2^4'", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1920#6", name: "A5 2^4' C N 2^1", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "1920#7", name: "A5 2^4' C 2^1", Z: 2, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "2160#1", name: "A6 3^1 x 2^1", Z: 6, M: [6, 10, 15], c: "4/15", cPi: "1", how: "GP search (consts.py), |M|=3; cert [6 | 10(1-1/3) | 15(1-1/2)]"}
+  - {id: "2184#1", name: "L2(13) 2^1 = SL(2,13)", Z: 2, M: [14, 78, 91], c: "8/91", cPi: "1/3", how: "GP search (consts.py), |M|=3; cert [14 | 78(1-1/7) | 91(1-1/2)]", star: false}
+  - {id: "2448#1", name: "L2(17)", Z: 1, M: [18, 102, 136, 153], c: "43/612", cPi: "43/192", how: "GP search (consts.py), |M|=4; cert [18 | 102(1-1/3) | 136(1-1/3) | 153(1-1/2)]", star: false}
+  - {id: "2520#1", name: "A7", Z: 1, M: [7, 15], c: "1/5", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,15}", star: false}
+  - {id: "2688#1", name: "L3(2) 2^1 x 2^3", Z: 2, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "2688#2", name: "L3(2) 2^3 E 2^1", Z: 2, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "2688#3", name: "L3(2) 2^1 x N 2^3", Z: 2, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "3000#1", name: "A5 2^1 5^2", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "3420#1", name: "L2(19)", Z: 1, M: [20, 57, 190], c: "13/190", cPi: "13/48", how: "GP search (consts.py), |M|=3; cert [20 | 190(1-1/2) | 57(1-1/10)]", star: false}
+  - {id: "3600#1", name: "A5 x A5", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "3840#1", name: "A5 ( 2^4 E 2^1 A ) C 2^1 I", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "3840#2", name: "A5 ( 2^4 E 2^1 A ) C 2^1 II", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "3840#3", name: "A5 2^4 E ( 2^1 x 2^1 )", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "3840#4", name: "A5 2^4 E ( 2^1 x N 2^1 )", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "3840#5", name: "A5 2^1 x ( 2^4 E 2^1 )", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "3840#6", name: "A5 2^1 E 2^4 E 2^1", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "3840#7", name: "A5 2^1 x ( 2^4' C 2^1 )", Z: 4, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "4080#1", name: "L2(16)", Z: 1, M: [17, 120], c: "1/15", cPi: "17/64", how: "GP search (consts.py), |M|=2; cert chain{17,120}", star: false}
+  - {id: "4860#1", name: "A5 3^4'", Z: 1, M: [5, 6, 81], c: "137/405", cPi: "137/108", how: "GP search (consts.py), |M|=3; cert [5 | 3*chain{2,27}(1-1/5)]", star: false}
+  - {id: "4860#2", name: "A5 N 3^4'", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "4896#1", name: "L2(17) 2^1 = SL(2,17)", Z: 2, M: [18, 102, 136, 153], c: "43/612", cPi: "43/192", how: "GP search (consts.py), |M|=4; cert [18 | 102(1-1/3) | 136(1-1/3) | 153(1-1/2)]", star: false}
+  - {id: "5040#1", name: "A7 2^1", Z: 2, M: [7, 15], c: "1/5", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,15}", star: false}
+  - {id: "5376#1", name: "L3(2) 2^1 x ( 2^3 E 2^1 )", Z: 4, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "5616#1", name: "L3(3)", Z: 1, M: [13, 144], c: "1/12", cPi: "13/48", how: "GP search (consts.py), |M|=2; cert chain{13,144}", star: false}
+  - {id: "5760#1", name: "A6 2^4", Z: 1, M: [6, 10, 15, 16], c: "3/10", cPi: "9/8", how: "GP search (consts.py), |M|=4; cert [6 | 15(1-1/2) | 2*chain{5,8}(1-1/3)]", star: false}
+  - {id: "6048#1", name: "U3(3)", Z: 1, M: [28, 36, 63], c: "1/14", cPi: "1/4", how: "GP search (consts.py), |M|=3; cert [28 | 36(1-1/7) | 63(1-1/4)]", star: false}
+  - {id: "6072#1", name: "L2(23)", Z: 1, M: [24, 253, 276], c: "13/276", cPi: "13/80", how: "GP search (consts.py), |M|=3; cert [24 | 276(1-1/2) | 253(1-1/12)]", star: false}
+  - {id: "6840#1", name: "L2(19) 2^1 = SL(2,19)", Z: 2, M: [20, 57, 190], c: "13/190", cPi: "13/48", how: "GP search (consts.py), |M|=3; cert [20 | 190(1-1/2) | 57(1-1/10)]", star: false}
+  - {id: "7200#1", name: "A5 2^1 x A5", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "7200#2", name: "( A5 N x A5 N ) 2^1", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "7500#1", name: "A5 5^3", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "7500#2", name: "A5 N 5^3", Z: 1, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "7560#1", name: "A7 3^1", Z: 3, M: [7, 15], c: "1/5", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,15}", star: false}
+  - {id: "7680#1", name: "A5 ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1", Z: 8, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "7680#2", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 I", Z: 8, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "7680#3", name: "A5 ( 2^4 E ( 2^1 A x N 2^1 ) ) C 2^1 II", Z: 8, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "7680#4", name: "A5 2^1 x ( 2^4 E 2^1 A ) C 2^1", Z: 8, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "7680#5", name: "A5 2^1 x ( 2^4 E ( 2^1 x 2^1 ) )", Z: 8, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "7800#1", name: "L2(25)", Z: 1, M: [26, 65, 300], c: "16/325", cPi: "1/5", how: "GP search (consts.py), |M|=3; cert [26 | 65(1-1/2) | 300(1-1/13)]", star: false}
+  - {id: "7920#1", name: "M11", Z: 1, M: [11, 12], c: "1/6", cPi: "11/16", how: "GP search (consts.py), |M|=2; cert chain{11,12}", star: false}
+  - {id: "9720#1", name: "A5 2^1 x 3^4'", Z: 2, M: [5, 6, 81], c: "137/405", cPi: "137/108", how: "GP search (consts.py), |M|=3; cert [5 | 3*chain{2,27}(1-1/5)]", star: false}
+  - {id: "9720#2", name: "A5 2^1 x N 3^4'", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: true}
+  - {id: "9720#3", name: "A5 2^1 3^4", Z: 1, M: [5, 6, 81], c: "137/405", cPi: "137/108", how: "GP search (consts.py), |M|=3; cert [5 | 3*chain{2,27}(1-1/5)]", star: false}
+  - {id: "9828#1", name: "L2(27)", Z: 1, M: [28, 351, 378, 819], c: "893/22113", cPi: "893/5832", how: "GP search (consts.py), |M|=4; cert [351 | 819(1-1/3) | 14*chain{2,27}(1-1/117)]", star: false}
+  - {id: "10080#1", name: "A5 x L3(2)", Z: 1, M: [5, 6, 7, 8], c: "17/35", cPi: "17/8", how: "GP search (consts.py), |M|=4; cert [5 | 1*[7 | 2*chain{3,4}(1-1/7)](1-1/5)]", star: false}
+  - {id: "10752#1", name: "L3(2) 2^3 x 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#2", name: "L3(2) 2^3 x N 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#3", name: "L3(2) 2^3 A 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#4", name: "L3(2) N 2^3 A 2^3", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#5", name: "L3(2) 2^3 x 2^3'", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#6", name: "L3(2) 2^3 x N 2^3'", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#7", name: "L3(2) N 2^3 x N 2^3'", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#8", name: "L3(2) 2^3 E 2^3'", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "10752#9", name: "L3(2) N 2^3 E 2^3'", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "11520#1", name: "A6 2^4 E 2^1", Z: 2, M: [6, 10, 15, 16], c: "3/10", cPi: "9/8", how: "GP search (consts.py), |M|=4; cert [6 | 15(1-1/2) | 2*chain{5,8}(1-1/3)]", star: false}
+  - {id: "11520#2", name: "A6 2^4 E N 2^1", Z: 2, M: [6, 10, 15, 16], c: "3/10", cPi: "9/8", how: "GP search (consts.py), |M|=4; cert [6 | 15(1-1/2) | 2*chain{5,8}(1-1/3)]", star: false}
+  - {id: "11520#3", name: "A6 2^1 x 2^4", Z: 2, M: [6, 10, 15, 16], c: "3/10", cPi: "9/8", how: "GP search (consts.py), |M|=4; cert [6 | 15(1-1/2) | 2*chain{5,8}(1-1/3)]", star: false}
+  - {id: "11520#4", name: "A6 2^1 E 2^4", Z: 1, M: [6, 10, 15], c: "4/15", cPi: "1", how: "GP search (consts.py), |M|=3; cert [6 | 10(1-1/3) | 15(1-1/2)]"}
+  - {id: "12144#1", name: "L2(23) 2^1 = SL(2,23)", Z: 2, M: [24, 253, 276], c: "13/276", cPi: "13/80", how: "GP search (consts.py), |M|=3; cert [24 | 276(1-1/2) | 253(1-1/12)]", star: false}
+  - {id: "12180#1", name: "L2(29)", Z: 1, M: [30, 203, 435], c: "17/435", cPi: "17/96", how: "GP search (consts.py), |M|=3; cert [30 | 435(1-1/2) | 203(1-1/15)]", star: false}
+  - {id: "14400#1", name: "A5 2^1 x A5 2^1", Z: 4, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "14520#1", name: "A5 2^1 11^2", Z: 1, M: [5, 6, 121], c: "41/121", cPi: "123/88", how: "GP search (consts.py), |M|=3; cert chain{5,6,121}", star: false}
+  - {id: "14580#1", name: "A5 3^4' E 3^1", Z: 3, M: [5, 6, 81], c: "137/405", cPi: "137/108", how: "GP search (consts.py), |M|=3; cert [5 | 3*chain{2,27}(1-1/5)]", star: false}
+  - {id: "14880#1", name: "L2(31)", Z: 1, M: [32, 248, 465, 620], c: "91/2480", cPi: "91/640", how: "GP search (consts.py), |M|=4; cert [32 | 248(1-1/4) | 620(1-1/2) | 465(1-1/4)]", star: false}
+  - {id: "15000#1", name: "A5 2^1 x 5^3", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "15000#2", name: "A5 2^1 x N 5^3", Z: 2, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "15000#3", name: "A5 2^1 5^2 C 5^1", Z: 5, M: [5, 6], c: "1/3", cPi: "5/4", how: "GP search (consts.py), |M|=2; cert chain{5,6}", star: false}
+  - {id: "15120#1", name: "A7 3^1 x 2^1", Z: 6, M: [7, 15], c: "1/5", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,15}", star: false}
+  - {id: "15360#1", name: "A5 ( 2^4 E ( 2^1 A x 2^1 A ) ) C ( 2^1 x 2^1 )", Z: 16, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#2", name: "A5 2^1 x ( 2^4 E ( 2^1 A x 2^1 ) ) C 2^1", Z: 16, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#3", name: "A5 2^4 x 2^4", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#4", name: "A5 2^4 C 2^4'", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#5", name: "A5 2^4 x 2^4'", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#6", name: "A5 2^4' x 2^4'", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15360#7", name: "A5 2^4' A 2^4'", Z: 1, M: [5, 6, 16], c: "11/30", cPi: "11/8", how: "GP search (consts.py), |M|=3; cert [5 | 2*chain{3,8}(1-1/5)]", star: false}
+  - {id: "15600#1", name: "L2(25) 2^1 = SL(2,25)", Z: 2, M: [26, 65, 300], c: "16/325", cPi: "1/5", how: "GP search (consts.py), |M|=3; cert [26 | 65(1-1/2) | 300(1-1/13)]", star: false}
+  - {id: "16464#1", name: "L3(2) 2^1 7^2", Z: 1, M: [7, 8], c: "1/4", cPi: "7/8", how: "GP search (consts.py), |M|=2; cert chain{7,8}", star: false}
+  - {id: "17280#1", name: "A6 3^1 x 2^4", Z: 3, M: [6, 10, 15, 16], c: "3/10", cPi: "9/8", how: "GP search (consts.py), |M|=4; cert [6 | 15(1-1/2) | 2*chain{5,8}(1-1/3)]", star: false}
+  - {id: "19656#1", name: "L2(27) 2^1 = SL(2,27)", Z: 2, M: [28, 351, 378, 819], c: "893/22113", cPi: "893/5832", how: "GP search (consts.py), |M|=4; cert [351 | 819(1-1/3) | 14*chain{2,27}(1-1/117)]", star: false}
