@@ -1,0 +1,9 @@
+A5xC11 |G|=660 core=A5 subgroups=117 uniform: 3000 fams, below1=0 fails(<7/8)=
+0 min=1
+A5xC11 total families evaluated=33750 below1=1202 fails(<7/8)=0 min ratio=7/8
+SL25xC11 |G|=1320 core=SL(2,5) subgroups=151 uniform: 2000 fams, below1=
+0 fails(<7/8)=0 min=1
+SL25xC11 total families evaluated=32000 below1=853 fails(<7/8)=0 min ratio=7/8
+S5xC11 |G|=1320 core=A5 subgroups=311 uniform: 2000 fams, below1=
+0 fails(<7/8)=0 min=1
+S5xC11 total families evaluated=32000 below1=441 fails(<7/8)=0 min ratio=9/10

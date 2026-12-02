@@ -6,6 +6,8 @@ A computer-assisted check, with two independent implementations that agree.
 solvable residual is A5, SL(2,5), A6, SL(2,9), 3.A6 or PerfectGroup(1920,4), for every solvable quotient.
 [CORES.md](shell/CORES.md) extends the shell theorem to every nonabelian simple core of order ≤ 20160 and its
 perfect central covers, under a prime condition (Theorem S in Lean; row constants on paper).
+[LARGEPRIMES.md](shell/LARGEPRIMES.md) removes the prime condition for A5, SL(2,5) and A6 except at the prime 7:
+if 7 does not divide |G|, every part contains the core (Theorem L; paper plus exact computation, refereed).
 
 ## Statement
 

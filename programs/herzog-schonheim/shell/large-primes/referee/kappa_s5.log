@@ -1,0 +1,15 @@
+group S5 order 120 subgroups 156 indices [2, 5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120] antichains 52
+  antichain (24, 40, 60) min_union 7 n*dens 8 ratio 7/8 (0.87500)
+  antichain (24, 30, 40) min_union 9 n*dens 10 ratio 9/10 (0.90000)
+  antichain (20, 24, 30) min_union 11 n*dens 12 ratio 11/12 (0.91667)
+  antichain (12, 30, 40) min_union 13 n*dens 14 ratio 13/14 (0.92857)
+  antichain (15, 24, 40) min_union 13 n*dens 14 ratio 13/14 (0.92857)
+  antichain (12, 20, 30) min_union 15 n*dens 16 ratio 15/16 (0.93750)
+  antichain (15, 20, 24) min_union 15 n*dens 16 ratio 15/16 (0.93750)
+  antichain (12, 15, 40) min_union 17 n*dens 18 ratio 17/18 (0.94444)
+  antichain (10, 15, 24) min_union 19 n*dens 20 ratio 19/20 (0.95000)
+  antichain (12, 15, 20) min_union 19 n*dens 20 ratio 19/20 (0.95000)
+  antichain (10, 12, 15) min_union 23 n*dens 24 ratio 23/24 (0.95833)
+  antichain (6, 15, 40) min_union 25 n*dens 26 ratio 25/26 (0.96154)
+  antichain (6, 15, 20) min_union 27 n*dens 28 ratio 27/28 (0.96429)
+RESULT S5 kappa = 7/8 (0.875000); antichains below 1: 13; nodes 970647

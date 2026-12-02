@@ -1,0 +1,4 @@
+A6 subgroups: 501 (98s)
+indices: [6, 10, 15, 20, 30, 36, 40, 45, 60, 72, 90, 120, 180, 360] (100s)
+nodes=67878 time=100s
+CERTIFIED: kappa(A6) >= 3/5 (0.6)

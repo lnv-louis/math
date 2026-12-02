@@ -1,0 +1,2 @@
+Lemma K step 6: 20000 random families, fails=0, min ratio dens2/dens1=1
+A5 witness: a=(1, 2, 0, 3, 4) b=(0, 3, 4, 1, 2) |union|=7 60*dens=8 -> Sun fails: True
