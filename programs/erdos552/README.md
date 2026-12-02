@@ -10,3 +10,4 @@
 - [Polarity parent comparison](polarity-parents.md): plane and polarity classes through order 9; the saved order-27 witness also fails to embed at plane orders 17 and classical 19, or in the collinearity graph of GQ(2,4).
 - [Sidon sum graphs](sidon-sum.md): exact small abelian-group data, checked gap-order witnesses, and a conditional obstruction to the all-order route.
 - [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
+- [Random-greedy bounds](random-greedy.md): the uniform process stops below square-root degree; random deletion from a plane achieves the all-order leading term.
