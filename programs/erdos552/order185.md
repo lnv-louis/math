@@ -109,3 +109,50 @@ at each of $k=12,13$ reached the 10,000-conflict limit
 without a decision. The cases represent all graphs of the
 corresponding minimum degree, not only rewired hosts, but
 the budget stops do not rule out degree 12 or 13.
+
+## Minimum degree 13: irregularity and a high-degree packing bound
+
+A 13-regular graph on 185 vertices is impossible by handshaking,
+so no defect-spectrum calculation is needed in the regular case.
+Write $a,b$ for the counts of vertices of degrees 14 and 15.
+All degrees are in $\{13,14,15\}$ by the local defect bound.
+Handshaking gives $a$ odd, and summing defect degrees gives
+$26a+54b\le185\cdot28=5180$.
+
+In fact **$b\le44$**. For the set $B$ of degree-15 vertices
+let $t$ count twice its internal edges, $u$ its edges to
+degree-14 vertices, and $v=15b-t-u$ its edges to degree-13
+vertices. Each degree-15 vertex has neighboring excess at
+most four, so $2t+u\le4b$. Each degree-14 vertex has neighboring
+excess at most 16, so $u\le8a$. Each pair in $B$ has at most one
+common neighbor. The sum of $\binom{|N(w)\cap B|}{2}$ over all
+$w$ is therefore at most $\binom b2$. For a class of size $s$
+receiving $j$ incidences this sum is at least
+$s\binom q2+rq$ where $j=sq+r$, $0\le r<s$: moving an incidence
+from an entry at least two larger to a smaller entry reduces
+the sum. Apply this to $(j,s)=(t,b),(u,a),(v,185-a-b)$.
+`verify_order185.py` checks the resulting integer inequalities,
+including $v\le13(185-a-b)$ and $t$ even. They allow $b=0,\ldots,44$;
+these are feasible counts for the inequalities, not graphs.
+
+The [odd-square cubic](odd_square.md) does not transfer even
+when $b=0$. For the degree-14 indicator $h$ and $z=Ah$ we have
+$A\mathbf1=13\mathbf1+h$ and $Az=13h+a\mathbf1-Dh$.
+The candidate span $\langle\mathbf1,h,z\rangle$ is invariant
+exactly when $Dh$ belongs to it. For instance, if $a=1$,
+$Dh$ is a zero-one vector supported on 16 of the 184 lower-degree
+vertices. But any zero-one vector in that span is constant on
+each of the lower-degree classes of size 14 and 170 defined by
+adjacency to the exceptional vertex. No union of those two
+classes has size 16. Thus even the one-exception degree pattern
+does not yield that cubic, and the packing conditions do not
+exclude the pattern. The minimum-degree-13 exclusion is open.
+
+Minimum degree 12 was not subjected to a further search here.
+The regular case is now allowed by handshaking. Its defect graph
+would be 52-regular and connected, with Laplacian gap at least
+$185-12^2=41$ by the [regular identity](spectral.md). That
+identity does not enumerate the defect eigenvalues as it did
+for the 2-regular case. In the irregular case the unknown
+degree-excess diagonal likewise prevents the regular spectral
+reduction.
