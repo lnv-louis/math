@@ -6,6 +6,8 @@ there are infinitely many $n$ with $f(n)\le n+\sqrt n-c$.
 
 See [the lower-bound envelope](ENVELOPE.md) for the 10,000-row deficit
 census and the polarity-pencil bound in terms of prime-power gaps.
+See [the repair tests](REPAIRS.md) for restrictions on adding vertices
+to punctured polarity cores in three of those windows.
 
 ## Checked values and increments
 
