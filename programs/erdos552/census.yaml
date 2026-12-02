@@ -4,7 +4,11 @@ data: census.tsv
 reproduce: |
   c++ -std=c++20 -O3 census.cpp -o /tmp/erdos552-census
   for n in $(seq 1 15); do geng -qcf "$n" | /tmp/erdos552-census; done
-check: python3 verify.py census.tsv
+check: python3 verify.py census.tsv near-extremal.tsv filtered.tsv
 method: Disconnected graphs cannot be saturated; each nonedge needs a three-edge path.
 deficit: floor(sqrt(N)) minus the largest minimum degree.
 histograms: "value:count over unlabeled graphs; the edge histogram uses only extremizers."
+certificates: near-extremal.tsv
+filtered: filtered.tsv
+filtered_reproduce: "geng -qcf -d<min_degree_filter> <N> | /tmp/erdos552-census"
+proof: structure.md
