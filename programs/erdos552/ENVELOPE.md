@@ -36,15 +36,42 @@ $(1+2/(q-1))(q-p)$ on a block $p^2<n\le q^2$ of consecutive prime
 powers. This is an upper estimate on $D$, not a lower bound on it.
 
 If the next-prime gap from $x$ is $O(x^\theta)$, this gives
-$D(n)\le O(n^{\theta/2})$. The [Burr–Erdős–Faudree–Rousseau–Schelp
-bound](https://www.renyi.hu/~p_erdos/1989-32.pdf) quoted for #552 is
-$6n^{11/40}$. The pencil estimate with
-[Baker–Harman–Pintz](https://doi.org/10.1112/S0024611501013131)
-gives $O(n^{21/80})$. Using [Runbo Li's preprint, Theorem 3](https://arxiv.org/abs/2610.18923v2),
+$D(n)\le O(n^{\theta/2})$. Using [Runbo Li's preprint, Theorem 3](https://arxiv.org/abs/2610.18923v2),
 which states a left prime-interval exponent $0.52-\eta$ for some
 $\eta>0$, gives the corresponding $O(n^{0.26-\eta/2})$.
 A left interval at $x+2x^\theta$ lies to the right of $x$ for large
 $x$ when $\theta<1$, so it suffices for this application.
+
+### Prior work
+
+**The exponent $21/80$ is already in print.** The [problem page](https://www.erdosproblems.com/552)
+quotes $6n^{11/40}$ from [Burr–Erdős–Faudree–Rousseau–Schelp,
+Theorem 2](https://www.renyi.hu/~p_erdos/1989-32.pdf). Their probabilistic
+deletion argument is conditional on a consecutive prime-gap exponent.
+[Chen–Zhang–Zhang (2025), p. 297, immediately after Theorem 2.7](https://ccj.pku.edu.cn/Article/DownLoad?id=679227200979013&type=ArticleFile)
+explicitly give the $O(n^{21/80})$ upper/lower gap using
+[Baker–Harman–Pintz](https://doi.org/10.1112/S0024611501013131).
+The pencil gives a deterministic, local estimate, not a new asymptotic exponent.
+
+**The integer pencil bound follows from prior constructions.**
+[Gonçalves–Monte Carmelo–Nakaoka, Lemma 6.2 and Construction B](https://arxiv.org/abs/1710.06383)
+give in their 2017 preprint, for $1\le d\le q$, a $d$-regular
+subgraph on $d+1$ parts of size $q$ using only edges between parts.
+For $d<q$ only finite classes are retained, so every
+vertex has at most one neighbour in each other part. For $d=q$
+there is also an infinity part; every finite vertex has at most
+one neighbour in it, and it is independent. Set
+$d=\lfloor(n-1)/(q-1)\rfloor$. When $q\le n<q^2$, delete
+$q(d+1)-(n+d-1)$ vertices (between 2 and $q$) from one part,
+choosing the infinity part when $d=q$.
+The remaining $n+d-1$ vertices have minimum degree at least $d-1$,
+yielding $f(n)\ge n+d$. This recovers the same bound, even though their
+paper states multipartite Ramsey results rather than this formula.
+The [#552 forum note](https://www.erdosproblems.com/forum/thread/552#post-1527)
+concerns exact near-square cases; the Zhang–Broersma–Chen wheel transfer,
+the Zhang–Chen–Cheng near-square work, and [Boza's preprint](https://arxiv.org/abs/2409.12770)
+did not provide an earlier explicit statement of the all-$n$ pencil
+formula in this audit. No novelty claim is needed for the formula.
 
 ## Finite inputs and census
 
@@ -109,6 +136,10 @@ $2\le m<100$; that is a statement about the inputs, not proof of
 nontightness elsewhere. None of these upper bounds falls below
 $n+\sqrt n$. In particular the symbolic refinements leave excess at
 least $\lceil\sqrt n\rceil$; they do not supply a growing saving.
+
+See [polarity stability](STABILITY.md) for the edge deficit required
+by this route, a counterexample to same-order completion, and a
+localized completion statement that would suffice for part (ii).
 
 [JumpCounting.lean](JumpCounting.lean) checks the real-valued pencil
 inequality conditional on its integer lower bound, and the implication
