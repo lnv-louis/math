@@ -1,0 +1,2 @@
+A5xV4.sub: r=240 subgroups=601 indices=[2, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120, 240] antichains=98 cases=3248 pack computed for 8 H (195s)
+  OPEN (H, A, B) = ((12, 20, 30), (), (12, 20, 30)) UB=0.12274 -> |T| <= 29.46; mu(H)=28 pack=211

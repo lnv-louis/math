@@ -1,0 +1,25 @@
+S4: r=24 subgroups=30 indices=[2, 3, 4, 6, 8, 12, 24] (0s)
+  antichains=14 cases(H,A,B)=128 needed_pack=0 fail=0 crude35=False min_gap=0.00205 at H=(24,) A=() B=(24,) (0s)
+  closed by new checks (after packing): {"FC7'": 88, 'R7': 18, 'AB': 22}
+S3xS3: r=36 subgroups=60 indices=[2, 3, 4, 6, 9, 12, 18, 36] (0s)
+  antichains=19 cases(H,A,B)=244 needed_pack=0 fail=0 crude35=False min_gap=0.00136 at H=(36,) A=() B=(36,) (0s)
+  closed by new checks (after packing): {"FC7'": 157, 'R7': 30, 'AB': 57}
+A5: r=60 subgroups=59 indices=[5, 6, 10, 12, 15, 20, 30, 60] (0s)
+  antichains=26 cases(H,A,B)=548 needed_pack=8 fail=0 crude35=False min_gap=0.00029 at H=(12, 20, 30) A=() B=(12, 30) (0s)
+  closed by new checks (after packing): {"FC7'": 454, 'R7': 79, 'AB': 15}
+SL25: r=120 subgroups=76 indices=[5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120] (3s)
+  antichains=50 cases(H,A,B)=1328 needed_pack=11 fail=0 crude35=False min_gap=0.00015 at H=(20, 24, 30) A=() B=(20, 24, 30) (3s)
+  closed by new checks (after packing): {"FC7'": 1117, 'R7': 189, 'AB': 22}
+S5: r=120 subgroups=156 indices=[2, 5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120] (4s)
+  antichains=53 cases(H,A,B)=1364 needed_pack=9 fail=0 crude35=False min_gap=0.00014 at H=(24, 40, 60) A=() B=(24, 60) (4s)
+  closed by new checks (after packing): {"FC7'": 1136, 'R7': 192, 'AB': 36}
+A5xC2: r=120 subgroups=164 indices=[2, 5, 6, 10, 12, 15, 20, 24, 30, 40, 60, 120] (4s)
+  antichains=53 cases(H,A,B)=1364 needed_pack=17 fail=0 crude35=False min_gap=0.00014 at H=(24, 40, 60) A=() B=(24, 60) (4s)
+  closed by new checks (after packing): {"FC7'": 1132, 'R7': 196, 'AB': 36}
+A5xC3: r=180 subgroups=148 indices=[3, 5, 6, 10, 12, 15, 18, 20, 30, 36, 45, 60, 90, 180] (13s)
+  antichains=99 cases(H,A,B)=6204 needed_pack=22 fail=0 crude35=False min_gap=0.00005 at H=(12, 20, 30, 45) A=(20,) B=(20, 30, 45) (14s)
+  closed by new checks (after packing): {"FC7'": 5384, 'R7': 731, 'AB': 89}
+A5xC4: r=240 subgroups=269 indices=[2, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120, 240] (40s)
+  FAIL H=(12, 20, 30) A=() B=(12, 20, 30) LB=-0.00180 UB=0.00000 (muA+muB)/r=0.11667 UB78=0.12202
+  antichains=99 cases(H,A,B)=3252 needed_pack=26 fail=1 crude35=False min_gap=-0.00180 at H=(12, 20, 30) A=() B=(12, 20, 30) (41s)
+  closed by new checks (after packing): {"FC7'": 2550, 'R7': 437, 'AB': 264}

@@ -1,0 +1,11 @@
+bad S=(12, 20, 30) |T0|=7: 3600 realizations with sstar=31/60 (0.5167) A&B-possible=False
+bad S=(12, 15, 20) |T0|=9: 7200 realizations with sstar=31/60 (0.5167) A&B-possible=False
+bad S=(10, 12, 15) |T0|=11: 7200 realizations with sstar=31/60 (0.5167) A&B-possible=False
+bad S=(6, 15, 20) |T0|=13: 7200 realizations with sstar=31/60 (0.5167) A&B-possible=False
+bad S=(6, 10, 15) |T0|=15: 7200 realizations with sstar=31/60 (0.5167) A&B-possible=True
+Pi_C=5/4 (5-group): fails  mu in [6.5413, 6.4179]  binding lo=('Jdef', (6, 10, 15), Fraction(31, 60), 1, 1) hi=('x', 29, 1, 1)
+Pi_C=3/2 (3-group): fails  mu in [74.0452, -1.0000]  binding lo=('Jdef', (6, 15, 20), Fraction(31, 60), 1, 0) hi=('Jdef', (6, 10, 15), Fraction(31, 60), 1, 1)
+Pi_C=15/8 ({3,5}): fails  mu in [0.0000, -1.0000]  binding lo=None hi=('Jdef', (6, 10, 15), Fraction(31, 60), 1, 1)
+Pi_C=2 (2-group): fails  mu in [0.0000, -1.0000]  binding lo=None hi=('Jdef', (6, 10, 15), Fraction(31, 60), 1, 1)
+pairwise non-coprime index sets with size sum 31: [(6, 10, 12, 15, 20, 30, 60)]
+bad realizations (all five triples): 32400

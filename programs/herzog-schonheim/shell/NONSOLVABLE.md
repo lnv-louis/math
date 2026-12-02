@@ -198,3 +198,9 @@ python3 -B spot.py             # spot checks
 ```
 
 Each script rewrites its own log; a rerun gives logs identical to the committed ones. The author's scripts are the record of the search; they ran in a working layout and need path changes to rerun.
+
+## References
+
+Full list: [SHELL.md](SHELL.md#references). "Menon x.y" refers to:
+
+- [Menon] M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable.
