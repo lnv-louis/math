@@ -6,7 +6,7 @@ ball in a graph of girth at least five and minimum degree \(k\)
 has at least \(1+k+k(k-1)=k^2+1\) vertices. Equality in the
 regular case gives a Moore graph. The Hoffman–Singleton theorem
 allows only degrees \(2,3,7,57\); the first three occur and \(57\)
-is open. The [Exoo–Jajcay survey](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS16/pdf/)
+is open. The [Exoo–Jajcay survey](https://www.combinatorics.org/files/Surveys/ds16/ds16v3-2013.pdf)
 gives the exact orders \(5,10,19,30,40,50\) for degrees \(2\)–\(7\).
 
 The [House of Graphs table](https://houseofgraphs.org/meta-directory/cages)
@@ -52,7 +52,12 @@ the relevant target there is \(k-O(1)\).
   powers \(q\ge13\)). His construction at \(q=5,k=7\) is the
   Hoffman–Singleton graph.
 - [Abreu–Funk–Labbate–Napolitano](https://combinatorialpress.com/ars-articles/volume-088-ars-articles/a-0-1-matrix-framework-for-elliptic-semiplanes/)
-  give the semiplane incidence matrices. [Funk](https://ese-journals.unisalento.it/index.php/notemat/article/view/i15900932v29n1supplp91)
+  give the semiplane incidence matrices. Their
+  [girth-five paper](https://doi.org/10.1016/j.disc.2007.04.031)
+  extends Murty's construction beyond degree \(q+2\); Murty's
+  original \(q+2\)-regular graphs have order \(2q^2\) for powers
+  \(q\) of primes at least five.
+  [Funk](https://ese-journals.unisalento.it/index.php/notemat/article/view/i15900932v29n1supplp91)
   and [Abreu–Araujo-Pardo–Balbuena–Labbate](https://arxiv.org/abs/1111.3277)
   use incidence-graph amalgams. The latter paper gives
   \(2(q^2-1)\) vertices at degree \(q+3\) for
@@ -78,8 +83,9 @@ would already contradict the open [Erdős–Simonovits leading-term
 conjecture](https://www.erdosproblems.com/573): along its orders
 it gives \(kv/2=(1/2-o(1))v^{3/2}\) edges with neither triangles
 nor four-cycles, versus the conjectured coefficient \(1/(2\sqrt2)\).
-[Ma–Yang](https://doi.org/10.1017/fms.2025.10100) improve the
-second-order lower bound but do not resolve that leading term.
+[Ma–Yang](https://doi.org/10.1017/fms.2025.10100) give an
+\(\Omega(v^{5/4})\) improvement over the bipartite extremal
+number at all \(v\ge7\), but do not resolve that leading term.
 This limitation concerns girth at least five; it does not
 exclude near-square-degree graphs with triangles.
 

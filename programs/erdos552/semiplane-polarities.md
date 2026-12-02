@@ -7,10 +7,14 @@ classes of equal size \(b\). Let \(v\) be the size of one side.
 Counting the covered pairs at a point gives \(v=k(k-1)+b\).
 [Abreu–Funk–Labbate–Napolitano](https://combinatorialpress.com/ars-articles/volume-088-ars-articles/a-0-1-matrix-framework-for-elliptic-semiplanes/)
 give finite-field models; the
-[2022 configuration survey](https://doi.org/10.1007/s10623-022-01080-w)
-lists Baker's semiplane as the known exception to the construction
-by deleting a closed Baer subset of a projective plane (allowing
-the empty subset). This is not a classification of all semiplanes.
+[2022 configuration paper](https://arxiv.org/abs/2104.04880)
+lists Baker's and Mathon's semiplanes as the known exceptions
+to the construction by deleting a closed Baer subset of a
+projective plane (allowing the empty subset). This is not a
+classification of all semiplanes. Mathon's has
+\((v,k,b)=(135,12,3)\); the spectral bound below applies if
+it admits a polarity. The polarity computation here is only
+for Baker's example.
 
 ## Quotient by a polarity
 
