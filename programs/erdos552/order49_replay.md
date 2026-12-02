@@ -67,3 +67,15 @@ All five are infeasible with Giraudin's outer-graph encoding:
 run **python3 verify_square25.py /path/to/extracted/anc** with
 PySAT. This reproduces the published upper bound at 25 by a
 different argument, without yielding a general square exclusion.
+
+The same count bounds the number of high vertices in each
+partner pair by $d-4$, since a matching in an odd group of
+size $d-2$ covers at most $d-3$ vertices. The root's neighbors
+all have degree $d$, so the total number of high vertices is
+at most $1+(d+1)(d-4)/2$. Both restrictions assume minimum
+degree at least $d$. At minimum degree $d-1$, the two-path
+count about a degree-$(d+1)$ root only guarantees $(d+1)(d-2)
+=d^2-d-2$ endpoints other than the root. The equality forcing
+the perfect pairing and full group partition no longer follows.
+Thus excluding the partner-group models establishes at most
+$\mu(d^2)\le d-1$, even if $d-1,d,d+1$ are all non-prime-powers.
