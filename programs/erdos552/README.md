@@ -9,6 +9,69 @@ census and the polarity-pencil bound in terms of prime-power gaps.
 See [the repair tests](REPAIRS.md) for restrictions on adding vertices
 to punctured polarity cores in three of those windows.
 
+## SUMMARY
+
+- **Values and jumps.** Checked the exact-value and increment census,
+  including the arithmetic for $f(39)=46$, $f(51)=59$, $f(83)\le93$
+  and the literature value $f(42)=49$. The earlier unrestricted SAT
+  case at 39 timed out; the spectral check closes it. The 111-vertex
+  construction gives $f(101)=112$ and $f(91)\ge101$; neither value was
+  found in the surveyed sources, which does not establish priority.
+  [Census and countermodel](https://github.com/lnv-louis/math/commit/6e9b7fc),
+  [census correction](https://github.com/lnv-louis/math/commit/b766369),
+  [early SAT](https://github.com/lnv-louis/math/commit/49ee112),
+  [spectral certificates](https://github.com/lnv-louis/math/commit/ca63631),
+  [value audit](https://github.com/lnv-louis/math/commit/81a3014),
+  [111-vertex construction](https://github.com/lnv-louis/math/commit/3cc626b),
+  [source audit](https://github.com/lnv-louis/math/commit/2d9dcf9).
+- **Jump and deletion bounds.** Lean checks the net-stationary-step
+  bounds and a model showing that the cited numeric constraints alone
+  do not force savings. Powers of two have a full no-saving square
+  block; the odd prime-power shift leaves a gap, with a local numeric
+  countermodel. Polarity deletions give lower bounds at $q^2-q+1$ and
+  $q^2+q$ under the stated order hypotheses. The omitted shifted index
+  saves less than $1/2$, and fixed offsets above prime-power squares
+  cannot yield growing savings.
+  [Jump lemmas](https://github.com/lnv-louis/math/commit/6e9b7fc),
+  [odd gap](https://github.com/lnv-louis/math/commit/2ab354f),
+  [deletions](https://github.com/lnv-louis/math/commit/a88f4ce),
+  [offset bounds](https://github.com/lnv-louis/math/commit/e029837).
+- **Envelope and stability.** The lower-bound envelope through
+  $10^4$ peaks at deficit $7.263654418$ at $n=7968$; this is not a
+  Ramsey saving. Polarity pencils and prime gaps give
+  $D(n)=O(n^{21/80})$; the exponent is already in the 2025 survey
+  and the pencil bound follows from a published construction.
+  Same-order plane completion fails in an infinite family. The
+  $k=1,2$ cap and pencil constraints narrow, but do not prove,
+  bounded-window completion. Exact maximum minimum degrees on
+  43 and 111 vertices are 6 and 10; a checked 43-vertex graph
+  with minimum degree 5 cannot embed in polarity graphs of order
+  at most 8. The restricted order-111 search for a similar
+  obstruction timed out. Deficit-window repair bounds and examined
+  non-plane templates gave no envelope improvement.
+  [Envelope](https://github.com/lnv-louis/math/commit/a418b77),
+  [provenance and stability](https://github.com/lnv-louis/math/commit/8f5c6d6),
+  [near-design bounds](https://github.com/lnv-louis/math/commit/3cc626b),
+  [completion obstruction](https://github.com/lnv-louis/math/commit/2d9dcf9),
+  [repair bounds](https://github.com/lnv-louis/math/commit/6875084).
+- **Upper-bound dead ends and the open case at 83.** At order 92,
+  possible degrees are 9–11, the degree-9 count exceeds the
+  degree-11 count by at least two, and degree-11 vertices force
+  triangles. The extremal edge interval $[452,459]$ does not
+  exclude a minimum-degree-9 witness. Restricted polarity searches
+  have not produced a witness and cannot prove unrestricted
+  nonexistence. The spectral regularity gate cannot reach any
+  strict-saving target; neither scan through $10^4$ certified one.
+  The local LP, two-edge SDP, and four-vertex flag SDP all admit
+  exact feasible vectors at order 92, not graphs. The unrestricted
+  cubing search has no checked resolution: $f(83)\in\{92,93\}$.
+  No positive saving has been verified here, and the infinitely-many
+  savings question remains open.
+  [Order-92 structure](https://github.com/lnv-louis/math/commit/5c6d46a),
+  [spectral barrier](https://github.com/lnv-louis/math/commit/a07de99),
+  [LP, SDP and cubing](https://github.com/lnv-louis/math/commit/587530c),
+  [four-vertex flags](https://github.com/lnv-louis/math/commit/140e3c1).
+
 ## Checked values and increments
 
 The consecutive exact values from [OEIS A006672](https://oeis.org/A006672),
@@ -446,7 +509,11 @@ python3 programs/erdos552/search_cubes.py --jobs 12 --depth 3 \
 ```
 
 The parallel driver uses POSIX fork and reuses each worker's solvers.
-Passes double the conflict budget for unresolved cubes. The driver
+Passes double the conflict budget for unresolved cubes.
+Use `--split-after K` to refine open cubes after pass `K`, or
+`--resume-root-log FILE --split-after 0` to refine on resuming an
+unrefined run with identical initial cubing options. Resume skips
+only logged UNSAT roots, not budget-exhausted roots. The driver
 checks SAT witnesses directly but does not export independently
 checkable UNSAT proof logs.
 

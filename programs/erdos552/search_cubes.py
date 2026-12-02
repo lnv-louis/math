@@ -1,9 +1,12 @@
 import argparse
 import os
+import re
+from ast import literal_eval
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import combinations
 from multiprocessing import get_context
+from pathlib import Path
 from random import Random
 
 from pysat.solvers import Solver
@@ -52,10 +55,13 @@ def conquer(job):
     return status, extract(set(solver.get_model())) if status else None
 
 
-def build(order, degree, matchings, depth, probes):
+def outside_edges(order, degree):
     # The edge variables are allocated first, in this same pair order.
-    variables = [i for i, (u, _) in enumerate(combinations(range(order), 2), 1)
-                 if u > degree]
+    return [i for i, (u, _) in enumerate(combinations(range(order), 2), 1) if u > degree]
+
+
+def build(order, degree, matchings, depth, probes):
+    variables = outside_edges(order, degree)
     pending = []
     for matching in matchings:
         cnf, extract = unrestricted(order, degree, matching, wedges=True)
@@ -66,6 +72,24 @@ def build(order, degree, matchings, depth, probes):
               f'{len(cnf.clauses)} clauses', flush=True)
         pending.append([(matching, cube) for cube in cubes])
     return [group[i] for i in range(max(map(len, pending))) for group in pending if i < len(group)]
+
+
+def resume_roots(pending, log):
+    unsat = set()
+    for line in log.splitlines():
+        result = re.fullmatch(r'UNSAT: matching=(\d+), cube=(\(.*\)), conflicts=\d+', line)
+        if result:
+            unsat.add((int(result[1]), literal_eval(result[2])))
+    if not unsat.issubset(pending):
+        raise ValueError('previous UNSAT cubes do not match the generated root cubes')
+    return [item for item in pending if item not in unsat]
+
+
+def refine(pending, variables, depth, probes):
+    rng = Random(553)
+    return [(matching, child)
+            for matching, prefix in pending
+            for child in lookahead(SOLVERS[matching][0], variables, depth, probes, rng, prefix)]
 
 
 def self_test():
@@ -88,9 +112,17 @@ def self_test():
                         statuses.append(status)
                         if status:
                             verified(order, degree, extract(set(solver.get_model())))
+                        children = list(lookahead(solver, list(range(1, cnf.nv + 1)),
+                                                  1, 4, Random(553), cube))
+                        assert all(child[:len(cube)] == cube for child in children)
+                        assert status == any(solver.solve(assumptions=list(child)) for child in children)
                     assert direct == any(statuses)
                 cases += 1
-    print(f'Wedge cubing agrees with direct SAT on {cases} small formulas')
+    roots = [(0, (1,)), (0, (-1,))]
+    log = 'UNSAT: matching=0, cube=(1,), conflicts=100000\nBUDGET: matching=0, cube=(-1,), conflicts=100000'
+    assert resume_roots(roots, log) == roots[1:]
+    print(f'Wedge cubing and refinement agree with direct SAT on {cases} small formulas')
+    print('Root-log resume preserves budget-exhausted cubes')
 
 
 def main():
@@ -100,6 +132,11 @@ def main():
     parser.add_argument('--probes', type=int, default=5)
     parser.add_argument('--conflicts', type=int, default=100_000)
     parser.add_argument('--passes', type=int, default=1, help='0: keep retrying unresolved cubes')
+    parser.add_argument('--resume-root-log', type=Path,
+                        help='skip UNSAT cubes from a previous unrefined run with the same seed and cubing options')
+    parser.add_argument('--split-after', type=int,
+                        help='refine open cubes once after this many passes (0: before the first pass)')
+    parser.add_argument('--split-depth', type=int, default=1)
     parser.add_argument('--self-test', action='store_true')
     args = parser.parse_args()
     if args.self_test:
@@ -107,14 +144,26 @@ def main():
         return
     if min(args.jobs, args.probes, args.conflicts) < 1 or min(args.depth, args.passes) < 0:
         parser.error('invalid job, cubing, or budget limits')
+    if args.split_depth < 1 or (args.split_after is not None and args.split_after < 0):
+        parser.error('invalid refinement limits')
     order, degree = 92, 9
     # The 459-edge upper bound forces a vertex of degree 9; its
     # neighborhood matching may have any size from 0 through 4.
     pending = build(order, degree, range(5), args.depth, args.probes)
+    if args.resume_root_log:
+        remaining = resume_roots(pending, args.resume_root_log.read_text())
+        print(f'Resumed {len(remaining)} cubes; {len(pending) - len(remaining)} previously UNSAT', flush=True)
+        pending = remaining
     budget, pass_no = args.conflicts, 0
     print(f'Cubes ready: {len(pending)}; starting {args.jobs} workers', flush=True)
     with ProcessPoolExecutor(args.jobs, mp_context=get_context('fork')) as pool:
         while pending and (not args.passes or pass_no < args.passes):
+            if pass_no == args.split_after:
+                refined = refine(pending, outside_edges(order, degree), args.split_depth, args.probes)
+                print(f'Refined {len(pending)} open cubes to {len(refined)} children', flush=True)
+                pending = refined
+                if not pending:
+                    break
             pass_no += 1
             tasks = {pool.submit(conquer, (matching, cube, budget)): (matching, cube)
                      for matching, cube in pending}
