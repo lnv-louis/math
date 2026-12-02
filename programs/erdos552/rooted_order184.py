@@ -82,10 +82,11 @@ if __name__ == "__main__":
     from pysat.formula import IDPool
     from pysat.solvers import Solver
 
-    parser = ArgumentParser(description="Bounded rooted search for a C4-free graph on 184 vertices.")
+    parser = ArgumentParser(description="Bounded rooted search for a C4-free graph.")
     parser.add_argument("degree", type=int, choices=(12, 13))
     parser.add_argument("pairs", type=int, choices=range(7))
+    parser.add_argument("--order", type=int, choices=(184, 185), default=184)
     parser.add_argument("--budget", type=int, default=10000)
     args = parser.parse_args()
-    outcome = rooted_model(184, args.degree, args.pairs, Solver, CardEnc, IDPool, args.budget)
+    outcome = rooted_model(args.order, args.degree, args.pairs, Solver, CardEnc, IDPool, args.budget)
     print(f"k={args.degree}, pairs={args.pairs}: result={outcome[0]}, rounds={outcome[1]}, cycle clauses={outcome[2]}")
