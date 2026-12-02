@@ -356,10 +356,51 @@ is a time to settle the open cubes**, so no full sweep was
 launched. The checkpoint stores budget-limited cubes as open.
 
 Splitting additionally on the exact child excess would
-create up to 39,845 leaves before new pruning. The sampled
-CNFs still have roughly 10–11 million clauses, so a better
-next test is to avoid rebuilding the common-neighbor encoding
-for every leaf: keep an incremental solver per first-level
-root profile, generate common-neighbor constraints by branch,
-and use propagation to select further splits only on hard
-subcases. That alternative was not timed here.
+create up to 39,845 leaves before new pruning.
+
+### Incremental SAT
+
+`incremental185.py` keeps one CaDiCaL 1.9.5 solver per
+first-level profile. Assuming a selector fixes the branch matching
+and its excess cap; learned clauses persist between selectors.
+The initial formula enforces common-neighbor uniqueness for pairs
+with an endpoint at the root or in its neighborhood. For each model
+of that relaxation, add constraints for up to 256 violating outer
+pairs; these constraints also persist across selectors. UNSAT in
+any relaxation refutes that cube; SAT is reported only after checking
+the entire graph. The tool tries both signs of up to 12 branch-edge
+pivots by unit propagation and splits on the one that forces the
+most assignments on the weaker side, preferring a propagating
+conflict. A parent closes only when both children close.
+
+With seed 552185, sample 24 profiles uniformly among those with
+at least two open matching sizes. Across 12 workers the initial
+formulas contained 2.12–2.24 million clauses, versus roughly
+10–11 million for the earlier eager formulas. Mean build time
+was 1.55 seconds per profile. None of the 58 second-level cubes
+closed at a 15-second soft cap and 30,000 conflicts. Splitting
+one open cube per profile generated 48 child attempts at a
+10-second soft cap: no child closed, and both signs of every
+chosen pivot survived propagation. No attempt even produced a
+model of the initial relaxation. Time limits are checked between
+conflict-limited calls, so the measured mean times exceeded the
+caps: 29.54 seconds per second-level cube and 27.53 per child.
+Extrapolating those times to all 4,088 profiles, 8,435 matching
+cubes and two children per profile gives a **capped pass of
+about 11.1 hours**, not an estimate for an exact refutation.
+
+A four-profile follow-up ran with four workers, a 60-second
+soft cap on matching cubes, and 30 seconds per child down to
+depth two. All 18 matching cubes remained open (mean 61.02
+seconds). Propagation closed two of the 22 child attempts, both
+under matching size zero of profile 0; the surviving subtree
+remained open. Two profiles reached models of the relaxation
+and required 13 rounds of additional pair constraints in total.
+No full sweep was launched: solver reuse substantially reduced
+setup cost, but none of the tested matching cubes closed. A larger
+exact run should wait for constraints that couple the interbranch
+matchings to the common-neighbor counts among outer vertices.
+
+The small-order check (`incremental185.py --verify`) recovers
+degree 4 and excludes degree 5 at 17–24, using 17 assumption
+cubes and 78 rounds of lazy constraints.
