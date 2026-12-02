@@ -196,6 +196,47 @@ $r^2-1=(q^2+q)+q$ vertices of minimum degree at least $q$, as needed.
 Without the prime-power assumption on $q+1$, these arguments do not
 give the same bound near $q^2+q$.
 
+## SAT checks for the first unresolved values
+
+[search_graph.py](search_graph.py) uses `python-sat` to test whether a
+$C_4$-free graph on $N$ vertices can have minimum degree $d=N-n$.
+Every satisfying assignment is checked again as a graph. The
+unrestricted encoding forbids the three four-cycles on each four-set
+and constrains vertex degrees. From any vertex $v$, the nonbacktracking
+two-step walks end at distinct vertices other than $v$, so
+$\deg(v)(d-1)\le N-1$. If $N<d(d+1)+1$ and $d>0$, the same count
+rules out minimum degree $d+1$. A degree-$d$ vertex can then be labeled 0. Its
+neighbors induce a matching. When that matching has $m$ edges, the
+neighbors must use at least $d(d-1)-2m$ distinct vertices outside the
+closed neighborhood of 0; relabeling these disjoint groups gives the
+symmetry breaking in the search. The unrestricted encoding agreed
+with direct graph enumeration at every degree threshold on 2–6 vertices.
+
+| $n$ | Test order $N$ | Result |
+| --- | --- | --- |
+| 39 | 46 | In the unrestricted search, root matching of size 2 was UNSAT; size 3 timed out. These are the only feasible sizes. |
+| 39, 42, 44, 46 | 46, 49, 51, 53 respectively | No induced subgraph of the order-7 projective polarity graph has the required minimum degree 7. |
+
+The restricted answers were cross-checked by closing deletion sets
+under two rules: a deleted point forces any adjacent absolute point
+to be deleted, and a deleted pair forces its unique common polar
+point to be deleted (if this is one of the pair it is already deleted).
+A surviving absolute point cannot lose a neighbor, and a surviving
+nonabsolute point cannot lose two. The closure enumeration up to
+size 11 gave sizes 0, 1, 3, and 5 only, excluding the required deletion
+counts 11, 8, 6, and 4. The six order-49, 174-edge $C_4$-free graphs in
+the [Afzaly–McKay data](https://users.cecs.anu.edu.au/~bdm/data/extremal.html)
+all have minimum degree 6 and do not witness $f(42)>49$ either.
+No new Ramsey value follows from these restricted failures or the timeout.
+
+To reproduce the SAT checks, install `python-sat` (tested with
+`1.9.dev25`) and run, for example:
+
+```sh
+python3 programs/erdos552/search_graph.py 39 46 --seconds 120
+python3 programs/erdos552/search_graph.py 42 49 --polarity 7
+```
+
 ## A limitation that survives Boza's pruning inequality
 
 Boza's extra graph-derived constraint still cannot force a single
