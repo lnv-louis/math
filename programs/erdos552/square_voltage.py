@@ -33,7 +33,7 @@ def search(k, add, neg, mode, budget):
 
     def edge(i, j, a):
         if i > j:
-            i, j, a = j, i, neg[a] if mode == "translation" else a
+            i, j, a = j, i, a if mode == "reflection" else neg[a]
         return pool.id(("edge", i, j, a))
 
     for i, j in pairs:

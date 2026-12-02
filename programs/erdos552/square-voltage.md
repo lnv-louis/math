@@ -61,27 +61,27 @@ remaining matchings out of fibre 1 by relabeling the other
 fibres, then enforces the two-step conditions. In the table
 \(D_{2r}\) denotes the dihedral group of order \(2r\).
 All runs used 200,000 conflicts except the two cyclic runs at
-10, which used 1,000,000. “Budget” means no conclusion;
-“UNSAT” is CaDiCaL's result on the specified group model, not
-an independently checked proof trace.
+10, which used 1,000,000. “Budget” means no conclusion.
+The dihedral results use inverse voltages when traversing a
+matching backwards.
 
 | \(m=k\) | Group | Translation | Reflection |
 |---:|:---|:---:|:---:|
 | 6 | \(C_6\) | SAT | SAT |
-| 6 | \(D_6\) | UNSAT | — |
+| 6 | \(D_6\) | SAT | — |
 | 10 | \(C_{10}\) | Budget | Budget |
-| 10 | \(D_{10}\) | UNSAT | — |
+| 10 | \(D_{10}\) | Budget | — |
 | 12 | \(C_{12}\) | Budget | Budget |
 | 12 | \(C_2\times C_6\) | Budget | Budget |
 | 12 | \(D_{12}\) | Budget | — |
 | 14 | \(C_{14}\) | Budget | Budget |
-| 14 | \(D_{14}\) | UNSAT | — |
+| 14 | \(D_{14}\) | Budget | — |
 | 15 | \(C_{15}\) | Budget | Budget |
 
-The two certified \(C_6\) assignments are in
+The two certified \(C_6\) assignments and the \(D_6\) assignment are in
 [the witness file](square-voltage-witnesses.json), in
 lexicographic order of the 15 upper-triangular pairs.
-Both give 5-regular \(C_4\)-free graphs on 36 vertices with
+All three give 5-regular \(C_4\)-free graphs on 36 vertices with
 90 edges, below the known \(h(36)=6\). No other tested
 square order has a witness from these searches.
 For example:

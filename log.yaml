@@ -20,3 +20,4 @@
 - {date: 2026-12-02, event: erdos552-cage-seeds, detail: "Nine verified girth-five seeded comparisons tie the polarity degree at order 196 and trail it at five larger orders."}
 - {date: 2026-12-02, event: erdos552-square-orders, detail: "Degree rigidity at even squares; nonclique leave at 36, verified degree 11 at 144, and no degree-10 incidence embedding at 100 through plane order 84."}
 - {date: 2026-12-02, event: erdos552-square-voltage, detail: "Two verified cyclic-label lifts of K6 attain degree five at 36; full internal matchings would force a plane."}
+- {date: 2026-12-02, event: erdos552-dihedral-voltage, detail: "Inverting reverse voltages gives a verified dihedral K6 lift at 36; corrected runs at 10, 12, and 14 hit the budget."}
