@@ -84,3 +84,7 @@ lake env lean /path/to/MixedFull.lean
 ```
 
 `#print axioms` for every headline theorem (`Mixed.mixed_product`, `Mixed.mixed_crit`, `Mixed.a5_mixed`, …) gives `propext`, `Classical.choice` and `Quot.sound` only. Four finite rational checks use `decide +kernel` (kernel reduction, no extra axiom). Not formalized: Lemma 12 and the LP certificates for r₀ > 6.
+
+## ShellGen.lean
+
+Lines 6–4968 are `MixedFull.lean` verbatim; namespace `ShellGen` adds Theorem S of [../CORES.md](../CORES.md) (`ShellGen.shell_general`, `ShellGen.shell_single`). Same build command; `#print axioms` gives `propext`, `Classical.choice`, `Quot.sound` only. No row of the table is instantiated in Lean.
