@@ -1,0 +1,10 @@
+library: FAILORDERS [  ]  perfect groups <=20000 (maxsub run): 101  full lattices: 101
+minimal(Lambda) == minimal(max indices) fails: []
+pairs: 856  r_max: 333  orders n: 299
+rules: {'T11S': 324, 'CERT': 158, 'THMB': 20, 'S1': 289, 'T6': 55, 'LEFT': 10}
+LEFT: [(7560, '60#1', 126), (10080, '60#1', 168), (10080, '120#1', 84), (12600, '60#1', 210), (12600, '120#1', 105), (15120, '60#1', 252), (15120, '120#1', 126), (15120, '360#1', 42), (17640, '60#1', 294), (19800, '60#1', 330)]
+CERT with flags: []
+census entries in range: 567  census rules: {'T11S': 321, 'OPEN': 179, 'T6': 55, 'T11LP': 9, 'T10': 3}
+own nonS1 not in census: []
+census not own nonS1: []
+census rule -> own rule: {('T11S', 'T11S'): 321, ('OPEN', 'CERT'): 158, ('OPEN', 'THMB'): 20, ('T6', 'T6'): 55, ('T11LP', 'LEFT'): 9, ('T10', 'T11S'): 2, ('T10', 'LEFT'): 1, ('OPEN', 'T11S'): 1}

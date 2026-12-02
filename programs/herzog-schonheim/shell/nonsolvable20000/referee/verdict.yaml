@@ -1,0 +1,32 @@
+# Non-author referee: non-solvable G, |G| <= 20000, is HS. Own GAP + Python here; author scripts not run or imported.
+overall: PASS
+part1_theorem_B:
+  lemma_F1S: {status: PASS, file: NONSOLVABLE20000.md s1, reason: "F1 coprime-index cosets meet; distinct proper indices, pairwise non-coprime, sum 1 <= s. Correct."}
+  lemma_DP: {status: PASS, file: part1.log, reason: "|Aut| own: 23040,1920,7680,7680,23040,1920,1920,1920,1440, all {2,3,5}. Formula = GAP lattice of F x C_p, 17/17."}
+  lemma_I2: {status: PASS, file: NONSOLVABLE20000.md s2, reason: "Other parts lie in yS, K <= S, index halves, stays distinct; one part would repeat index 2."}
+  lemma_13440: {status: PASS, file: NONSOLVABLE20000.md s2, reason: "Sylow-7 of G/F normal; FP = F x C7; unique index-2 subgroup; [G:K] = [G:KG0][G0:K n G0] gives superset."}
+  table_rows: {status: PASS, file: part1.out, reason: "All 13 rows equal exactly; two s codes (support brute force, Bron-Kerbosch) agree."}
+  row_10080_1: {status: PASS, file: "part1.out, g10080.log", reason: "s = 2389/2520, margin 131/2520; best clique = all even indices. 2nd source: A5 x L3(2) isomorphic; cyclic-extension lattice gives same 56 indices."}
+  row_14520_1: {status: PASS, file: part1.out, reason: "Own full lattice (27 indices): s = 443/726; author's 11171/14520 bound not needed."}
+  row_13440_960: {status: PASS, file: part1.out, reason: "s(L(G0) u 2L(G0)) = 1403/1680 for 960#1, 960#2; with 2 added s = 2243/1680, so I2 is needed and used."}
+  every_G_covered: {status: PASS, file: part1.log, reason: "r prime: p | neither |F| nor |Aut F|, so only F x C_p. r = 1: G = F. 13440: superset proof covers C14 and D14 quotients."}
+  theorem_B: {status: PASS, file: part1.out, reason: "21/21 pairs close. (15120, 2160#1) also closes by T11S (c_0 * 8/7 < 1); Crit brute force agrees."}
+part2_census_6720_20000:
+  library: {status: PASS, file: perf0.log, reason: "NumberPerfectGroups <> fail for all m <= 20160. 101 perfect F <= 20000; 101 full lattices."}
+  lattices: {status: PASS, file: lat*.log, reason: "min(Lambda) = min(max indices) for 101/101. 55 certs.yaml Lambda equal own. 2688#3, 15120#1 needed a rerun."}
+  coverage: {status: PASS, file: part2.out, reason: "856 pairs, 299 orders n. Own non-S1 set = census's 567 entries exactly (0 missing, 0 extra)."}
+  r_bound: {status: PASS, file: part2.out, reason: "max r = 333 (60#1 at 19980) < 1440; Margolis-Schnabel finishes G/F."}
+  S1: {status: PASS, file: part2.out, reason: "289 pairs by own GP(min Lambda) * Pi(primes n) <= 1; max 1 (strictness step)."}
+  T6: {status: PASS, file: part2.out, reason: "55 pairs: (*) on own lattice, n {2,3,5}-smooth. F: 60#1, 120#1, 1920#4, 3840#6, 4860#2, 9720#2."}
+  T11S: {status: PASS, file: "t11x_0.out, t11x_1.out", reason: "324 pairs by own Lemma 12 c_S * sigma(m)/m < 1. Brute-force Crit also < 1 for 324/324, max R 839/945."}
+  T10: {status: PASS, file: "t10_7560_10080_15120.out, t10_12600_17640_19800.out, t10_ctrl.out", reason: "10 pairs (census T11LP 9, T10 1) by brute-force Crit; max R 1783/1890. LP constants not needed."}
+  class_split: {status: PASS, file: part2.out, reason: "158 pairs: classes partition own Lambda, Sigma minimal, own GP/Lemma X/J constants, own gamma; Pi(c0+g) <= 1 (127 at =1)."}
+  theorem_B_pairs: {status: PASS, file: part2.out, reason: "Remaining 20 pairs are Theorem B pairs; 0 pairs unclosed."}
+  census_labels: {status: PASS, file: part2.out, reason: "Labels differ only: census T10 -> own T11S (2), T10 (1); census OPEN (15120, 2160#1) -> T11S."}
+caveats:
+  - "Rests on GAP perfect-groups library and ConjugacyClassesSubgroups (one software source); Lemma GP/X/J/12 are paper proofs."
+  - "27 certificate F are first used above 6719 (e.g. 15360#1-7, 7680#1-5, 17280#1); constants recomputed here only."
+process_note:
+  - "Two lattices needed a rerun (2688#3 in latE.g, 15120#1 after a GAP error in latC.g, in latD.g); both completed."
+  - "15120#1 closes only by S1 (max indices). 2688#3 feeds one class-split pair (13440); its Lambda equals certs.yaml."
+  - "No author script was run or imported."
