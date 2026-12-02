@@ -84,3 +84,36 @@ no independently replayed proof trace).
     python3 orbit_degree.py 100 10 5 5 --budget 1000000
     python3 orbit_degree.py 36 6 12
     python3 -c 'from orbit_degree import check_encoding; check_encoding()'
+
+## Order-three actions
+
+A free \(C_3\) action is impossible at order 100, independently
+of the graph. For a degree-ten witness, a nontrivial
+order-three automorphism would fix 4, 7, or 10 vertices.
+Indeed the moved vertices again have minimum degree at least
+nine, so \(f\le27\), with \(f\equiv1\pmod3\). Each fixed
+vertex has fixed degree congruent to one modulo three.
+This excludes \(f=1\); at \(f=16,19,22,25\), the fixed
+graph has average degree at least \(11-100/f\), which
+violates \(\overline d_F(\overline d_F-1)\le f-1\).
+
+For \(f=13\), let \(a,c,e\) count fixed vertices of fixed
+degree 1, 7, and 10 respectively (the rest have degree 4).
+The degree sum is at least 43 and is even and congruent to
+1 modulo 3, hence is at least 46. This gives \(a\le c+2e+2\).
+The two-step pair count gives \(6a\ge15c+39e\); thus \(e=0\),
+and the possible \((a,c)\) are \((0,0),(2,0),(3,1)\).
+In the first case the fixed graph is 4-regular and
+every vertex pair has a common neighbor. Every edge is then
+in exactly one triangle, but 26 is not divisible by three.
+In the second case at least nine vertices have no common
+neighbor with a given degree-one vertex. Only the two
+degree-one vertices and their neighbors can participate in
+such a pair, since a degree-four vertex with all neighbors
+of degree four sees all twelve other vertices in two steps.
+In the third case the degree-seven vertex must be adjacent
+to all three degree-one vertices, or its fixed-neighbor
+degrees would yield more than twelve two-step endpoints.
+Then its degree-four neighbors have no degree-one neighbors,
+and each has at least \(6+3\cdot3>12\) two-step endpoints.
+All three cases are impossible.

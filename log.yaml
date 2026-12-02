@@ -23,3 +23,4 @@
 - {date: 2026-12-02, event: erdos552-dihedral-voltage, detail: "Inverting reverse voltages gives a verified dihedral K6 lift at 36; corrected runs at 10, 12, and 14 hit the budget."}
 - {date: 2026-12-02, event: erdos552-square-structure, detail: "A second degree-six graph at 36 is a C3 lift, distinct by triangle count; a GF(16) grid improves the degree at 196 to 12."}
 - {date: 2026-12-02, event: erdos552-square-symmetry, detail: "Any order-25 group action on a degree-ten witness at 100 must be free; seven orbit-SAT cases hit their budgets."}
+- {date: 2026-12-02, event: erdos552-square-summary, detail: "Square-order summary updated; an order-three symmetry at degree ten on 100 vertices can fix only 4, 7, or 10 vertices."}
