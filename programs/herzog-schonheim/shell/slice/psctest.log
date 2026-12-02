@@ -1,0 +1,5 @@
+A5xC14 r=14 Q=C14 partitions 120 coset checks 240 failures 0
+A5x(C7:C3) r=21 Q=C7 : C3 partitions 120 coset checks 360 failures 0
+A5x(C7:C6) r=42 Q=C7 : C6 partitions 80 coset checks 480 failures 0
+A5xS3 (p=3) r=6 Q=S3 partitions 150 coset checks 300 failures 0
+2.S5(nonsplit)xC7 r=14 Q=C14 partitions 60 coset checks 120 failures 0
