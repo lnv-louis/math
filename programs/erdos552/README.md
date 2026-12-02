@@ -17,32 +17,42 @@ and [Boza v2, §3](https://arxiv.org/html/2409.12770v2#S3), are:
 | 21–30 | 27, 28, 29, 30, 31, 32, 33, 35, 36, 37 |
 | 31–38 | 38, 39, 40, 41, 42, 43, 44, 45 |
 
-The same sources give the following further exact values through 82. For instance,
-DS1 lists $f(41)=49$; Boza's Corollary 8 and $f(33)=40$ give the upper bound
-$f(41)\le49$. The lower bound also follows from Boza's §3 table.
+These sources and the recent computations give the following further exact
+values. The spectral checks below cover 39 and 51. At 42 we use the
+[Walters et al. computation](https://doi.org/10.5281/zenodo.23519149),
+with a separate [reproduction](https://erdosproblemaday.com/submission/jhpvtq)
+and [preprint verification](https://hexagonmath.org/pdf/2611.00091v2);
+we did not replay their SAT proofs. DS1 lists $f(41)=49$.
 
 | $n$ | Exact $f(n)$ |
 | --- | --- |
-| 40, 41, 43, 45, 47–50 | 47, 49, 51, 53, 55, 56, 57, 58 |
+| 39–43 | 46, 47, 49, 49, 51 |
+| 45, 47–51 | 53, 55, 56, 57, 58, 59 |
 | 55, 57–68, 70 | $n+9$ |
 | 73–82 | $n+10$ |
 
 [check_values.py](check_values.py) prints the full value/increment table. Its
-completions are **numeric** models of the listed values, Parsons' upper bound,
-Boza's lower bound through 82 (Remark 12), and Chen's and Boza's inequalities;
-they are not graph existence claims. Using $n$ for the left end of a step:
+completions are **numeric** models of the listed values, Parsons' upper
+bound, Boza's lower bound through 82 (Remark 12), Chen's and Boza's
+inequalities, the spectral upper bound at 83, and the lower bounds
+from [Noviani–Baskoro, Theorem 1.2](https://doi.org/10.19184/ijc.2016.1.1.2)
+for 83–92. The latter bounds are $f(n)\ge n+9$, with $f(87)\ge97$;
+their wheel parameter counts vertices, so $m=n+1$. They are not graph
+existence claims for the modeled values. Using $n$ for the left end of a step:
 
-| $f(n+1)-f(n)$ | $n$ (through 81) |
+| $f(n+1)-f(n)$ | $n$ (through 91) |
 | --- | --- |
-| Forced stationary | 1 |
-| Forced double | 2, 6, 10, 20, 27, 40 |
-| Not fixed by these inputs | 38, 39, 41–46, 50–54, 55–56, 68–69, 70–72 |
+| Forced stationary | 1, 41 |
+| Forced double | 2, 6, 10, 20, 27, 40, 42 |
+| Not fixed by these inputs | 43–46, 51–56, 68–72, 82–91 |
 | Forced unit | All remaining steps |
 
-For example, $f(39)\in\{46,47\}$, so the steps from 38 to 40 are either
-$(1,1)$ or $(2,0)$. Boza's Remark 12 rules out a positive saving
+This gives a stationary step at 41 followed by a double at 42, not a
+positive saving. Boza's Remark 12 rules out a positive saving
 $n+\sqrt n-f(n)$ for every $2\le n\le82$, including unresolved values.
-The $n=1$ value also gives no saving.
+The $n=1$ value also gives no saving. The first index not covered by
+this finite exclusion is 83: $92\le f(83)\le93$, and only $f(83)=92$
+would yield a saving, of $\sqrt{83}-9$.
 
 ### Infinite families near squares
 
@@ -55,6 +65,7 @@ The $n=1$ value also gives no saving.
 | Even prime power $q\ge4$ | $(q-1)^2+t$, $t\in\{-2,0,1\}$ | $q$ |
 | Odd prime power $q\ge5$ | $q(q-1)-t$, $t\in\{2,4,\ldots,2\lceil q/4\rceil\}$ | $q$ |
 | Odd prime power $q$ | $q^2-q+1$, $q^2-q+2$ | Each in $\{q,q+1\}$ (bounds, not exact in general) |
+| $m\ge8$, $m\equiv 2\pmod 6$ (not necessarily a prime power) | $m^2+3$ | $\le m+1$ (upper bound only) |
 
 The first row is [Parsons 1975](https://doi.org/10.1090/S0002-9947-1975-0396317-X);
 the third is [Parsons 1976](https://doi.org/10.1007/BF01834128).
@@ -66,18 +77,25 @@ row four; the odd $t$ and rows five and six are from the two 2017
 Zhang–Chen–Cheng papers ([DM](https://doi.org/10.1016/j.disc.2016.12.005),
 [FFA](https://doi.org/10.1016/j.ffa.2016.11.012)), as summarized in §2 of the
 [Chen–Zhang–Zhang survey](https://doi.org/10.11845/sxjz.2024006a).
-The final row comes from DS1 §3.3.1(d).
+The last two rows come from DS1 §3.3.1(d) and [Boza v2, Theorem 4](https://arxiv.org/html/2409.12770v2#Thmtheorem4).
 In particular $q^2-q+1$ is exact with excess $q+1$ for even prime powers
-$q\ge4$. None of these locations gives positive saving. This is not a claim
-that the table lists every exact family in the literature.
+$q\ge4$. No exact value or lower bound in these families exhibits a
+positive saving. Boza's upper bound has excess $m+1>\sqrt{m^2+3}$,
+so it does not establish a saving either. The audited sources did not
+give a positive example; this is not a completeness claim.
 
-[Zhang–Broersma–Chen](https://doi.org/10.5614/ejgta.2014.2.2.3) identify wheel
-and star Ramsey numbers for $n\ge6$ when the wheel has **$n$ vertices**.
-In their own notation that wheel is $W_{n-1}$; check the order before
+[Zhang–Broersma–Chen](https://doi.org/10.5614/ejgta.2014.2.2.3) identify $f(n)$
+for $n\ge6$ with the Ramsey number of the wheel on **$n+1$ vertices**.
+In their notation that wheel is $W_n$; check the order before
 transferring results from [Dybizbański–Dzido](https://doi.org/10.37236/641)
 or [Wu–Sun–Radziszowski](https://doi.org/10.1016/j.dam.2015.01.003).
 [Guantao Chen 1997](https://doi.org/10.1016/0012-365X(95)00340-3)
 is the source of $f(n+1)\le f(n)+2$; monotonicity gives the other side.
+[Li–Lin–Peng](https://arxiv.org/abs/2108.11201) concern books $B_k$;
+their near-square upper bound gives excess $2m$ if transferred via
+$K_{1,k+1}\subset B_k$, not a saving for stars. The recent
+[bipartite star results](https://doi.org/10.1016/j.disc.2021.112320)
+use a different host graph and are not entries in this census.
 
 ## What jump counting proves
 

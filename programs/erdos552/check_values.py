@@ -1,4 +1,4 @@
-from itertools import product
+from bisect import bisect_left
 from math import isqrt
 
 
@@ -7,25 +7,37 @@ EXACT = dict(enumerate((
     25, 27, 28, 29, 30, 31, 32, 33, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45,
 ), start=1))
 EXACT.update({
-    40: 47, 41: 49, 43: 51, 45: 53, 47: 55, 48: 56, 49: 57, 50: 58,
+    39: 46, 40: 47, 41: 49, 42: 49, 43: 51, 45: 53, 47: 55, 48: 56, 49: 57, 50: 58, 51: 59,
     **{n: n + 9 for n in (55, *range(57, 69), 70)},
     **{n: n + 10 for n in range(73, 83)},
 })
-LIMIT = 82
+LIMIT = 92
 
 
-def models():
-    unknown = sorted(set(range(1, LIMIT + 1)) - EXACT.keys())
-    for offsets in product((0, 1), repeat=len(unknown)):
-        f = EXACT | {n: n + 1 + isqrt(n - 1) + d for n, d in zip(unknown, offsets)}
-        if not all(n + 1 + isqrt(n - 1) <= f[n] <= n + 2 + isqrt(n - 2)
-                   for n in range(2, LIMIT + 1)):
-            continue
-        if not all(0 <= f[n + 1] - f[n] <= 2 for n in range(1, LIMIT)):
-            continue
-        if all(f[a] >= a + b or f[a + b] <= a + 2 * b
-               for a in range(1, LIMIT) for b in range(1, LIMIT + 1 - a)):
-            yield f
+def models(limit=LIMIT, exact=EXACT):
+    def completions(f):
+        n = len(f)
+        if n > limit:
+            yield tuple(f)
+            return
+        lower = n + (1 + isqrt(n - 1) if n <= 82 else 9)
+        upper = min(f[-1] + 2, n + 2 + isqrt(n - 2))
+        if n == 83:
+            upper = min(upper, 93)
+        if n == 87:
+            lower = max(lower, 97)
+        a = bisect_left(f, n) - 1
+        if a >= 1:
+            upper = min(upper, 2 * n - a)
+        if n in exact:
+            lower = max(lower, exact[n])
+            upper = min(upper, exact[n])
+        for value in range(max(lower, f[-1]), upper + 1):
+            f.append(value)
+            yield from completions(f)
+            f.pop()
+
+    yield from completions([0, exact[1]])
 
 
 def census():
@@ -40,8 +52,8 @@ def census():
             jumps[n].add(f[n + 1] - f[n])
     assert count
     assert {n: min(s) for n, s in values.items() if len(s) == 1} == EXACT
-    assert [n for n, s in jumps.items() if s == {0}] == [1]
-    assert [n for n, s in jumps.items() if s == {2}] == [2, 6, 10, 20, 27, 40]
+    assert [n for n, s in jumps.items() if s == {0}] == [1, 41]
+    assert [n for n, s in jumps.items() if s == {2}] == [2, 6, 10, 20, 27, 40, 42]
     return count, values, jumps
 
 
