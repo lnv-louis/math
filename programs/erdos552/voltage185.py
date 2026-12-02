@@ -105,7 +105,7 @@ def linear_obstruction(n, edges):
     return len(echelon), None
 
 
-def encode(n, edges, fibers):
+def encode(n, edges, fibers, reflected=False):
     pool = IDPool()
     adj = adjacent(n, edges)
     clauses = []
@@ -121,7 +121,7 @@ def encode(n, edges, fibers):
         if a < b:
             return choice[a, b]
         row = choice[b, a]
-        return [row[-i % fibers] for i in range(fibers)]
+        return row if reflected else [row[-i % fibers] for i in range(fibers)]
 
     for u, v in forest(adj):
         clauses.append([oriented(u, v)[0]])
@@ -138,14 +138,14 @@ def encode(n, edges, fibers):
             sums.append(row)
             left, right = oriented(a, c), oriented(c, b)
             for i, j in product(range(fibers), repeat=2):
-                clauses.append([-left[i], -right[j], row[(i+j) % fibers]])
+                clauses.append([-left[i], -right[j], row[((-i if reflected else i)+j) % fibers]])
         for left, right in combinations(sums, 2):
             clauses.extend([-u, -v] for u, v in zip(left, right))
     return clauses, choice
 
 
-def lift(edges, fibers):
-    return {(u*fibers+i, v*fibers+(i+x) % fibers) for (u, v), x in edges.items()
+def lift(edges, fibers, reflected=False):
+    return {(u*fibers+i, v*fibers+((-i if reflected else i)+x) % fibers) for (u, v), x in edges.items()
             for i in range(fibers)}
 
 

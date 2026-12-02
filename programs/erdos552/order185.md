@@ -554,3 +554,66 @@ components do not fit at 190 or 195. Deleting a nonempty proper
 set therefore loses an edge at a surviving vertex and cannot
 leave minimum degree 12. No deletion host exists in these two
 circulant five-lift families.
+
+### Permutation voltages and switched quotients
+
+Both 5 and 37 are prime: there is no noncyclic regular voltage
+group of either order. A permutation voltage need not be a
+regular action. But any lift of a *simple* five-vertex base,
+even by arbitrary permutations on 37 points, has maximum
+degree at most four. This does not apply to parallel-edge
+matchings. A bounded heuristic on the five-vertex base with
+three parallel edges on every pair assigned shifts over
+`Z_37`: 720 restarts of 150,000 proposals left a best score of
+18. The score counts pairs of coincident two-step shifts
+for each unordered pair of fibers, including nonbacktracking
+returns to a single fiber and the forbidden zero return.
+The search is not an exclusion.
+
+For a simple 37-vertex base, two distinct two-step path
+permutations must disagree at each input point. In particular,
+if all edge permutations are affine over `F_5`, these path
+permutations must have equal slope: two affine functions with
+different slopes agree at exactly one input. Thus the oriented
+product of slopes on every base four-cycle is one. Write
+these slopes as powers of $2$ and take their exponents in
+`Z/4`. Modulo 2, the binary square space has rank 185 in
+the 186-dimensional cycle space of each of the ten
+circulants. Each has an odd cycle, so the only two classes
+of exponent parity, up to affine coordinate changes at the
+fibers, are all even and all odd. In the odd class write the
+exponent on each forward edge as $1+2z_e$. The oriented
+square equations then become binary linear equations for
+$z_e$; the right hand side is half the signed sum of four
+ones, taken modulo 2. These systems are inconsistent in
+all ten cases. The remaining even exponents are the signs
+$+1,-1$ and the binary rank applies again. Thus all affine
+voltages on these quotients reduce to translations or to
+reflections on every edge.
+
+For the latter, every oriented edge acts by $x\mapsto -x+b_e$,
+so a two-step path through $c$ has shift $b_{cb}-b_{ac}$.
+Forest shifts can be made zero by translating the fiber
+coordinates. As in the cyclic case, the shifts in any
+five-path bundle sum to zero. Cases 3, 5, 7, 8 and 9 all have
+six residual algebraic variables after these equations;
+exhausting the $5^6$ assignments per case refutes them.
+SAT refutes reflected cases 1, 2 and 4, and the follow-up
+refutes case 6 (1,802,320 conflicts). Combining with the
+cyclic results rules out all affine lifts of nine of the
+ten quotient classes. Case 0 remains open for translations
+and reflections; the unrestricted permutation pilot for
+that case also reached its budget without a decision.
+There are no higher-degree circulant candidates on 37
+vertices: the degree is even and degree 14 already requires
+at least $14\cdot13>5\cdot36$ nonreturning two-step walks
+from each vertex.
+
+`permutation185.py` also samples degree-preserving switches
+from the ten circulants. It produced 29 distinct labeled
+12-regular quotients of maximum codegree five whose triangle
+counts vary by vertex, proving they are not circulants.
+Four fail the cyclic saturated-pair equations and all 25
+others were UNSAT in the cyclic model. Switch case 4 needed
+the longer follow-up (896,582 conflicts). This is not a census
+up to isomorphism and does not exhaust noncirculant bases.
