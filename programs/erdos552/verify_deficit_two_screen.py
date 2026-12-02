@@ -37,7 +37,7 @@ def gamma8():
     return adj
 
 
-if __name__ == "__main__":
+def retained_bounds():
     bounds = {n: lower_bound(n)[0] for n in range(1, 184)}
     for path in ("census.tsv", "late_windows.tsv"):
         for row in (ROOT / path).read_text().splitlines()[1:]:
@@ -67,5 +67,10 @@ if __name__ == "__main__":
             bounds[n] = max(bounds[n], min_degree(adj, removed))
     assert bounds[144] >= 11
     assert all(degree >= isqrt(n) - 1 for n, degree in bounds.items())
+    return bounds
+
+
+if __name__ == "__main__":
+    retained_bounds()
     print("N=144: Gamma_13 deletion has minimum degree at least 11.")
     print("N=1..183: checked coverage by lower bounds; every deficit is at most 1.")
