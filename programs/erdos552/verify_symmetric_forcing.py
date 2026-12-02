@@ -155,12 +155,18 @@ def verify_progression():
         cayley["extra_action"] += action_test and not path_test
         almost_prime_test = False
         if sum(factors.values()) == len(factors) <= 3:
+            assert q*q < n-1 < (q+1)**2 and n%2 == 0
+            assert (q+2)*(q+1) > n-1
+            assert all(n != k*k-k*lam+1 for k in range(q-1,q+2) for lam in (0,1))
             if len(factors) == 2:
                 cayley["prime"] += 1
                 assert path_test
                 almost_prime_test = True
             else:
                 _,r,p = sorted(factors)
+                assert (n//2-1) > 2*(q+1) and n-2*r > q+1
+                if r <= 5:
+                    assert path_test
                 if (p-1)%r:
                     cayley["abelian"] += 1
                     almost_prime_test = True
@@ -194,6 +200,11 @@ def verify_progression():
                         isqrt(4*u-3)**2 == 4*u-3 for u in (r,p)
                     ):
                         vt["quasiprimitive"] += 1
+                        root = isqrt(8*n+1)
+                        if root*root == 8*n+1:
+                            assert root*root-2*(2*q+1)**2 == 15
+                        elif n > 2162:
+                            vt["classified"] += 1
         cayley["union"] += path_test or action_test or almost_prime_test
         cayley["solvable"] += path_test or almost_prime_test
     assert 0 < sufficient <= packing < linear < count
@@ -211,6 +222,9 @@ def verify_progression():
           f"{cayley['solvable']} exclusions for solvable transitive actions.")
     print(f"Vertex-transitive: {packing} packing exclusions, {vt['all']} additional Cayley-order "
           f"exclusions, {vt['quasiprimitive']} further orders reduced to quasiprimitive actions.")
+    print(f"Primitive and imprimitive action tables close {vt['classified']} of those "
+          f"{vt['quasiprimitive']} further orders: {packing+vt['all']+vt['classified']} "
+          "vertex-transitive exclusions in total.")
 
     q = 4268
     n = q*q+q+2

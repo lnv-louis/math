@@ -1,17 +1,17 @@
-# Reducing the vertex-transitive problem to quasiprimitive actions
+# Deficit two for vertex-transitive graphs at almost-prime orders
 
-Put $N=q^2+q+2$, $q=740+1764j$. Among the
+**Theorem (using CFSG and the classification in Yu–Zhou,
+arXiv:2610.35976v1).** There are infinitely many deficit-2
+orders among all vertex-transitive $C_4$-free graphs.
+Specifically, put $N=q^2+q+2$, $q=740+1764j$. Among the
 $\gg X/\log X$ squarefree almost-prime parameters
 $q\le X$ from [Lemke Oliver's Theorem 1 and its proof](cayley_forcing.md),
-all but $o(X/\log X)$ have the following property:
-**a vertex-transitive simple $C_4$-free graph of
-degree at least $q-1$ on $N$ vertices cannot
-admit a nonquasiprimitive transitive group.**
-Here quasiprimitive means every nonidentity
-normal subgroup is transitive, not that the
-group preserves no block system. The case
-$N=2p$ is excluded for all transitive groups;
-the quasiprimitive case at $N=2rp$ is not settled.
+all but $o(X/\log X)$ are such that every vertex-transitive
+simple $C_4$-free graph of order $N$ has degree at most
+$q-2=\lfloor\sqrt N\rfloor-2$. The new input for
+imprimitive quasiprimitive groups is a preprint, not a
+published classification. Quasiprimitive means every
+nonidentity normal subgroup is transitive.
 
 As in [the prime-block argument](vt_prime_blocks.md),
 the degree threshold forces connectedness.
@@ -202,7 +202,80 @@ target degree.
   gives $O(Y^{3/4})$. Summing dyadically gives
   $O(X^{3/4})$.
 
-## What remains in the classifications
+## Primitive actions
+
+Write $k$ for the degree of a hypothetical graph. Then
+$q-1\le k\le q+1$ by $k(k-1)\le N-1$.
+A doubly transitive group forces a complete graph. If a
+transitive group has rank three (two nontrivial suborbits),
+a nonempty noncomplete invariant graph is strongly
+regular: one non-diagonal orbital is adjacency and the
+other is nonadjacency. The common-neighbor counts
+$\lambda,\mu$ on these two relations are at most one.
+Connectedness and noncompleteness give a distance-two
+pair, so $\mu=1$. Counting edges from a fixed vertex's
+neighbors to its nonneighbors yields
+$k(k-1-\lambda)=N-1-k$, i.e. $N=k^2-k\lambda+1$.
+For $\lambda=1$ this is odd. For $\lambda=0$ it
+would give a square $N-1$ strictly between $q^2$
+and $(q+1)^2$.
+
+[Du–Tian–Yu, *Hamilton cycles in primitive graphs of
+order $2rs$*](https://doi.org/10.26493/1855-3974.2930.8e4),
+§3, Tables 1–2 (the primitive lists from Gamble–Praeger),
+exhaust the primitive cases of rank at least three. This
+is a CFSG-dependent input. The infinite families in
+Table 1 and the alternating family in Table 2 all have
+triangular degree $N=a(a+1)/2$ (replace $a$ by $a-1$
+for the minus sign). Then
+[
+ (2a+1)^2-2(2q+1)^2=15.
+]
+This gives $O(\log X)$ exceptional parameters, by the
+fixed-norm argument used above. The two Grassmann actions
+in Table 2 have rank three already for the socle (see
+Lemma 3.12, Cases 1–2); their two nontrivial suborbits
+are distinguished by intersection dimension. The two
+orthogonal actions also have rank three for the socle
+(Lemmas 3.13–3.14). The other rows have fixed degrees.
+
+## Imprimitive quasiprimitive actions
+
+[Yu–Zhou, *On Hamilton cycles in quasiprimitive graphs
+of order $2pq$*, Theorem 1.1 and Table 1](https://arxiv.org/abs/2610.35976v1)
+classify these actions for $p>r>5$ (their $q$ is our $r$).
+This is a CFSG-dependent preprint input; we use the action
+list, not their Hamiltonicity theorem. The preliminary
+small-quotient test handles $r\le5$.
+
+* Rows 1–2 and 7–8 have $p=2r\pm1$, already excluded
+  by the $r\mid p\pm1$ count. Row 3 has field size
+  $2p-1$ with $r\mid 2p-2$, also counted there.
+* Row 6 has $p=(r^2+1)/2$, already counted. Rows 9–10
+  have fixed degree $506$.
+* In row 4 the socle is $\mathrm{PSL}(d,u)$ and the
+  blocks have size two, with the projective point or
+  hyperplane action on $rp$ blocks. That action is
+  doubly transitive. Connectedness gives an edge between
+  two blocks, hence between every two distinct blocks.
+  Counting cross edges gives $k\ge(rp-1)/2>q+1$.
+* In row 5 the blocks have size $2r$ and the socle is
+  $\mathrm{PSL}(d,u)$, with projective degree
+  $p=(u^d-1)/(u-1)$. The point stabilizer contains
+  the parabolic unipotent radical and the embedded
+  $\mathrm{SL}(d-1,u)$ by **Lemma 3.2(5)(a)** (the
+  other alternatives in Lemma 3.2(5) have $r\le5$).
+  By **Proposition 2.11**, the stabilizer is transitive
+  outside its block. Thus any cross edge forces
+  $k\ge N-2r>q+1$, since $r<p$.
+
+The exceptional sets for nonquasiprimitive, primitive
+and imprimitive quasiprimitive actions together still
+have size $o(X/\log X)$. The almost-prime lower bound
+therefore supplies infinitely many orders with no
+transitive candidate.
+
+## Independent route via the non-Cayley spectrum
 
 [Gamble–Praeger](https://doi.org/10.1515/jgth.2000.020)
 classify the non-Cayley orders $2rp$ using CFSG.
@@ -221,23 +294,6 @@ of almost primes with both factors in those
 classes; even forcing $N/2\equiv1\bmod4$ would
 allow both factors to be $1\bmod4$.
 
-For the remaining orders the full automorphism
-group would be quasiprimitive (as would every
-transitive subgroup of it). The squarefree
-specialization of the O'Nan–Scott–Praeger
-classification gives almost simple type
-(Bamberg–Praeger, [*Finite permutation groups
-with a transitive minimal normal subgroup*,
-Theorem 4.1](https://doi.org/10.1112/S0024611503014631);
-see the squarefree application in Dobson–Spiga,
-[*Cayley numbers with arbitrarily many distinct
-prime factors*, proof of Theorem 1.2](https://arxiv.org/abs/1509.05221)).
-An almost simple quasiprimitive group can still
-be imprimitive: in that case the socle is
-transitive and a block system can have trivial
-kernel. The intransitive-normal-subgroup
-argument does not handle such a system.
-Nor does Li–Seress's squarefree primitive
-classification enumerate those imprimitive
-actions. No estimate for the remaining
-quasiprimitive cases is asserted here.
+We do not use a factorwise congruence theorem.
+The argument via primitive and imprimitive actions
+does not impose any congruence classes on $r,p$.
