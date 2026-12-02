@@ -1,7 +1,40 @@
-from itertools import combinations
+from itertools import combinations, product
 from pathlib import Path
 
 from verify_deletion_screen import host
+
+
+def noncyclic184():
+    marks = {(0, 3, 1), (2, 2, 1), (2, 3, 0), (3, 1, 0), (5, 1, 0), (7, 3, 1),
+             (8, 1, 0), (10, 0, 1), (12, 1, 1), (12, 2, 1), (16, 0, 1), (19, 3, 1)}
+    group = list(product(range(23), range(4), range(2)))
+
+    def subtract(a, b):
+        return tuple((x-y) % m for x, y, m in zip(a, b, (23, 4, 2)))
+
+    assert len({subtract(a, b) for a in marks for b in marks if a != b}) == 132
+    index = {g: i for i, g in enumerate(group)}
+    adj = [{index[subtract(a, g)] for a in marks} for g in group]
+    assert len(adj) == 184 and all(len(row) == 12 and v not in row for v, row in enumerate(adj))
+    assert all(v in adj[u] for v, row in enumerate(adj) for u in row)
+    assert all(len(a & b) <= 1 for a, b in combinations(adj, 2))
+    return adj
+
+
+def check_rooted184(adj):
+    for v, neighbors in enumerate(adj):
+        matched = {u for u in neighbors if adj[u] & neighbors}
+        branches = {u: adj[u] - neighbors - {v} for u in neighbors}
+        assert all(len(branch) == 11 - (u in matched) for u, branch in branches.items())
+        assert all(not (a & b) for a, b in combinations(branches.values(), 2))
+        far = set(range(len(adj))) - neighbors - {v} - set().union(*branches.values())
+        assert len(far) == 39 + len(matched)
+        assert len(far) + len(neighbors - matched) == 51
+        for u in matched:
+            partner, = adj[u] & neighbors
+            assert all(not (adj[w] & branches[partner]) for w in branches[u])
+        for w in far:
+            assert len(adj[w] & far) == 12 - sum(bool(adj[w] & b) for b in branches.values())
 
 
 def sidon_bounds():
@@ -63,8 +96,10 @@ if __name__ == "__main__":
     assert bounds == {184: 11, 197: 12, 199: 12, 201: 12, 203: 12,
                       204: 12, 205: 12, 206: 12, 208: 12}
     assert repair_bounds() == {188: 12, 189: 12, 191: 12}
+    check_rooted184(noncyclic184())
     check_er13()
-    print("N=184: checked a C4-free sum graph of minimum degree 11.")
+    print("N=184: checked a 12-regular C4-free noncyclic sum graph and all 184 rooted layouts.")
+    print("N=184: checked a C4-free cyclic sum graph of minimum degree 11.")
     print("N=197,199,201,203,204,205,206,208: checked minimum-degree-12 witnesses.")
     print("N=188,189,191: checked repaired sum graphs of minimum degree 12.")
     print("ER_13: checked defect pairs, absolute-point incidences, and the t=0..4 obstruction thresholds.")

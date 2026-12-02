@@ -4,7 +4,7 @@ from itertools import combinations, groupby, product
 from math import isqrt
 
 from construction_screen import families, is_prime_power
-from verify_above_polarity import repair_bounds
+from verify_above_polarity import noncyclic184, repair_bounds
 from verify_deficit_two_screen import gamma8, min_degree, retained_bounds
 from verify_deletion_screen import host
 
@@ -89,6 +89,7 @@ if __name__ == "__main__":
     check_deletions()
     print("Checked radial-line, absolute-point, and closed-neighborhood deletions on small hosts.")
     retained = retained_bounds()
+    retained[184] = min(map(len, noncyclic184()))
     retained.update({n: degree for n, degree in repair_bounds().items()
                      if degree >= isqrt(n) - 1})
     survivors = [n for n in range(1, args.limit + 1) if n not in retained and not covered(n)]

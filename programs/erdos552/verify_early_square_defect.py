@@ -3,6 +3,7 @@ from math import isqrt
 from pathlib import Path
 
 from verify import edges_of
+from verify_above_polarity import noncyclic184
 from verify_deficit_two_screen import gamma8
 from verify_degree_six import witnesses
 
@@ -63,3 +64,6 @@ if __name__ == "__main__":
         edges = {(i, j) for i, j in combinations(range(n), 2) if vertices[j] in adj[vertices[i]]}
         check(n, edges, 7)
     print("q=7: checked minimum degree at least 7 at every order 56..63, including N=58.")
+    adj = noncyclic184()
+    check(184, {(u, v) for u, row in enumerate(adj) for v in row if u < v}, 12)
+    print("N=184: checked projected defect moments on the 12-regular witness.")

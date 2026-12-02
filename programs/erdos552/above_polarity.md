@@ -1,5 +1,42 @@
 # Constructions just above polarity order
 
+## A 12-regular graph at order 184
+
+Take $G=\mathbb Z_{23}\times\mathbb Z_4\times\mathbb Z_2$ and the marks
+
+```text
+(0,3,1) (2,2,1) (2,3,0) (3,1,0) (5,1,0) (7,3,1)
+(8,1,0) (10,0,1) (12,1,1) (12,2,1) (16,0,1) (19,3,1)
+```
+
+Join $x$ to $y$ when $x+y$ is a mark. The 132 ordered
+differences of distinct marks are all distinct, so two vertices
+cannot have two common neighbors. No mark belongs to $2G$
+(second coordinate even and third coordinate zero), so there are
+no loops and all 12 neighbors are distinct. This gives
+**$\mu(184)\ge12$**, ruling out deficit two there. It does not
+decide [whether degree 13 is possible](order184.md).
+
+Simulated annealing found the marks by minimizing repeated
+differences up to sign and penalizing any involution difference,
+while keeping all 12 marks outside $2G$. Three seeds found
+witnesses in this group; three in
+$\mathbb Z_{23}\times\mathbb Z_2^3$ each stopped one violation
+short. The 13-mark runs in both groups found no Sidon set.
+An ordinary undirected Abelian Cayley graph is not a substitute:
+distinct generators $s,t$ with $t\ne -s$ give the four-cycle
+$0,s,s+t,t,0$. Hence an ordinary Abelian Cayley graph of degree
+at least three cannot be $C_4$-free.
+
+Bounded rewiring runs released 15% or 25% of the old edges and
+allowed new edges wherever permitted by the remaining fixed edges.
+At target degree 12, two cases each from the cyclic orders 184
+and 185 (one vertex deleted for 185) returned restricted UNSAT,
+while two cases each from the order-183 Singer and ER seeds
+reached the 2,500-conflict budget. Two degree-13 repairs seeded
+by the 12-regular noncyclic graph returned restricted UNSAT.
+These outcomes only describe the selected fixed edge sets.
+
 ## A restriction on deleting and replacing points in ER_q
 
 Let $q$ be odd and let $G$ be the orthogonal polarity graph of
@@ -98,9 +135,8 @@ deficit two**. In **above_polarity_repairs.tsv**, an entry
 `a:u` denotes deletion of the edge $\{u,a-u\}$ modulo $N$,
 with several first endpoints grouped under a common sum.
 Single seeds at $190,192,194$ were UNSAT for edge deletion
-only. No 13-mark ruler or minimum-degree-12 graph was found
-at 184; it remains the first candidate. These repairs do not
-yet yield a general family for the gaps.
+only. Neither these repairs nor the noncyclic construction
+above yet yield a general family for the gaps.
 
 Run **python3 verify_above_polarity.py** to check the witnesses
 and the order-184 polarity-graph facts used in the obstruction.

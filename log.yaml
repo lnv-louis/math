@@ -2,3 +2,4 @@
 - {date: 2026-11-30, event: frankl-fixed-row, detail: "Five-point obstruction; see programs/frankl/RESULTS.md"}
 - {date: 2026-11-30, event: frankl-inclusion-matching, detail: "Cycle-edge unions refute F2; see programs/frankl/RESULTS.md"}
 - {date: 2026-12-02, event: erdos552-deficit-two, detail: "Infinitely many deficit-two orders are equivalent to (ii) at c=1/2 and suffice for every 0<c<=1/2; see programs/erdos552/square_screen.md."}
+- {date: 2026-12-02, event: erdos552-order184, detail: "A noncyclic sum graph is C4-free and 12-regular at order 184, ruling out deficit two; see programs/erdos552/above_polarity.md."}

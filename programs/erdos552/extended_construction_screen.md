@@ -88,13 +88,13 @@ the prime number theorem and $O(\sqrt D\log D)$ higher prime
 powers. Each block has $O(D)$ orders. This concerns specific
 lower constructions, not the actual density of deficit two.
 Nor does every survivor have to be far from a polarity order:
-184 survives just one vertex above the order-183 polarity graph.
+185 survives just two vertices above the order-183 polarity graph.
 
 Run **python3 extended_construction_screen.py** for the list
-up to 3000. With the [repaired sum graphs](above_polarity.md),
-the 1328 uncovered orders are:
+up to 3000. With the [noncyclic and repaired sum graphs](above_polarity.md),
+the 1327 uncovered orders are:
 
-> 184–187, 190, 192, 194, 196–206, 208, 308–312, 314, 324–330, 332,
+> 185–187, 190, 192, 194, 196–206, 208, 308–312, 314, 324–330, 332,
 > 382–470, 472, 484–492, 494, 554–560, 562, 576–584, 586,
 > 652–660, 662, 676–686, 688, 758–766, 768, 784–794, 796,
 > 872–882, 884, 900–912, 914, 1058–1274, 1276, 1296–1310,

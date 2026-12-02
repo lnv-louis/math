@@ -68,9 +68,10 @@ The exact complement-star translation is
 For prime powers, Parsons gives equality in the first row, not
 either of the others. By monotonicity the other two bounds would
 also be equalities if true. At $q=13$ this gives $\mu(184)\le13$;
-the [checked witness](above_polarity.md) gives $\mu(184)\ge11$.
-The exact value $R(C_4,K_{1,170})=184$ does not decide whether
-$R(C_4,K_{1,171})$ or $R(C_4,K_{1,172})$ equals 184.
+the [checked witness](above_polarity.md) gives $\mu(184)\ge12$.
+Thus $R(C_4,K_{1,172})>184$. The exact value
+$R(C_4,K_{1,170})=184$ does not decide whether
+$R(C_4,K_{1,171})$ equals 184.
 
 Neither the deficit-one nor the deficit-two exclusion can hold
 universally at this order. For every power of two $r\ge4$, set
