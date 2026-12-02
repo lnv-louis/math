@@ -16,6 +16,7 @@
 | F10 | Finite result | Small-row lemmas in Lean and an 85-cube DRAT-checked SAT proof extend F9 to eight profiles. [Result](RESULTS.md#f10--half-frequency-rigidity-through-eight-profiles) and [graveyard](GRAVEYARD.md#f10--symmetry-breaking-for-the-census). |
 | F11 | Partial result | Pair slices reduce rigidity by one profile unless both overload different outside points. Singleton and pair rows covering all profiles force a cube. [Result](RESULTS.md#f11--pair-row-induction-and-small-row-covers) and [graveyard](GRAVEYARD.md#f11--choosing-a-pair-slice-from-endpoint-balance-alone). |
 | F12 | Partial result | A bounded 247-cube search tests nine profiles with the F10/F11 reductions. DRAT rules out the case with no nonempty row of size at most four, but the census is not complete. [Result](RESULTS.md#f12--partial-nine-profile-sat-census) and [graveyard](GRAVEYARD.md#f12--flat-cube-and-conquer-at-nine-profiles). |
+| F13 | Partial result | Tight traces certify three more nine-profile cubes and show that three triples on four points force a full four-point cube factor when those points are at most half. [Cubes](RESULTS.md#f13--tight-traces-and-three-more-nine-profile-cubes) and [cube factor](RESULTS.md#three-triples-force-a-cube-factor). |
 
 It remains open whether the tilted support deficit offsets the fiber
 correction for some trace in every low-frequency family. The general

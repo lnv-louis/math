@@ -1031,3 +1031,34 @@ lake env lean -DwarningAsError=true "$proof"
 searches for certificates; `check_tight_trace_verify.py` accepts a cube
 only if the clause-derived literals support the claim and its own
 enumeration confirms both conditions.
+
+### Three triples force a cube factor
+
+Let `F` be union-closed, let `V = {a,b,c,d}`, and suppose three distinct
+triples in `V` belong to `F`. Relabel so that their common point is `a`.
+If each point in `V` occurs in at most half of `F`, then **every nonempty
+trace fiber on `V` is the full power set of `V`**. In particular
+`F = {Y ∪ S : Y ∈ G, S ⊆ V}`, where `G = {X ∖ V : X ∈ F}` is
+union-closed. No frequency assumption on the outside points is needed.
+
+Use F13 with weights `(3,2,2,2)`. The [finite Lean certificate](ThreeTriples.lean)
+checks that any union-closed family of subsets of `V` absorbing unions
+with the three triples has nonnegative weighted excess. At zero excess
+the only nonempty possibilities are the full power set and the
+12-row family consisting of all subsets of `{b,c,d}` together with
+the three triples and `V`. The corresponding point counts are
+`(8,8,8,8)` and `(4,7,7,7)`, respectively. Thus a full fiber
+contributes zero to `2 count(F,b) − |F|`, and an exceptional fiber
+contributes two. Tightness of each fiber follows from F13; the half
+bound at `b` then excludes every exceptional fiber.
+
+In particular, no family with no singleton rows can contain three triples
+on four points all of which are at most half. This is a structural
+reduction, not a new nine-profile cube count. Lean checks the finite
+weighted inequality, the list of possible tight masks, and the exception's
+counts; the cube-factor deduction above is a plain-math argument.
+From the repository root, with Lean 4.33.1 (no Mathlib dependency), run:
+
+```sh
+lean -DwarningAsError=true programs/frankl/ThreeTriples.lean
+```
