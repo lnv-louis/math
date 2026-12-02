@@ -76,7 +76,7 @@ Menon §6 objects, used as in Menon §6:
 
 μ(S) is the least size of a union of left cosets of Q, one for each index in S, with μ(∅) = 0.
 
-**F1** ([KZ]; Menon Lemma 2.1). Two left cosets xK, yK′ in a finite group with coprime indices a, b meet. *Proof.* |K ∩ K′| ≥ |Q|/(ab), so |KK′| = |K||K′|/|K ∩ K′| ≥ |Q|. So x⁻¹y ∈ KK′. □ Hence disjoint cosets have non-coprime indices.
+**F1** ([KZ]; Menon Lemma 2.1). Two left cosets xK, yK′ in a finite group with coprime indices a, b meet. *Proof.* [Q : K ∩ K′] is divisible by a and by b, so by ab. Hence |K ∩ K′| ≤ |Q|/(ab), and |KK′| = |K||K′|/|K ∩ K′| ≥ |Q|. So x⁻¹y ∈ KK′. □ Hence disjoint cosets have non-coprime indices.
 
 ## Proofs
 

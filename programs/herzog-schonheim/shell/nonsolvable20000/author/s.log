@@ -1,0 +1,165 @@
+# s.py output
+## 1. Lambda(F x C_p) formula vs GAP lattice of F x C_p
+  960#1xC7: order 6720, residual 960, formula==GAP: True
+  960#1xC11: order 10560, residual 960, formula==GAP: True
+  960#1xC13: order 12480, residual 960, formula==GAP: True
+  960#1xC17: order 16320, residual 960, formula==GAP: True
+  960#1xC19: order 18240, residual 960, formula==GAP: True
+  960#2xC7: order 6720, residual 960, formula==GAP: True
+  960#2xC11: order 10560, residual 960, formula==GAP: True
+  960#2xC13: order 12480, residual 960, formula==GAP: True
+  960#2xC17: order 16320, residual 960, formula==GAP: True
+  960#2xC19: order 18240, residual 960, formula==GAP: True
+  1920#1xC7: order 13440, residual 1920, formula==GAP: True
+  1920#2xC7: order 13440, residual 1920, formula==GAP: True
+  1920#3xC7: order 13440, residual 1920, formula==GAP: True
+  1920#5xC7: order 13440, residual 1920, formula==GAP: True
+  1920#6xC7: order 13440, residual 1920, formula==GAP: True
+  1920#7xC7: order 13440, residual 1920, formula==GAP: True
+  2160#1xC7: order 15120, residual 2160, formula==GAP: True
+  mismatches: 0
+## 2. s(Lambda(G)) for the unique G of each pair with r prime or r = 1
+  960#1xC7: |Lambda|=39 s_A=571/840 s_B=571/840 agree=True maxcliques=7 1-s=269/840 (0.3202) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 42, 60, 70, 80, 84] ...
+  960#1xC11: |Lambda|=39 s_A=571/880 s_B=571/880 agree=True maxcliques=7 1-s=309/880 (0.3511) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 11], [2, 3, 11], [2, 5], [2, 5, 11], [3, 5], [3, 5, 11]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 66, 80, 96, 110] ...
+  960#1xC13: |Lambda|=39 s_A=3997/6240 s_B=3997/6240 agree=True maxcliques=7 1-s=2243/6240 (0.3595) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 13], [2, 3, 13], [2, 5], [2, 5, 13], [3, 5], [3, 5, 13]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 78, 80, 96, 120] ...
+  960#1xC17: |Lambda|=39 s_A=1713/2720 s_B=1713/2720 agree=True maxcliques=7 1-s=1007/2720 (0.3702) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 17], [2, 3, 17], [2, 5], [2, 5, 17], [3, 5], [3, 5, 17]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 80, 96, 102, 120] ...
+  960#1xC19: |Lambda|=39 s_A=571/912 s_B=571/912 agree=True maxcliques=7 1-s=341/912 (0.3739) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 19], [2, 3, 19], [2, 5], [2, 5, 19], [3, 5], [3, 5, 19]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 80, 96, 114, 120] ...
+  960#2xC7: |Lambda|=39 s_A=571/840 s_B=571/840 agree=True maxcliques=7 1-s=269/840 (0.3202) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 42, 60, 70, 80, 84] ...
+  960#2xC11: |Lambda|=39 s_A=571/880 s_B=571/880 agree=True maxcliques=7 1-s=309/880 (0.3511) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 11], [2, 3, 11], [2, 5], [2, 5, 11], [3, 5], [3, 5, 11]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 66, 80, 96, 110] ...
+  960#2xC13: |Lambda|=39 s_A=3997/6240 s_B=3997/6240 agree=True maxcliques=7 1-s=2243/6240 (0.3595) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 13], [2, 3, 13], [2, 5], [2, 5, 13], [3, 5], [3, 5, 13]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 78, 80, 96, 120] ...
+  960#2xC17: |Lambda|=39 s_A=1713/2720 s_B=1713/2720 agree=True maxcliques=7 1-s=1007/2720 (0.3702) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 17], [2, 3, 17], [2, 5], [2, 5, 17], [3, 5], [3, 5, 17]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 80, 96, 102, 120] ...
+  960#2xC19: |Lambda|=39 s_A=571/912 s_B=571/912 agree=True maxcliques=7 1-s=341/912 (0.3739) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 19], [2, 3, 19], [2, 5], [2, 5, 19], [3, 5], [3, 5, 19]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 60, 80, 96, 114, 120] ...
+  1920#1xC7: |Lambda|=49 s_A=1283/1680 s_B=1283/1680 agree=True maxcliques=7 1-s=397/1680 (0.2363) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 16, 20, 24, 30, 32, 40, 42, 60, 70] ...
+  1920#2xC7: |Lambda|=47 s_A=1231/1680 s_B=1231/1680 agree=True maxcliques=7 1-s=449/1680 (0.2673) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 24, 30, 40, 42, 60, 70, 80] ...
+  1920#3xC7: |Lambda|=47 s_A=1231/1680 s_B=1231/1680 agree=True maxcliques=7 1-s=449/1680 (0.2673) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 24, 30, 40, 42, 60, 70, 80] ...
+  1920#5xC7: |Lambda|=47 s_A=1231/1680 s_B=1231/1680 agree=True maxcliques=7 1-s=449/1680 (0.2673) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 24, 30, 40, 42, 60, 70, 80] ...
+  1920#6xC7: |Lambda|=45 s_A=1151/1680 s_B=1151/1680 agree=True maxcliques=7 1-s=529/1680 (0.3149) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 12, 15, 20, 30, 40, 42, 60, 70, 80, 84] ...
+  1920#7xC7: |Lambda|=47 s_A=401/560 s_B=401/560 agree=True maxcliques=7 1-s=159/560 (0.2839) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 16, 20, 30, 32, 40, 42, 60, 70, 80] ...
+  2160#1xC7: |Lambda|=55 s_A=34/45 s_B=34/45 agree=True maxcliques=2 1-s=11/45 (0.2444) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [3, 5], [3, 5, 7]]
+    best clique min elements: [6, 10, 15, 18, 20, 30, 36, 40, 42, 45, 60, 70] ...
+  14520#1 (G = F): |Lambda|=27 s_A=443/726 s_B=443/726 agree=True maxcliques=4 1-s=283/726 (0.3898) HS_by_F1S=True
+    support family: [[2, 3], [2, 3, 5], [2, 3, 5, 11], [2, 3, 11], [2, 5], [2, 5, 11], [3, 5], [3, 5, 11]]
+    best clique min elements: [6, 10, 12, 15, 20, 24, 30, 40, 60, 120, 132, 264] ...
+  10080#1 (G = F): |Lambda|=56 s_A=2389/2520 s_B=2389/2520 agree=True maxcliques=11 1-s=131/2520 (0.0520) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 8, 10, 12, 14, 20, 24, 28, 30, 40, 42, 48] ...
+## 3. order 13440, core 960#i, r = 14
+ 960#1: superset Lambda(G0) u 2Lambda(G0), G0 = F x C7 (index 2 excluded by Lemma I2)
+  960#1 superset: |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q1xC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q1xC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#1_Q1xC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q1sdC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q1sdC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#1_Q1sdC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q2xC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q2xC7 (with 2): |Lambda|=49 s_A=2123/1680 s_B=2123/1680 agree=True maxcliques=7 1-s=-443/1680 (-0.2637) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q2xC7 (without 2): |Lambda|=48 s_A=1283/1680 s_B=1283/1680 agree=True maxcliques=7 1-s=397/1680 (0.2363) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 20, 24, 30, 32, 40, 42, 60, 70] ...
+  960#1_Q2sdC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q2sdC7 (with 2): |Lambda|=49 s_A=2123/1680 s_B=2123/1680 agree=True maxcliques=7 1-s=-443/1680 (-0.2637) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q2sdC7 (without 2): |Lambda|=48 s_A=1283/1680 s_B=1283/1680 agree=True maxcliques=7 1-s=397/1680 (0.2363) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 20, 24, 30, 32, 40, 42, 60, 70] ...
+  960#1_Q3xC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q3xC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#1_Q3xC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#1_Q3sdC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#1_Q3sdC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#1_Q3sdC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+ 960#2: superset Lambda(G0) u 2Lambda(G0), G0 = F x C7 (index 2 excluded by Lemma I2)
+  960#2 superset: |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#2_Q1xC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#2_Q1xC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#2_Q1xC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#2_Q1sdC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#2_Q1sdC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#2_Q1sdC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#2_Q2xC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#2_Q2xC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#2_Q2xC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+  960#2_Q2sdC7: Lambda(G) minus 2 inside superset: True; 2 in Lambda(G): True
+  960#2_Q2sdC7 (with 2): |Lambda|=51 s_A=2243/1680 s_B=2243/1680 agree=True maxcliques=7 1-s=-563/1680 (-0.3351) HS_by_F1S=False
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [2, 6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42] ...
+  960#2_Q2sdC7 (without 2): |Lambda|=50 s_A=1403/1680 s_B=1403/1680 agree=True maxcliques=7 1-s=277/1680 (0.1649) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 10, 12, 14, 16, 20, 24, 30, 32, 40, 42, 60] ...
+## 4. Lambda(A5 x L3(2)) by Goursat (gour.log) vs lattice (data.log)
+  Goursat == lattice: True  (|Lambda| 56 vs 56)
+  10080#1 (Goursat Lambda): |Lambda|=56 s_A=2389/2520 s_B=2389/2520 agree=True maxcliques=11 1-s=131/2520 (0.0520) HS_by_F1S=True
+    support family: [[2], [2, 3], [2, 3, 5], [2, 3, 5, 7], [2, 3, 7], [2, 5], [2, 5, 7], [2, 7]]
+    best clique min elements: [6, 8, 10, 12, 14, 20, 24, 28, 30, 40, 42, 48] ...
+## 5. 14520#1 bound without the order-14520 lattice (N = 11^2, Q = SL(2,5))
+  s(SL(2,5)) = 71/120; sum over D = {h*l} = 43/242; total = 11171/14520 (0.7694) < 1: True
+  Lambda(14520#1) inside Lambda(Q) u D: True

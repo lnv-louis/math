@@ -28,6 +28,8 @@ Each certificate is a class split of Λ(F) (all proper subgroup indices of F), s
 
 ## Census to 20000 (for orientation; not claimed beyond 6719)
 
+*Update:* the census to 20000 has since been refereed, and the 21 pairs below are settled. See [NONSOLVABLE20000.md](NONSOLVABLE20000.md) (Theorem N20000).
+
 | | pairs (n, F), 1440 ≤ n ≤ 20000 |
 |---|---|
 | all | 1164 |
