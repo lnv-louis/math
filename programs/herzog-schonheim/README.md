@@ -10,6 +10,8 @@ perfect central covers, under a prime condition (Theorem S in Lean; row constant
 if 7 does not divide |G|, every part contains the core (Theorem L; paper plus exact computation, refereed).
 [NONSOLVABLE.md](shell/NONSOLVABLE.md): every **non-solvable** group of order ≤ 6719 is HS, structurally and without Menon
 (Theorem N; Theorem S certificates for all 308 (order, core) pairs; paper lemmas plus exact computation, refereed).
+[PRIME7.md](shell/PRIME7.md) treats the prime 7 for nine quotients G/F_7 (A5, SL(2,5), A6, S5, A5×C2, A5×C3, A5×C4,
+A5×C2², A5×C5), by Menon's p = 7 argument with Sun's bound removed (Theorem P7; paper plus exact computation, refereed).
 
 ## Statement
 

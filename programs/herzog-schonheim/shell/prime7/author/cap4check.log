@@ -1,0 +1,10 @@
+A5xC4.sub indices: [2, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120, 240] a=1 indices: [2, 4]
+  a>1 universal indices: [6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120] points: 150
+  index-2 subgroup: available h inside: [12, 20, 24, 30, 40, 48, 60, 80, 120] points: 70
+  subgroups of order 20 inside the A5 factor: 0
+A5xV4.sub indices: [2, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120, 240] a=1 indices: [2, 4]
+  a>1 universal indices: [6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120] points: 150
+  index-2 subgroup: available h inside: [12, 20, 24, 30, 40, 48, 60, 80, 120] points: 70
+  index-2 subgroup: available h inside: [12, 20, 24, 30, 40, 48, 60, 80, 120] points: 70
+  index-2 subgroup: available h inside: [12, 20, 24, 30, 40, 48, 60, 80, 120] points: 70
+  subgroups of order 20 inside the A5 factor: 0

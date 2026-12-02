@@ -275,5 +275,5 @@ Output: 0 errors and four deprecation warnings (see `lean/README.md`), then:
 - Z.-W. Sun, On the Herzog–Schönheim conjecture for uniform covers of groups, J. Algebra 273 (2004), 153–175. [arXiv:math/0306099](https://arxiv.org/abs/math/0306099)
 - L. Margolis and O. Schnabel, The Herzog–Schönheim conjecture for small groups and harmonic subgroups, Beitr. Algebra Geom. 60 (2019), 399–418. [arXiv:1803.03569](https://arxiv.org/abs/1803.03569)
 - M. Garonzi and L. Margolis, The Herzog–Schönheim conjecture for simple and symmetric groups, Algebra & Number Theory, to appear. [arXiv:2509.25118](https://arxiv.org/abs/2509.25118)
-- M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed). [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable, commit d701decf37c225a3e5326fade4bd92121b1f93d4.
+- M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable, commit d701decf37c225a3e5326fade4bd92121b1f93d4.
 - Erdős Problem #274, erdosproblems.com/274. The formal statement is in google-deepmind/formal-conjectures, `FormalConjectures/ErdosProblems/274.lean`.

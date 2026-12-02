@@ -156,3 +156,9 @@ GAP test of Lemma PSC (`psctest.g`, `psctest.log`): 530 random partitions of A5 
 - Checks: for every π, every conjugate Hall π′-subgroup K and every left coset xK, the uniform-mass identity (b), and SC_π (c) for every π-local part.
 - Result: 0 failures. The minimum SC slack is 0, so (c) is tight.
 - Caveat: distinct-index partitions do not occur at these orders, so the tests check the inequalities, not the conclusion.
+
+## References
+
+Full list: [SHELL.md](SHELL.md#references). "Menon x.y" refers to:
+
+- [Menon] M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable.

@@ -257,3 +257,9 @@ The file contains Menon's Apache-2.0 code through `MixedFull.lean`; see the file
 - The single-class constants for A8 and PSL(2,27) are above dens (gaps 1/64 and about 3·10⁻⁴). The dens-bound conjecture W(U + M) ≤ dens(M)·W(U) for all up-sets U is unproved; no counterexample was found.
 - The class-split search is not automated.
 - No Lean instance of `shell_single` for any row. For the 17 rows with chain·Π < 1 the needed LSB is the chain bound, so an instance would plug `ShellCore.W_iUnion_shift_add` into `shell_single` (not done). A8 needs a Lean proof of the grouped peel.
+
+## References
+
+Full list: [SHELL.md](SHELL.md#references). "Menon x.y" refers to:
+
+- [Menon] M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable.

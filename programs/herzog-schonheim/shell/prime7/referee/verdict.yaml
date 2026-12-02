@@ -1,0 +1,100 @@
+overall: "PASS. No FAIL. 2 GAP entries: one reporting error, one list of unchecked non-load-bearing items."
+referee: "non-author; own GAP export (export.g) and own exact code (consts.py, fc.py, runall.py)"
+items:
+  - id: thm_C1
+    status: PASS
+    reason: "CAP, H1 and Sun-free nu <= c7*Pi*lam re-derived. s = 31/60, 71/120, 11/20 from GAP lattices. Margins 8526043/72900000, 3058543/72900000, 14297293/91125000; match c1check.log."
+    file: consts.log
+  - id: lemma_CAP
+    status: PASS
+    reason: "Universal images are disjoint, have distinct h_u > 1 and avoid T. F1 gives gcd(h_u, eta) > 1."
+    file: "PRIME7.md Lemma CAP (hand)"
+  - id: lemma_H1
+    status: PASS
+    reason: "H = {0}, lam = nu = 1, beta_A = beta_B = 0. Prop 6.3* then gives 1 <= 1 - m."
+    file: "PRIME7.md Lemma H1 (hand)"
+  - id: c7Pi_and_m
+    status: PASS
+    reason: "c7*Pi = 26708957/24300000. m = 7727329/583200000, and 1 - m = 35/32 + 35eps/8 - 29/256 exactly."
+    file: consts.log
+  - id: prop_6.3_star
+    status: PASS
+    reason: "Steps 1-6 re-derived from Menon (11), (12), Step 2 and Step 3. Only the Sun uses are replaced by beta terms."
+    file: "Menon arXiv:2611.11002v1, section 6 (proof of Prop 6.3)"
+  - id: lemma_AS
+    status: PASS
+    reason: "Lemma K steps with an additive step 3. delta(A5) = 1 and delta(SL(2,5)) = 2, with the 5 + 8 antichain list, recomputed exactly."
+    file: runall.log
+  - id: lemma_LOC
+    status: PASS
+    reason: "A part with a_i = 1 covers the fibre. A deficit fibre has union mu(S) in {7, 9, 11, 13, 15}."
+    file: runall.log
+  - id: lemma_D0
+    status: PASS
+    reason: "The Sylow 7-subgroup of G lies in F_7, so heads are 7'. x >= eta + alpha forces x_7 >= 1, so D is empty."
+    file: "hand"
+  - id: lemma_R7
+    status: PASS
+    reason: "Parts over Omega7 have 7 | l (Menon 6.1) and avoid Z7 (6.2(3)); d distinct. Pi/7 = 5/8 exactly."
+    file: consts.log
+  - id: lemma_ABG
+    status: PASS
+    reason: "Omega7 and Omega8 are disjoint (Menon 6.1); then F1 in Q. ABG counts 15, 22, 36, 36, 89, 264, 264 match fincrit3_main.log."
+    file: runall.log
+  - id: prop_6.3_starstar
+    status: PASS
+    reason: "(a)-(e) re-derived. The 31/224 combination is exact. The LP optimum 31/224 is attained at z7 = 1/16, z8 = 17/224. m2 = 3338963/85050000."
+    file: consts.log
+  - id: cor_FT
+    status: PASS
+    reason: "lam <= nu + D_J/r, beta_A <= D_A/r and beta_B <= D_B/r follow from AS with delta(A5) = 1. The algebra is correct."
+    file: "hand"
+  - id: lemma_CAP4
+    status: PASS
+    reason: "Hand proof checked: index set, a = 1 only at indices 2 and 4, sums 150 and 70. Exact pack without index 240 is 210 on both groups (tight)."
+    file: "cap4_ref.log, consts.log"
+  - id: FC7_criteria
+    status: PASS
+    reason: "LB, UB78 and UB re-derived; the S35 layer equals (15/4)(dens(X u 8H) - dens(8H)). The R7 test and the ABG exclusion are sound."
+    file: "PRIME7.md FC7prime and FC7dprime criteria (hand)"
+  - id: thm_C4
+    status: PASS
+    reason: "The only open FC7'' case on both groups is H = {12,20,30}, A = empty, B = H. r*UB = 31288648/1063125; margin to 30 is 605102/1063125 points."
+    file: "runall.log, cap4_ref.log"
+  - id: FC_instances
+    status: PASS
+    reason: "Own export and code. Antichain counts, case counts and need-pack counts match the author. Gaps are exact best gaps and no-pack gaps."
+    file: runall.log
+    results:
+      A5: "pass; best 11/224; no-pack 147079/510300000"
+      SL25: "pass; best 11/224; no-pack 1/6720"
+      S5: "pass; best 11/448; no-pack 147079/1020600000"
+      A5xC2: "pass; best 29922047/1275750000; no-pack 147079/1020600000"
+      A5xC3: "pass; best 11/224; no-pack 1/20160"
+      A5xC5: "pass; best 11/224; no-pack 723539/12757500000"
+      A5xC4: "FC7' fails 3 cases (worst -86957/18225000); FC7'' 1 open, closed by CAP4; closed min 450829/510300000"
+      A5xV4: "same as A5xC4"
+  - id: min_gap_reporting
+    status: GAP
+    reason: "The author's draft called the gaps 'best over all checks'. They are no-pack gaps (pack used only when mu fails). Verdicts unchanged."
+    file: "fincrit3.py:25, fincrit2.py:57 vs runall.log"
+  - id: lemma_PN
+    status: PASS
+    reason: "Chief factors below q^6 admit no 7-element in GL. Hall-Higman 1.2.3 is cited correctly. The stability group of the series is a q-group."
+    file: "hand"
+  - id: lemma_U9
+    status: PASS
+    reason: "h_u = a_u c_u, and c_u are distinct for each a. Sun in C-bar plus Menon 2.5; the fibre count sums correctly."
+    file: "hand"
+  - id: lemma_SPLIT
+    status: PASS
+    reason: "Goursat. The l = 8 case uses Menon 4.1 and 4.2 correctly."
+    file: "hand"
+  - id: scope_examples
+    status: PASS
+    reason: "A5 x ((C2^6 x C3^6) semidirect C7): F_7 = N, Q = A5, r = 2^6 3^6 7. Outside SHELL (Pi_r = 7/2), MIXED T11, SLICE T13, Theorem L, Theorem N (order <= 6719)."
+    file: "MIXED.md:150, SLICE.md:124, NONSOLVABLE.md:7"
+  - id: not_checked
+    status: GAP
+    reason: "Fibre-type LP (PRIME7.md Limits) (claimed FAILS; no theorem rests on it). Witness W1 not rerun in GAP."
+    file: "none"

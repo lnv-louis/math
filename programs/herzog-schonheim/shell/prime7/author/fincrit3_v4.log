@@ -1,0 +1,4 @@
+A5xV4: r=240 subgroups=601 indices=[2, 4, 5, 6, 10, 12, 15, 20, 24, 30, 40, 48, 60, 80, 120, 240] (175s)
+  FAIL H=(12, 20, 30) A=() B=(12, 20, 30) LB=-0.00180 UB=0.00000 (muA+muB)/r=0.11667 UB78=0.12202
+  antichains=99 cases(H,A,B)=3252 needed_pack=26 fail=1 crude35=False min_gap=-0.00180 at H=(12, 20, 30) A=() B=(12, 20, 30) (177s)
+  closed by new checks (after packing): {"FC7'": 2550, 'R7': 437, 'AB': 264}

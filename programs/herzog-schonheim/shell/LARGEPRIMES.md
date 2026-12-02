@@ -2,6 +2,8 @@
 
 *Status:* paper proof plus exact computation. A non-author referee inside the project checked every step and recomputed every constant with its own code ([large-primes/referee/verdict.yaml](large-primes/referee/verdict.yaml): PASS). Not Lean. Author: Nguyen Vu Le, with Claude agents.
 
+*Credit.* The method is Murali Menon's largest-prime argument for solvable groups ([Menon], §§2–5). Prop 5.1′ is his Prop 5.1 with one change: Sun's bound in G/F_p is weakened by the constant κ. The new parts are Lemma A1, Lemma K, the κ values and the induction. [Menon] is an unrefereed preprint; its author states that the proof is formalized in Lean 4.
+
 ## Statement
 
 **Theorem L.** Let G be a finite group whose solvable residual F = G^(∞) is A5, SL(2,5) or A6, and suppose 7 does not divide |G|. Then every part of every coset partition of G with pairwise distinct indices contains F.
@@ -28,7 +30,7 @@ Menon proves the solvable case at the largest prime p of |G|, with F_p = ⟨p-el
 
 ## Notation
 
-Π_P = ∏_{q∈P} q/(q − 1). F_p = ⟨p-elements of G⟩. For a part g_iH_i and a normal subgroup N: h_i = [G : H_iN] and l_i = [N : H_i ∩ N]. "Menon x.y" is a result of arXiv 2611.11002; "Sun" is Sun 2004, Theorem 3.1 with H = 1 (Menon Theorem 2.4).
+Π_P = ∏_{q∈P} q/(q − 1). F_p = ⟨p-elements of G⟩. For a part g_iH_i and a normal subgroup N: h_i = [G : H_iN] and l_i = [N : H_i ∩ N]. "Menon x.y" is a result of [Menon], arXiv:2611.11002v1 (the only version as of 2 Dec 2026); "Sun" is Sun 2004, Theorem 3.1 with H = 1 (Menon Theorem 2.4).
 
 ## Proofs
 
@@ -139,3 +141,10 @@ python3 -B kappa_ref.py SL25 exact
 python3 -B kappa_ref.py A6 thresh 7 8
 python3 -B cp_ref.py
 ```
+
+## References
+
+- [HS] M. Herzog and J. Schönheim, Research problem no. 9, Canad. Math. Bull. 17 (1974), 150.
+- [Menon] M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable.
+- [Sun] Z.-W. Sun, On the Herzog–Schönheim conjecture for uniform covers of groups, J. Algebra 273 (2004), 153–175. [arXiv:math/0306099](https://arxiv.org/abs/math/0306099)
+- [MS] L. Margolis and O. Schnabel, The Herzog–Schönheim conjecture for small groups and harmonic subgroups, Beitr. Algebra Geom. 60 (2019), 399–418. [arXiv:1803.03569](https://arxiv.org/abs/1803.03569)

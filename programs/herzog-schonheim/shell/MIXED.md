@@ -185,3 +185,9 @@ In all 95 LPs and in the referee's 6 certificates, c(F, r₀) = R(F, r₀) = the
 
   CONJ means the full-configuration ratio is below 1 but c(F, r₀) has no LP certificate. For A5 the author's run had 8 CONJ r: 1890, 1980, 2016, 2268, 2340, 2640, 2688 and 2970. Their r₀ are 180, 240, 270, 288, 324 and 384, and the referee's six certificates (§3) settle all 8. So A5 is settled for 2873 of the 2877 r ≤ 3000. Only the FAILS 1260, 1680, 2520 and 2772 remain. The SL(2,5) and A6 rows are the author's and were not rechecked. Their CONJ cases are settled if the conjecture c = R holds (it holds in all 101 certificates).
 - **Conjecture.** c(F, r₀) = W((Λ_B ∪ Λ_C)·Div(r₀)) (or the A-variant): the full configuration is extremal for every finite r₀.
+
+## References
+
+Full list: [SHELL.md](SHELL.md#references). "Menon x.y" refers to:
+
+- [Menon] M. Menon, The Herzog–Schönheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. [arXiv:2611.11002](https://arxiv.org/abs/2611.11002). Lean source: github.com/Jostamon/erdos274-hs-solvable.
