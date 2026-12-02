@@ -1,0 +1,80 @@
+A5         n=60     P=[2, 3, 5] Pi=15/4 M=[5, 6]
+   chain=1/3 (0.3333) chain*Pi=1.2500 | peel=1/3 (0.3333) peel*Pi=5/4 (1.2500) | dens=1/3 dens*Pi=1.2500 | EXACT
+   cert: chain{5,6}
+   verdict: FAILS-single-class  threshold 1/(peel*Pi)=0.8000  first new prime 7: Pi*q/(q-1)*peel=1.4583
+PSL(3,2)   n=168    P=[2, 3, 7] Pi=7/2 M=[7, 8]
+   chain=1/4 (0.2500) chain*Pi=0.8750 | peel=1/4 (0.2500) peel*Pi=7/8 (0.8750) | dens=1/4 dens*Pi=0.8750 | EXACT
+   cert: chain{7,8}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.1429  first new prime 5: Pi*q/(q-1)*peel=1.0938
+A6         n=360    P=[2, 3, 5] Pi=15/4 M=[6, 10, 15]
+   chain=3/10 (0.3000) chain*Pi=1.1250 | peel=4/15 (0.2667) peel*Pi=1 (1.0000) | dens=4/15 dens*Pi=1.0000 | EXACT
+   cert: [6 | 10(1-1/3) | 15(1-1/2)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.0000  first new prime 7: Pi*q/(q-1)*peel=1.1667
+PSL(2,8)   n=504    P=[2, 3, 7] Pi=7/2 M=[9, 28]
+   chain=1/7 (0.1429) chain*Pi=0.5000 | peel=1/7 (0.1429) peel*Pi=1/2 (0.5000) | dens=1/7 dens*Pi=0.5000 | EXACT
+   cert: chain{9,28}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=2.0000  first new prime 5: Pi*q/(q-1)*peel=0.6250
+PSL(2,11)  n=660    P=[2, 3, 5, 11] Pi=33/8 M=[11, 12]
+   chain=1/6 (0.1667) chain*Pi=0.6875 | peel=1/6 (0.1667) peel*Pi=11/16 (0.6875) | dens=1/6 dens*Pi=0.6875 | EXACT
+   cert: chain{11,12}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.4545  first new prime 7: Pi*q/(q-1)*peel=0.8021
+PSL(2,13)  n=1092   P=[2, 3, 7, 13] Pi=91/24 M=[14, 78, 91]
+   chain=17/182 (0.0934) chain*Pi=0.3542 | peel=8/91 (0.0879) peel*Pi=1/3 (0.3333) | dens=8/91 dens*Pi=0.3333 | EXACT
+   cert: [14 | 78(1-1/7) | 91(1-1/2)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=3.0000  first new prime 5: Pi*q/(q-1)*peel=0.4167
+PSL(2,17)  n=2448   P=[2, 3, 17] Pi=51/16 M=[18, 102, 136, 153]
+   chain=809/10404 (0.0778) chain*Pi=0.2479 | peel=43/612 (0.0703) peel*Pi=43/192 (0.2240) | dens=43/612 dens*Pi=0.2240 | EXACT
+   cert: [18 | 102(1-1/3) | 136(1-1/3) | 153(1-1/2)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=4.4651  first new prime 5: Pi*q/(q-1)*peel=0.2799
+A7         n=2520   P=[2, 3, 5, 7] Pi=35/8 M=[7, 15]
+   chain=1/5 (0.2000) chain*Pi=0.8750 | peel=1/5 (0.2000) peel*Pi=7/8 (0.8750) | dens=1/5 dens*Pi=0.8750 | EXACT
+   cert: chain{7,15}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.1429  first new prime 11: Pi*q/(q-1)*peel=0.9625
+PSL(2,19)  n=3420   P=[2, 3, 5, 19] Pi=95/24 M=[20, 57, 190]
+   chain=34/475 (0.0716) chain*Pi=0.2833 | peel=13/190 (0.0684) peel*Pi=13/48 (0.2708) | dens=13/190 dens*Pi=0.2708 | EXACT
+   cert: [20 | 190(1-1/2) | 57(1-1/10)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=3.6923  first new prime 7: Pi*q/(q-1)*peel=0.3160
+PSL(2,16)  n=4080   P=[2, 3, 5, 17] Pi=255/64 M=[17, 120]
+   chain=1/15 (0.0667) chain*Pi=0.2656 | peel=1/15 (0.0667) peel*Pi=17/64 (0.2656) | dens=1/15 dens*Pi=0.2656 | EXACT
+   cert: chain{17,120}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=3.7647  first new prime 7: Pi*q/(q-1)*peel=0.3099
+PSL(3,3)   n=5616   P=[2, 3, 13] Pi=13/4 M=[13, 144]
+   chain=1/12 (0.0833) chain*Pi=0.2708 | peel=1/12 (0.0833) peel*Pi=13/48 (0.2708) | dens=1/12 dens*Pi=0.2708 | EXACT
+   cert: chain{13,144}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=3.6923  first new prime 5: Pi*q/(q-1)*peel=0.3385
+PSU(3,3)   n=6048   P=[2, 3, 7] Pi=7/2 M=[28, 36, 63]
+   chain=13/168 (0.0774) chain*Pi=0.2708 | peel=1/14 (0.0714) peel*Pi=1/4 (0.2500) | dens=1/14 dens*Pi=0.2500 | EXACT
+   cert: [28 | 36(1-1/7) | 63(1-1/4)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=4.0000  first new prime 5: Pi*q/(q-1)*peel=0.3125
+PSL(2,23)  n=6072   P=[2, 3, 11, 23] Pi=69/20 M=[24, 253, 276]
+   chain=9/184 (0.0489) chain*Pi=0.1688 | peel=13/276 (0.0471) peel*Pi=13/80 (0.1625) | dens=13/276 dens*Pi=0.1625 | EXACT
+   cert: [24 | 276(1-1/2) | 253(1-1/12)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=6.1538  first new prime 5: Pi*q/(q-1)*peel=0.2031
+PSL(2,25)  n=7800   P=[2, 3, 5, 13] Pi=65/16 M=[26, 65, 300]
+   chain=11/195 (0.0564) chain*Pi=0.2292 | peel=16/325 (0.0492) peel*Pi=1/5 (0.2000) | dens=16/325 dens*Pi=0.2000 | EXACT
+   cert: [26 | 65(1-1/2) | 300(1-1/13)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=5.0000  first new prime 7: Pi*q/(q-1)*peel=0.2333
+M11        n=7920   P=[2, 3, 5, 11] Pi=33/8 M=[11, 12]
+   chain=1/6 (0.1667) chain*Pi=0.6875 | peel=1/6 (0.1667) peel*Pi=11/16 (0.6875) | dens=1/6 dens*Pi=0.6875 | EXACT
+   cert: chain{11,12}
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.4545  first new prime 7: Pi*q/(q-1)*peel=0.8021
+PSL(2,27)  n=9828   P=[2, 3, 7, 13] Pi=91/24 M=[28, 351, 378, 819]
+   chain=13057/309582 (0.0422) chain*Pi=0.1599 | peel=893/22113 (0.0404) peel*Pi=893/5832 (0.1531) | dens=11/273 dens*Pi=0.1528 | gap
+   cert: [351 | 819(1-1/3) | 14*chain{2,27}(1-1/117)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=6.5308  first new prime 5: Pi*q/(q-1)*peel=0.1914
+PSL(2,29)  n=12180  P=[2, 3, 5, 7, 29] Pi=145/32 M=[30, 203, 435]
+   chain=263/6525 (0.0403) chain*Pi=0.1826 | peel=17/435 (0.0391) peel*Pi=17/96 (0.1771) | dens=17/435 dens*Pi=0.1771 | EXACT
+   cert: [30 | 435(1-1/2) | 203(1-1/15)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=5.6471  first new prime 11: Pi*q/(q-1)*peel=0.1948
+PSL(2,31)  n=14880  P=[2, 3, 5, 31] Pi=31/8 M=[32, 248, 465, 620]
+   chain=178903/4612800 (0.0388) chain*Pi=0.1503 | peel=91/2480 (0.0367) peel*Pi=91/640 (0.1422) | dens=91/2480 dens*Pi=0.1422 | EXACT
+   cert: [32 | 248(1-1/4) | 620(1-1/2) | 465(1-1/4)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=7.0330  first new prime 7: Pi*q/(q-1)*peel=0.1659
+A8         n=20160  P=[2, 3, 5, 7] Pi=35/8 M=[8, 15, 28, 35]
+   chain=47/200 (0.2350) chain*Pi=1.0281 | peel=61/280 (0.2179) peel*Pi=61/64 (0.9531) | dens=3/14 dens*Pi=0.9375 | gap
+   cert: [8 | 28(1-1/2) | 5*chain{3,7}(1-1/8)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=1.0492  first new prime 11: Pi*q/(q-1)*peel=1.0484
+PSL(3,4)   n=20160  P=[2, 3, 5, 7] Pi=35/8 M=[21, 56, 120]
+   chain=73/1008 (0.0724) chain*Pi=0.3168 | peel=1/15 (0.0667) peel*Pi=7/24 (0.2917) | dens=1/15 dens*Pi=0.2917 | EXACT
+   cert: [21 | 56(1-1/3) | 120(1-1/7)]
+   verdict: UNIFORM  threshold 1/(peel*Pi)=3.4286  first new prime 11: Pi*q/(q-1)*peel=0.3208

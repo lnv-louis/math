@@ -1,0 +1,22 @@
+PSL(2,7)xC2 |G|=336 r=2 trials=60 parts=1980 fibres=120 fails=0 max W(K)/nu=7/
+8 (0.875) bound Pi*GP=7/8
+PSL(2,7)xC3 |G|=504 r=3 trials=60 parts=2367 fibres=180 fails=0 max W(K)/nu=7/
+8 (0.875) bound Pi*GP=7/8
+PSL(2,7)xC4 |G|=672 r=4 trials=60 parts=2179 fibres=240 fails=0 max W(K)/nu=7/
+8 (0.875) bound Pi*GP=7/8
+PSL(2,7)xS3 |G|=1008 r=6 trials=60 parts=2305 fibres=360 fails=0 max W(K)/nu=
+7/8 (0.875) bound Pi*GP=7/8
+PSL(2,7)xC6 |G|=1008 r=6 trials=60 parts=2554 fibres=360 fails=0 max W(K)/nu=
+7/8 (0.875) bound Pi*GP=7/8
+PSL(2,8)xC2 |G|=1008 r=2 trials=60 parts=5903 fibres=120 fails=0 max W(K)/nu=
+1/2 (0.5) bound Pi*GP=1/2
+PSL(2,8)xC3 |G|=1512 r=3 trials=60 parts=6241 fibres=180 fails=0 max W(K)/nu=
+1/2 (0.5) bound Pi*GP=1/2
+PSL(2,11)xC2 |G|=1320 r=2 trials=60 parts=5611 fibres=120 fails=0 max W(K)/nu=
+11/16 (0.6875) bound Pi*GP=11/16
+A7xC2 |G|=5040 r=2 trials=40 parts=3318 fibres=80 fails=0 max W(K)/nu=7/
+8 (0.875) bound Pi*GP=7/8
+A8xC2 |G|=40320 r=2 trials=30 parts=5287 fibres=60 fails=0 max W(K)/nu=15/
+16 (0.9375) bound Pi*GP=61/64
+A8xC3 |G|=60480 r=3 trials=30 parts=4159 fibres=90 fails=0 max W(K)/nu=15/
+16 (0.9375) bound Pi*GP=61/64
