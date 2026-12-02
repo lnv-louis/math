@@ -1,0 +1,6 @@
+1260 assume unused []; case (10,7) base used: Lbar_7 = 0.06803; excluded d [35, 42, 70, 84, 126, 175, 378]; bound 18301/18900 = 0.96831 < 1
+1260 assume unused []; case (10,7) base unused: Lbar_7 = 0.11052; excluded d [35, 42]; bound 1261/1260 = 1.00079 >= 1
+1260 assume unused [(10, 7)]; case (12,7) base used: Lbar_7 = 0.05565; excluded d [35, 42, 70, 84, 105, 126, 175, 350, 378]; bound 2581/2700 = 0.95593 < 1
+1260 assume unused [(10, 7)]; case (12,7) base unused: Lbar_7 = 0.11052; excluded d [35, 42]; bound 1261/1260 = 1.00079 >= 1
+1260 assume unused [(10, 7), (12, 7)]; case (15,7) base used: Lbar_7 = 0.02556; excluded d [35, 42, 70, 84, 105, 126, 140, 168, 175, 210, 252, 336, 350, 378, 504, 756, 1008, 1512, 3024]; bound 1111/1200 = 0.92583 < 1
+1260 assume unused [(10, 7), (12, 7)]; case (15,7) base unused: Lbar_7 = 0.11052; excluded d [35, 42]; bound 3091/3150 = 0.98127 < 1

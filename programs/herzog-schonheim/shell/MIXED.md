@@ -6,7 +6,7 @@ Status: **r = 14, 21, 28, 42 are settled for F = A5, and also for SL(2,5) and A6
 - Theorem 10 is a finite criterion for any r. It needs no smoothness of |G|.
 - Theorem 11 is a product theorem for r = r₀·m, where r₀ is {2,3,5}-smooth and gcd(m, 30) = 1. Its condition is c_S(F)·σ(m)/m < 1, with c_S(F) < 1 computed exactly for every S ⊊ {2,3,5}.
 
-Open: every r = r₀·m with FB(F, r₀)·σ(m)/m ≥ 1 (§6). This set is infinite for every S, because σ(m)/m is unbounded. For A5 and r ≤ 3000, only 1260, 1680, 2520 and 2772 remain open.
+Open: every r = r₀·m with FB(F, r₀)·σ(m)/m ≥ 1 (§6). This set is infinite for every S, because σ(m)/m is unbounded. For A5 and r ≤ 3000, only 1260, 1680, 2520 and 2772 remain open here; [SLICE.md](SLICE.md) settles 1260, 1680, 2772 (and 3024), leaving 2520.
 
 Lean: `lean/MixedFull.lean` proves Lemma H, Corollary H1, Lemma S (count form), Theorems 9′, 10 and 11, and the A5 instances r = 14, 21, 28, 42, with no `sorry`. Lemma 12 and the LP certificates for r₀ > 6 are not formalized.
 

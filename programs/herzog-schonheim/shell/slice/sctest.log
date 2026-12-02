@@ -1,0 +1,18 @@
+#I  packagemanager package is not available. Check that the name is correct
+#I  and it is present in one of the GAP root directories (see '??RootPaths')
+A5xS3 |G|=360 r=6 Q=S3 F=[ 60, 5 ]
+  partitions 150 checks 18828 failures 0 min SC slack 0 time 2s
+A5xA4 |G|=720 r=12 Q=A4 F=[ 60, 5 ]
+  partitions 120 checks 18974 failures 0 min SC slack 0 time 1s
+A5x(C7:C3) |G|=1260 r=21 Q=C7 : C3 F=[ 60, 5 ]
+  partitions 120 checks 24556 failures 0 min SC slack 0 time 14s
+A5xC14 |G|=840 r=14 Q=C14 F=[ 60, 5 ]
+  partitions 120 checks 17464 failures 0 min SC slack 0 time 9s
+S5xS3 |G|=720 r=12 Q=D12 F=[ 60, 5 ]
+  partitions 120 checks 20157 failures 0 min SC slack 0 time 2s
+A5xS4 |G|=1440 r=24 Q=S4 F=[ 60, 5 ]
+  partitions 80 checks 17560 failures 0 min SC slack 0 time 1s
+2.S5(nonsplit)xC3 |G|=720 r=6 Q=C6 F=[ 120, 5 ]
+  partitions 100 checks 12959 failures 0 min SC slack 0 time 11s
+2.S5(nonsplit)xC7 |G|=1680 r=14 Q=C14 F=[ 120, 5 ]
+  partitions 60 checks 7911 failures 0 min SC slack 0 time 7s
