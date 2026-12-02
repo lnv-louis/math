@@ -13,6 +13,7 @@
 - [Even square orders](square-orders.md): degree rigidity, a noncompleting order-36 witness, a degree-11 witness at 144, and limitations at 100.
 - [Square-order voltage lifts](square-voltage.md): matching-lift SAT searches and a completion obstruction to adding full fibre matchings.
 - [Two degree-six graphs on 36 vertices](square-structure.md): automorphisms, leaves, a cyclic lift with double matchings, and square-grid deletions.
+- [Degree-ten symmetries at 100 vertices](square-symmetry.md): fixed-point restrictions, freeness for groups of order 25, and orbit SAT.
 - [Polarity parent comparison](polarity-parents.md): plane and polarity classes through order 9; the saved order-27 witness also fails to embed at plane orders 17 and classical 19, or in the collinearity graph of GQ(2,4).
 - [Sidon sum graphs](sidon-sum.md): exact small abelian-group data, checked gap-order witnesses, and a conditional obstruction to the all-order route.
 - [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
