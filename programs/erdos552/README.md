@@ -61,7 +61,8 @@ the third is [Parsons 1976](https://doi.org/10.1007/BF01834128).
 [Wu–Sun–Zhang–Radziszowski, Theorem 3](https://www.cs.rit.edu/~spr/PUBL/cws14.pdf)
 includes the second row and independently gives most of the third; the
 [Erdős forum note](https://www.erdosproblems.com/forum/discuss/552#post-1527)
-points to the $q^2-2$ formula. Rows four through six are the two 2017
+points to the $q^2-2$ formula. Parsons 1976 already gives the even $t$ in
+row four; the odd $t$ and rows five and six are from the two 2017
 Zhang–Chen–Cheng papers ([DM](https://doi.org/10.1016/j.disc.2016.12.005),
 [FFA](https://doi.org/10.1016/j.ffa.2016.11.012)), as summarized in §2 of the
 [Chen–Zhang–Zhang survey](https://doi.org/10.11845/sxjz.2024006a).
@@ -138,6 +139,29 @@ Shifting again, now by $q-1$, gives $h(n)\ge q-1$ for
 $(q-1)(q-2)\le n\le (q-1)^2$ when $q\ge4$, so even this adjacent
 interval has no positive saving. For odd prime powers the high anchor
 bands are shorter, so the first shift does not generally cover a full block.
+
+### Where the shift stops for odd prime powers
+
+For odd prime powers $q\ge7$, put $T=2\lceil q/4\rceil$. The high
+anchors give $h=q+1$ on $[q^2-T,q^2+1]$ except possibly at $q^2-T+1$.
+The increment bound gives $h\ge q$ at that hole and one step before the
+band. Boza with $b=q$ shifts the high anchors to a lower bound $h\ge q$
+on $[q^2-q-T,q^2-q+1]\setminus\{q^2-q-T+1\}$. The odd exact family
+already supplies $h=q$ at the left end of this shifted band; the DS1
+bounds add $q^2-q+2$. In particular there is no positive saving on
+these covered sets, but the first nonsquare index $v=(q-1)^2+1$
+precedes the shifted band since $q-T-2>0$.
+
+The local inputs cannot fill that left gap. On $[(q-1)^2,q^2+1]$ set
+$h=q$ by default, set $h=q+1$ at the high anchors, and set $h(v)=q-1$.
+This satisfies the odd anchor families and the two DS1 bounds there,
+Parsons' upper bound, and the one-Lipschitz step condition. For Boza
+with both arguments $a,a+b$ in the block, $b<q$ satisfies the first
+alternative, $b>q$ satisfies the second, and $b=q$ needs checking only
+at $a=v$. There $v+q=q^2-q+2<q^2-T$ and $h(v+q)=q$. Thus even all
+such local Boza constraints allow a positive saving at $v$. This is not
+a countermodel to additional exact values (such as the finite table),
+constraints outside this block, or Ramsey graph structure.
 
 ## A limitation that survives Boza's pruning inequality
 
