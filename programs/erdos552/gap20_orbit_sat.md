@@ -65,3 +65,36 @@ builds 702,086 initial lazy clauses before any paths
 are examined. The primary measured bottleneck is not
 encoding the action but excluding large numbers of
 degree-feasible, four-cycle-containing incumbents.
+
+## Packing before voltage assignment
+
+Let $m_{uv}$ be the number of neighbors in fiber $v$
+of one vertex in fiber $u$; $m_{uu}$ is zero or two
+for the odd action, not the number of internal shifts.
+The quotient master constrains $\sum_v m_{uv}\ge19$.
+Two-step paths from a fixed point of $u$ have distinct
+nonstarting endpoints when they return to $u$, and
+distinct endpoints when they end in another fiber.
+Consequently
+\[
+ \sum_w m_{uw}(m_{uw}-1)\le46,\qquad
+ \sum_w m_{uw}m_{wv}\le47\quad(u\ne v).
+\]
+The master uses unary multiplicity thresholds, counting
+binomial terms on the diagonal and products of thresholds
+off it. Each selected master assignment becomes a cube
+of exact multiplicities for a persistent shift solver.
+The bidirectional cardinality link enforces the counts
+under the cube assumptions. Lazy four-cycle cuts remain
+valid across cubes and may be replayed from the earlier
+unrestricted search.
+
+All 16 open packing cubes reached their cap of 160
+incumbents with no witness or resolved cube. Both fixed
+profiles passed the quotient test; the vertical replay
+rejected 3,200 additional incumbents and the loopless lazy
+run rejected 2,200. Both stopped at candidate caps. Thus
+the quotient relaxation cuts off impossible multiplicities
+but does not remove the main shift-collision bottleneck.
+The packing pilot is the construction cutoff at 422/423;
+none of these runs proves a family exclusion.

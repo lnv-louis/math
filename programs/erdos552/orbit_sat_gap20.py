@@ -1,10 +1,12 @@
 from argparse import ArgumentParser
 from array import array
 from collections import Counter
+from contextlib import nullcontext
 from itertools import combinations
+from math import isqrt
 from pathlib import Path
 
-from pysat.card import CardEnc
+from pysat.card import CardEnc, ITotalizer
 from pysat.formula import IDPool
 from pysat.solvers import Solver
 
@@ -96,26 +98,126 @@ class OrbitModel:
             else:
                 yield from CardEnc.atleast(lits,minimum,vpool=self.pool).clauses
 
-    def weights(self, profile):
+    def multiplicities(self, profile):
         n = self.bases
         if (n,self.sheets) != (9,47):
             raise ValueError("The explicit multiplicity profiles use nine fibers of size 47")
+        extras = ({*[(u,u+1) for u in range(0,8,2)], (0,8)} if profile == "vertical" else
+                  {tuple(sorted((u,(u+1)%n))) for u in range(n)} |
+                  {(0,4),(1,5),(2,6),(3,7),(4,8)})
+        return {(u,v): int(profile == "vertical") if u == v else 2 + ((u,v) in extras)
+                for u,v in self.orbits}
+
+    def weights(self, profile):
         if profile == "open":
             for (u,v), ids in self.orbits.items():
                 yield from CardEnc.atmost(list(ids.values()), 1 if u == v else 7, vpool=self.pool).clauses
             return
-        extras = ({*[(u,u+1) for u in range(0,8,2)], (0,8)} if profile == "vertical" else
-                  {tuple(sorted((u,(u+1)%n))) for u in range(n)} |
-                  {(0,4),(1,5),(2,6),(3,7),(4,8)})
+        counts = self.multiplicities(profile)
         for (u,v),ids in self.orbits.items():
-            multiplicity = int(profile == "vertical") if u == v else 2 + ((u,v) in extras)
-            yield from CardEnc.equals(list(ids.values()),multiplicity,vpool=self.pool).clauses
+            yield from CardEnc.equals(list(ids.values()),counts[u,v],vpool=self.pool).clauses
             if u == 0 and v != 0:
                 yield [ids[0]]
         if profile == "vertical":
             yield [self.orbits[0,0][1]]
         else:
             yield [self.orbits[0,1][1]]
+
+
+class QuotientPacking:
+    def __init__(self, model):
+        self.n, self.sheets, self.pool = model.bases, model.sheets, model.pool
+        if self.sheets % 2 == 0:
+            raise ValueError("This packing model uses odd-order abelian fibers")
+        cap = (1+isqrt(4*self.sheets-3))//2
+        self.rows = {e: [self.pool.id() for _ in range(1 if e[0] == e[1] else cap)]
+                     for e in model.orbits}
+
+    def row(self, u, v):
+        return self.rows[min(u,v),max(u,v)]
+
+    def assumptions(self, counts):
+        return [x if i < counts[e] else -x for e,row in self.rows.items()
+                for i,x in enumerate(row)]
+
+    def clauses(self, degree):
+        def copies(x, count):
+            for _ in range(count):
+                y = self.pool.id()
+                yield [-x,y], [x,-y], y
+
+        for row in self.rows.values():
+            yield from ([-b,a] for a,b in zip(row,row[1:]))
+        for u in range(self.n):
+            vertical = self.row(u,u)[0]
+            deg = [vertical] + [x for v in range(self.n) if v != u for x in self.row(u,v)]
+            diagonal = [vertical]
+            for forward, reverse, x in copies(vertical,1):
+                yield forward
+                yield reverse
+                deg.append(x)
+            for v in range(self.n):
+                if v == u:
+                    continue
+                for i,x in enumerate(self.row(u,v)):
+                    for forward, reverse, y in copies(x,i):
+                        yield forward
+                        yield reverse
+                        diagonal.append(y)
+            if len(deg) < degree:
+                yield []
+            else:
+                yield from CardEnc.atleast(deg,degree,vpool=self.pool).clauses
+            yield from CardEnc.atmost(diagonal,(self.sheets-1)//2,vpool=self.pool).clauses
+        for u,v in combinations(range(self.n),2):
+            terms = []
+            for w in range(self.n):
+                left, right = self.row(u,w), self.row(v,w)
+                for x in left:
+                    for y in right:
+                        for _ in range(2 if w in (u,v) else 1):
+                            t = self.pool.id()
+                            terms.append(t)
+                            yield [-x,-y,t]
+            yield from CardEnc.atmost(terms,self.sheets,vpool=self.pool).clauses
+
+    def link(self, model):
+        for e,row in self.rows.items():
+            ids = list(model.orbits[e].values())
+            with ITotalizer(lits=ids,ubound=len(row),top_id=self.pool.top) as total:
+                self.pool.top = max(self.pool.top,total.top_id)
+                yield from total.cnf.clauses
+                for i,threshold in enumerate(row,1):
+                    yield [-total.rhs[i-1],threshold]
+                    yield from ([-threshold,*clause] for clause in
+                                CardEnc.atleast(ids,i,vpool=self.pool).clauses)
+                if len(total.rhs) > len(row):
+                    yield [-total.rhs[len(row)]]
+
+
+def verify_packing():
+    checked = 0
+    for bases,sheets in ((2,3),(2,5),(2,7),(3,3)):
+        model = OrbitModel(bases,sheets)
+        packing = QuotientPacking(model)
+        ids = list(model.description)
+        with Solver(name="cadical195",bootstrap_with=list(packing.clauses(2))+list(packing.link(model))) as solver:
+            for mask in range(1<<len(ids)):
+                selected = {x for i,x in enumerate(ids) if mask >> i & 1}
+                counts = {e: sum(x in selected for x in row.values()) for e,row in model.orbits.items()}
+                matrix = [[counts[min(u,v),max(u,v)]*(2 if u == v else 1)
+                           for v in range(bases)] for u in range(bases)]
+                expected = (max(matrix[u][u] for u in range(bases)) <= 2 and
+                            min(map(sum,matrix)) >= 2 and
+                            all(sum(x*(x-1) for x in row) <= sheets-1 for row in matrix) and
+                            all(sum(x*y for x,y in zip(a,b)) <= sheets
+                                for a,b in combinations(matrix,2)))
+                args = [x if x in selected else -x for x in ids]
+                assert solver.solve(assumptions=args) == expected
+                if expected:
+                    assert all(x in set(solver.get_model()) for x in packing.assumptions(counts))
+                checked += 1
+    print(f"{checked} small shift subsets agree with quotient packing arithmetic.")
 
 
 def verify():
@@ -155,11 +257,14 @@ def verify():
 
 def run(args):
     model = OrbitModel(args.bases,args.sheets,args.elementary)
+    packing = QuotientPacking(model) if args.packing_cubes else None
     generators = [model.degrees(args.degree)]
     if args.profile != "open" or (args.bases,args.sheets) == (9,47):
         generators.append(model.weights(args.profile))
     if args.mode == "eager":
         generators.append(model.eager())
+    if packing and args.profile == "open":
+        generators.append(packing.link(model))
     path = args.output
     saved = path.with_suffix(".cuts")
     pending = set()
@@ -176,7 +281,14 @@ def run(args):
                     break
                 pending.add(tuple(map(int,line.split())))
     base_count = 0
-    with Solver(name="cadical195") as solver:
+    master_context = (Solver(name="cadical195",bootstrap_with=packing.clauses(args.degree))
+                      if packing else nullcontext())
+    with Solver(name="cadical195") as solver, master_context as master:
+        if master and args.profile != "open":
+            if not master.solve(assumptions=packing.assumptions(model.multiplicities(args.profile))):
+                print("Result: False; fixed profile violates quotient packing.", flush=True)
+                return
+            print("Fixed profile satisfies quotient packing.", flush=True)
         for clauses in generators:
             for clause in clauses:
                 solver.add_clause(clause)
@@ -186,37 +298,61 @@ def run(args):
         print(f"{args.profile} {args.mode}: {len(model.description)} orbit variables, "
               f"{base_count} initial clauses, {len(pending)} saved four-cycle cuts.", flush=True)
         models = 0
+        undecided = 0
         outcome = None
         with saved.open("a") if args.mode == "lazy" else open("/dev/null","w") as checkpoint:
-            while models < args.models:
-                left = args.budget-solver.accum_stats()["conflicts"]
-                if left <= 0:
+            for cube in range(args.packing_cubes if master and args.profile == "open" else 1):
+                assumptions = []
+                if master and args.profile == "open":
+                    master.conf_budget(args.budget)
+                    status = master.solve_limited()
+                    if status is False:
+                        outcome = None if undecided else False
+                        break
+                    if status is None:
+                        break
+                    assignment = set(master.get_model())
+                    counts = {e: sum(x in assignment for x in row) for e,row in packing.rows.items()}
+                    assumptions = packing.assumptions(counts)
+                    master.add_clause([-x for x in assumptions])
+                    print(f"Packing cube {cube+1}: {''.join(map(str,counts.values()))}.", flush=True)
+                first = solver.accum_stats()["conflicts"]
+                outcome = None
+                for _ in range(args.models):
+                    left = args.budget-(solver.accum_stats()["conflicts"]-first)
+                    if left <= 0:
+                        break
+                    solver.conf_budget(left)
+                    status = solver.solve_limited(assumptions=assumptions)
+                    if status is not True:
+                        outcome = status
+                        break
+                    selected = {x for x in solver.get_model() if x in model.description}
+                    models += 1
+                    bad = model.conflicts(selected)
+                    if not bad:
+                        edges = model.edges(selected)
+                        tmp = path.with_suffix(".tmp")
+                        tmp.write_text("".join(f"{u} {v}\n" for u,v in sorted(edges)))
+                        assert stats(tmp,model.n)[0] >= args.degree
+                        tmp.replace(path)
+                        outcome = True
+                        break
+                    assert args.mode == "lazy" and not (pending & bad)
+                    for cut in sorted(bad):
+                        solver.add_clause([-x for x in cut])
+                        checkpoint.write(" ".join(map(str,cut))+"\n")
+                    checkpoint.flush()
+                    pending.update(bad)
+                    if models%100 == 0:
+                        print(f"{models} orbit candidates; {len(pending)} cuts; "
+                              f"{solver.accum_stats()['conflicts']} conflicts.", flush=True)
+                if not assumptions or outcome is True:
                     break
-                solver.conf_budget(left)
-                status = solver.solve_limited()
-                if status is not True:
-                    outcome = status
-                    break
-                selected = {x for x in solver.get_model() if x in model.description}
-                models += 1
-                bad = model.conflicts(selected)
-                if not bad:
-                    edges = model.edges(selected)
-                    tmp = path.with_suffix(".tmp")
-                    tmp.write_text("".join(f"{u} {v}\n" for u,v in sorted(edges)))
-                    assert stats(tmp,model.n)[0] >= args.degree
-                    tmp.replace(path)
-                    outcome = True
-                    break
-                assert args.mode == "lazy" and not (pending & bad)
-                for cut in sorted(bad):
-                    solver.add_clause([-x for x in cut])
-                    checkpoint.write(" ".join(map(str,cut))+"\n")
-                checkpoint.flush()
-                pending.update(bad)
-                if models%100 == 0:
-                    print(f"{models} orbit candidates; {len(pending)} cuts; "
-                          f"{solver.accum_stats()['conflicts']} conflicts.", flush=True)
+                undecided += outcome is None
+                print(f"Packing cube {cube+1} result: {outcome}; {models} cumulative candidates; "
+                      f"{solver.accum_stats()['conflicts']-first} cube conflicts.", flush=True)
+                outcome = None
         print(f"Result: {outcome}; {models} orbit candidates; "
               f"{len(pending)} cuts; {solver.accum_stats()['conflicts']} conflicts.", flush=True)
 
@@ -232,11 +368,14 @@ if __name__ == "__main__":
     parser.add_argument("--mode", choices=("eager","lazy"), default="lazy")
     parser.add_argument("--budget", type=int, default=1500000)
     parser.add_argument("--models", type=int, default=2000)
+    parser.add_argument("--packing-cubes", type=int, default=0,
+                        help="enumerate this many packing-feasible quotient profiles before shift solves")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if min(args.bases,args.sheets,args.degree,args.budget,args.models) < 1:
-        parser.error("all numeric arguments must be positive")
+    if min(args.bases,args.sheets,args.degree,args.budget,args.models) < 1 or args.packing_cubes < 0:
+        parser.error("bounds must be positive except that zero disables packing cubes")
     if args.verify:
         verify()
+        verify_packing()
     if args.output is not None:
         run(args)
