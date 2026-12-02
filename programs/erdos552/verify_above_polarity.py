@@ -19,6 +19,28 @@ def sidon_bounds():
     return bounds
 
 
+def repair_bounds():
+    bounds = {}
+    for row in Path(__file__).with_name("above_polarity_repairs.tsv").read_text().splitlines()[1:]:
+        n, marks, deleted = row.split("\t")
+        n = int(n)
+        marks = list(map(int, marks.split(",")))
+        assert len(marks) == len(set(marks)) and all(0 <= a < n for a in marks)
+        adj = [{(a-v) % n for a in marks} - {v} for v in range(n)]
+        for group in deleted.split(";"):
+            a, endpoints = group.split(":")
+            a = int(a)
+            assert a in marks
+            for u in map(int, endpoints.split(",")):
+                assert 0 <= u < n
+                v = (a-u) % n
+                adj[u].remove(v)
+                adj[v].remove(u)
+        assert all(len(a & b) <= 1 for a, b in combinations(adj, 2))
+        bounds[n] = min(map(len, adj))
+    return bounds
+
+
 def check_er13():
     q = 13
     adj = host("polarity", q)
@@ -40,7 +62,9 @@ if __name__ == "__main__":
     bounds = sidon_bounds()
     assert bounds == {184: 11, 197: 12, 199: 12, 201: 12, 203: 12,
                       204: 12, 205: 12, 206: 12, 208: 12}
+    assert repair_bounds() == {188: 12, 189: 12, 191: 12}
     check_er13()
     print("N=184: checked a C4-free sum graph of minimum degree 11.")
     print("N=197,199,201,203,204,205,206,208: checked minimum-degree-12 witnesses.")
+    print("N=188,189,191: checked repaired sum graphs of minimum degree 12.")
     print("ER_13: checked defect pairs, absolute-point incidences, and the t=0..4 obstruction thresholds.")

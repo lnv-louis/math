@@ -87,11 +87,20 @@ cutting dilates of a Singer ruler of modulus 183 and testing
 subsets in other moduli. They give $\mu(184)\ge11$ and
 $\mu(N)\ge12$ at $N=197,199,201,203,204,205,206,208$.
 All eight latter orders have $\lfloor\sqrt N\rfloor=14$, so the
-degree-12 witnesses do not remove them from the screen. No
-13-mark ruler or minimum-degree-12 graph was found at 184.
-Thus 184 remains
-the first candidate and these witnesses do not yet yield a
-general construction family for the gaps.
+degree-12 witnesses do not remove them from the screen.
+
+The difference condition is sufficient, not necessary after
+deleting edges. Starting with 13 marks found by local search,
+a SAT model chose edges of the sum graph to delete while
+preserving degree 12 and hitting every four-cycle. This gave
+certificates at $N=188,189,191$, all of which **rule out
+deficit two**. In **above_polarity_repairs.tsv**, an entry
+`a:u` denotes deletion of the edge $\{u,a-u\}$ modulo $N$,
+with several first endpoints grouped under a common sum.
+Single seeds at $190,192,194$ were UNSAT for edge deletion
+only. No 13-mark ruler or minimum-degree-12 graph was found
+at 184; it remains the first candidate. These repairs do not
+yet yield a general family for the gaps.
 
 Run **python3 verify_above_polarity.py** to check the witnesses
 and the order-184 polarity-graph facts used in the obstruction.
