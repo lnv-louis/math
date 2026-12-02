@@ -76,6 +76,26 @@ def verify_involution():
     print(f"Checked all {1<<len(edge_orbits)} invariant graphs on three two-point fibers for the central-involution obstruction.")
 
 
+def verify_odd_abelian_covers():
+    checked = 0
+    for n in (5,7,9):
+        vertices = range(n)
+        for a,b in combinations(range(1,n//2+1),2):
+            def edge(u,v):
+                return tuple(sorted((u%n,v%n)))
+
+            squares = [(edge(x,x+a),edge(x+a,x+a+b),edge(x+b,x+a+b),
+                        edge(x,x+b)) for x in vertices]
+            edges = {e for square in squares for e in square}
+            edge_bit = {e: 1<<i for i,e in enumerate(sorted(edges))}
+            patterns = [sum(edge_bit[e] for e in square) for square in squares]
+            assert all(pattern.bit_count() == 4 for pattern in patterns)
+            for mask in range(1<<len(edges)):
+                assert any((mask & pattern).bit_count()%2 == 0 for pattern in patterns)
+            checked += (1<<len(edges))
+    print(f"Odd cyclic quotients: all {checked} binary covers contain a lifted four-cycle.")
+
+
 def primes_through(limit):
     sieve = bytearray(b"\1")*(limit+1)
     sieve[:2] = b"\0\0"
@@ -112,6 +132,7 @@ def verify_progression():
     assert 7 not in {(x+y)%49 for x in squares49 for y in squares49}
     linear = packing = sufficient = 0
     cayley = Counter()
+    vt = Counter()
     for j in range(count):
         q = 740+1764*j
         n = q*q+q+2
@@ -136,6 +157,7 @@ def verify_progression():
         if sum(factors.values()) == len(factors) <= 3:
             if len(factors) == 2:
                 cayley["prime"] += 1
+                assert path_test
                 almost_prime_test = True
             else:
                 _,r,p = sorted(factors)
@@ -152,6 +174,26 @@ def verify_progression():
                     else:
                         assert q < 9*r*r and r != 7 and n%(r*r) == 2*r
                         cayley["exception"] += 1
+                if not path_test:
+                    if (p+1)%r == 0:
+                        t = (p+1)//r
+                        assert n%(r*r) == (-2*r)%(r*r)
+                        assert (4*t*r-2)**2-2*t*(2*q+1)**2 == 14*t+4
+                    if p == 2*r-1:
+                        assert (4*r-1)**2-(2*q+1)**2 == 8
+                    if p == 4*r-1:
+                        assert (8*r-1)**2-2*(2*q+1)**2 == 15
+                    # Being one away from a power of two is a superset of
+                    # the two power-of-two exceptions in the odd classification.
+                    odd_exception = (p == 2*r-1 or p == (r*r+1)//2
+                                     or (p-1).bit_count() == 1 or (p+1).bit_count() == 1
+                                     or (r,p) == (7,11))
+                    if r%4 == p%4 == 3 and (p-1)%r and p != 4*r-1 and (r,p) not in ((7,11),(7,19)):
+                        vt["all"] += 1
+                    elif (p-1)%r and (p+1)%r and not odd_exception and not any(
+                        isqrt(4*u-3)**2 == 4*u-3 for u in (r,p)
+                    ):
+                        vt["quasiprimitive"] += 1
         cayley["union"] += path_test or action_test or almost_prime_test
         cayley["solvable"] += path_test or almost_prime_test
     assert 0 < sufficient <= packing < linear < count
@@ -167,6 +209,8 @@ def verify_progression():
           f"{cayley['union']} Cayley exclusions.")
     print(f"Union of the large-prime and almost-prime criteria: "
           f"{cayley['solvable']} exclusions for solvable transitive actions.")
+    print(f"Vertex-transitive: {packing} packing exclusions, {vt['all']} additional Cayley-order "
+          f"exclusions, {vt['quasiprimitive']} further orders reduced to quasiprimitive actions.")
 
     q = 4268
     n = q*q+q+2
@@ -199,5 +243,6 @@ if __name__ == "__main__":
     verify_primes()
     verify_arithmetic()
     verify_involution()
+    verify_odd_abelian_covers()
     verify_progression()
     verify_lift_profile()
