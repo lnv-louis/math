@@ -9,12 +9,20 @@
 #include <string>
 #include <vector>
 
-constexpr int n = 185;
+#ifndef GRAPH_ORDER
+#define GRAPH_ORDER 185
+#endif
+#ifndef TARGET_DEGREE
+#define TARGET_DEGREE 12
+#endif
+
+constexpr int n = GRAPH_ORDER;
+constexpr int target = TARGET_DEGREE;
 
 struct Graph {
     std::array<std::vector<int>, n> adj{};
     std::array<std::array<int, n>, n> common{};
-    int deficit = 12*n;
+    int deficit = target*n;
     int twice_cycles = 0;
 
     bool has(int u, int v) const {
@@ -27,7 +35,7 @@ struct Graph {
                 auto it = std::find(adj[a].begin(), adj[a].end(), b);
                 *it = adj[a].back();
                 adj[a].pop_back();
-                deficit += adj[a].size() < 12;
+                deficit += adj[a].size() < target;
             }
             for (int w : adj[a]) {
                 int x = std::min(w, b), y = std::max(w, b);
@@ -36,7 +44,7 @@ struct Graph {
             }
         }
         if (add) {
-            deficit -= (adj[u].size() < 12) + (adj[v].size() < 12);
+            deficit -= (adj[u].size() < target) + (adj[v].size() < target);
             adj[u].push_back(v);
             adj[v].push_back(u);
         }
@@ -60,7 +68,7 @@ bool grow(Graph &g, int a, int b, std::mt19937 &rng, std::vector<Edge> &removed)
         Edge best;
         int best_score = -1;
         for (auto [u, v] : path) {
-            int score = 10*((g.adj[u].size() > 12) + (g.adj[v].size() > 12)) + rng()%12;
+            int score = 10*((g.adj[u].size() > target) + (g.adj[v].size() > target)) + rng()%12;
             if (score > best_score) {
                 best = {u, v};
                 best_score = score;
@@ -85,10 +93,58 @@ void checkpoint(const Graph &g, const std::string &name) {
     std::filesystem::rename(name + ".tmp", name);
 }
 
+int orbit_search(const char *seed, const char *budget, const char *path, int sheets, bool simple) {
+    if (sheets < 2 || n % sheets || n / sheets < 2) return 2;
+    std::mt19937 rng(std::stoul(seed));
+    std::uniform_real_distribution<double> unit(0, 1);
+    int steps = std::stoi(budget), best = target*n;
+    Graph g;
+    for (int step = 0; step < steps; ++step) {
+        int a = rng() % (n/sheets), b = rng() % (n/sheets), shift = rng() % sheets;
+        if (a == b) continue;
+        if (a > b) std::swap(a, b);
+        auto toggle = [&](int u, int v, int s, bool add) {
+            for (int i = 0; i < sheets; ++i)
+                g.change(u*sheets+i, v*sheets+(i+s)%sheets, add);
+        };
+        int old = g.score(), removed = -1;
+        bool add = !g.has(a*sheets, b*sheets+shift);
+        if (simple && add) {
+            for (int j = 0; j < sheets; ++j)
+                if (g.has(a*sheets, b*sheets+j)) {
+                    removed = j;
+                    toggle(a, b, j, false);
+                    break;
+                }
+        }
+        toggle(a, b, shift, add);
+        if (!g.twice_cycles && g.deficit < best) {
+            best = g.deficit;
+            checkpoint(g, path);
+            std::cout << "Orbit step " << step << ": deficit " << best << ", cycles 0" << std::endl;
+            if (best == 0) return 0;
+        }
+        double cooling = 1.0 - static_cast<double>(step)/steps;
+        double temp = 0.12 + 1.7*cooling*cooling;
+        if (g.score() > old && unit(rng) >= std::exp(double(old-g.score())/(sheets*temp))) {
+            toggle(a, b, shift, !add);
+            if (removed >= 0) toggle(a, b, removed, true);
+        }
+    }
+    std::cout << "Orbit search done: best C4-free deficit " << best << std::endl;
+    return 0;
+}
+
 int main(int argc, char **argv) {
+    if (argc == 7 && std::string(argv[1]) == "--cyclic-lift") {
+        const std::string base = argv[3];
+        if (base != "simple" && base != "multi") return 2;
+        return orbit_search(argv[4], argv[5], argv[6], std::stoi(argv[2]), base == "simple");
+    }
     const bool exchanges = argc == 6 && std::string(argv[5]) == "--c4-free";
     if (argc != 5 && !exchanges) {
-        std::cerr << "Usage: rewire185 seed.edges random-seed restarts steps-per-restart [--c4-free]\n";
+        std::cerr << "Usage: rewire185 seed.edges random-seed restarts steps-per-restart [--c4-free]\n"
+                  << "       rewire185 --cyclic-lift sheets simple|multi random-seed steps best.edges\n";
         return 2;
     }
     std::ifstream input(argv[1]);
@@ -97,7 +153,7 @@ int main(int argc, char **argv) {
         if (u < 0 || v >= n || u >= v || initial.has(u, v)) return 2;
         initial.change(u, v, true);
     }
-    if (!input.eof() || initial.deficit == 12*n) return 2;
+    if (!input.eof() || initial.deficit == target*n) return 2;
     if (exchanges && initial.twice_cycles != 0) return 2;
     std::mt19937 rng(std::stoul(argv[2]));
     int restarts = std::stoi(argv[3]), steps = std::stoi(argv[4]);

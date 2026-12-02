@@ -599,11 +599,13 @@ five-path bundle sum to zero. Cases 3, 5, 7, 8 and 9 all have
 six residual algebraic variables after these equations;
 exhausting the $5^6$ assignments per case refutes them.
 SAT refutes reflected cases 1, 2 and 4, and the follow-up
-refutes case 6 (1,802,320 conflicts). Combining with the
-cyclic results rules out all affine lifts of nine of the
-ten quotient classes. Case 0 remains open for translations
-and reflections; the unrestricted permutation pilot for
-that case also reached its budget without a decision.
+refutes case 6 (1,802,320 conflicts). The uncapped reflected
+case 0 also returned UNSAT at 6,817,230 conflicts.
+Combining with the cyclic results rules out all affine lifts
+on nine of the ten quotient classes; only translations at
+case 0 remain open among affine lifts. The unrestricted
+permutation pilot for that case reached its budget without
+a decision.
 There are no higher-degree circulant candidates on 37
 vertices: the degree is even and degree 14 already requires
 at least $14\cdot13>5\cdot36$ nonreturning two-step walks
