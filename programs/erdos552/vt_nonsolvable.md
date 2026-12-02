@@ -227,7 +227,9 @@ exhaust the primitive cases of rank at least three. This
 is a CFSG-dependent input. The infinite families in
 Table 1 and the alternating family in Table 2 all have
 triangular degree $N=a(a+1)/2$ (replace $a$ by $a-1$
-for the minus sign). Then
+for the minus sign). Table 2, row 6 prints $c(c+1)/2$
+for $A_c$ on 2-sets; the action has degree $c(c-1)/2$,
+also triangular. Then
 [
  (2a+1)^2-2(2q+1)^2=15.
 ]
@@ -265,7 +267,8 @@ small-quotient test handles $r\le5$.
   the parabolic unipotent radical and the embedded
   $\mathrm{SL}(d-1,u)$ by **Lemma 3.2(5)(a)** (the
   other alternatives in Lemma 3.2(5) have $r\le5$).
-  By **Proposition 2.11**, the stabilizer is transitive
+  By **Proposition 2.11** for points (and projective
+  duality for hyperplanes), the stabilizer is transitive
   outside its block. Thus any cross edge forces
   $k\ge N-2r>q+1$, since $r<p$.
 

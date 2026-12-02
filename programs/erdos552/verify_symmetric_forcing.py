@@ -96,6 +96,52 @@ def verify_odd_abelian_covers():
     print(f"Odd cyclic quotients: all {checked} binary covers contain a lifted four-cycle.")
 
 
+def verify_sparse_orbits():
+    checked = 0
+    for length in (3,4):
+        cycles = (range(length),range(length,length+2),range(length+2,length+3))
+        vertices = range(length+3)
+        tau = {u: cycle[(i+1)%len(cycle)] for cycle in cycles for i,u in enumerate(cycle)}
+        edge_orbits = set()
+        for edge in combinations(vertices,2):
+            orbit = set()
+            while edge not in orbit:
+                orbit.add(edge)
+                edge = tuple(sorted(tau[u] for u in edge))
+            edge_orbits.add(frozenset(orbit))
+        for mask in range(1<<len(edge_orbits)):
+            adj = [set() for _ in vertices]
+            for i,orbit in enumerate(edge_orbits):
+                if mask>>i & 1:
+                    for u,v in orbit:
+                        adj[u].add(v)
+                        adj[v].add(u)
+            if any(len(a & b) > 1 for a,b in combinations(adj,2)):
+                continue
+            for cycle in cycles:
+                u_set = set(cycle)
+                size = len(u_set)
+                assert all(len(adj[u] & u_set) <= 2 for u in cycle)
+                counts = [len(adj[v] & u_set) for v in vertices if v not in u_set]
+                edges = sum(len(adj[u] - u_set) for u in cycle)
+                assert edges == sum(counts)
+                paths = sum(c*(c-1) for c in counts)
+                assert paths == sum(len((adj[u] & adj[v]) - u_set)
+                                    for u,v in permutations(cycle,2))
+                assert edges**2 <= len(counts)*(edges+paths) <= len(counts)*(edges+size*(size-1))
+                checked += 1
+    for q in (11, 20, 740, 2504, 4268):
+        for s in (1,2):
+            n = q*q+q+1+s
+            assert (q+4)*(q-2) > n-1
+            a = 6*q+s-10
+            largest = (a+isqrt(a*a+4*(q+2)*n))//2
+            for size in (largest,largest+1):
+                outside_bound = (q-3)**2*size <= (n-size)*(size+q+2)
+                assert outside_bound == (size*size <= a*size+(q+2)*n) == (size == largest)
+    print(f"Checked sparse-orbit packing on {checked} orbits of C4-free graphs with unequal cycle lengths.")
+
+
 def primes_through(limit):
     sieve = bytearray(b"\1")*(limit+1)
     sieve[:2] = b"\0\0"
@@ -258,5 +304,6 @@ if __name__ == "__main__":
     verify_arithmetic()
     verify_involution()
     verify_odd_abelian_covers()
+    verify_sparse_orbits()
     verify_progression()
     verify_lift_profile()

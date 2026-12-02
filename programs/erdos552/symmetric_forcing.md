@@ -43,6 +43,71 @@ left and right sides is
 \]
 This is positive when $(b+3)^2\le q+10$.
 
+## A large orbit need not be semiregular
+
+For either $s=1$ or $2$, put $N=q^2+q+1+s$ with
+$q\ge11$. In a simple $C_4$-free graph of minimum degree
+at least $q-1$, any set $U$ whose induced graph has
+average degree at most two has size $L$ satisfying
+\[
+ L^2\le (6q+s-10)L+(q+2)N.
+\]
+In particular $L\le q^{3/2}+O(q)$. This applies to every
+cycle of every automorphism, even when the other cycles
+have different lengths, and to every orbit of an abelian
+automorphism subgroup, even when it has stabilizers.
+Indeed, a transitive abelian action on one orbit becomes
+regular after factoring out the stabilizer, so the
+induced graph is abelian Cayley and has degree at most
+two by the argument above.
+
+To prove the bound, a vertex of degree $\Delta$ gives
+at least $\Delta(q-2)$ distinct nonreturning two-path
+endpoints, hence $\Delta\le q+3$. Let $d$ be the average
+number of outside neighbors per vertex of $U$. Then
+$q-3\le d\le q+3$, so a nonempty $U$ is proper.
+Writing $c_v=|N(v)\cap U|$ for $v\notin U$, there are
+$Ld=\sum c_v$ edges leaving $U$. Each ordered pair of
+distinct vertices of $U$ has at most one common neighbor,
+so Cauchy–Schwarz gives
+\[
+ \frac{(Ld)^2}{N-L}-Ld
+ \le\sum_{v\notin U}c_v(c_v-1)\le L(L-1).
+\]
+Divide by $L$ and use $d\ge q-3$, $d-1\le q+2$ to get
+$(q-3)^2L\le(N-L)(L+q+2)$, as claimed.
+
+Consequently, for fixed $K$ there is no automorphism
+with even one cycle of length at least $N/K$ for
+sufficiently large $q$. More generally if a group has
+at most $K$ vertex orbits and an abelian subgroup of
+index $I$, the subgroup has at most $KI$ orbits, so
+$KI\ge (1-o(1))\sqrt q$. Thus a bounded number of
+orbits and a bounded abelian index are incompatible.
+The number of orbits of a general group alone does
+not bound the internal degree of an induced orbit,
+which is the extra ingredient used here.
+
+**Almost-prime consequence for arbitrary semiregular groups.**
+Use the same squarefree almost-prime subfamily as in
+[the Cayley proof](cayley_forcing.md). When $N=2p$
+or $N=2rp$ with $r\nmid p-1$, every group whose order
+divides $N$ has an abelian subgroup of index at most two:
+for even order use the index-two sign kernel of its
+regular action, and the odd part is cyclic by the Sylow
+counts. Hence a semiregular group with $b$ orbits forces
+an abelian orbit of length at least $N/(2b)$, giving
+$b\ge (\tfrac12-o(1))\sqrt q$. When $r\mid p-1$,
+the terms with $(2r+3)^2>q+10$ contribute only
+$o(X/\log X)$ by the exceptional count there. At the
+other terms, if the group's order is divisible by $p$,
+its semiregular element of order $p$ contradicts
+bounded-quotient packing with $2r$ fibers. If its order
+is not divisible by $p$, then $b\ge p>\sqrt{N/2}$.
+Thus the same asymptotic lower bound on $b$ holds at
+$\gg X/\log X$ parameters $q\le X$, without assuming
+the semiregular group is abelian.
+
 **Vertex-transitive consequence.** Suppose $q\ge7$
 and $N$ has a prime divisor $p>q-1$ for which the
 displayed inequality fails at $b=N/p$. There is
@@ -111,8 +176,8 @@ have $p>q+3$, and any vertex-transitive candidate
 at one of those indices would admit a semiregular
 prime-order subgroup.
 
-**This does not yet give the infinite vertex-transitive
-deficit-two conclusion.** For the packing criterion
+**The large-prime bound alone does not give infinitely
+many exclusions.** For the packing criterion
 above, the exact test after substituting $b=N/p$ is
 \[
  q^2-q(b^2+6b-1)+4b^2+3b+2>0.
@@ -238,11 +303,9 @@ This proves the proposed plane-forcing implication
 under those symmetry and arithmetic hypotheses by
 ruling out its graph premise regardless of plane
 existence. It covers every vertex-transitive candidate
-at $q=20$, not just Cayley graphs. It does not prove
-forcing for all vertex-transitive graphs on an infinite
-subfamily: the necessary size of the large prime for
-this packing argument is not known to occur infinitely
-often, and the argument gives no exclusion for general
-few-sheet lifts with many fibers, or for large
-automorphism groups without a suitable semiregular
-abelian subgroup.
+at $q=20$, not just Cayley graphs. The separate
+[almost-prime classification argument](vt_nonsolvable.md)
+gives an infinite result for vertex-transitive graphs.
+The packing argument here gives no exclusion for general
+few-sheet lifts with many fibers or for arbitrary groups
+with a bounded number of orbits.
