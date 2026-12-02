@@ -76,6 +76,11 @@ all have degree three and are not adjacent to $u$, so they induce a
 $\delta(G)\le2$. The 9-cycle has minimum degree two and can be extended
 to a saturated graph without reducing degrees; the exact deficit is one.
 
+The automatic saturation and even-square regularity statements are formalized
+in [Structure.lean](Structure.lean). From a Mathlib checkout at revision
+`0df444a360eaa60ab8c11dca51a86af692955474` (Lean 4.33.1), run
+`lake env lean /absolute/path/to/math/programs/erdos552/Structure.lean`.
+
 ## Orders 16 through 21
 
 The Moore endpoint with $d=5$ excludes minimum degree five at all
