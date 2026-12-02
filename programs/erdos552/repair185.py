@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 from random import Random
+from time import monotonic
 
 from pysat.card import CardEnc
 from pysat.formula import IDPool
@@ -28,9 +29,28 @@ def two_step(adj):
     return [set().union(*(adj[v] for v in row)) for row in adj]
 
 
-def repair(n, seed, region, degree, budget, boundary=False):
-    free = (lambda u, v: u in region or v in region) if boundary else (
-        lambda u, v: u in region and v in region)
+def short_clauses(potential, variables):
+    for a, b in combinations(range(len(potential)), 2):
+        paths = [[], [], []]
+        for c in potential[a] & potential[b]:
+            lits = tuple(-variables[e] for u in (a, b) if (e := tuple(sorted((u, c)))) in variables)
+            paths[len(lits)].append((c, lits))
+        for (c, left), (d, right) in combinations(paths[0] + paths[1], 2):
+            if a < min(c, d):
+                yield left + right
+        for c, _ in paths[0]:
+            for d, right in paths[2]:
+                if a < min(c, d):
+                    yield right
+
+
+def repair(n, seed, region, degree, budget, boundary=False, *, incident=(), seconds=None):
+    deadline = None if seconds is None else monotonic() + seconds
+
+    def free(u, v):
+        return (u in incident or v in incident
+                or ((u in region or v in region) if boundary else (u in region and v in region)))
+
     fixed = {(u, v) for u, v in seed if not free(u, v)}
     base = adjacent(n, fixed)
     reach = two_step(base)
@@ -52,16 +72,18 @@ def repair(n, seed, region, degree, budget, boundary=False):
 
     potential = adjacent(n, fixed | variables.keys())
     with Solver(name="cadical195", bootstrap_with=clauses) as solver:
-        for cycle in cycles(potential):
-            clause = [-variables[e] for e in cycle if e in variables]
-            if len(clause) <= 2:
-                solver.add_clause(clause)
+        for clause in short_clauses(potential, variables):
+            solver.add_clause(clause)
         solver.set_phases([variables[e] for e in unseen])
         rounds = 0
         while (remaining := budget - solver.accum_stats()["conflicts"]) > 0:
-            solver.conf_budget(remaining)
+            if deadline is not None and monotonic() >= deadline:
+                break
+            solver.conf_budget(remaining if deadline is None else min(remaining, 2000))
             result = solver.solve_limited()
             rounds += 1
+            if result is None and deadline is not None:
+                continue
             if result is not True:
                 return result, set(), rounds, len(variables)
             model = set(solver.get_model())

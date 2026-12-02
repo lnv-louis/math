@@ -452,3 +452,38 @@ For the new record, the independent cycle count is zero and the
 exact root-only bound is still the current degree at both
 deficient vertices. Repair therefore requires replacing edges
 in at least two neighborhoods together.
+
+### Joint repair of the deficit-three checkpoint
+
+`joint_repair185.py` frees edges from nested vertex sets rooted
+at vertices 183 and 184. Their full radius-one union has 21
+vertices, and radius two has 157. Between those radii the order
+prioritizes vertices on the blocking paths to the least-blocked
+candidate neighbors. In addition to inside-only and full boundary
+masks, the joint mask frees all pairs incident to either root,
+plus pairs within the selected region. All other edge and nonedge
+decisions agree with the checkpoint.
+
+The exact two-root boundary case is UNSAT. Independently, removing
+both roots leaves a fixed 183-vertex graph in which any new vertex's
+old neighbors have to form a clique in the graph joining pairs
+with no common old neighbor. The largest such clique has size 10
+by exhaustive search using `repair185.py:has_clique`. Even joining
+the two new roots to each other gives each degree at most 11.
+Thus any repair must also alter the core, not just replace both
+neighborhoods.
+
+For this checkpoint, the largest refuted nested mask frees pairs
+inside an 80-vertex region in inside mode, and all root-incident
+pairs plus those inside a 64-vertex region in joint mode. The
+selected larger masks remain open. The full boundary mask at
+radius one (21 vertices) was still undecided after a
+three-million-conflict cap; the inside and joint radius-two
+masks (157 vertices) were also budget-limited. These refutations
+apply only to the listed masks and their subsets, not to all
+masks of those sizes. The first batch found no witness.
+
+Two further polarity warm starts reached total deficit 3 and
+their checkpoints were fed automatically into the same repair
+pipeline. Each new checkpoint's joint 48-vertex mask was
+also UNSAT; no degree-12 witness has emerged.
