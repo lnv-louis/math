@@ -1,0 +1,34 @@
+parent,absolute,N,h,subset_search,saved_witness_embedding,analytic_exclusion
+PG3-orthogonal,4,11,3,UNSAT,UNSAT,
+PG4-orthogonal,5,11,3,SAT,UNSAT,
+PG4-orthogonal,5,16,4,UNSAT,UNSAT,
+PG5-orthogonal,6,11,3,SAT,UNSAT,
+PG5-orthogonal,6,16,4,UNSAT,UNSAT,
+PG5-orthogonal,6,27,5,UNSAT,UNSAT,
+PG5-orthogonal,6,29,5,UNSAT,UNSAT,
+PG7-orthogonal,8,11,3,SAT,SAT,
+PG7-orthogonal,8,16,4,SAT,SAT,
+PG7-orthogonal,8,27,5,UNSAT,UNSAT,
+PG7-orthogonal,8,29,5,SAT,UNSAT,
+PG8-orthogonal,9,11,3,SAT,SAT,
+PG8-orthogonal,9,16,4,budget,UNSAT,
+PG8-orthogonal,9,27,5,UNSAT,UNSAT,integer moment
+PG8-orthogonal,9,29,5,budget,UNSAT,
+PG9-orthogonal,10,11,3,SAT,SAT,
+PG9-orthogonal,10,16,4,budget,UNSAT,
+PG9-orthogonal,10,27,5,budget,UNSAT,integer moment
+PG9-orthogonal,10,29,5,SAT,UNSAT,
+PG4-unitary,9,11,3,SAT,UNSAT,
+PG4-unitary,9,16,4,UNSAT,UNSAT,
+PG9-unitary,28,11,3,SAT,UNSAT,
+PG9-unitary,28,16,4,UNSAT,UNSAT,
+PG9-unitary,28,27,5,UNSAT,UNSAT,integer moment
+PG9-unitary,28,29,5,UNSAT,UNSAT,
+hughes9-16-1,16,11,3,SAT,SAT,
+hughes9-16-1,16,16,4,budget,UNSAT,
+hughes9-16-1,16,27,5,UNSAT,UNSAT,integer moment
+hughes9-16-1,16,29,5,budget,UNSAT,
+hughes9-22-2,22,11,3,SAT,SAT,
+hughes9-22-2,22,16,4,UNSAT,UNSAT,
+hughes9-22-2,22,27,5,UNSAT,UNSAT,integer moment
+hughes9-22-2,22,29,5,budget,UNSAT,
