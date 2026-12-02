@@ -267,3 +267,58 @@ variant additionally frees all cross-region edges: 1 of its
 and 47 reached the conflict budget. No witness was found.
 These experiments apply only to the sampled checkpoints
 and masks; they do not exclude minimum degree 12.
+
+## Exact degree-14-root cubes for minimum degree 13
+
+A degree-14 vertex exists by handshaking if the minimum
+degree is 13. Fix one as the root and its neighborhood
+matching of size $p\in\{0,\ldots,7\}$. Sort the two excesses
+within each pair, the resulting pair types, and the excesses
+of unpaired neighbors. Since the maximum degree is 15, the
+excesses are in $\{0,1,2\}$. Fix each complete second-neighbor
+branch on consecutive labels, of size $12+x$ or $11+x$
+according as the parent is unpaired or paired. The far set has
+size $2+2p-\sum x$. This gives **4,638** structural cubes; every
+graph in the target class can be relabeled into a listed cube.
+
+In a branch of size $s$, edges to a nonpartner branch of size
+$t$ form a matching of size at most $\min(s,t)$; within the
+branch a matching supplies at most $2\lfloor s/2\rfloor$ degree
+incidences. After counting the parent edges as well, the
+remaining incidences needed to reach degree 13 must go to
+the far set. Their count per branch is at most $|F|$, and
+their total is at most $15|F|$. This rules out **550** cubes
+without SAT.
+
+For the other **4,088**, `rooted_cubes185.py` generates
+exact CNFs. Degree bounds and the cap on degree-15 vertices
+are imposed directly; common-neighbor indicators enforce
+$C_4$-freeness. Lex leaders compare against swaps within
+branches and the far set, and against branch and branch-pair
+swaps preserving parent degrees and the root matching. The
+global lexicographic minimum in each orbit satisfies all
+these comparisons. `verify_rooted_cubes.py` checks the model
+with Kissat 4.0.4 at orders 17–24, recovering degree 4 and
+excluding degree 5 at each order.
+
+A 12-worker pilot used 12 cubes spanning all eight matching
+sizes. None closed at 35 seconds of Kissat time; rerunning
+the same 12 at 240 seconds still closed none. These formulas
+had 10.1–11.6 million clauses. The latter pass took about
+250 seconds including generation on each worker. At this rate
+a capped pass over all 4,088 cubes would take about 24 hours
+on 12 cores, with no evidence that the cap is enough for a
+refutation. The large run was stopped at the pilot:
+**550 structural closures, zero additional SAT closures,
+4,088 open cubes**.
+
+The neighborhood-only relaxation can satisfy the degree
+conditions. In the $p=0$, all-excess-zero cube, there are
+14 branches of size 12 and two far vertices. Pair off the
+branch indices; between every two nonpaired branches join
+corresponding positions. Attach each far vertex to 13 branches
+at a separate position. Each outer vertex meets each branch
+at most once, which prevents four-cycles through the root
+or its neighbors, and all degrees are between 13 and 14.
+But four-cycles wholly among outer vertices remain. The same
+checker verifies this example; it is not a $C_4$-free witness.
