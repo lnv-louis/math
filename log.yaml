@@ -5,3 +5,4 @@
 - {date: 2026-12-02, event: erdos552-checked-data, detail: "Small Ramsey SAT checks and six verified gap-order witnesses; repair search did not improve its baselines."}
 - {date: 2026-12-02, event: erdos552-min-degree, detail: "Exact minimum degrees through order 45; four verified witnesses beat the tested polarity-deletion optima."}
 - {date: 2026-12-02, event: erdos552-parent-comparison, detail: "Larger polarity parents attain the optima at 11, 16, 29; none through order 16 attains degree 5 at 27."}
+- {date: 2026-12-02, event: erdos552-sidon-sums, detail: "Exact small abelian Sidon maxima; verified gap-order sums do not improve the recorded deletion degrees."}
