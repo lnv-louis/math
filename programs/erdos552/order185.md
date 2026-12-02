@@ -119,7 +119,7 @@ All degrees are in $\{13,14,15\}$ by the local defect bound.
 Handshaking gives $a$ odd, and summing defect degrees gives
 $26a+54b\le185\cdot28=5180$.
 
-In fact **$b\le44$**. For the set $B$ of degree-15 vertices
+For the set $B$ of degree-15 vertices
 let $t$ count twice its internal edges, $u$ its edges to
 degree-14 vertices, and $v=15b-t-u$ its edges to degree-13
 vertices. Each degree-15 vertex has neighboring excess at
@@ -135,6 +135,19 @@ the sum. Apply this to $(j,s)=(t,b),(u,a),(v,185-a-b)$.
 including $v\le13(185-a-b)$ and $t$ even. They allow $b=0,\ldots,44$;
 these are feasible counts for the inequalities, not graphs.
 
+Accounting for edges outside triangles improves the bound to
+**$b\le36$**. The neighborhood of an odd-degree vertex induces a
+matching, so at least one incident edge is not in a triangle and
+is therefore a defect edge. Thus the sum of defect degrees is
+at least $185-a$, strengthening the total bound to
+$25a+54b\le4995$. A degree-15 vertex has defect degree $4-e$
+where $e$ is its neighboring excess; hence $e\le3$ and it has
+at most one degree-15 neighbor. In the above enumeration this
+replaces $2t+u\le4b$ by $2t+u\le3b$ and adds $t\le b$.
+Locally, the number of far vertices at a degree-15 root is
+$-11+2p-e$, so $p$ is six or seven; if the root has a degree-15
+neighbor then $e\ge2$, forcing $p=7$ and at most one far vertex.
+
 The [odd-square cubic](odd_square.md) does not transfer even
 when $b=0$. For the degree-14 indicator $h$ and $z=Ah$ we have
 $A\mathbf1=13\mathbf1+h$ and $Az=13h+a\mathbf1-Dh$.
@@ -148,14 +161,34 @@ classes has size 16. Thus even the one-exception degree pattern
 does not yield that cubic, and the packing conditions do not
 exclude the pattern. The minimum-degree-13 exclusion is open.
 
-Minimum degree 12 was not subjected to a further search here.
-The regular case is now allowed by handshaking. Its defect graph
+## Spectral restrictions at degree 12
+
+Handshaking allows the regular case. Its defect graph
 would be 52-regular and connected, with Laplacian gap at least
 $185-12^2=41$ by the [regular identity](spectral.md). That
 identity does not enumerate the defect eigenvalues as it did
 for the 2-regular case. In the irregular case the unknown
 degree-excess diagonal likewise prevents the regular spectral
 reduction.
+
+In particular $D$ cannot be strongly regular. Its parameters
+would satisfy $132\mu=52(51-\lambda)$, leaving only
+$(\lambda,\mu)=(18,13)$ with $\mu>0$ (connectedness).
+The two nonprincipal eigenvalues would be the irrational
+conjugates $(5\pm\sqrt{181})/2$. Equal multiplicities would
+give trace $52+92\cdot5$, not zero.
+
+More generally write $f$ for an irreducible factor over
+$\mathbb Q$ of the characteristic polynomial of $D$ on
+$\mathbf1^\perp$. For a root $\theta$ of $f$, the corresponding
+adjacency eigenvalues square to $11-\theta$. If this is
+nonsquare in $\mathbb Q(\theta)$ then the two eigenvalues
+are conjugate over that field, so the contribution to the
+adjacency trace from that eigenspace is zero. Consequently
+at least one factor must have $11-\theta$ a **nonzero square**
+in $\mathbb Q(\theta)$ and unequal multiplicities of the two
+lifts; all nonprincipal contributions must sum to $-12$.
+This does not exclude arbitrary 52-regular defect graphs.
 
 ## Nearby nonabelian Cayley search
 
@@ -182,3 +215,23 @@ solver was not reached. This is not a group-wide nonexistence
 result across all nearby orders. On independent small-model
 checks of orders 8, 10 and 21, every inverse-closed subset
 agreed with a direct graph four-cycle test.
+
+A second pass at 30,000 conflicts on the 47 undecided models
+ruled out a further 26, with 21 still undecided and no host found.
+
+## Full-edge annealing from nearby witnesses
+
+`rewire185_seeds.py` generates seeds from the order-184
+12-regular witness plus an isolated vertex, and from the
+order-188 repair minus vertices $0,2,26$. Its `--check` mode
+counts degree deficit and four-cycles independently of the
+annealer. `rewire185.cpp` proposes additions, removals and
+one-edge replacements without fixing any old edges. Its score
+is three times total degree deficit below 12 plus four times
+the number of four-cycles.
+
+Four random seeds per host, each with 24 restarts of two million
+steps, found no witness. The best verified four-cycle-free
+iterates had total deficit four from the order-184 seed and
+eleven from the order-188 seed, down from 12 and 29 respectively.
+A deficit is a sum over vertices, not an upper bound on $\mu$.
