@@ -3,6 +3,7 @@ from math import isqrt
 from pathlib import Path
 
 from verify import edges_of
+from verify_deficit_two_screen import gamma8
 from verify_degree_six import witnesses
 
 
@@ -56,3 +57,9 @@ if __name__ == "__main__":
     assert orders == list(range(36, 43))
     print(f"Checked projected defect moments on {count} stored small witnesses.")
     print("N=36..42: checked minimum-degree-six witnesses at every early offset.")
+    adj = gamma8()
+    for n in range(56, 64):
+        vertices = list(range(63-n, 63))
+        edges = {(i, j) for i, j in combinations(range(n), 2) if vertices[j] in adj[vertices[i]]}
+        check(n, edges, 7)
+    print("q=7: checked minimum degree at least 7 at every order 56..63, including N=58.")
