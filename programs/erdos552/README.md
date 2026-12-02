@@ -307,6 +307,101 @@ rational $\mu$ can give only $\pm3$ or equal sign pairs, so the trace
 off the all-ones direction must be divisible by 3, not $-8$ or $-10$.
 This proves the upper bounds; the order-93 bound does not decide $f(83)$.
 
+## The order-92 obstruction at 83
+
+The remaining question for $f(83)$ is whether a $C_4$-free graph $G$
+on 92 vertices has minimum degree at least 9. A witness gives $f(83)=93$;
+nonexistence gives $f(83)=92$, the first positive saving.
+
+**Degree constraints.** Distinct nonbacktracking two-step walks from
+$v$ have distinct endpoints. Thus $8d(v)\le91$ and $d(v)\in\{9,10,11\}$.
+Write $x,y,z$ for the counts of these degrees. Theorem 1 of
+[Wu–Sun–Zhang–Radziszowski](https://www.cs.rit.edu/~spr/PUBL/cws14.pdf)
+gives $e(G)\le459$, so $414\le e(G)\le459$ and $x\ge z+2$. The pair
+count $\sum_v\binom{d(v)}2\le\binom{92}2$ gives $9y+19z\le874$,
+which is weaker here than the edge bound. If $m_v$ is the size of the
+matching induced by $N(v)$, the count of the radius-two ball gives
+
+$$9d(v)+\sum_{u\sim v}(d(u)-9)-2m_v\le91.$$
+
+In particular a degree-11 vertex lies in four or five triangles, and
+at least nine of its neighbors have degree 9. Neither the edge bound
+nor this local bound excludes a 9-regular witness.
+
+**Extremal data.** Attaching a new vertex to an absolute point of the
+orthogonal polarity of $\mathrm{PG}(2,9)$ and one of its neighbors gives
+452 edges: the chosen pair has no common neighbor in the simple
+polarity graph, since its unique common neighbor before removing loops
+was the absolute point. Thus $452\le\operatorname{ex}(92,C_4)\le459$;
+the minimum-degree threshold of 414 edges is below this interval.
+[Füredi's theorem as surveyed by Ma–Yang](https://arxiv.org/abs/2107.11601)
+applies at $q^2+q+1$ for $q\ge14$, not at $(q,N)=(9,92)$.
+[Firke–Kosek–Nash–Williford](https://arxiv.org/abs/1201.4912) concern
+$q^2+q$ for even $q$, and the $C_4$ section of the
+[Afzaly–McKay tables](https://users.cecs.anu.edu.au/~bdm/data/extremal.html)
+ends at order 49. Girth-five tables also forbid triangles and do not
+give an upper bound for this problem.
+
+**An edit lower bound for every polarity.** Start from the simple
+polarity graph of any plane of order $q$, and try to add a vertex $w$,
+deleting old edges and adding $t$ old–old edges. If the resulting graph
+is $C_4$-free with minimum degree at least $q$, put $S=N(w)$ and $s=|S|$.
+For an old vertex $v$, let $a_v$ be its number of added old neighbors,
+$k_v$ the number of its original polar neighbors in $S$ counting its
+loop, $\ell_v$ the indicator that this loop is counted, and $r_v$ the
+number of deleted old neighbors of $v$ in $S$. At most one original
+neighbor in $S$ can survive at each $v$, so $k_v\le1+r_v+\ell_v$.
+The minimum degree bounds all deletions at $v$ by
+$1+a_v+\mathbf1_{v\in S}-\mathbf1_{v\text{ absolute}}$, so $k_v\le3+a_v$.
+Consequently
+
+$$\binom{k_v}2\le\tfrac32(r_v+\ell_v)+\tfrac12a_v(a_v+2).$$
+
+Every pair of $S$ has exactly one original polar common neighbor when
+loops are included. Also $\sum_v(r_v+\ell_v)\le 2s+2t$, by counting
+deleted incidences at $S$, with the loops canceling the initial degree
+deficit at absolute points. Finally $\sum_v a_v=2t$ and
+$\sum_v\binom{a_v}2\le\binom{t}2$, since different added edges share at
+most one endpoint. Summation yields
+
+$$s(s-7)\le t(t+11).$$
+
+As $s\ge q$, deletion-only extensions are impossible for $q\ge8$;
+at $q=9$ at least two old–old edges must be added. For $q\ge9$ the bound
+also implies $t\ge q-8$, since $(q-9)(q+2)=q(q-7)-18$.
+
+**Restricted repair search.** [search_extension.py](search_extension.py)
+finds a polarity by extending a partial point-to-line duality using
+joins and meets. It checks the resulting graph and then uses SAT to
+extend the induced graph on the retained vertices, allowing all edges
+incident to the replacement vertices to be changed. It tests both
+classical polarities (10 and 28 absolute points) and examples of both
+[Hughes types](https://doi.org/10.1017/S1446788700011277) (16 and 22).
+The [Moorhouse incidence data](https://jaanos.github.io/tables/moorhouse/pub/planes/)
+are formatted as one incidence-set row per line or point. Hall and
+dual Hall are not self-dual, so neither admits a polarity. This does
+not rule out constructions combining the two planes or using their
+incidence graphs in another way. For example, using Moorhouse's
+`pg29.txt` and `python-sat` as above:
+
+```sh
+python3 programs/erdos552/search_extension.py pg29.txt \
+  --absolutes 10 --remove 4 4 8 8 12 12 16 16 20 20 \
+  --attempts 240 --seconds 180 --seed 552
+```
+
+An UNSAT answer excludes only the specified retained core, not all
+order-92 graphs. The wedge encoding was cross-checked against direct
+enumeration of all induced cores and degree thresholds on 1–5 vertices.
+
+**General offset.** At order $N=q^2+q+2$ and degree $q$, the star
+argument is $n=q^2+2$. For prime powers $q$, Parsons and monotonicity
+give $f(n)\ge N$, and the absence of a witness at $N$ would give equality.
+The saving in that case is
+$\sqrt{q^2+2}-q=2/(\sqrt{q^2+2}+q)<1/q$. A witness instead rules out
+positive saving at that index. Thus even nonexistence at infinitely
+many of these orders could not establish #552(ii).
+
 ## A limitation that survives Boza's pruning inequality
 
 Boza's extra graph-derived constraint still cannot force a single
