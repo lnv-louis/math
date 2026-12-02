@@ -3,6 +3,7 @@
 [Summary](summary.md): what the construction lane establishes and what remains open.
 
 - [Extremal barrier](extremal-barrier.md): exact minimum-degree reformulation and the all-order linear-error consequence.
+- [Lean formalization](lean/README.md): Ramsey–minimum-degree equivalence and the skipped-order lemmas.
 - [Polarity deletions](polarity-gap.md), [edge edits](edge-modification.md), and [other constructions](non-deletion.md): proofs and limitations of these approaches.
 - [Published bounds](literature.md) and [Ramsey deficit data](deficit-table.csv): source-reported values, intervals, and independently checked small cases. Run `python3 deficit_table.py` to regenerate the table, or `python3 c4star_sat.py` with `python-sat` installed to reproduce the SAT checks.
 - [Gap search](gap-search.md): reproducible search, verifier, [results](gap-results.csv), and graph witnesses.

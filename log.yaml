@@ -14,3 +14,4 @@
 - {date: 2026-12-02, event: erdos552-witness-growth, detail: "Order-27 fibre blow-ups lose a constant factor; triangle-covered greedy growth trails the deletion baselines."}
 - {date: 2026-12-02, event: erdos552-degree-favoring, detail: "Degree-favoring greedy improves on uniform growth but trails polarity deletion at all six gap orders."}
 - {date: 2026-12-02, event: erdos552-min-degree-extension, detail: "Forty exact values at orders 46–143; all 98 deficits below two; order 50 beats orthogonal deletion at q=7,8."}
+- {date: 2026-12-02, event: erdos552-lean-ramsey-star, detail: "Lean formalizes the Ramsey-star minimum-degree equivalence and the rounded-order and one-vertex-loss lemmas."}
