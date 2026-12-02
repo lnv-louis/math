@@ -1,0 +1,94 @@
+import Mathlib.Data.Nat.Sqrt
+import Mathlib.Tactic
+
+namespace Erdos552
+
+def BozaBound (h : ℕ → ℕ) : Prop :=
+  ∀ a b, 0 < a → 0 < b → b ≤ h a ∨ h (a + b) ≤ b
+
+def ceilSqrt (n : ℕ) : ℕ := (n - 1).sqrt + 1
+
+theorem ceilSqrt_le_iff {n b : ℕ} (hn : 0 < n) : ceilSqrt n ≤ b ↔ n ≤ b ^ 2 := by
+  unfold ceilSqrt
+  rw [← Nat.lt_iff_add_one_le, Nat.sqrt_lt']
+  omega
+
+theorem ceilSqrt_bozaBound : BozaBound ceilSqrt := by
+  intro a b ha hb
+  by_cases h : b ≤ ceilSqrt a
+  · exact Or.inl h
+  · right
+    obtain ⟨c, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hb)
+    have hsq := (ceilSqrt_le_iff ha).mp (le_refl (ceilSqrt a))
+    have hle : ceilSqrt a ≤ c := by omega
+    have hsquare := Nat.pow_le_pow_left hle 2
+    rw [ceilSqrt_le_iff (by omega : 0 < a + c.succ), Nat.succ_eq_add_one]
+    nlinarith
+
+theorem bozaBound_max {g h : ℕ → ℕ} (hg : BozaBound g) (hh : BozaBound h) :
+    BozaBound (fun n => max (g n) (h n)) := by
+  intro a b ha hb
+  rcases hg a b ha hb with hga | hgb
+  · exact Or.inl (hga.trans (le_max_left ..))
+  rcases hh a b ha hb with hha | hhb
+  · exact Or.inl (hha.trans (le_max_right ..))
+  exact Or.inr (max_le hgb hhb)
+
+theorem square_block_lower_of_anchor_band {h : ℕ → ℕ} (bound : BozaBound h)
+    {q : ℕ} (hq : 2 ≤ q)
+    (anchors : ∀ m, q ^ 2 - q + 1 ≤ m → m ≤ q ^ 2 + 1 → q + 1 ≤ h m)
+    {n : ℕ} (hl : (q - 1) ^ 2 ≤ n) (hr : n ≤ q ^ 2) : q ≤ h n := by
+  have hq' : (q - 1) + 1 = q := by omega
+  have hs : (q - 1) ^ 2 + q + q = q ^ 2 + 1 := calc
+    _ = ((q - 1) + 1) ^ 2 + 1 := by rw [add_sq]; simp only [Nat.mul_one, one_pow]; omega
+    _ = _ := by rw [hq']
+  have hp : 0 < n := by
+    have hone : 1 ≤ q - 1 := by omega
+    exact (Nat.pow_le_pow_left hone 2).trans hl
+  by_cases hm : q ^ 2 - q + 1 ≤ n
+  · exact le_trans (by omega) (anchors n hm (by omega))
+  · rcases bound n q hp (by omega) with hq' | hq'
+    · exact hq'
+    · have := anchors (n + q) (by omega) (by omega)
+      omega
+
+theorem ceilSqrt_step (n : ℕ) (hn : 0 < n) :
+    ceilSqrt n ≤ ceilSqrt (n + 1) ∧ ceilSqrt (n + 1) ≤ ceilSqrt n + 1 := by
+  have hs := (ceilSqrt_le_iff (n := n + 1) (by omega)).mp (le_refl (ceilSqrt (n + 1)))
+  have ht := (ceilSqrt_le_iff hn).mp (le_refl (ceilSqrt n))
+  constructor
+  · exact (ceilSqrt_le_iff hn).mpr (by omega)
+  · apply (ceilSqrt_le_iff (by omega)).mpr
+    calc
+      n + 1 ≤ ceilSqrt n ^ 2 + 1 := Nat.add_le_add_right ht 1
+      _ ≤ (ceilSqrt n + 1) ^ 2 := by rw [add_sq]; simp
+
+theorem clamp_step {h : ℕ → ℕ} {n : ℕ} (hn : 0 < n)
+    (h₁ : h n ≤ h (n+1) + 1) (h₂ : h (n+1) ≤ h n + 1) :
+    max (h n) (ceilSqrt n) ≤ max (h (n+1)) (ceilSqrt (n+1)) + 1 ∧
+    max (h (n+1)) (ceilSqrt (n+1)) ≤ max (h n) (ceilSqrt n) + 1 := by
+  obtain ⟨hc₁, hc₂⟩ := ceilSqrt_step n hn
+  constructor <;> apply max_le <;> omega
+
+theorem height_between {z : ℕ → ℤ}
+    (step : ∀ i, z i - 1 ≤ z (i + 1) ∧ z (i + 1) ≤ z i + 1)
+    {a b : ℕ} (hab : a ≤ b) :
+    z a - ((b - a : ℕ) : ℤ) ≤ z b ∧ z b ≤ z a + ((b - a : ℕ) : ℤ) := by
+  induction b, hab using Nat.le_induction with
+  | base => simp
+  | succ b hab ih =>
+    have hsub : b + 1 - a = b - a + 1 := by omega
+    rw [hsub, Nat.cast_add, Nat.cast_one]
+    obtain ⟨hl, hu⟩ := step b
+    omega
+
+theorem superlevel_between_anchors {z : ℕ → ℤ}
+    (step : ∀ i, z i - 1 ≤ z (i + 1) ∧ z (i + 1) ≤ z i + 1)
+    {a n b : ℕ} (han : a ≤ n) (hnb : n ≤ b) {k : ℤ}
+    (hz : k ≤ z n) (ha : z a = 0) (hb : z b = -1) :
+    (a : ℤ) + k ≤ n ∧ (n : ℤ) + k + 1 ≤ b := by
+  obtain ⟨_, hleft⟩ := height_between step han
+  obtain ⟨hright, _⟩ := height_between step hnb
+  omega
+
+end Erdos552

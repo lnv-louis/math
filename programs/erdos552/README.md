@@ -1,0 +1,162 @@
+# Erdős #552(ii): jumps of the star–quadrilateral Ramsey number
+
+**Open.** Write $f(n)=R(C_4,K_{1,n})$ with $n$ **leaves**, and $h(n)=f(n)-n$.
+[Part (ii)](https://www.erdosproblems.com/552) asks whether for every real $c>0$
+there are infinitely many $n$ with $f(n)\le n+\sqrt n-c$.
+
+## Checked values and increments
+
+The consecutive exact values from [OEIS A006672](https://oeis.org/A006672),
+cross-checked with [Radziszowski, DS1 rev. 18, Table IVa](https://www.cs.rit.edu/~spr/ElJC/ejcram18.pdf)
+and [Boza v2, §3](https://arxiv.org/html/2409.12770v2#S3), are:
+
+| $n$ | Exact $f(n)$, in order |
+| --- | --- |
+| 1–10 | 4, 4, 6, 7, 8, 9, 11, 12, 13, 14 |
+| 11–20 | 16, 17, 18, 19, 20, 21, 22, 23, 24, 25 |
+| 21–30 | 27, 28, 29, 30, 31, 32, 33, 35, 36, 37 |
+| 31–38 | 38, 39, 40, 41, 42, 43, 44, 45 |
+
+The same sources give the following further exact values through 82. For instance,
+DS1 lists $f(41)=49$; Boza's Corollary 8 and $f(33)=40$ give the upper bound
+$f(41)\le49$. The lower bound also follows from Boza's §3 table.
+
+| $n$ | Exact $f(n)$ |
+| --- | --- |
+| 40, 41, 43, 45, 47–50 | 47, 49, 51, 53, 55, 56, 57, 58 |
+| 55, 57–68, 70 | $n+9$ |
+| 73–82 | $n+10$ |
+
+[check_values.py](check_values.py) prints the full value/increment table. Its
+completions are **numeric** models of the listed values, Parsons' upper bound,
+Boza's lower bound through 82 (Remark 12), and Chen's and Boza's inequalities;
+they are not graph existence claims. Using $n$ for the left end of a step:
+
+| $f(n+1)-f(n)$ | $n$ (through 81) |
+| --- | --- |
+| Forced stationary | 1 |
+| Forced double | 2, 6, 10, 20, 27, 40 |
+| Not fixed by these inputs | 38, 39, 41–46, 50–54, 55–56, 68–69, 70–72 |
+| Forced unit | All remaining steps |
+
+For example, $f(39)\in\{46,47\}$, so there is one double jump and one unit
+step from 38 to 40. Boza's Remark 12 rules out a positive saving
+$n+\sqrt n-f(n)$ for every $2\le n\le82$, including unresolved values.
+The $n=1$ value also gives no saving.
+
+### Infinite families near squares
+
+| Hypothesis | $n$ | $h(n)$ |
+| --- | --- | --- |
+| Prime power $q$ | $q^2$, $q^2+1$ | $q+1$ in both cases |
+| Prime power $q\ge3$ | $q^2-2$ | $q+1$ |
+| Even prime power $q\ge4$ | $q^2-t$, $1\le t\le q+1$, $t\ne q$ | $q+1$ |
+| Odd prime power $q$ | $q^2-t$, $1\le t\le T=2\lceil q/4\rceil$, $t\ne T-1$ | $q+1$ |
+| Even prime power $q\ge4$ | $(q-1)^2+t$, $t\in\{-2,0,1\}$ | $q$ |
+| Odd prime power $q\ge5$ | $q(q-1)-t$, $t\in\{2,4,\ldots,2\lceil q/4\rceil\}$ | $q$ |
+| Odd prime power $q$ | $q^2-q+1$, $q^2-q+2$ | Each in $\{q,q+1\}$ (bounds, not exact in general) |
+
+The first row is [Parsons 1975](https://doi.org/10.1090/S0002-9947-1975-0396317-X);
+the third is [Parsons 1976](https://doi.org/10.1007/BF01834128).
+[Wu–Sun–Zhang–Radziszowski, Theorem 3](https://www.cs.rit.edu/~spr/PUBL/cws14.pdf)
+includes the second row and independently gives most of the third; the
+[Erdős forum note](https://www.erdosproblems.com/forum/discuss/552#post-1527)
+points to the $q^2-2$ formula. Rows four through six are the two 2017
+Zhang–Chen–Cheng papers ([DM](https://doi.org/10.1016/j.disc.2016.12.005),
+[FFA](https://doi.org/10.1016/j.ffa.2016.11.012)), as summarized in §2 of the
+[Chen–Zhang–Zhang survey](https://doi.org/10.11845/sxjz.2024006a).
+The final row comes from DS1 §3.3.1(d).
+In particular $q^2-q+1$ is exact with excess $q+1$ for even prime powers
+$q\ge4$. None of these locations gives positive saving. This is not a claim
+that the table lists every exact family in the literature.
+
+[Zhang–Broersma–Chen](https://doi.org/10.5614/ejgta.2014.2.2.3) identify wheel
+and star Ramsey numbers for $n\ge6$ when the wheel has **$n$ vertices**.
+In their own notation that wheel is $W_{n-1}$; check the order before
+transferring results from [Dybizbański–Dzido](https://doi.org/10.37236/641)
+or [Wu–Sun–Radziszowski](https://doi.org/10.1016/j.dam.2015.01.003).
+[Guantao Chen 1997](https://doi.org/10.1016/0012-365X(95)00340-3)
+is the source of $f(n+1)\le f(n)+2$; monotonicity gives the other side.
+
+## What jump counting proves
+
+Let $Z(x,y)$ and $D(x,y)$ count stationary and double steps with indices in
+$[x,y)$. Telescoping gives $h(y)-h(x)=D(x,y)-Z(x,y)$, as in
+[R1](https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii.R1.H3).
+In particular, between prime-power squares $p^2,r^2$, $D-Z=r-p$;
+there need not be *any* stationary steps on the strength of that identity.
+The global lower and upper bounds from the problem page give
+$D(1,N)-Z(1,N)=\sqrt N+O(N^{11/40})$. Thus doubles are infinite, and the two
+types have the same density if either density exists.
+
+For any integer $q\ge2$, put $a=q^2$, $b=(q+1)^2$ and
+$z(n)=q+1-h(n)$. Then $z(n)=z(a)+Z(a,n)-D(a,n)$. On $a<n<b$,
+
+$$n+\sqrt n-f(n)=z(n)-1+(\sqrt n-q).$$
+
+Hence for an integer $K\ge1$, the saving is at least $K$ exactly when
+$z(n)\ge K+1$. Each maximal run of such indices that starts and ends
+inside the block enters via a stationary step and exits via a double.
+If $q,q+1$ are prime powers, $z(a+1)=0$ and $z(b)=-1$, so **every** run
+has both crossings. Put $k=K+1$. A qualifying index must satisfy
+$a+1+k\le n\le b-k-1$: reaching height $k$ costs $k$ steps from $a+1$,
+and dropping to $-1$ costs $k+1$ steps. In particular the count is at
+most $\max(0,b-a-2k-1)$, and at most $\min(Z,D)$ runs are possible.
+Conversely if $z$ reaches height $M\ge k$, the unit-step bound ensures at
+least $2(M-k)+1$ qualifying indices around that point. This counts
+**net** stationary steps, not all stationary steps; many cancelling
+stationary/double pairs need not make a deep run. The consecutive
+prime-power assumption here is local; it does not assert there are
+infinitely many such pairs.
+
+In fact all three steps from $q^2-2$ to $q^2+1$ are unit steps for every
+prime power $q\ge3$: Parsons gives the middle and rightmost square
+anchors, Wu et al. give $q^2-2$, and Parsons 1976 (even $q$) or Zhang et
+al. (odd $q\ge5$) give $q^2-1$; for $q=3$ use $f(8)=12$.
+Across $q^2-q$ for even $q\ge4$, both adjacent values have excess $q+1$.
+The two steps are $(1,1)$ if the middle excess is $q+1$ and $(0,2)$
+if it is $q$; these bounds do not decide the middle value in general.
+
+## A square block with no saving, for every power of two
+
+[Boza, Theorem 6](https://arxiv.org/html/2409.12770v2#Thmtheorem6) says
+$b\le h(a)$ or $h(a+b)\le b$ for positive $a,b$. In particular, if
+$h(n+q)\ge q+1$ then $h(n)\ge q$. For $q=2^j\ge4$, the even family
+and the two square anchors give $h(m)=q+1$ throughout
+$[q^2-q+1,q^2+1]$. Shifting this band down by $q$ gives $h(n)\ge q$
+throughout $[(q-1)^2,q^2-q+1]$. Combining the bands yields
+
+$$ f(n)\ge n+\lceil\sqrt n\rceil\qquad ((q-1)^2\le n\le q^2,\ q=2^j\ge2). $$
+
+The $q=2$ block follows from the small table. These square blocks contain
+no witnesses for any $c>0$. For $q\ge4$, Parsons' upper bound gives
+$h((q-1)^2)=q$ and keeps $h$ in $\{q,q+1\}$ throughout the block. Thus the non-unit steps
+alternate double, stationary, double, and so on, ending with a double
+($D=Z+1$). This does not require $q-1$ to be a prime power.
+
+Shifting again, now by $q-1$, gives $h(n)\ge q-1$ for
+$(q-1)(q-2)\le n\le (q-1)^2$ when $q\ge4$, so even this adjacent
+interval has no positive saving. For odd prime powers the high anchor
+bands are shorter, so the first shift does not generally cover a full block.
+
+## A limitation that survives Boza's pruning inequality
+
+Boza's extra graph-derived constraint still cannot force a single
+saving from the cited input data.
+Indeed the baseline $u(n)=\lceil\sqrt n\rceil$ satisfies the constraint:
+if $b>u(a)=s$, then $a\le s^2$ and $a+b\le(b-1)^2+b\le b^2$.
+The constraint is closed under pointwise maximum: if neither sequence
+reaches $b$ at $a$, neither exceeds $b$ at $a+b$. So the model
+$\widetilde h=\max(h,u)$ obeys Boza's inequality. Taking a maximum also
+preserves the adjacent one-Lipschitz bound on excess, all exact anchors
+at or above $u$, and all pointwise upper bounds at or above $u$ (including
+Parsons' and Boza's). But $n+\widetilde h(n)$ never has a positive saving.
+This is a countermodel to an implication from those inputs, not a
+claim about which sequence comes from graphs or a disproof of #552(ii).
+
+[JumpCounting.lean](JumpCounting.lean) checks the implication from the
+high anchor band, maximum closure, the square-root baseline, and the
+superlevel localization for integer walks. To reproduce:
+`python3 programs/erdos552/check_values.py`; evaluate the Lean file with
+`lake env lean -DwarningAsError=true /absolute/path/to/JumpCounting.lean`
+from the Left to Solve pinned Formal Conjectures checkout (Lean 4.33.1).

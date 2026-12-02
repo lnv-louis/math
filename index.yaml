@@ -3,3 +3,4 @@ domains:
   tactics: what works, dead ends, reusable lemmas
 programs:
   frankl: programs/frankl/README.md
+  erdos552: programs/erdos552/README.md
