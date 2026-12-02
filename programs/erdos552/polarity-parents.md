@@ -81,6 +81,50 @@ which fails for both orders. For \(q=5,7\) the subset search
 excludes the only polarity class in each case; \(q\le4\) has too
 few points and \(q=6\) has no plane.
 
+## The saved order-27 witness in larger geometries
+
+The [saved witness](min-degree-sat-witnesses.json) has 69 edges and
+18 triangles covering all vertices. In any polarity embedding no
+triangle vertex can be absolute: its loop would give two common
+neighbors to it and a neighbor in the triangle. Thus an embedding
+would have \(s=138\). At \(q=17\) the moment inequality gives
+\(F(27,138)+F(280,348)=1192>1188=17\cdot27+27^2\).
+This excludes the specific witness from **every** polarity plane
+of order 17, not all degree-5 subsets of that order.
+
+At \(q=19\), exhaustive search excludes an induced embedding
+in the orthogonal polarity graph of \(\mathrm{PG}(2,19)\).
+The search fixes a triangle of the witness. In the parent its
+three vectors are an orthogonal basis with nonzero norms.
+Ordered triangles with the same three norm square classes differ
+by an isometry: rescale basis vectors to match norms, then map
+one basis to the other. The four realized signatures therefore
+suffice. The search tries all injective extensions, enforcing
+edges and nonedges. It does not exclude hypothetical
+non-Desarguesian parents at order 19 or parents of larger orders.
+
+The witness is also **not a spanning subgraph of the collinearity
+graph of \(GQ(2,4)\)**, even allowing arbitrary edge deletion.
+The [standard quadrangle](https://aeb.win.tue.nl/graphs/Schlaefli.html)
+has 27 points and 45 three-point lines. The check constructs it
+as the nonzero isotropic vectors of a minus-type quadratic form
+on \(\mathbb F_2^6\), checks the quadrangle axioms, and exhausts
+edge-preserving injections. The ordered triangles form one
+automorphism orbit. The quadrangle's incidence graph itself has
+72 vertices and is bipartite; its unequal part sizes preclude a
+point-line polarity.
+
+There is a canonical partial linear space: use the 27 vertices
+as points and their open neighborhoods as lines. The \(C_4\)-free
+condition gives at most one line through any two points.
+There are 24 five-point lines and three six-point lines, and
+66 pairs lie on no line. This describes the witness without
+identifying it with a known generalized quadrangle or giving
+a projective completion.
+
+Reproduce these checks with `python3 order27.py`
+using the dependencies below.
+
 ## Saved witness symmetries
 
 | Order | Degree multiplicities | Automorphism group order | Vertex orbit sizes |

@@ -7,3 +7,4 @@
 - {date: 2026-12-02, event: erdos552-parent-comparison, detail: "Larger polarity parents attain the optima at 11, 16, 29; none through order 16 attains degree 5 at 27."}
 - {date: 2026-12-02, event: erdos552-sidon-sums, detail: "Exact small abelian Sidon maxima; verified gap-order sums do not improve the recorded deletion degrees."}
 - {date: 2026-12-02, event: erdos552-algebraic-deletions, detail: "Bose, Ruzsa and other near-square parents widen certified deletion bands but leave CRT prime-power gaps."}
+- {date: 2026-12-02, event: erdos552-order27, detail: "The saved order-27 witness does not embed in order-17 polarities, classical order 19, or GQ(2,4) collinearity."}
