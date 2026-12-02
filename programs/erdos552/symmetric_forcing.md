@@ -77,6 +77,77 @@ the progression: $q=4268=740+2\cdot1764$ gives
 $N=2\cdot23\cdot431\cdot919$, with every prime
 factor below $q-1$.
 
+## Prime factors on the Bruck–Ryser progression
+
+Put $q=740+1764j$, $j\ge0$. The polynomial to which
+one should apply a largest-prime-factor theorem is
+\[
+ F(j)=N/2=1555848j^2+1306242j+274171.
+\]
+The removed factor $2$ is fixed: $q\equiv0\pmod4$,
+so $N\equiv2\pmod4$. The leading coefficient has
+only prime divisors $2,3,7$, and the constant term is
+nonzero modulo each. Thus $F$ is primitive and has
+no fixed prime divisor: for any other prime the
+nonzero quadratic has fewer roots than residue
+classes. Its discriminant is $-7\cdot882^2$, so
+$F$ is irreducible over $\mathbb Q$, hence in
+$\mathbb Z[X]$. In particular, it is unnecessary
+to assume that $740$ and $1764$ are coprime, or
+that prime values of $F$ occur infinitely often.
+
+[Tenenbaum, *Sur une question d'Erdős et Schinzel, II*,
+Invent. Math. 99 (1990), Theorem 2, p. 216](https://doi.org/10.1007/BF01234418)
+applies directly to this reparametrized irreducible
+polynomial. For every $0<\alpha<2-\log 4$ and all
+sufficiently large $x$, the product of $F(j)$ for
+$1\le j\le x$ has a prime factor greater than
+$x\exp((\log x)^\alpha)$. The index furnishing
+this prime must be unbounded, and $j\le x$ gives
+the same lower bound with $j$ in place of $x$.
+Consequently $P^+(N)/q$ is unbounded along the
+progression. Thus at infinitely many indices we
+have $p>q+3$, and any vertex-transitive candidate
+at one of those indices would admit a semiregular
+prime-order subgroup.
+
+**This does not yet give the infinite vertex-transitive
+deficit-two conclusion.** For the packing criterion
+above, the exact test after substituting $b=N/p$ is
+\[
+ q^2-q(b^2+6b-1)+4b^2+3b+2>0.
+\]
+For growing $q$ this requires $b\le(1+o(1))\sqrt q$,
+equivalently $p\ge(1-o(1))q^{3/2}$. For example
+$p\ge N/(\sqrt{q+10}-3)$ suffices. If this holds
+infinitely often, it yields infinitely many
+deficit-two orders within vertex-transitive graphs
+(no minimum degree at least $q-1$), since
+$\lfloor\sqrt{N}\rfloor=q$ and $p>q+3$ eventually.
+The linear-scale bound only supplies the group action,
+not the contradiction.
+
+The power-scale literature does not bridge this
+gap. Completing the square gives
+$4N=(3528j+1481)^2+7$, with the argument still
+restricted to a residue class. [Hooley (1967)](https://doi.org/10.1007/BF02395047)
+and [Deshouillers–Iwaniec (1982)](https://doi.org/10.5802/aif.891)
+give exponents about $1.1001$ and $1.2024$ in
+the unrestricted square-shift setting (the latter
+states its theorem for $n^2+1$ and notes the
+extension to $n^2-D$). [Dartyge (1996)](https://doi.org/10.4064/aa-76-3-199-226)
+treats $n^2+1$ with almost-prime arguments.
+[De la Bretèche–Drappeau (2020), Theorem 1.2](https://ems.press/journals/jems/articles/16725)
+gives $1.2182$ for unrestricted $n^2-D$.
+[Merikoski (2023)](https://doi.org/10.4171/JEMS/1216)
+gives $1.279$ for $n^2+1$; even the $1.3$ of
+[Pascadi (2026)](https://doi.org/10.1017/fmp.2026.10025)
+for $n^2+1$ or the $1.312$ of the
+[Grimmelt–Merikoski preprint](https://arxiv.org/abs/2505.00493)
+for square-shift polynomials falls short of $3/2$.
+No transfer of these exponents to this residue class is
+being assumed.
+
 **Central-involution obstruction.** If $q$ is a
 positive multiple of four, no graph with the same
 order and minimum degree exactly $q-1$ can be
@@ -106,32 +177,68 @@ characteristic in the action group and central in
 its normalizer.
 
 In fact it suffices that the transitive group contain a
-nontrivial normal $2$-subgroup. More generally, in a
-faithful transitive action on a connected $C_4$-free
-graph of order divisible by $p$ but not by $p^2$, any
-nontrivial normal $p$-subgroup $P$ is cyclic of order
-$p$ and semiregular. Normality makes all its point
-orbits the same size, necessarily $p$. The image of
-$P$ on each orbit is a transitive $p$-subgroup of
-$S_p$, hence cyclic of order $p$. If two of these
-orbit actions have different kernels, the simultaneous
-image on their pair is all of $C_p\times C_p$:
-the two distinct index-$p$ kernels have an
-intersection of index $p^2$. An edge joining those
-orbits would then give a $K_{p,p}$ and thus a
-four-cycle. Connectedness forces all kernels to be
-equal, and faithfulness makes their common kernel
-trivial. For $p=2$ the resulting normal order-two
-subgroup is central, so the preceding argument applies.
+nontrivial normal $2$-subgroup: since $2$ exactly
+divides $N$, the following normal Sylow argument
+makes it central of order two.
+
+## Combining medium primes
+
+In a faithful transitive action on a connected
+$C_4$-free graph, every normal abelian subgroup $A$
+is semiregular. Its orbits have equal size by
+normality, so point stabilizers $A_u,A_v$ have equal
+order. If adjacent $u,v$ have distinct stabilizers,
+then $A_u v$ and $A_v u$ each have size at least two
+and are in disjoint $A$-orbits (abelianness makes
+stabilizers equal within an orbit). Commutativity
+implies that every point in one of these two sets
+is adjacent to every point in the other, a
+contradiction. Connectedness makes all stabilizers
+equal, and faithfulness makes them trivial.
+
+If $p$ divides $N$ but $p^2$ does not, any nontrivial
+normal $p$-subgroup is cyclic of order $p$: apply
+the preceding lemma to its nontrivial characteristic
+center. The center has order $p$ by semiregularity.
+The entire subgroup has orbits of size $p$ by
+normality, and on each of these the transitive center
+has centralizer $C_p$ in the symmetric group. Thus
+the entire subgroup acts on each orbit as the
+center, and faithfulness embeds it into a product
+of copies of $C_p$; it is abelian and equals its
+center. Distinct normal prime-order subgroups
+commute, so their product is cyclic and normal.
+Its full order, not just its largest prime factor,
+can be used as the fiber size in the packing test.
+
+For example, at $q=4268$ the primes $431,919$ are
+both below $q-1$, yet their product gives $46$ fibers
+and violates packing. This excludes a transitive
+candidate if these Sylow subgroups are normal in
+a transitive group, or if there is a semiregular
+abelian subgroup of that order by other means.
+In particular it excludes every Cayley graph at
+that order: the sign of the regular action is
+nontrivial (an involution swaps an odd number of
+pairs), so its kernel has order $23\cdot431\cdot919$.
+For each of those primes, the only divisor of the
+product of the other two congruent to $1$ modulo
+that prime is $1$. Sylow's theorem therefore makes
+the kernel cyclic. The Sylow counts here use the
+order of a regular group; they cannot be applied
+to the unknown order of an arbitrary transitive
+automorphism group. Prime factors of $N$ alone
+do not supply commuting, semiregular actions.
 
 This proves the proposed plane-forcing implication
 under those symmetry and arithmetic hypotheses by
 ruling out its graph premise regardless of plane
 existence. It covers every vertex-transitive candidate
 at $q=20$, not just Cayley graphs. It does not prove
-forcing for all vertex-transitive graphs along the
-progression: the large prime divisor is not guaranteed,
-and the argument gives no exclusion for general
+forcing for all vertex-transitive graphs on an infinite
+subfamily: the necessary size of the large prime for
+this packing argument is not known to occur infinitely
+often, and the argument gives no exclusion for general
 few-sheet lifts with many fibers, or for large
 automorphism groups without a suitable semiregular
 abelian subgroup.
