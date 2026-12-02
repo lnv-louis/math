@@ -404,3 +404,51 @@ matchings to the common-neighbor counts among outer vertices.
 The small-order check (`incremental185.py --verify`) recovers
 degree 4 and excludes degree 5 at 17–24, using 17 assumption
 cubes and 78 rounds of lazy constraints.
+
+An eager variant preloads the constraints for two outer vertices
+in the same branch (their parent is already one common neighbor,
+so no other one is allowed) and for pairs with one endpoint in the
+distinguished branch (two interbranch two-step paths with the same
+endpoints are incompatible). This strengthens the initial lazy
+relaxation without changing the full problem. On profiles 4205,
+3265 and 3293, all 11 matching cubes remained open at a 90-second
+soft cap (mean 90.82 s); all six lookahead children also remained
+open at a 20-second cap (mean 22.93 s). No relaxed model was found.
+The eager small-order check still recovered degree 4 and excluded
+degree 5 at orders 17–24. There is no evidence for scaling this
+variant to a full sweep.
+
+### Fresh construction seeds and coordinated exchanges
+
+`fresh185.py` tries 40 sampled deletion sequences per sum host at
+188, 189, 191, 192, 197 and 199, keeping the least total degree
+deficit at 185. It also makes two shuffled greedy graphs from
+scratch and three `ER_13` variants, trimming 8, 12 or 16 edges
+before greedily attaching two new vertices. In `rewire185.cpp
+--c4-free` a proposed new edge is blocked exactly by the existing
+three-edge paths between its endpoints. The move removes up to
+four edges hitting all such paths, favoring removal from vertices
+with surplus degree, then inserts the new edge. If the move is
+rejected, all deletions are undone. Best graphs are checkpointed
+atomically. This is a bounded annealing method, not an exhaustive
+search over C4-free graphs.
+
+Eleven workers completed 120 restarts of one million proposals
+each. The best sum seed reached total deficit 7; both random
+greedy seeds stayed above 200. Two of the polarity seeds
+reached total deficit 4, tying the old record but dividing it
+between two vertices of degrees **9 and 11**, rather than
+one vertex of degree 8. The remaining 183 vertices have degrees
+at least 12. The independent verifier found no four-cycles.
+The exact root-only repair check shows that neither deficient
+vertex can raise its degree with the graph on the other 184
+vertices fixed. These are new starting points for changing
+multiple neighborhoods together, not lower-bound witnesses.
+
+A longer warm start improved the record to **total deficit 3**
+from `er13-2`: the two added vertices have degrees 10 and 11.
+The order-188 deletion warm start also improved to deficit 4.
+For the new record, the independent cycle count is zero and the
+exact root-only bound is still the current degree at both
+deficient vertices. Repair therefore requires replacing edges
+in at least two neighborhoods together.

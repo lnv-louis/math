@@ -14,7 +14,7 @@ from rooted_cubes185 import layout, lex, local_obstruction, profiles, second_roo
 
 
 class RootedSolver:
-    def __init__(self, solver, n, minimum, root, maximum, profile):
+    def __init__(self, solver, n, minimum, root, maximum, profile, eager_outer=False):
         self.solver = solver
         self.n, self.minimum, self.root, self.maximum = n, minimum, root, maximum
         self.profile = profile
@@ -78,6 +78,16 @@ class RootedSolver:
         for a, b in combinations(range(n), 2):
             if a <= root:
                 self.add_pair(a, b)
+
+        if eager_outer:
+            for block in blocks:
+                for a, b in combinations(block, 2):
+                    self.add_pair(a, b)
+            inner = set(branch)
+            for a in branch:
+                for b in range(root+1, n):
+                    if b not in inner:
+                        self.add_pair(min(a, b), max(a, b))
 
         # A swap outside the distinguished branch preserves every selector.
         for i, block in enumerate([*blocks, range(cursor, n)]):
@@ -197,7 +207,7 @@ def run_profile(case, matches, args, record):
     profile = args.profiles[case]
     with Solver(name="cadical195") as solver:
         start = monotonic()
-        model = RootedSolver(solver, n, minimum, root, maximum, profile)
+        model = RootedSolver(solver, n, minimum, root, maximum, profile, args.eager_outer)
         record({"case": case, "event": "build", "elapsed": round(monotonic()-start, 3),
                 "clauses": solver.nof_clauses(), "vars": solver.nof_vars()})
         hard = []
@@ -254,7 +264,7 @@ def run_profile(case, matches, args, record):
                 descend([], args.split_depth)
 
 
-def verify_small():
+def verify_small(eager_outer):
     count = rounds = 0
     for n in range(17, 25):
         for k in (4, 5):
@@ -263,7 +273,7 @@ def verify_small():
             outcomes = []
             for profile in cases[:1] if k == 4 else cases:
                 with Solver(name="cadical195") as solver:
-                    model = RootedSolver(solver, n, k, k, maximum, profile)
+                    model = RootedSolver(solver, n, k, k, maximum, profile, eager_outer)
                     for selector in model.selectors.values():
                         status, _, added, _ = model.solve([selector], 5, 10000, 16)
                         assert status != "UNKNOWN"
@@ -281,6 +291,8 @@ if __name__ == "__main__":
     parser.add_argument("case", type=int, nargs="?")
     parser.add_argument("--work", type=Path)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--eager-outer", action="store_true",
+                        help="preload pair constraints within branches and at the distinguished branch")
     parser.add_argument("--seconds", type=float, default=15)
     parser.add_argument("--split-seconds", type=float, default=10)
     parser.add_argument("--split-depth", type=int, default=1)
@@ -288,7 +300,7 @@ if __name__ == "__main__":
     parser.add_argument("--batch", type=int, default=256)
     args = parser.parse_args()
     if args.verify:
-        verify_small()
+        verify_small(args.eager_outer)
         raise SystemExit
     args.profiles = list(profiles(185, 13, 14, 15))
     if (args.case is None or args.work is None or not 0 <= args.case < len(args.profiles)

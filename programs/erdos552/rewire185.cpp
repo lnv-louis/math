@@ -1,9 +1,11 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <random>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -43,9 +45,50 @@ struct Graph {
     int score() const { return 3*deficit + 2*twice_cycles; }
 };
 
+using Edge = std::pair<int, int>;
+
+bool grow(Graph &g, int a, int b, std::mt19937 &rng, std::vector<Edge> &removed) {
+    std::vector<std::array<Edge, 3>> paths;
+    for (int x : g.adj[a])
+        for (int y : g.adj[b])
+            if (g.has(x, y)) paths.push_back({Edge{a,x}, Edge{x,y}, Edge{y,b}});
+    std::shuffle(paths.begin(), paths.end(), rng);
+    for (const auto &path : paths) {
+        if (std::any_of(path.begin(), path.end(), [&](Edge e) { return !g.has(e.first, e.second); }))
+            continue;
+        if (removed.size() == 4) return false;
+        Edge best;
+        int best_score = -1;
+        for (auto [u, v] : path) {
+            int score = 10*((g.adj[u].size() > 12) + (g.adj[v].size() > 12)) + rng()%12;
+            if (score > best_score) {
+                best = {u, v};
+                best_score = score;
+            }
+        }
+        g.change(best.first, best.second, false);
+        removed.push_back(best);
+    }
+    g.change(a, b, true);
+    return true;
+}
+
+void checkpoint(const Graph &g, const std::string &name) {
+    {
+        std::ofstream out(name + ".tmp");
+        for (int i = 0; i < n; ++i)
+            for (int j : g.adj[i])
+                if (i < j) out << i << ' ' << j << '\n';
+        out.close();
+        if (!out) throw std::runtime_error("Cannot write " + name);
+    }
+    std::filesystem::rename(name + ".tmp", name);
+}
+
 int main(int argc, char **argv) {
-    if (argc != 5) {
-        std::cerr << "Usage: rewire185 seed.edges random-seed restarts steps-per-restart\n";
+    const bool exchanges = argc == 6 && std::string(argv[5]) == "--c4-free";
+    if (argc != 5 && !exchanges) {
+        std::cerr << "Usage: rewire185 seed.edges random-seed restarts steps-per-restart [--c4-free]\n";
         return 2;
     }
     std::ifstream input(argv[1]);
@@ -55,13 +98,16 @@ int main(int argc, char **argv) {
         initial.change(u, v, true);
     }
     if (!input.eof() || initial.deficit == 12*n) return 2;
+    if (exchanges && initial.twice_cycles != 0) return 2;
     std::mt19937 rng(std::stoul(argv[2]));
     int restarts = std::stoi(argv[3]), steps = std::stoi(argv[4]);
     std::uniform_real_distribution<double> unit(0, 1);
     Graph champion = initial;
+    const std::string output = std::string(argv[1]) + "." + argv[2] + ".best";
     std::cout << "Initial deficit " << champion.deficit << ", cycles "
               << champion.twice_cycles / 2 << std::endl;
     if (champion.score() == 0) return 0;
+    if (exchanges) checkpoint(champion, output);
     for (int r = 0; r < restarts; ++r) {
         Graph g = r % 3 == 0 ? initial : champion;
         for (int step = 0; step < steps; ++step) {
@@ -75,7 +121,14 @@ int main(int argc, char **argv) {
             if (a == b) continue;
             bool add = !g.has(a, b);
             int old = g.score(), c = -1, d = -1;
-            if (add && rng() % 5 != 0) {
+            std::vector<Edge> removed;
+            if (exchanges && add) {
+                if (!grow(g, a, b, rng, removed)) {
+                    for (auto [u, v] : removed) g.change(u, v, true);
+                    continue;
+                }
+                if (g.twice_cycles) throw std::logic_error("Exchange introduced a four-cycle");
+            } else if (add && rng() % 5 != 0) {
                 c = rng() % 2 ? b : rng() % n;
                 if (!g.adj[c].empty()) {
                     d = g.adj[c][rng() % g.adj[c].size()];
@@ -84,15 +137,12 @@ int main(int argc, char **argv) {
                     c = -1;
                 }
             }
-            g.change(a, b, add);
+            if (!exchanges || !add) g.change(a, b, add);
             if (g.score() < champion.score()) {
                 champion = g;
                 std::cout << "Improved " << r << ' ' << step << ": deficit "
                           << g.deficit << ", cycles " << g.twice_cycles / 2 << std::endl;
-                std::ofstream out(std::string(argv[1]) + "." + argv[2] + ".best");
-                for (int i = 0; i < n; ++i)
-                    for (int j : g.adj[i])
-                        if (i < j) out << i << ' ' << j << '\n';
+                checkpoint(g, output);
                 if (g.score() == 0) return 0;
             }
             double f = 1.0 - static_cast<double>(step) / steps;
@@ -100,6 +150,7 @@ int main(int argc, char **argv) {
             if (g.score() > old && unit(rng) >= std::exp((old - g.score())/temp)) {
                 g.change(a, b, !add);
                 if (c >= 0) g.change(c, d, true);
+                for (auto [u, v] : removed) g.change(u, v, true);
             }
         }
         std::cout << "Finished restart " << r << std::endl;
