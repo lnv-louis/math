@@ -322,3 +322,44 @@ at most once, which prevents four-cycles through the root
 or its neighbors, and all degrees are between 13 and 14.
 But four-cycles wholly among outer vertices remain. The same
 checker verifies this example; it is not a $C_4$-free witness.
+
+### Second-root split
+
+For each surviving first-level cube, select a root neighbor $u$
+of highest degree, preferring a paired neighbor on ties. Write
+$k=\deg u$, $b\in\{0,1\}$ for whether $u$ is paired in the
+first neighborhood, $m$ for the matching size inside its
+second-neighbor branch, and $e_0$ for the excesses of its
+already fixed neighbors (the first root and, if paired, the
+partner). Its neighborhood matching has size $m+b$. If its
+branch vertices have total excess $s$, then the far count at
+$u$ is $184-13k+2(m+b)-e_0-s$. Also, its defect degree is
+$184-12k-e_0-s$, at least one if $k$ is odd. These give an
+upper bound on $s$ and rule out any $m$ with negative slack.
+Relabel within that branch to fix its internal matching on
+consecutive pairs, excluding all its other edges; retain
+lex leaders only for swaps that preserve the new matching
+and the distinguished branch.
+
+The resulting **9,132** deep cubes lose **697** more to branch
+capacity using the fixed $m$, leaving **8,435** exact CNFs.
+`verify_rooted_cubes.py` checks that this extra split preserves
+the small-order decisions at orders 17–24.
+
+At 30 seconds of Kissat time, a uniform sample of 50 deep
+cubes closed none. Mean elapsed time including CNF generation
+was 39.77 seconds per cube, or 7.77 hours for one capped pass
+on 12 workers. Retrying 12 of those cubes at 170 seconds of
+Kissat time likewise closed none; the mean was 178.81 seconds,
+projecting to 34.91 hours for a capped pass. **Neither estimate
+is a time to settle the open cubes**, so no full sweep was
+launched. The checkpoint stores budget-limited cubes as open.
+
+Splitting additionally on the exact child excess would
+create up to 39,845 leaves before new pruning. The sampled
+CNFs still have roughly 10–11 million clauses, so a better
+next test is to avoid rebuilding the common-neighbor encoding
+for every leaf: keep an incremental solver per first-level
+root profile, generate common-neighbor constraints by branch,
+and use propagation to select further splits only on hard
+subcases. That alternative was not timed here.

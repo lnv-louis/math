@@ -39,19 +39,35 @@ def layout(root, minimum, p, x):
     return blocks, fixed, forbidden, cursor
 
 
-def local_obstruction(root, minimum, maximum, profile):
+def local_obstruction(root, minimum, maximum, profile, deep=None):
     p, x, far = profile
     blocks, _, _, _ = layout(root, minimum, p, x)
     sizes = list(map(len, blocks))
     required = 0
     for i, size in enumerate(sizes):
-        capacity = size + 2*(size//2) + sum(min(size, m) for j, m in enumerate(sizes)
-                                             if j != i and not (i < 2*p and j == (i ^ 1)))
+        within = deep[1] if deep is not None and i == deep[0] else size//2
+        capacity = size + 2*within + sum(min(size, m) for j, m in enumerate(sizes)
+                                        if j != i and not (i < 2*p and j == (i ^ 1)))
         missing = max(0, minimum*size-capacity)
         if missing > far:
             return True
         required += missing
     return required > maximum*far
+
+
+def second_root_splits(n, minimum, root, profile):
+    p, x, _ = profile
+    parent = max(range(root), key=lambda i: (x[i], i < 2*p))
+    paired = parent < 2*p
+    known_excess = root-minimum + (x[parent ^ 1] if paired else 0)
+    k = minimum+x[parent]
+    size = k-1-paired
+    for matches in range(size//2+1):
+        far_slack = n-1-k*minimum+2*(matches+paired)-known_excess
+        defect_slack = n-1-(minimum-1)*k-(k % 2)-known_excess
+        slack = min(far_slack, defect_slack)
+        if slack >= 0:
+            yield parent, matches, slack
 
 
 def lex(clause, pool, left, right):
@@ -67,11 +83,17 @@ def lex(clause, pool, left, right):
         prefix = same
 
 
-def encode(path, n, minimum, root, maximum, profile, local_only=False):
+def encode(path, n, minimum, root, maximum, profile, local_only=False, deep=None):
     p, x, _ = profile
     blocks, fixed, forbidden, cursor = layout(root, minimum, p, x)
+    if deep is not None:
+        parent, matches, slack = deep
+        block = blocks[parent]
+        internal = set(zip(block[:2*matches:2], block[1:2*matches:2]))
+        fixed.update(internal)
+        forbidden.update(set(combinations(block, 2)) - internal)
     options = {e: i for i, e in enumerate((e for e in combinations(range(root+1, n), 2)
-                                          if e not in forbidden), 1)}
+                                          if e not in forbidden and e not in fixed), 1)}
     pool = IDPool(start_from=len(options)+1)
     edges = [[0]*n for _ in range(n)]
     for (u, v), var in options.items():
@@ -102,8 +124,8 @@ def encode(path, n, minimum, root, maximum, profile, local_only=False):
                 prev = now
             clause([-lits[-1], -prev])
 
-        excess15 = []
-        for row in edges[root+1:]:
+        excess15, child_excess = [], []
+        for v, row in enumerate(edges[root+1:], root+1):
             lits = [v for v in row if v > 0]
             known = row.count(-1)
             if minimum-known > len(lits):
@@ -113,13 +135,26 @@ def encode(path, n, minimum, root, maximum, profile, local_only=False):
                 clause(c)
             for c in CardEnc.atmost(lits, maximum-known, vpool=pool).clauses:
                 clause(c)
-            if (n, minimum, root, maximum) == (185, 13, 14, 15):
+            cap15 = (n, minimum, root, maximum) == (185, 13, 14, 15)
+            child = deep is not None and v in block
+            for threshold in range(minimum, maximum):
+                if not (child or (cap15 and threshold == 14)):
+                    continue
                 high = pool.id()
-                excess15.append(high)
-                for c in CardEnc.atmost(lits, 14-known, vpool=pool).clauses:
-                    clause([high, *c])
+                if cap15 and threshold == 14:
+                    excess15.append(high)
+                if child:
+                    child_excess.append(high)
+                if threshold < known:
+                    clause([high])
+                else:
+                    for c in CardEnc.atmost(lits, threshold-known, vpool=pool).clauses:
+                        clause([high, *c])
         if excess15:
             for c in CardEnc.atmost(excess15, 36-x.count(2), vpool=pool).clauses:
+                clause(c)
+        if deep is not None:
+            for c in CardEnc.atmost(child_excess, slack, vpool=pool).clauses:
                 clause(c)
         for a, b in combinations(range(n), 2):
             pairs = [(u, v) for u, v in zip(edges[a], edges[b]) if u and v]
@@ -154,16 +189,24 @@ def encode(path, n, minimum, root, maximum, profile, local_only=False):
                     right.append(other)
             lex(clause, pool, left, right)
 
-        for block in [*blocks, range(cursor, n)]:
-            for a, b in zip(block, block[1:]):
+        for i, group in enumerate([*blocks, range(cursor, n)]):
+            if deep is not None and i == parent:
+                pairs = list(zip(group[:2*matches:2], group[1:2*matches:2]))
+                for a, b in pairs:
+                    swap([((a,), (b,))])
+                for a, b in zip(pairs, pairs[1:]):
+                    swap([(a, b)])
+                group = group[2*matches:]
+            for a, b in zip(group, group[1:]):
                 swap([((a,), (b,))])
         for i in range(0, 2*p, 2):
-            if x[i] == x[i+1]:
+            if x[i] == x[i+1] and (deep is None or parent not in (i, i+1)):
                 swap([(blocks[i], blocks[i+1])])
-            if i+3 < 2*p and x[i:i+2] == x[i+2:i+4]:
+            if (i+3 < 2*p and x[i:i+2] == x[i+2:i+4]
+                    and (deep is None or not i <= parent <= i+3)):
                 swap([(blocks[i], blocks[i+2]), (blocks[i+1], blocks[i+3])])
         for i in range(2*p, root-1):
-            if x[i] == x[i+1]:
+            if x[i] == x[i+1] and (deep is None or parent not in (i, i+1)):
                 swap([(blocks[i], blocks[i+1])])
         dimacs.seek(0)
         dimacs.write("p cnf %12d %12d\n" % (pool.top, clauses))
@@ -187,6 +230,8 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=int, default=14)
     parser.add_argument("--maximum", type=int)
     parser.add_argument("--case", type=int)
+    parser.add_argument("--second-matches", type=int,
+                        help="also fix the internal matching size of the second root's branch")
     parser.add_argument("--work", type=Path)
     parser.add_argument("--kissat", type=Path)
     parser.add_argument("--seconds", type=int, default=60)
@@ -207,13 +252,24 @@ if __name__ == "__main__":
         parser.error("select a listed --case and provide --work and --kissat")
     started = monotonic()
     profile = cases[args.case]
+    deep = None
+    if args.second_matches is not None:
+        deep = next((split for split in second_root_splits(n, minimum, root, profile)
+                     if split[1] == args.second_matches), None)
+        if deep is None:
+            parser.error("second-root matching excluded by the far/defect counts")
     print(f"Case {args.case}: {profile}", flush=True)
-    if local_obstruction(root, minimum, maximum, profile):
+    if deep is not None:
+        print(f"Second root {deep[0]+1}: {deep[1]} internal matching edges, child excess at most {deep[2]}.",
+              flush=True)
+    if local_obstruction(root, minimum, maximum, profile, deep):
         print("RESULT UNSAT (branch capacity)", flush=True)
         raise SystemExit
     tag = "local" if args.local_only else "case"
+    if deep is not None:
+        tag = f"{tag}-m{deep[1]}"
     path = args.work / f"{tag}-{n}-{minimum}-{root}-{args.case}.cnf"
-    fixed, options, variables, clauses = encode(path, n, minimum, root, maximum, profile, args.local_only)
+    fixed, options, variables, clauses = encode(path, n, minimum, root, maximum, profile, args.local_only, deep)
     print(f"CNF: {variables} variables, {clauses} clauses; build {monotonic()-started:.2f}s.", flush=True)
     with Popen([str(args.kissat), "-q", f"--time={args.seconds}", str(path)], stdout=PIPE, text=True) as solver:
         selected = set()

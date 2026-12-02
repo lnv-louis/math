@@ -4,7 +4,7 @@ from pathlib import Path
 from subprocess import check_output
 from sys import executable
 
-from rooted_cubes185 import layout, profiles, valid
+from rooted_cubes185 import layout, profiles, second_root_splits, valid
 
 
 def check_local_relaxation():
@@ -27,14 +27,21 @@ if __name__ == "__main__":
     for n in range(17, 25):
         for minimum in (4, 5):
             maximum = minimum + (n-1-minimum*(minimum-1))//(minimum-1)
-            count = len(list(profiles(n, minimum, minimum, maximum)))
+            cases = list(profiles(n, minimum, minimum, maximum))
+            count = len(cases)
             indices = range(1 if minimum == 4 else count)
             for i in indices:
-                result = check_output([executable, "-B", str(script), "--order", str(n),
-                                       "--minimum", str(minimum), "--root", str(minimum),
-                                       "--case", str(i), "--work", str(args.work), "--kissat",
-                                       str(args.kissat), "--seconds", "20"], text=True)
+                command = [executable, "-B", str(script), "--order", str(n),
+                           "--minimum", str(minimum), "--root", str(minimum),
+                           "--case", str(i), "--work", str(args.work), "--kissat",
+                           str(args.kissat), "--seconds", "20"]
+                result = check_output(command, text=True)
                 expected = "SAT" if minimum == 4 else "UNSAT"
                 assert f"RESULT {expected} " in result, result
+                deep = [check_output([*command, "--second-matches", str(m)], text=True)
+                        for _, m, _ in second_root_splits(n, minimum, minimum, cases[i])]
+                assert all("RESULT UNKNOWN " not in d for d in deep), deep
+                assert any("RESULT SAT " in d for d in deep) == (minimum == 4), deep
         print(f"N={n}: recovered minimum degree 4 and excluded degree 5 ({count} rooted profiles).")
+    print("Second-root split preserves all checked degree-4 and degree-5 decisions at orders 17–24.")
     check_local_relaxation()
