@@ -39,8 +39,8 @@ they are not graph existence claims. Using $n$ for the left end of a step:
 | Not fixed by these inputs | 38, 39, 41–46, 50–54, 55–56, 68–69, 70–72 |
 | Forced unit | All remaining steps |
 
-For example, $f(39)\in\{46,47\}$, so there is one double jump and one unit
-step from 38 to 40. Boza's Remark 12 rules out a positive saving
+For example, $f(39)\in\{46,47\}$, so the steps from 38 to 40 are either
+$(1,1)$ or $(2,0)$. Boza's Remark 12 rules out a positive saving
 $n+\sqrt n-f(n)$ for every $2\le n\le82$, including unresolved values.
 The $n=1$ value also gives no saving.
 
