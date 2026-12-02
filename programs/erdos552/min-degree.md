@@ -76,3 +76,71 @@ the published value \(\operatorname{ex}(24,C_4)=59\)
 also excludes minimum degree \(5\), which would require 60 edges.
 At \(N=25\) the upper search exhausted its budget; exactness in
 the table comes from the Ramsey inversion, not the SAT run.
+
+## Extension through order 143
+
+The [extended table](min-degree-extended.csv) gives 98 intervals,
+with matching lower and upper bounds at 40 orders. The deficit
+is below 2 at **every** order in the range. Its largest certified
+upper bound is \(\sqrt{143}-10<1.959\), not a claimed exact deficit.
+Selected intervals for \(h(N)\):
+
+| \(N\) | Lower | Upper |
+|---:|---:|---:|
+| 46 | 6 | 7 |
+| 47 | 6 | 6 |
+| 48 | 7 | 7 |
+| 50 | 7 | 7 |
+| 59–62 | 7 | 8 |
+| 63 | 8 | 8 |
+| 75 | 8 | 8 |
+| 81–82 | 8 | 9 |
+| 100 | 9 | 10 |
+| 120–125 | 10 | 11 |
+| 128–133 | 11 | 11 |
+| 143 | 10 | 12 |
+
+For inversion, use \(R_n>N\) to infer \(h(N)\ge N-n\), and
+\(R_n\le N\) to infer \(h(N)\le N-n-1\). The inputs are the
+[Ramsey table](deficit-table.csv) without untraced entries,
+Parsons' bound, and the exact families in Theorems 2.2–2.4 and 2.6
+of the [Chen–Zhang–Zhang review](https://doi.org/10.11845/SXJZ.2024006A)
+at field orders 11 and 13. The script also uses
+\(\Delta(d-1)\le N-1\) for a graph of minimum degree at least \(d\),
+excluding forced odd regular degree on odd order.
+The separate reported-exact column lists \(h(46)=6\) and
+\(h(59)=7\) from the
+[public computational report](https://quantavane.com/achievements/theorems/erdos-problem-552-r-c4-k1-39-46-and-r-c4-k1-51-59-proved-independently/).
+Those upper certificates were not replayed and are not used in
+the main intervals or the count of 40.
+
+The script samples one tangent-pencil deletion sequence and 40 seeded
+greedy sequences per parent at \(q=7,8,9,11,13\), then checks the
+selected graph at each order. Its degree is a lower bound for the
+selected parent's optimum. At order 100,
+a saved SAT-found retained subset of \(\mathrm{PG}(2,11)\) gives
+verified degree 9 (routine deletions gave 8). The existing
+[Sidon table](sidon-small.csv) independently certifies degree 9.
+At order 50, the Hoffman–Singleton graph gives verified degree 7.
+Parent SAT excludes degree 7 from all induced deletions of the
+tested orthogonal parents at \(q=7,8\). The literature-derived degrees
+at orders 48 and 131 likewise exceed the respective tested orthogonal
+parents at \(q=7,11\), but the optimal graphs at those two orders were
+not independently reproduced here. No parent exclusion applies to
+arbitrary larger parents.
+
+With the dependencies of the [parent comparison](polarity-parents.md):
+
+    python3 extend_min_degree.py > min-degree-extended.csv
+
+General-graph SAT with root symmetry reduction and sequential counters
+exhausted 25,000 conflicts per branch without deciding whether there are
+graphs with the indicated minimum degree at any of these nine orders:
+
+    python3 - <<'PY'
+    from exact_min_degree import sat_degree
+    for n, d in [(46,7), (51,7), (53,7), (59,8), (60,8),
+                 (61,8), (62,8), (49,7), (64,8)]:
+        status, _, branches = sat_degree(n, d, 25000)
+        print(n, d, status, branches)
+    PY
