@@ -297,6 +297,9 @@ python3 programs/erdos552/search_graph.py 42 49 --polarity 7
 
 ### Exact spectral checks at 39 and 51
 
+See [the spectral criterion and scan](SPECTRAL.md) for the general
+regularity gate and why it does not reach strict-saving orders.
+
 The subsequent [public, not yet peer-reviewed spectral proof](https://github.com/zach7036/c4-star-ramsey/tree/86a1c5055eea5e3891b2eeaea6c7ee1b3977bd33)
 gives $f(39)=46$, $f(51)=59$, and $f(83)\le93$. We checked the numerical
 certificates independently with [check_spectral.py](check_spectral.py),

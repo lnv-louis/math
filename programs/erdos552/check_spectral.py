@@ -1,5 +1,5 @@
 from fractions import Fraction
-from math import comb, isqrt
+from math import comb, gcd, isqrt
 
 
 def bernstein(coeffs, left, right):
@@ -42,9 +42,7 @@ def check_order_46():
     print(f'Order 46: exact Bernstein bounds give {lower} <= N_+ <= {upper}; no integer')
 
 
-def check_cycle_norms(degree, order):
-    x = degree - 1
-    assert order == degree * (degree - 1) + 3 and (degree + 1) * (degree - 1) > order - 1
+def cycle_norms(x, order):
     previous, current = 2, x
     norms = {}
     for d in range(2, order + 1):
@@ -59,9 +57,23 @@ def check_cycle_norms(degree, order):
         root = isqrt(square)
         assert remainder == 0 and root ** 2 == square
         norms[d] = root
-    assert all(isqrt(value) ** 2 != value for d, value in norms.items() if d not in (3, 4, 6))
+    return norms
+
+
+def cycle_trace_obstruction(degree, norms):
+    x = degree - 1
+    if any(isqrt(value) ** 2 == value for d, value in norms.items() if d not in (3, 4, 6)):
+        return False
+    divisor = gcd(*(isqrt(x - mu) for mu in range(-2, 3)
+                    if isqrt(x - mu) ** 2 == x - mu))
+    return degree % divisor != 0 if divisor else degree != 0
+
+
+def check_cycle_norms(degree, order):
+    x = degree - 1
+    assert order == degree * (degree - 1) + 3 and (degree + 1) * (degree - 1) > order - 1
     assert [isqrt(x - mu) for mu in range(-2, 3) if isqrt(x - mu) ** 2 == x - mu] == [3]
-    assert degree % 3
+    assert cycle_trace_obstruction(degree, cycle_norms(x, order))
     print(f'Order {order}: no square field norm at irrational cycle orders 3..{order}; rational trace impossible')
 
 
