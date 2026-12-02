@@ -8,6 +8,7 @@
 - [Published bounds](literature.md) and [Ramsey deficit data](deficit-table.csv): source-reported values, intervals, and independently checked small cases. Run `python3 deficit_table.py` to regenerate the table, or `python3 c4star_sat.py` with `python-sat` installed to reproduce the SAT checks.
 - [Gap search](gap-search.md): reproducible search, verifier, [results](gap-results.csv), and graph witnesses.
 - [Exact minimum degrees](min-degree.md): literature inversion, independent SAT checks, and exhaustive comparisons with the selected polarity parents.
+- [Girth-five cages](girth-five.md): cage records, semiplane amalgams, and the leading-term barrier.
 - [Polarity parent comparison](polarity-parents.md): plane and polarity classes through order 9; the saved order-27 witness also fails to embed at plane orders 17 and classical 19, or in the collinearity graph of GQ(2,4).
 - [Sidon sum graphs](sidon-sum.md): exact small abelian-group data, checked gap-order witnesses, and a conditional obstruction to the all-order route.
 - [Algebraic deletions](algebraic-deletions.md): spectra, exact moments, and the remaining prime-power gaps for near-square parent families.
