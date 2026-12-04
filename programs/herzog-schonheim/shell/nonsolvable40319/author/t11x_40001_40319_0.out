@@ -1,0 +1,8 @@
+n=40020 F=60#1 r=667 R=372/667 bound=372/667 ok=True
+n=40080 F=120#1 r=334 R=1057/1670 bound=112/167 ok=True
+n=40080 F=60#1 r=668 R=1057/1670 bound=112/167 ok=True
+n=40140 F=60#1 r=669 R=1288/2007 bound=784/1115 ok=True
+n=40200 F=120#1 r=335 R=6647/10050 bound=136/201 ok=True
+n=40200 F=60#1 r=670 R=6647/10050 bound=51/67 ok=True
+n=40260 F=60#1 r=671 R=1922/3355 bound=1922/3355 ok=True
+range 40001_40319 part 0/1: T11S pairs 7, Crit brute-forced 7, skipped (upsets>175) 0, maxR=6647/10050, fails=[]

@@ -1,0 +1,1374 @@
+range 20001 40319 pairs: 1371 orders: 454 r_max: 671
+rules: {'T11S': 545, 'LEFT': 42, 'SPLIT(cert)': 181, 'S1': 452, 'B': 56, 'T6': 48, 'SPLIT(own)': 47}
+superset F used: ['20160#4', '20160#5', '21504#1', '21504#10', '21504#11', '21504#12', '21504#13', '21504#14', '21504#15', '21504#16', '21504#17', '21504#18', '21504#19', '21504#2', '21504#20', '21504#21', '21504#22', '21504#3', '21504#4', '21504#5', '21504#6', '21504#7', '21504#8', '21504#9', '23040#1', '23040#2', '23040#3', '24360#1', '25308#1', '25920#1', '28224#1', '29120#1', '29160#1', '29160#2', '29160#3', '29160#4', '29760#1', '30240#1', '30720#1', '30720#10', '30720#11', '30720#12', '30720#13', '30720#14', '30720#15', '30720#16', '30720#17', '30720#18', '30720#19', '30720#2', '30720#20', '30720#21', '30720#22', '30720#23', '30720#24', '30720#25', '30720#26', '30720#27', '30720#28', '30720#29', '30720#3', '30720#30', '30720#31', '30720#32', '30720#33', '30720#34', '30720#35', '30720#36', '30720#37', '30720#4', '30720#5', '30720#6', '30720#7', '30720#8', '30720#9', '32256#1', '32256#2', '32736#1', '34440#1', '34560#1', '34560#2', '34560#3', '34560#4', '37500#1', '39600#1', '39732#1']
+PAIR 20040 60#1 r=334 T11S 112/167 src=lattice(N20000 referee) star=True
+PAIR 20040 120#1 r=167 T11S 497/835 src=lattice(N20000 referee) star=True
+PAIR 20100 60#1 r=335 T11S 119/201 src=lattice(N20000 referee) star=True
+PAIR 20160 60#1 r=336 LEFT sB=531/280 src=lattice(N20000 referee) star=True
+PAIR 20160 120#1 r=168 LEFT sB=73/40 src=lattice(N20000 referee) star=True
+PAIR 20160 168#1 r=120 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 20160 336#1 r=60 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 20160 360#1 r=56 T11S 92/105 src=lattice(N20000 referee) star=True
+PAIR 20160 504#1 r=40 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 20160 720#1 r=28 T11S 92/105 src=lattice(N20000 referee) star=True
+PAIR 20160 960#1 r=21 LEFT sB=91/90 src=lattice(N20000 referee) star=False
+PAIR 20160 960#2 r=21 LEFT sB=91/90 src=lattice(N20000 referee) star=False
+PAIR 20160 1344#1 r=15 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 20160 1344#2 r=15 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 20160 2520#1 r=8 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 20160 5040#1 r=4 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 20160 10080#1 r=2 LEFT sB=1931/1260 src=lattice(N20000 referee) star=False
+PAIR 20160 20160#1 r=1 LEFT sB=1301/1260 src=lattice(own) star=False
+PAIR 20160 20160#2 r=1 B 173/180 src=lattice(own) star=False
+PAIR 20160 20160#3 r=1 B 173/180 src=lattice(own) star=False
+PAIR 20160 20160#4 r=1 S1 61/64 src=superset star=False
+PAIR 20160 20160#5 r=1 S1 7/24 src=superset star=False
+PAIR 20220 60#1 r=337 T11S 5239/10110 src=lattice(N20000 referee) star=True
+PAIR 20280 60#1 r=338 T11S 122/169 src=lattice(N20000 referee) star=True
+PAIR 20280 120#1 r=169 T11S 4331/6760 src=lattice(N20000 referee) star=True
+PAIR 20328 168#1 r=121 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 20340 60#1 r=339 T11S 399/565 src=lattice(N20000 referee) star=True
+PAIR 20400 60#1 r=340 T11S 27/34 src=lattice(N20000 referee) star=True
+PAIR 20400 120#1 r=170 T11S 27/34 src=lattice(N20000 referee) star=True
+PAIR 20400 4080#1 r=5 S1 17/64 src=lattice(N20000 referee) star=False
+PAIR 20460 60#1 r=341 T11S 32/55 src=lattice(N20000 referee) star=True
+PAIR 20460 660#1 r=31 S1 341/480 src=lattice(N20000 referee) star=False
+PAIR 20496 168#1 r=122 S1 427/480 src=lattice(N20000 referee) star=False
+PAIR 20496 336#1 r=61 S1 427/480 src=lattice(N20000 referee) star=False
+PAIR 20520 60#1 r=342 T11S 18/19 src=lattice(N20000 referee) star=True
+PAIR 20520 120#1 r=171 T11S 16/19 src=lattice(N20000 referee) star=True
+PAIR 20520 360#1 r=57 T11S 27/38 src=lattice(N20000 referee) star=True
+PAIR 20520 1080#1 r=19 T11S 2/3 src=lattice(N20000 referee) star=True
+PAIR 20520 3420#1 r=6 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 20520 6840#1 r=3 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 20580 60#1 r=343 T11S 620/1029 src=lattice(N20000 referee) star=True
+PAIR 20640 60#1 r=344 T11S 88/129 src=lattice(N20000 referee) star=True
+PAIR 20640 120#1 r=172 T11S 88/129 src=lattice(N20000 referee) star=True
+PAIR 20664 168#1 r=123 S1 287/320 src=lattice(N20000 referee) star=False
+PAIR 20664 504#1 r=41 S1 41/80 src=lattice(N20000 referee) star=False
+PAIR 20700 60#1 r=345 T11S 75/92 src=lattice(N20000 referee) star=True
+PAIR 20748 1092#1 r=19 S1 19/54 src=lattice(N20000 referee) star=False
+PAIR 20760 60#1 r=346 T11S 116/173 src=lattice(N20000 referee) star=True
+PAIR 20760 120#1 r=173 T11S 2059/3460 src=lattice(N20000 referee) star=True
+PAIR 20820 60#1 r=347 T11S 899/1735 src=lattice(N20000 referee) star=True
+PAIR 20832 168#1 r=124 S1 217/240 src=lattice(N20000 referee) star=False
+PAIR 20832 336#1 r=62 S1 217/240 src=lattice(N20000 referee) star=False
+PAIR 20880 60#1 r=348 T11S 27/29 src=lattice(N20000 referee) star=True
+PAIR 20880 120#1 r=174 T11S 27/29 src=lattice(N20000 referee) star=True
+PAIR 20880 360#1 r=58 T11S 23/29 src=lattice(N20000 referee) star=True
+PAIR 20880 720#1 r=29 T11S 69/116 src=lattice(N20000 referee) star=True
+PAIR 20940 60#1 r=349 T11S 1085/2094 src=lattice(N20000 referee) star=True
+PAIR 21000 60#1 r=350 T11S 6/7 src=lattice(N20000 referee) star=True
+PAIR 21000 120#1 r=175 T11S 16/21 src=lattice(N20000 referee) star=True
+PAIR 21000 168#1 r=125 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 21000 3000#1 r=7 B 1846/2625 src=lattice(N20000 referee) star=False
+PAIR 21060 60#1 r=351 T11S 49/65 src=lattice(N20000 referee) star=True
+PAIR 21120 60#1 r=352 T11S 8/11 src=lattice(N20000 referee) star=True
+PAIR 21120 120#1 r=176 T11S 8/11 src=lattice(N20000 referee) star=True
+PAIR 21120 660#1 r=32 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 21120 960#1 r=22 LEFT sB=2243/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 960#2 r=22 LEFT sB=2243/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1320#1 r=16 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#1 r=11 B 1283/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#2 r=11 B 1231/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#3 r=11 B 1231/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#4 r=11 T11S 1231/1760 src=lattice(N20000 referee) star=True
+PAIR 21120 1920#5 r=11 B 1231/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#6 r=11 B 1151/1760 src=lattice(N20000 referee) star=False
+PAIR 21120 1920#7 r=11 B 1203/1760 src=lattice(N20000 referee) star=False
+PAIR 21168 168#1 r=126 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21168 336#1 r=63 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21168 504#1 r=42 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 21180 60#1 r=353 T11S 1829/3530 src=lattice(N20000 referee) star=True
+PAIR 21240 60#1 r=354 T11S 54/59 src=lattice(N20000 referee) star=True
+PAIR 21240 120#1 r=177 T11S 48/59 src=lattice(N20000 referee) star=True
+PAIR 21240 360#1 r=59 T11S 33/59 src=lattice(N20000 referee) star=True
+PAIR 21300 60#1 r=355 T11S 42/71 src=lattice(N20000 referee) star=True
+PAIR 21336 168#1 r=127 S1 127/144 src=lattice(N20000 referee) star=False
+PAIR 21360 60#1 r=356 T11S 60/89 src=lattice(N20000 referee) star=True
+PAIR 21360 120#1 r=178 T11S 60/89 src=lattice(N20000 referee) star=True
+PAIR 21420 60#1 r=357 T11S 72/85 src=lattice(N20000 referee) star=True
+PAIR 21480 60#1 r=358 T11S 120/179 src=lattice(N20000 referee) star=True
+PAIR 21480 120#1 r=179 T11S 213/358 src=lattice(N20000 referee) star=True
+PAIR 21504 168#1 r=128 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 336#1 r=64 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 1344#1 r=16 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 1344#2 r=16 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 2688#1 r=8 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 2688#2 r=8 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 2688#3 r=8 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 5376#1 r=4 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#1 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#2 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#3 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#4 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#5 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#6 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#7 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#8 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 10752#9 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 21504 21504#1 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#10 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#11 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#12 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#13 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#14 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#15 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#16 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#17 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#18 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#19 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#2 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#20 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#21 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#22 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#3 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#4 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#5 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#6 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#7 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#8 r=1 S1 7/8 src=superset star=False
+PAIR 21504 21504#9 r=1 S1 7/8 src=superset star=False
+PAIR 21540 60#1 r=359 T11S 186/359 src=lattice(N20000 referee) star=True
+PAIR 21600 60#1 r=360 T6  src=lattice(N20000 referee) star=True
+PAIR 21600 120#1 r=180 T6  src=lattice(N20000 referee) star=True
+PAIR 21600 360#1 r=60 S1 1 src=lattice(N20000 referee) star=True
+PAIR 21600 720#1 r=30 S1 1 src=lattice(N20000 referee) star=True
+PAIR 21600 1080#1 r=20 S1 1 src=lattice(N20000 referee) star=True
+PAIR 21600 2160#1 r=10 S1 1 src=lattice(N20000 referee) star=True
+PAIR 21600 3600#1 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 21600 7200#1 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 21600 7200#2 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 21600 21600#1 r=1 T6  src=lattice(own) star=True
+PAIR 21660 60#1 r=361 T11S 3937/7220 src=lattice(N20000 referee) star=True
+PAIR 21672 168#1 r=129 S1 43/48 src=lattice(N20000 referee) star=False
+PAIR 21672 504#1 r=43 S1 43/84 src=lattice(N20000 referee) star=False
+PAIR 21720 60#1 r=362 T11S 364/543 src=lattice(N20000 referee) star=True
+PAIR 21720 120#1 r=181 T11S 6461/10860 src=lattice(N20000 referee) star=True
+PAIR 21780 60#1 r=363 T11S 931/1210 src=lattice(N20000 referee) star=True
+PAIR 21780 660#1 r=33 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 21840 60#1 r=364 T11S 32/39 src=lattice(N20000 referee) star=True
+PAIR 21840 120#1 r=182 T11S 32/39 src=lattice(N20000 referee) star=True
+PAIR 21840 168#1 r=130 SPLIT(cert) 65/72 src=lattice(N20000 referee) star=False
+PAIR 21840 336#1 r=65 SPLIT(cert) 65/72 src=lattice(N20000 referee) star=False
+PAIR 21840 1092#1 r=20 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 21840 2184#1 r=10 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 21900 60#1 r=365 T11S 259/438 src=lattice(N20000 referee) star=True
+PAIR 21960 60#1 r=366 T11S 279/305 src=lattice(N20000 referee) star=True
+PAIR 21960 120#1 r=183 T11S 248/305 src=lattice(N20000 referee) star=True
+PAIR 21960 360#1 r=61 T11S 341/610 src=lattice(N20000 referee) star=True
+PAIR 22008 168#1 r=131 S1 917/1040 src=lattice(N20000 referee) star=False
+PAIR 22020 60#1 r=367 T11S 2852/5505 src=lattice(N20000 referee) star=True
+PAIR 22032 2448#1 r=9 S1 43/192 src=lattice(N20000 referee) star=False
+PAIR 22080 60#1 r=368 T11S 16/23 src=lattice(N20000 referee) star=True
+PAIR 22080 120#1 r=184 T11S 16/23 src=lattice(N20000 referee) star=True
+PAIR 22080 960#1 r=23 B 571/920 src=lattice(N20000 referee) star=False
+PAIR 22080 960#2 r=23 B 571/920 src=lattice(N20000 referee) star=False
+PAIR 22140 60#1 r=369 T11S 147/205 src=lattice(N20000 referee) star=True
+PAIR 22176 168#1 r=132 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 22176 336#1 r=66 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 22176 504#1 r=44 S1 11/20 src=lattice(N20000 referee) star=False
+PAIR 22200 60#1 r=370 T11S 57/74 src=lattice(N20000 referee) star=True
+PAIR 22200 120#1 r=185 T11S 76/111 src=lattice(N20000 referee) star=True
+PAIR 22260 60#1 r=371 T11S 1116/1855 src=lattice(N20000 referee) star=True
+PAIR 22320 60#1 r=372 T11S 144/155 src=lattice(N20000 referee) star=True
+PAIR 22320 120#1 r=186 T11S 144/155 src=lattice(N20000 referee) star=True
+PAIR 22320 360#1 r=62 T11S 368/465 src=lattice(N20000 referee) star=True
+PAIR 22320 720#1 r=31 T11S 92/155 src=lattice(N20000 referee) star=True
+PAIR 22344 168#1 r=133 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 22380 60#1 r=373 T11S 5797/11190 src=lattice(N20000 referee) star=True
+PAIR 22440 60#1 r=374 T11S 144/187 src=lattice(N20000 referee) star=True
+PAIR 22440 120#1 r=187 T11S 639/935 src=lattice(N20000 referee) star=True
+PAIR 22440 660#1 r=34 S1 187/256 src=lattice(N20000 referee) star=False
+PAIR 22440 1320#1 r=17 S1 187/256 src=lattice(N20000 referee) star=False
+PAIR 22464 5616#1 r=4 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 22500 60#1 r=375 T6  src=lattice(N20000 referee) star=True
+PAIR 22500 7500#1 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 22500 7500#2 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 22512 168#1 r=134 S1 469/528 src=lattice(N20000 referee) star=False
+PAIR 22512 336#1 r=67 S1 469/528 src=lattice(N20000 referee) star=False
+PAIR 22560 60#1 r=376 T11S 32/47 src=lattice(N20000 referee) star=True
+PAIR 22560 120#1 r=188 T11S 32/47 src=lattice(N20000 referee) star=True
+PAIR 22620 60#1 r=377 T11S 217/377 src=lattice(N20000 referee) star=True
+PAIR 22680 60#1 r=378 LEFT sB=1289/945 src=lattice(N20000 referee) star=True
+PAIR 22680 120#1 r=189 T11S 32/35 src=lattice(N20000 referee) star=True
+PAIR 22680 168#1 r=135 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 22680 360#1 r=63 T11S 27/35 src=lattice(N20000 referee) star=True
+PAIR 22680 504#1 r=45 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 22680 1080#1 r=21 T11S 27/35 src=lattice(N20000 referee) star=True
+PAIR 22680 2520#1 r=9 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 22680 7560#1 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 22740 60#1 r=379 T11S 589/1137 src=lattice(N20000 referee) star=True
+PAIR 22800 60#1 r=380 T11S 15/19 src=lattice(N20000 referee) star=True
+PAIR 22800 120#1 r=190 T11S 15/19 src=lattice(N20000 referee) star=True
+PAIR 22848 168#1 r=136 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 22848 336#1 r=68 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 22848 1344#1 r=17 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 22848 1344#2 r=17 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 22860 60#1 r=381 T11S 448/635 src=lattice(N20000 referee) star=True
+PAIR 22920 60#1 r=382 T11S 128/191 src=lattice(N20000 referee) star=True
+PAIR 22920 120#1 r=191 T11S 568/955 src=lattice(N20000 referee) star=True
+PAIR 22932 1092#1 r=21 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 22980 60#1 r=383 T11S 992/1915 src=lattice(N20000 referee) star=True
+PAIR 23016 168#1 r=137 S1 959/1088 src=lattice(N20000 referee) star=False
+PAIR 23040 60#1 r=384 T6  src=lattice(N20000 referee) star=True
+PAIR 23040 120#1 r=192 T6  src=lattice(N20000 referee) star=True
+PAIR 23040 360#1 r=64 S1 1 src=lattice(N20000 referee) star=True
+PAIR 23040 720#1 r=32 S1 1 src=lattice(N20000 referee) star=True
+PAIR 23040 960#1 r=24 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 960#2 r=24 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#1 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#2 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#3 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#4 r=12 T6  src=lattice(N20000 referee) star=True
+PAIR 23040 1920#5 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#6 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 1920#7 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#1 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#2 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#3 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#4 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#5 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 3840#6 r=6 T6  src=lattice(N20000 referee) star=True
+PAIR 23040 3840#7 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 5760#1 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 7680#1 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 7680#2 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 7680#3 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 7680#4 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 7680#5 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 11520#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 11520#2 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 11520#3 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 23040 11520#4 r=2 S1 1 src=lattice(N20000 referee) star=True
+PAIR 23040 23040#1 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 23040 23040#2 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 23040 23040#3 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 23100 60#1 r=385 T11S 8/11 src=lattice(N20000 referee) star=True
+PAIR 23100 660#1 r=35 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 23160 60#1 r=386 T11S 388/579 src=lattice(N20000 referee) star=True
+PAIR 23160 120#1 r=193 T11S 6887/11580 src=lattice(N20000 referee) star=True
+PAIR 23184 168#1 r=138 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 23184 336#1 r=69 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 23184 504#1 r=46 S1 23/44 src=lattice(N20000 referee) star=False
+PAIR 23220 60#1 r=387 T11S 154/215 src=lattice(N20000 referee) star=True
+PAIR 23280 60#1 r=388 T11S 196/291 src=lattice(N20000 referee) star=True
+PAIR 23280 120#1 r=194 T11S 196/291 src=lattice(N20000 referee) star=True
+PAIR 23340 60#1 r=389 T11S 403/778 src=lattice(N20000 referee) star=True
+PAIR 23352 168#1 r=139 S1 973/1104 src=lattice(N20000 referee) star=False
+PAIR 23400 60#1 r=390 LEFT sB=7511/5850 src=lattice(N20000 referee) star=True
+PAIR 23400 120#1 r=195 T11S 399/416 src=lattice(N20000 referee) star=True
+PAIR 23400 360#1 r=65 T11S 427/624 src=lattice(N20000 referee) star=True
+PAIR 23400 7800#1 r=3 S1 1/5 src=lattice(N20000 referee) star=False
+PAIR 23460 60#1 r=391 T11S 1116/1955 src=lattice(N20000 referee) star=True
+PAIR 23520 60#1 r=392 T11S 38/49 src=lattice(N20000 referee) star=True
+PAIR 23520 120#1 r=196 T11S 38/49 src=lattice(N20000 referee) star=True
+PAIR 23520 168#1 r=140 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 23520 336#1 r=70 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 23580 60#1 r=393 T11S 462/655 src=lattice(N20000 referee) star=True
+PAIR 23640 60#1 r=394 T11S 132/197 src=lattice(N20000 referee) star=True
+PAIR 23640 120#1 r=197 T11S 2343/3940 src=lattice(N20000 referee) star=True
+PAIR 23688 168#1 r=141 S1 329/368 src=lattice(N20000 referee) star=False
+PAIR 23688 504#1 r=47 S1 47/92 src=lattice(N20000 referee) star=False
+PAIR 23700 60#1 r=395 T11S 140/237 src=lattice(N20000 referee) star=True
+PAIR 23760 60#1 r=396 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 23760 120#1 r=198 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 23760 360#1 r=66 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 23760 660#1 r=36 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 23760 720#1 r=33 T11S 169/220 src=lattice(N20000 referee) star=True
+PAIR 23760 1080#1 r=22 T11S 14/15 src=lattice(N20000 referee) star=True
+PAIR 23760 1320#1 r=18 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 23760 2160#1 r=11 T11S 119/165 src=lattice(N20000 referee) star=True
+PAIR 23760 7920#1 r=3 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 23820 60#1 r=397 T11S 6169/11910 src=lattice(N20000 referee) star=True
+PAIR 23856 168#1 r=142 S1 71/80 src=lattice(N20000 referee) star=False
+PAIR 23856 336#1 r=71 S1 71/80 src=lattice(N20000 referee) star=False
+PAIR 23880 60#1 r=398 T11S 400/597 src=lattice(N20000 referee) star=True
+PAIR 23880 120#1 r=199 T11S 355/597 src=lattice(N20000 referee) star=True
+PAIR 23940 60#1 r=399 T11S 16/19 src=lattice(N20000 referee) star=True
+PAIR 23940 3420#1 r=7 S1 91/288 src=lattice(N20000 referee) star=False
+PAIR 24000 60#1 r=400 T6  src=lattice(N20000 referee) star=True
+PAIR 24000 120#1 r=200 T6  src=lattice(N20000 referee) star=True
+PAIR 24000 960#1 r=25 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 24000 960#2 r=25 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 24000 3000#1 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 24024 168#1 r=143 SPLIT(cert) 143/180 src=lattice(N20000 referee) star=False
+PAIR 24024 1092#1 r=22 S1 11/30 src=lattice(N20000 referee) star=False
+PAIR 24024 2184#1 r=11 S1 11/30 src=lattice(N20000 referee) star=False
+PAIR 24060 60#1 r=401 T11S 2077/4010 src=lattice(N20000 referee) star=True
+PAIR 24120 60#1 r=402 T11S 306/335 src=lattice(N20000 referee) star=True
+PAIR 24120 120#1 r=201 T11S 272/335 src=lattice(N20000 referee) star=True
+PAIR 24120 360#1 r=67 T11S 187/335 src=lattice(N20000 referee) star=True
+PAIR 24180 60#1 r=403 T11S 112/195 src=lattice(N20000 referee) star=True
+PAIR 24192 168#1 r=144 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 336#1 r=72 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 504#1 r=48 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 24192 1344#1 r=18 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 1344#2 r=18 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 2688#1 r=9 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 2688#2 r=9 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 2688#3 r=9 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24192 6048#1 r=4 S1 1/4 src=lattice(N20000 referee) star=False
+PAIR 24240 60#1 r=404 T11S 68/101 src=lattice(N20000 referee) star=True
+PAIR 24240 120#1 r=202 T11S 68/101 src=lattice(N20000 referee) star=True
+PAIR 24288 6072#1 r=4 S1 13/80 src=lattice(N20000 referee) star=False
+PAIR 24288 12144#1 r=2 S1 13/80 src=lattice(N20000 referee) star=False
+PAIR 24300 60#1 r=405 T6  src=lattice(N20000 referee) star=True
+PAIR 24300 4860#1 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 24300 4860#2 r=5 T6  src=lattice(N20000 referee) star=True
+PAIR 24360 60#1 r=406 T11S 160/203 src=lattice(N20000 referee) star=True
+PAIR 24360 120#1 r=203 T11S 142/203 src=lattice(N20000 referee) star=True
+PAIR 24360 168#1 r=145 SPLIT(cert) 145/168 src=lattice(N20000 referee) star=False
+PAIR 24360 12180#1 r=2 S1 17/96 src=lattice(N20000 referee) star=False
+PAIR 24360 24360#1 r=1 S1 17/96 src=superset star=False
+PAIR 24420 60#1 r=407 T11S 1178/2035 src=lattice(N20000 referee) star=True
+PAIR 24420 660#1 r=37 S1 407/576 src=lattice(N20000 referee) star=False
+PAIR 24480 60#1 r=408 T11S 81/85 src=lattice(N20000 referee) star=True
+PAIR 24480 120#1 r=204 T11S 81/85 src=lattice(N20000 referee) star=True
+PAIR 24480 360#1 r=68 T11S 69/85 src=lattice(N20000 referee) star=True
+PAIR 24480 720#1 r=34 T11S 69/85 src=lattice(N20000 referee) star=True
+PAIR 24480 2448#1 r=10 S1 215/768 src=lattice(N20000 referee) star=False
+PAIR 24480 4080#1 r=6 S1 17/64 src=lattice(N20000 referee) star=False
+PAIR 24480 4896#1 r=5 S1 215/768 src=lattice(N20000 referee) star=False
+PAIR 24528 168#1 r=146 S1 511/576 src=lattice(N20000 referee) star=False
+PAIR 24528 336#1 r=73 S1 511/576 src=lattice(N20000 referee) star=False
+PAIR 24540 60#1 r=409 T11S 1271/2454 src=lattice(N20000 referee) star=True
+PAIR 24600 60#1 r=410 T11S 63/82 src=lattice(N20000 referee) star=True
+PAIR 24600 120#1 r=205 T11S 28/41 src=lattice(N20000 referee) star=True
+PAIR 24660 60#1 r=411 T11S 483/685 src=lattice(N20000 referee) star=True
+PAIR 24696 168#1 r=147 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 24696 504#1 r=49 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 24720 60#1 r=412 T11S 208/309 src=lattice(N20000 referee) star=True
+PAIR 24720 120#1 r=206 T11S 208/309 src=lattice(N20000 referee) star=True
+PAIR 24780 60#1 r=413 T11S 248/413 src=lattice(N20000 referee) star=True
+PAIR 24840 60#1 r=414 T11S 108/115 src=lattice(N20000 referee) star=True
+PAIR 24840 120#1 r=207 T11S 96/115 src=lattice(N20000 referee) star=True
+PAIR 24840 360#1 r=69 T11S 81/115 src=lattice(N20000 referee) star=True
+PAIR 24840 1080#1 r=23 T11S 76/115 src=lattice(N20000 referee) star=True
+PAIR 24864 168#1 r=148 S1 259/288 src=lattice(N20000 referee) star=False
+PAIR 24864 336#1 r=74 S1 259/288 src=lattice(N20000 referee) star=False
+PAIR 24900 60#1 r=415 T11S 49/83 src=lattice(N20000 referee) star=True
+PAIR 24960 60#1 r=416 T11S 28/39 src=lattice(N20000 referee) star=True
+PAIR 24960 120#1 r=208 T11S 28/39 src=lattice(N20000 referee) star=True
+PAIR 24960 960#1 r=26 LEFT sB=15701/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 960#2 r=26 LEFT sB=15701/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#1 r=13 B 8981/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#2 r=13 B 8617/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#3 r=13 B 8617/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#4 r=13 T11S 8617/12480 src=lattice(N20000 referee) star=True
+PAIR 24960 1920#5 r=13 B 8617/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#6 r=13 B 8057/12480 src=lattice(N20000 referee) star=False
+PAIR 24960 1920#7 r=13 B 2807/4160 src=lattice(N20000 referee) star=False
+PAIR 25020 60#1 r=417 T11S 98/139 src=lattice(N20000 referee) star=True
+PAIR 25032 168#1 r=149 S1 1043/1184 src=lattice(N20000 referee) star=False
+PAIR 25080 60#1 r=418 T11S 160/209 src=lattice(N20000 referee) star=True
+PAIR 25080 120#1 r=209 T11S 142/209 src=lattice(N20000 referee) star=True
+PAIR 25080 660#1 r=38 S1 209/288 src=lattice(N20000 referee) star=False
+PAIR 25080 1320#1 r=19 S1 209/288 src=lattice(N20000 referee) star=False
+PAIR 25116 1092#1 r=23 S1 23/66 src=lattice(N20000 referee) star=False
+PAIR 25140 60#1 r=419 T11S 217/419 src=lattice(N20000 referee) star=True
+PAIR 25200 60#1 r=420 LEFT sB=179/105 src=lattice(N20000 referee) star=True
+PAIR 25200 120#1 r=210 LEFT sB=149/105 src=lattice(N20000 referee) star=True
+PAIR 25200 168#1 r=150 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 25200 336#1 r=75 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 25200 360#1 r=70 T11S 62/63 src=lattice(N20000 referee) star=True
+PAIR 25200 504#1 r=50 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 25200 720#1 r=35 T11S 383/504 src=lattice(N20000 referee) star=True
+PAIR 25200 2520#1 r=10 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 25200 3600#1 r=7 B 1207/1575 src=lattice(N20000 referee) star=False
+PAIR 25200 5040#1 r=5 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 25260 60#1 r=421 T11S 6541/12630 src=lattice(N20000 referee) star=True
+PAIR 25308 25308#1 r=1 S1 5/54 src=superset star=False
+PAIR 25320 60#1 r=422 T11S 424/633 src=lattice(N20000 referee) star=True
+PAIR 25320 120#1 r=211 T11S 3763/6330 src=lattice(N20000 referee) star=True
+PAIR 25368 168#1 r=151 S1 1057/1200 src=lattice(N20000 referee) star=False
+PAIR 25380 60#1 r=423 T11S 168/235 src=lattice(N20000 referee) star=True
+PAIR 25440 60#1 r=424 T11S 36/53 src=lattice(N20000 referee) star=True
+PAIR 25440 120#1 r=212 T11S 36/53 src=lattice(N20000 referee) star=True
+PAIR 25500 60#1 r=425 T11S 21/34 src=lattice(N20000 referee) star=True
+PAIR 25536 168#1 r=152 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 25536 336#1 r=76 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 25536 1344#1 r=19 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 25536 1344#2 r=19 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 25560 60#1 r=426 T11S 324/355 src=lattice(N20000 referee) star=True
+PAIR 25560 120#1 r=213 T11S 288/355 src=lattice(N20000 referee) star=True
+PAIR 25560 360#1 r=71 T11S 198/355 src=lattice(N20000 referee) star=True
+PAIR 25620 60#1 r=427 T11S 3844/6405 src=lattice(N20000 referee) star=True
+PAIR 25680 60#1 r=428 T11S 72/107 src=lattice(N20000 referee) star=True
+PAIR 25680 120#1 r=214 T11S 72/107 src=lattice(N20000 referee) star=True
+PAIR 25704 168#1 r=153 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 25704 504#1 r=51 S1 17/32 src=lattice(N20000 referee) star=False
+PAIR 25740 60#1 r=429 T11S 588/715 src=lattice(N20000 referee) star=True
+PAIR 25740 660#1 r=39 S1 143/192 src=lattice(N20000 referee) star=False
+PAIR 25800 60#1 r=430 T11S 33/43 src=lattice(N20000 referee) star=True
+PAIR 25800 120#1 r=215 T11S 88/129 src=lattice(N20000 referee) star=True
+PAIR 25860 60#1 r=431 T11S 1116/2155 src=lattice(N20000 referee) star=True
+PAIR 25872 168#1 r=154 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 25872 336#1 r=77 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 25920 60#1 r=432 T6  src=lattice(N20000 referee) star=True
+PAIR 25920 120#1 r=216 T6  src=lattice(N20000 referee) star=True
+PAIR 25920 360#1 r=72 S1 1 src=lattice(N20000 referee) star=True
+PAIR 25920 720#1 r=36 S1 1 src=lattice(N20000 referee) star=True
+PAIR 25920 960#1 r=27 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 25920 960#2 r=27 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 25920 1080#1 r=24 S1 1 src=lattice(N20000 referee) star=True
+PAIR 25920 2160#1 r=12 S1 1 src=lattice(N20000 referee) star=True
+PAIR 25920 25920#1 r=1 S1 1/3 src=superset star=False
+PAIR 25980 60#1 r=433 T11S 6727/12990 src=lattice(N20000 referee) star=True
+PAIR 26040 60#1 r=434 T11S 512/651 src=lattice(N20000 referee) star=True
+PAIR 26040 120#1 r=217 T11S 2272/3255 src=lattice(N20000 referee) star=True
+PAIR 26040 168#1 r=155 SPLIT(cert) 31/36 src=lattice(N20000 referee) star=False
+PAIR 26100 60#1 r=435 T11S 375/464 src=lattice(N20000 referee) star=True
+PAIR 26160 60#1 r=436 T11S 220/327 src=lattice(N20000 referee) star=True
+PAIR 26160 120#1 r=218 T11S 220/327 src=lattice(N20000 referee) star=True
+PAIR 26208 168#1 r=156 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 26208 336#1 r=78 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 26208 504#1 r=52 S1 13/24 src=lattice(N20000 referee) star=False
+PAIR 26208 1092#1 r=24 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 26208 2184#1 r=12 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 26220 60#1 r=437 T11S 248/437 src=lattice(N20000 referee) star=True
+PAIR 26280 60#1 r=438 T11S 333/365 src=lattice(N20000 referee) star=True
+PAIR 26280 120#1 r=219 T11S 296/365 src=lattice(N20000 referee) star=True
+PAIR 26280 360#1 r=73 T11S 407/730 src=lattice(N20000 referee) star=True
+PAIR 26340 60#1 r=439 T11S 682/1317 src=lattice(N20000 referee) star=True
+PAIR 26376 168#1 r=157 S1 1099/1248 src=lattice(N20000 referee) star=False
+PAIR 26400 60#1 r=440 T11S 9/11 src=lattice(N20000 referee) star=True
+PAIR 26400 120#1 r=220 T11S 9/11 src=lattice(N20000 referee) star=True
+PAIR 26400 660#1 r=40 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 26400 1320#1 r=20 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 26460 60#1 r=441 T11S 57/70 src=lattice(N20000 referee) star=True
+PAIR 26520 60#1 r=442 T11S 168/221 src=lattice(N20000 referee) star=True
+PAIR 26520 120#1 r=221 T11S 1491/2210 src=lattice(N20000 referee) star=True
+PAIR 26544 168#1 r=158 S1 553/624 src=lattice(N20000 referee) star=False
+PAIR 26544 336#1 r=79 S1 553/624 src=lattice(N20000 referee) star=False
+PAIR 26580 60#1 r=443 T11S 1147/2215 src=lattice(N20000 referee) star=True
+PAIR 26640 60#1 r=444 T11S 171/185 src=lattice(N20000 referee) star=True
+PAIR 26640 120#1 r=222 T11S 171/185 src=lattice(N20000 referee) star=True
+PAIR 26640 360#1 r=74 T11S 437/555 src=lattice(N20000 referee) star=True
+PAIR 26640 720#1 r=37 T11S 437/740 src=lattice(N20000 referee) star=True
+PAIR 26700 60#1 r=445 T11S 105/178 src=lattice(N20000 referee) star=True
+PAIR 26712 168#1 r=159 S1 371/416 src=lattice(N20000 referee) star=False
+PAIR 26712 504#1 r=53 S1 53/104 src=lattice(N20000 referee) star=False
+PAIR 26760 60#1 r=446 T11S 448/669 src=lattice(N20000 referee) star=True
+PAIR 26760 120#1 r=223 T11S 1988/3345 src=lattice(N20000 referee) star=True
+PAIR 26820 60#1 r=447 T11S 105/149 src=lattice(N20000 referee) star=True
+PAIR 26880 60#1 r=448 T11S 16/21 src=lattice(N20000 referee) star=True
+PAIR 26880 120#1 r=224 T11S 16/21 src=lattice(N20000 referee) star=True
+PAIR 26880 168#1 r=160 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 336#1 r=80 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 960#1 r=28 LEFT sB=373/224 src=lattice(N20000 referee) star=False
+PAIR 26880 960#2 r=28 LEFT sB=373/224 src=lattice(N20000 referee) star=False
+PAIR 26880 1344#1 r=20 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 1344#2 r=20 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#1 r=14 LEFT sB=309/224 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#2 r=14 LEFT sB=305/224 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#3 r=14 LEFT sB=305/224 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#4 r=14 T11S 16/21 src=lattice(N20000 referee) star=True
+PAIR 26880 1920#5 r=14 LEFT sB=305/224 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#6 r=14 LEFT sB=899/672 src=lattice(N20000 referee) star=False
+PAIR 26880 1920#7 r=14 LEFT sB=911/672 src=lattice(N20000 referee) star=False
+PAIR 26880 2688#1 r=10 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 2688#2 r=10 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 2688#3 r=10 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#1 r=7 B 527/672 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#2 r=7 B 527/672 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#3 r=7 B 181/224 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#4 r=7 B 177/224 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#5 r=7 B 177/224 src=lattice(N20000 referee) star=False
+PAIR 26880 3840#6 r=7 T11S 2551/3360 src=lattice(N20000 referee) star=True
+PAIR 26880 3840#7 r=7 B 515/672 src=lattice(N20000 referee) star=False
+PAIR 26880 5376#1 r=5 SPLIT(own) 25/32 ('J(8,24,t=14,delta=1/28)', [(0, [14]), (1, [8]), (2, [24]), (3, [7])]) src=lattice(N20000 referee) star=False
+PAIR 26928 2448#1 r=11 S1 473/1920 src=lattice(N20000 referee) star=False
+PAIR 26940 60#1 r=449 T11S 465/898 src=lattice(N20000 referee) star=True
+PAIR 27000 60#1 r=450 T6  src=lattice(N20000 referee) star=True
+PAIR 27000 120#1 r=225 T6  src=lattice(N20000 referee) star=True
+PAIR 27000 360#1 r=75 S1 1 src=lattice(N20000 referee) star=True
+PAIR 27000 1080#1 r=25 S1 1 src=lattice(N20000 referee) star=True
+PAIR 27000 3000#1 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 27048 168#1 r=161 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 27060 60#1 r=451 T11S 1302/2255 src=lattice(N20000 referee) star=True
+PAIR 27060 660#1 r=41 S1 451/640 src=lattice(N20000 referee) star=False
+PAIR 27120 60#1 r=452 T11S 76/113 src=lattice(N20000 referee) star=True
+PAIR 27120 120#1 r=226 T11S 76/113 src=lattice(N20000 referee) star=True
+PAIR 27180 60#1 r=453 T11S 532/755 src=lattice(N20000 referee) star=True
+PAIR 27216 168#1 r=162 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 27216 336#1 r=81 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 27216 504#1 r=54 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 27240 60#1 r=454 T11S 152/227 src=lattice(N20000 referee) star=True
+PAIR 27240 120#1 r=227 T11S 1349/2270 src=lattice(N20000 referee) star=True
+PAIR 27300 60#1 r=455 T11S 28/39 src=lattice(N20000 referee) star=True
+PAIR 27300 1092#1 r=25 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 27360 60#1 r=456 T11S 18/19 src=lattice(N20000 referee) star=True
+PAIR 27360 120#1 r=228 T11S 18/19 src=lattice(N20000 referee) star=True
+PAIR 27360 360#1 r=76 T11S 46/57 src=lattice(N20000 referee) star=True
+PAIR 27360 720#1 r=38 T11S 46/57 src=lattice(N20000 referee) star=True
+PAIR 27360 3420#1 r=8 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 27360 6840#1 r=4 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 27384 168#1 r=163 S1 1141/1296 src=lattice(N20000 referee) star=False
+PAIR 27420 60#1 r=457 T11S 7099/13710 src=lattice(N20000 referee) star=True
+PAIR 27480 60#1 r=458 T11S 460/687 src=lattice(N20000 referee) star=True
+PAIR 27480 120#1 r=229 T11S 1633/2748 src=lattice(N20000 referee) star=True
+PAIR 27540 60#1 r=459 T11S 63/85 src=lattice(N20000 referee) star=True
+PAIR 27552 168#1 r=164 S1 287/320 src=lattice(N20000 referee) star=False
+PAIR 27552 336#1 r=82 S1 287/320 src=lattice(N20000 referee) star=False
+PAIR 27600 60#1 r=460 T11S 18/23 src=lattice(N20000 referee) star=True
+PAIR 27600 120#1 r=230 T11S 18/23 src=lattice(N20000 referee) star=True
+PAIR 27660 60#1 r=461 T11S 2387/4610 src=lattice(N20000 referee) star=True
+PAIR 27720 60#1 r=462 LEFT sB=548/385 src=lattice(N20000 referee) star=True
+PAIR 27720 120#1 r=231 T11S 384/385 src=lattice(N20000 referee) star=True
+PAIR 27720 168#1 r=165 SPLIT(cert) 11/12 src=lattice(N20000 referee) star=False
+PAIR 27720 360#1 r=77 T11S 24/35 src=lattice(N20000 referee) star=True
+PAIR 27720 504#1 r=55 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 27720 660#1 r=42 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 27720 1320#1 r=21 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 27720 2520#1 r=11 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 27780 60#1 r=463 T11S 3596/6945 src=lattice(N20000 referee) star=True
+PAIR 27840 60#1 r=464 T11S 20/29 src=lattice(N20000 referee) star=True
+PAIR 27840 120#1 r=232 T11S 20/29 src=lattice(N20000 referee) star=True
+PAIR 27840 960#1 r=29 B 571/928 src=lattice(N20000 referee) star=False
+PAIR 27840 960#2 r=29 B 571/928 src=lattice(N20000 referee) star=False
+PAIR 27888 168#1 r=166 S1 581/656 src=lattice(N20000 referee) star=False
+PAIR 27888 336#1 r=83 S1 581/656 src=lattice(N20000 referee) star=False
+PAIR 27900 60#1 r=465 T11S 25/31 src=lattice(N20000 referee) star=True
+PAIR 27960 60#1 r=466 T11S 156/233 src=lattice(N20000 referee) star=True
+PAIR 27960 120#1 r=233 T11S 2769/4660 src=lattice(N20000 referee) star=True
+PAIR 28020 60#1 r=467 T11S 1209/2335 src=lattice(N20000 referee) star=True
+PAIR 28056 168#1 r=167 S1 1169/1328 src=lattice(N20000 referee) star=False
+PAIR 28080 60#1 r=468 T11S 63/65 src=lattice(N20000 referee) star=True
+PAIR 28080 120#1 r=234 T11S 63/65 src=lattice(N20000 referee) star=True
+PAIR 28080 360#1 r=78 T11S 63/65 src=lattice(N20000 referee) star=True
+PAIR 28080 720#1 r=39 T11S 91/120 src=lattice(N20000 referee) star=True
+PAIR 28080 1080#1 r=26 T11S 539/585 src=lattice(N20000 referee) star=True
+PAIR 28080 2160#1 r=13 T11S 833/1170 src=lattice(N20000 referee) star=True
+PAIR 28080 5616#1 r=5 S1 65/192 src=lattice(N20000 referee) star=False
+PAIR 28140 60#1 r=469 T11S 4216/7035 src=lattice(N20000 referee) star=True
+PAIR 28200 60#1 r=470 T11S 36/47 src=lattice(N20000 referee) star=True
+PAIR 28200 120#1 r=235 T11S 32/47 src=lattice(N20000 referee) star=True
+PAIR 28224 168#1 r=168 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 28224 336#1 r=84 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 28224 504#1 r=56 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 28224 1344#1 r=21 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 28224 1344#2 r=21 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 28224 28224#1 r=1 S1 7/8 src=superset star=False
+PAIR 28260 60#1 r=471 T11S 553/785 src=lattice(N20000 referee) star=True
+PAIR 28320 60#1 r=472 T11S 40/59 src=lattice(N20000 referee) star=True
+PAIR 28320 120#1 r=236 T11S 40/59 src=lattice(N20000 referee) star=True
+PAIR 28380 60#1 r=473 T11S 124/215 src=lattice(N20000 referee) star=True
+PAIR 28380 660#1 r=43 S1 473/672 src=lattice(N20000 referee) star=False
+PAIR 28392 168#1 r=169 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 28392 1092#1 r=26 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 28392 2184#1 r=13 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 28440 60#1 r=474 T11S 72/79 src=lattice(N20000 referee) star=True
+PAIR 28440 120#1 r=237 T11S 64/79 src=lattice(N20000 referee) star=True
+PAIR 28440 360#1 r=79 T11S 44/79 src=lattice(N20000 referee) star=True
+PAIR 28500 60#1 r=475 T11S 35/57 src=lattice(N20000 referee) star=True
+PAIR 28560 60#1 r=476 T11S 96/119 src=lattice(N20000 referee) star=True
+PAIR 28560 120#1 r=238 T11S 96/119 src=lattice(N20000 referee) star=True
+PAIR 28560 168#1 r=170 SPLIT(cert) 85/96 src=lattice(N20000 referee) star=False
+PAIR 28560 336#1 r=85 SPLIT(cert) 85/96 src=lattice(N20000 referee) star=False
+PAIR 28560 4080#1 r=7 S1 119/384 src=lattice(N20000 referee) star=False
+PAIR 28620 60#1 r=477 T11S 189/265 src=lattice(N20000 referee) star=True
+PAIR 28680 60#1 r=478 T11S 160/239 src=lattice(N20000 referee) star=True
+PAIR 28680 120#1 r=239 T11S 142/239 src=lattice(N20000 referee) star=True
+PAIR 28728 168#1 r=171 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 28728 504#1 r=57 S1 19/36 src=lattice(N20000 referee) star=False
+PAIR 28740 60#1 r=479 T11S 248/479 src=lattice(N20000 referee) star=True
+PAIR 28800 60#1 r=480 T6  src=lattice(N20000 referee) star=True
+PAIR 28800 120#1 r=240 T6  src=lattice(N20000 referee) star=True
+PAIR 28800 360#1 r=80 S1 1 src=lattice(N20000 referee) star=True
+PAIR 28800 720#1 r=40 S1 1 src=lattice(N20000 referee) star=True
+PAIR 28800 960#1 r=30 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 960#2 r=30 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#1 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#2 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#3 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#4 r=15 T6  src=lattice(N20000 referee) star=True
+PAIR 28800 1920#5 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#6 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 1920#7 r=15 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 3600#1 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 5760#1 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 7200#1 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 7200#2 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28800 14400#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 28860 60#1 r=481 T11S 4123/7215 src=lattice(N20000 referee) star=True
+PAIR 28896 168#1 r=172 S1 43/48 src=lattice(N20000 referee) star=False
+PAIR 28896 336#1 r=86 S1 43/48 src=lattice(N20000 referee) star=False
+PAIR 28920 60#1 r=482 T11S 484/723 src=lattice(N20000 referee) star=True
+PAIR 28920 120#1 r=241 T11S 8591/14460 src=lattice(N20000 referee) star=True
+PAIR 28980 60#1 r=483 T11S 96/115 src=lattice(N20000 referee) star=True
+PAIR 29040 60#1 r=484 T11S 266/363 src=lattice(N20000 referee) star=True
+PAIR 29040 120#1 r=242 T11S 266/363 src=lattice(N20000 referee) star=True
+PAIR 29040 660#1 r=44 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 29040 1320#1 r=22 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 29040 14520#1 r=2 LEFT sB=2631/2420 src=lattice(N20000 referee) star=False
+PAIR 29064 168#1 r=173 S1 1211/1376 src=lattice(N20000 referee) star=False
+PAIR 29100 60#1 r=485 T11S 343/582 src=lattice(N20000 referee) star=True
+PAIR 29120 29120#1 r=1 S1 1/18 src=superset star=False
+PAIR 29160 60#1 r=486 T6  src=lattice(N20000 referee) star=True
+PAIR 29160 120#1 r=243 T6  src=lattice(N20000 referee) star=True
+PAIR 29160 360#1 r=81 S1 1 src=lattice(N20000 referee) star=True
+PAIR 29160 1080#1 r=27 S1 1 src=lattice(N20000 referee) star=True
+PAIR 29160 4860#1 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 29160 4860#2 r=6 T6  src=lattice(N20000 referee) star=True
+PAIR 29160 9720#1 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 29160 9720#2 r=3 T6  src=lattice(N20000 referee) star=True
+PAIR 29160 9720#3 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 29160 14580#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 29160 29160#1 r=1 SPLIT(own) 1 ('X', [(0, [15]), (1, [81]), (2, [5]), (3, [6]), (4, [10])]) src=superset star=False
+PAIR 29160 29160#2 r=1 SPLIT(own) 1 ('X', [(0, [15]), (1, [81]), (2, [5]), (3, [6]), (4, [10])]) src=superset star=False
+PAIR 29160 29160#3 r=1 SPLIT(own) 1 ('X', [(0, [15]), (1, [81]), (2, [5]), (3, [6]), (4, [10])]) src=superset star=False
+PAIR 29160 29160#4 r=1 SPLIT(own) 1 ('X', [(0, [6, 15]), (1, [81]), (2, [10])]) src=superset star=False
+PAIR 29220 60#1 r=487 T11S 3782/7305 src=lattice(N20000 referee) star=True
+PAIR 29232 168#1 r=174 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 29232 336#1 r=87 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 29232 504#1 r=58 S1 29/56 src=lattice(N20000 referee) star=False
+PAIR 29280 60#1 r=488 T11S 124/183 src=lattice(N20000 referee) star=True
+PAIR 29280 120#1 r=244 T11S 124/183 src=lattice(N20000 referee) star=True
+PAIR 29340 60#1 r=489 T11S 574/815 src=lattice(N20000 referee) star=True
+PAIR 29376 2448#1 r=12 S1 43/192 src=lattice(N20000 referee) star=False
+PAIR 29376 4896#1 r=6 S1 43/192 src=lattice(N20000 referee) star=False
+PAIR 29400 60#1 r=490 T11S 171/196 src=lattice(N20000 referee) star=True
+PAIR 29400 120#1 r=245 T11S 38/49 src=lattice(N20000 referee) star=True
+PAIR 29400 168#1 r=175 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 29460 60#1 r=491 T11S 1271/2455 src=lattice(N20000 referee) star=True
+PAIR 29484 1092#1 r=27 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 29484 9828#1 r=3 S1 893/5832 src=lattice(N20000 referee) star=False
+PAIR 29520 60#1 r=492 T11S 189/205 src=lattice(N20000 referee) star=True
+PAIR 29520 120#1 r=246 T11S 189/205 src=lattice(N20000 referee) star=True
+PAIR 29520 360#1 r=82 T11S 161/205 src=lattice(N20000 referee) star=True
+PAIR 29520 720#1 r=41 T11S 483/820 src=lattice(N20000 referee) star=True
+PAIR 29568 168#1 r=176 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 336#1 r=88 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 1344#1 r=22 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 1344#2 r=22 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 2688#1 r=11 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 2688#2 r=11 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29568 2688#3 r=11 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 29580 60#1 r=493 T11S 279/493 src=lattice(N20000 referee) star=True
+PAIR 29640 60#1 r=494 T11S 560/741 src=lattice(N20000 referee) star=True
+PAIR 29640 120#1 r=247 T11S 497/741 src=lattice(N20000 referee) star=True
+PAIR 29700 60#1 r=495 T11S 75/88 src=lattice(N20000 referee) star=True
+PAIR 29700 660#1 r=45 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 29736 168#1 r=177 S1 413/464 src=lattice(N20000 referee) star=False
+PAIR 29736 504#1 r=59 S1 59/116 src=lattice(N20000 referee) star=False
+PAIR 29760 60#1 r=496 T11S 64/93 src=lattice(N20000 referee) star=True
+PAIR 29760 120#1 r=248 T11S 64/93 src=lattice(N20000 referee) star=True
+PAIR 29760 960#1 r=31 B 571/930 src=lattice(N20000 referee) star=False
+PAIR 29760 960#2 r=31 B 571/930 src=lattice(N20000 referee) star=False
+PAIR 29760 14880#1 r=2 S1 91/640 src=lattice(N20000 referee) star=False
+PAIR 29760 29760#1 r=1 S1 91/640 src=superset star=False
+PAIR 29820 60#1 r=497 T11S 1488/2485 src=lattice(N20000 referee) star=True
+PAIR 29880 60#1 r=498 T11S 378/415 src=lattice(N20000 referee) star=True
+PAIR 29880 120#1 r=249 T11S 336/415 src=lattice(N20000 referee) star=True
+PAIR 29880 360#1 r=83 T11S 231/415 src=lattice(N20000 referee) star=True
+PAIR 29904 168#1 r=178 S1 623/704 src=lattice(N20000 referee) star=False
+PAIR 29904 336#1 r=89 S1 623/704 src=lattice(N20000 referee) star=False
+PAIR 29940 60#1 r=499 T11S 775/1497 src=lattice(N20000 referee) star=True
+PAIR 30000 60#1 r=500 T6  src=lattice(N20000 referee) star=True
+PAIR 30000 120#1 r=250 T6  src=lattice(N20000 referee) star=True
+PAIR 30000 3000#1 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30000 7500#1 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30000 7500#2 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30000 15000#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30000 15000#2 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30000 15000#3 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30060 60#1 r=501 T11S 588/835 src=lattice(N20000 referee) star=True
+PAIR 30072 168#1 r=179 S1 1253/1424 src=lattice(N20000 referee) star=False
+PAIR 30120 60#1 r=502 T11S 168/251 src=lattice(N20000 referee) star=True
+PAIR 30120 120#1 r=251 T11S 1491/2510 src=lattice(N20000 referee) star=True
+PAIR 30180 60#1 r=503 T11S 1302/2515 src=lattice(N20000 referee) star=True
+PAIR 30240 60#1 r=504 LEFT sB=67/36 src=lattice(N20000 referee) star=True
+PAIR 30240 120#1 r=252 LEFT sB=433/252 src=lattice(N20000 referee) star=True
+PAIR 30240 168#1 r=180 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 30240 336#1 r=90 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 30240 360#1 r=84 LEFT sB=314/189 src=lattice(N20000 referee) star=True
+PAIR 30240 504#1 r=60 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 30240 720#1 r=42 LEFT sB=251/189 src=lattice(N20000 referee) star=True
+PAIR 30240 1080#1 r=28 T11S 44/45 src=lattice(N20000 referee) star=True
+PAIR 30240 2160#1 r=14 T11S 44/45 src=lattice(N20000 referee) star=True
+PAIR 30240 2520#1 r=12 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 30240 5040#1 r=6 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 30240 6048#1 r=5 S1 5/16 src=lattice(N20000 referee) star=False
+PAIR 30240 7560#1 r=4 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 30240 10080#1 r=3 LEFT sB=185/168 src=lattice(N20000 referee) star=False
+PAIR 30240 15120#1 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 30240 30240#1 r=1 B 3671/3780 src=superset star=False
+PAIR 30300 60#1 r=505 T11S 119/202 src=lattice(N20000 referee) star=True
+PAIR 30360 60#1 r=506 T11S 192/253 src=lattice(N20000 referee) star=True
+PAIR 30360 120#1 r=253 T11S 852/1265 src=lattice(N20000 referee) star=True
+PAIR 30360 660#1 r=46 S1 23/32 src=lattice(N20000 referee) star=False
+PAIR 30360 1320#1 r=23 S1 23/32 src=lattice(N20000 referee) star=False
+PAIR 30360 6072#1 r=5 S1 13/64 src=lattice(N20000 referee) star=False
+PAIR 30408 168#1 r=181 S1 1267/1440 src=lattice(N20000 referee) star=False
+PAIR 30420 60#1 r=507 T11S 1281/1690 src=lattice(N20000 referee) star=True
+PAIR 30480 60#1 r=508 T11S 256/381 src=lattice(N20000 referee) star=True
+PAIR 30480 120#1 r=254 T11S 256/381 src=lattice(N20000 referee) star=True
+PAIR 30540 60#1 r=509 T11S 527/1018 src=lattice(N20000 referee) star=True
+PAIR 30576 168#1 r=182 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 30576 336#1 r=91 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 30576 1092#1 r=28 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 30576 2184#1 r=14 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 30600 60#1 r=510 LEFT sB=1073/850 src=lattice(N20000 referee) star=True
+PAIR 30600 120#1 r=255 T11S 513/544 src=lattice(N20000 referee) star=True
+PAIR 30600 360#1 r=85 T11S 183/272 src=lattice(N20000 referee) star=True
+PAIR 30660 60#1 r=511 T11S 4588/7665 src=lattice(N20000 referee) star=True
+PAIR 30720 60#1 r=512 T6  src=lattice(N20000 referee) star=True
+PAIR 30720 120#1 r=256 T6  src=lattice(N20000 referee) star=True
+PAIR 30720 960#1 r=32 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 960#2 r=32 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#1 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#2 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#3 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#4 r=16 T6  src=lattice(N20000 referee) star=True
+PAIR 30720 1920#5 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#6 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 1920#7 r=16 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#1 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#2 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#3 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#4 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#5 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 3840#6 r=8 T6  src=lattice(N20000 referee) star=True
+PAIR 30720 3840#7 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 7680#1 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 7680#2 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 7680#3 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 7680#4 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 7680#5 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#2 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#3 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#4 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#5 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#6 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 15360#7 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 30720 30720#1 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#10 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#11 r=1 T6  src=superset star=True
+PAIR 30720 30720#12 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#13 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#14 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#15 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#16 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#17 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#18 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#19 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#2 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#20 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#21 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#22 r=1 T6  src=superset star=True
+PAIR 30720 30720#23 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#24 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#25 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#26 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#27 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#28 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#29 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#3 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#30 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#31 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#32 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#33 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#34 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#35 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#36 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#37 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#4 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#5 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#6 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#7 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#8 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30720 30720#9 r=1 SPLIT(own) 1 ('J(16,6,t=10,delta=1/60)', [(0, [10]), (1, [16]), (2, [5]), (3, [6]), (4, [15])]) src=superset star=False
+PAIR 30744 168#1 r=183 S1 427/480 src=lattice(N20000 referee) star=False
+PAIR 30744 504#1 r=61 S1 61/120 src=lattice(N20000 referee) star=False
+PAIR 30780 60#1 r=513 T11S 14/19 src=lattice(N20000 referee) star=True
+PAIR 30780 3420#1 r=9 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 30840 60#1 r=514 T11S 172/257 src=lattice(N20000 referee) star=True
+PAIR 30840 120#1 r=257 T11S 3053/5140 src=lattice(N20000 referee) star=True
+PAIR 30900 60#1 r=515 T11S 182/309 src=lattice(N20000 referee) star=True
+PAIR 30912 168#1 r=184 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 30912 336#1 r=92 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 30912 1344#1 r=23 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 30912 1344#2 r=23 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 30960 60#1 r=516 T11S 198/215 src=lattice(N20000 referee) star=True
+PAIR 30960 120#1 r=258 T11S 198/215 src=lattice(N20000 referee) star=True
+PAIR 30960 360#1 r=86 T11S 506/645 src=lattice(N20000 referee) star=True
+PAIR 30960 720#1 r=43 T11S 253/430 src=lattice(N20000 referee) star=True
+PAIR 31020 60#1 r=517 T11S 1488/2585 src=lattice(N20000 referee) star=True
+PAIR 31020 660#1 r=47 S1 517/736 src=lattice(N20000 referee) star=False
+PAIR 31080 60#1 r=518 T11S 608/777 src=lattice(N20000 referee) star=True
+PAIR 31080 120#1 r=259 T11S 2698/3885 src=lattice(N20000 referee) star=True
+PAIR 31080 168#1 r=185 SPLIT(cert) 185/216 src=lattice(N20000 referee) star=False
+PAIR 31140 60#1 r=519 T11S 609/865 src=lattice(N20000 referee) star=True
+PAIR 31200 60#1 r=520 T11S 21/26 src=lattice(N20000 referee) star=True
+PAIR 31200 120#1 r=260 T11S 21/26 src=lattice(N20000 referee) star=True
+PAIR 31200 7800#1 r=4 S1 1/5 src=lattice(N20000 referee) star=False
+PAIR 31200 15600#1 r=2 S1 1/5 src=lattice(N20000 referee) star=False
+PAIR 31248 168#1 r=186 S1 217/240 src=lattice(N20000 referee) star=False
+PAIR 31248 336#1 r=93 S1 217/240 src=lattice(N20000 referee) star=False
+PAIR 31248 504#1 r=62 S1 31/60 src=lattice(N20000 referee) star=False
+PAIR 31260 60#1 r=521 T11S 2697/5210 src=lattice(N20000 referee) star=True
+PAIR 31320 60#1 r=522 T11S 27/29 src=lattice(N20000 referee) star=True
+PAIR 31320 120#1 r=261 T11S 24/29 src=lattice(N20000 referee) star=True
+PAIR 31320 360#1 r=87 T11S 81/116 src=lattice(N20000 referee) star=True
+PAIR 31320 1080#1 r=29 T11S 19/29 src=lattice(N20000 referee) star=True
+PAIR 31380 60#1 r=523 T11S 4061/7845 src=lattice(N20000 referee) star=True
+PAIR 31416 168#1 r=187 SPLIT(cert) 187/240 src=lattice(N20000 referee) star=False
+PAIR 31440 60#1 r=524 T11S 88/131 src=lattice(N20000 referee) star=True
+PAIR 31440 120#1 r=262 T11S 88/131 src=lattice(N20000 referee) star=True
+PAIR 31500 60#1 r=525 T11S 25/28 src=lattice(N20000 referee) star=True
+PAIR 31560 60#1 r=526 T11S 176/263 src=lattice(N20000 referee) star=True
+PAIR 31560 120#1 r=263 T11S 781/1315 src=lattice(N20000 referee) star=True
+PAIR 31584 168#1 r=188 S1 329/368 src=lattice(N20000 referee) star=False
+PAIR 31584 336#1 r=94 S1 329/368 src=lattice(N20000 referee) star=False
+PAIR 31620 60#1 r=527 T11S 48/85 src=lattice(N20000 referee) star=True
+PAIR 31668 1092#1 r=29 S1 29/84 src=lattice(N20000 referee) star=False
+PAIR 31680 60#1 r=528 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 31680 120#1 r=264 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 31680 360#1 r=88 T11S 46/55 src=lattice(N20000 referee) star=True
+PAIR 31680 660#1 r=48 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 31680 720#1 r=44 T11S 46/55 src=lattice(N20000 referee) star=True
+PAIR 31680 960#1 r=33 B 637/660 src=lattice(N20000 referee) star=False
+PAIR 31680 960#2 r=33 B 637/660 src=lattice(N20000 referee) star=False
+PAIR 31680 1320#1 r=24 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 31680 7920#1 r=4 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 31740 60#1 r=529 T11S 17143/31740 src=lattice(N20000 referee) star=True
+PAIR 31752 168#1 r=189 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 31752 504#1 r=63 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 31800 60#1 r=530 T11S 81/106 src=lattice(N20000 referee) star=True
+PAIR 31800 120#1 r=265 T11S 36/53 src=lattice(N20000 referee) star=True
+PAIR 31824 2448#1 r=13 S1 559/2304 src=lattice(N20000 referee) star=False
+PAIR 31860 60#1 r=531 T11S 42/59 src=lattice(N20000 referee) star=True
+PAIR 31920 60#1 r=532 T11S 320/399 src=lattice(N20000 referee) star=True
+PAIR 31920 120#1 r=266 T11S 320/399 src=lattice(N20000 referee) star=True
+PAIR 31920 168#1 r=190 SPLIT(cert) 95/108 src=lattice(N20000 referee) star=False
+PAIR 31920 336#1 r=95 SPLIT(cert) 95/108 src=lattice(N20000 referee) star=False
+PAIR 31980 60#1 r=533 T11S 1519/2665 src=lattice(N20000 referee) star=True
+PAIR 32040 60#1 r=534 T11S 81/89 src=lattice(N20000 referee) star=True
+PAIR 32040 120#1 r=267 T11S 72/89 src=lattice(N20000 referee) star=True
+PAIR 32040 360#1 r=89 T11S 99/178 src=lattice(N20000 referee) star=True
+PAIR 32088 168#1 r=191 S1 1337/1520 src=lattice(N20000 referee) star=False
+PAIR 32100 60#1 r=535 T11S 63/107 src=lattice(N20000 referee) star=True
+PAIR 32160 60#1 r=536 T11S 136/201 src=lattice(N20000 referee) star=True
+PAIR 32160 120#1 r=268 T11S 136/201 src=lattice(N20000 referee) star=True
+PAIR 32220 60#1 r=537 T11S 126/179 src=lattice(N20000 referee) star=True
+PAIR 32256 168#1 r=192 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 336#1 r=96 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 504#1 r=64 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 32256 1344#1 r=24 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 1344#2 r=24 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 2688#1 r=12 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 2688#2 r=12 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 2688#3 r=12 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 5376#1 r=6 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#1 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#2 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#3 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#4 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#5 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#6 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#7 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#8 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 10752#9 r=3 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32256 32256#1 r=1 S1 13/24 src=superset star=False
+PAIR 32256 32256#2 r=1 S1 1/2 src=superset star=False
+PAIR 32280 60#1 r=538 T11S 180/269 src=lattice(N20000 referee) star=True
+PAIR 32280 120#1 r=269 T11S 639/1076 src=lattice(N20000 referee) star=True
+PAIR 32340 60#1 r=539 T11S 1767/2695 src=lattice(N20000 referee) star=True
+PAIR 32340 660#1 r=49 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 32400 60#1 r=540 T6  src=lattice(N20000 referee) star=True
+PAIR 32400 120#1 r=270 T6  src=lattice(N20000 referee) star=True
+PAIR 32400 360#1 r=90 S1 1 src=lattice(N20000 referee) star=True
+PAIR 32400 720#1 r=45 S1 1 src=lattice(N20000 referee) star=True
+PAIR 32400 1080#1 r=30 S1 1 src=lattice(N20000 referee) star=True
+PAIR 32400 2160#1 r=15 S1 1 src=lattice(N20000 referee) star=True
+PAIR 32400 3600#1 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 32424 168#1 r=193 S1 1351/1536 src=lattice(N20000 referee) star=False
+PAIR 32460 60#1 r=541 T11S 8401/16230 src=lattice(N20000 referee) star=True
+PAIR 32520 60#1 r=542 T11S 544/813 src=lattice(N20000 referee) star=True
+PAIR 32520 120#1 r=271 T11S 2414/4065 src=lattice(N20000 referee) star=True
+PAIR 32580 60#1 r=543 T11S 637/905 src=lattice(N20000 referee) star=True
+PAIR 32592 168#1 r=194 S1 679/768 src=lattice(N20000 referee) star=False
+PAIR 32592 336#1 r=97 S1 679/768 src=lattice(N20000 referee) star=False
+PAIR 32640 60#1 r=544 T11S 12/17 src=lattice(N20000 referee) star=True
+PAIR 32640 120#1 r=272 T11S 12/17 src=lattice(N20000 referee) star=True
+PAIR 32640 960#1 r=34 LEFT sB=6729/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 960#2 r=34 LEFT sB=6729/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#1 r=17 B 3849/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#2 r=17 B 3693/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#3 r=17 B 3693/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#4 r=17 T11S 3693/5440 src=lattice(N20000 referee) star=True
+PAIR 32640 1920#5 r=17 B 3693/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#6 r=17 B 3453/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 1920#7 r=17 B 3609/5440 src=lattice(N20000 referee) star=False
+PAIR 32640 4080#1 r=8 S1 17/64 src=lattice(N20000 referee) star=False
+PAIR 32700 60#1 r=545 T11S 385/654 src=lattice(N20000 referee) star=True
+PAIR 32736 32736#1 r=1 S1 11/100 src=superset star=False
+PAIR 32760 60#1 r=546 LEFT sB=274/195 src=lattice(N20000 referee) star=True
+PAIR 32760 120#1 r=273 T11S 64/65 src=lattice(N20000 referee) star=True
+PAIR 32760 168#1 r=195 SPLIT(cert) 65/72 src=lattice(N20000 referee) star=False
+PAIR 32760 360#1 r=91 T11S 44/65 src=lattice(N20000 referee) star=True
+PAIR 32760 504#1 r=65 S1 65/96 src=lattice(N20000 referee) star=False
+PAIR 32760 1092#1 r=30 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 32760 2184#1 r=15 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 32760 2520#1 r=13 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 32820 60#1 r=547 T11S 4247/8205 src=lattice(N20000 referee) star=True
+PAIR 32880 60#1 r=548 T11S 92/137 src=lattice(N20000 referee) star=True
+PAIR 32880 120#1 r=274 T11S 92/137 src=lattice(N20000 referee) star=True
+PAIR 32928 168#1 r=196 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32928 336#1 r=98 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32928 16464#1 r=2 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 32940 60#1 r=549 T11S 217/305 src=lattice(N20000 referee) star=True
+PAIR 33000 60#1 r=550 T11S 9/11 src=lattice(N20000 referee) star=True
+PAIR 33000 120#1 r=275 T11S 8/11 src=lattice(N20000 referee) star=True
+PAIR 33000 660#1 r=50 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 33000 1320#1 r=25 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 33000 3000#1 r=11 B 923/1375 src=lattice(N20000 referee) star=False
+PAIR 33060 60#1 r=551 T11S 310/551 src=lattice(N20000 referee) star=True
+PAIR 33096 168#1 r=197 S1 197/224 src=lattice(N20000 referee) star=False
+PAIR 33120 60#1 r=552 T11S 108/115 src=lattice(N20000 referee) star=True
+PAIR 33120 120#1 r=276 T11S 108/115 src=lattice(N20000 referee) star=True
+PAIR 33120 360#1 r=92 T11S 4/5 src=lattice(N20000 referee) star=True
+PAIR 33120 720#1 r=46 T11S 4/5 src=lattice(N20000 referee) star=True
+PAIR 33180 60#1 r=553 T11S 992/1659 src=lattice(N20000 referee) star=True
+PAIR 33240 60#1 r=554 T11S 556/831 src=lattice(N20000 referee) star=True
+PAIR 33240 120#1 r=277 T11S 9869/16620 src=lattice(N20000 referee) star=True
+PAIR 33264 168#1 r=198 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 33264 336#1 r=99 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 33264 504#1 r=66 S1 11/20 src=lattice(N20000 referee) star=False
+PAIR 33300 60#1 r=555 T11S 475/592 src=lattice(N20000 referee) star=True
+PAIR 33360 60#1 r=556 T11S 280/417 src=lattice(N20000 referee) star=True
+PAIR 33360 120#1 r=278 T11S 280/417 src=lattice(N20000 referee) star=True
+PAIR 33420 60#1 r=557 T11S 2883/5570 src=lattice(N20000 referee) star=True
+PAIR 33432 168#1 r=199 S1 1393/1584 src=lattice(N20000 referee) star=False
+PAIR 33480 60#1 r=558 T11S 144/155 src=lattice(N20000 referee) star=True
+PAIR 33480 120#1 r=279 T11S 128/155 src=lattice(N20000 referee) star=True
+PAIR 33480 360#1 r=93 T11S 108/155 src=lattice(N20000 referee) star=True
+PAIR 33480 1080#1 r=31 T11S 304/465 src=lattice(N20000 referee) star=True
+PAIR 33540 60#1 r=559 T11S 4774/8385 src=lattice(N20000 referee) star=True
+PAIR 33600 60#1 r=560 T11S 6/7 src=lattice(N20000 referee) star=True
+PAIR 33600 120#1 r=280 T11S 6/7 src=lattice(N20000 referee) star=True
+PAIR 33600 168#1 r=200 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 33600 336#1 r=100 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 33600 960#1 r=35 B 151/200 src=lattice(N20000 referee) star=False
+PAIR 33600 960#2 r=35 B 151/200 src=lattice(N20000 referee) star=False
+PAIR 33600 1344#1 r=25 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 33600 1344#2 r=25 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 33660 60#1 r=561 T11S 756/935 src=lattice(N20000 referee) star=True
+PAIR 33660 660#1 r=51 S1 187/256 src=lattice(N20000 referee) star=False
+PAIR 33696 5616#1 r=6 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 33720 60#1 r=562 T11S 188/281 src=lattice(N20000 referee) star=True
+PAIR 33720 120#1 r=281 T11S 3337/5620 src=lattice(N20000 referee) star=True
+PAIR 33768 168#1 r=201 S1 469/528 src=lattice(N20000 referee) star=False
+PAIR 33768 504#1 r=67 S1 67/132 src=lattice(N20000 referee) star=False
+PAIR 33780 60#1 r=563 T11S 1457/2815 src=lattice(N20000 referee) star=True
+PAIR 33840 60#1 r=564 T11S 216/235 src=lattice(N20000 referee) star=True
+PAIR 33840 120#1 r=282 T11S 216/235 src=lattice(N20000 referee) star=True
+PAIR 33840 360#1 r=94 T11S 184/235 src=lattice(N20000 referee) star=True
+PAIR 33840 720#1 r=47 T11S 138/235 src=lattice(N20000 referee) star=True
+PAIR 33852 1092#1 r=31 S1 31/90 src=lattice(N20000 referee) star=False
+PAIR 33900 60#1 r=565 T11S 133/226 src=lattice(N20000 referee) star=True
+PAIR 33936 168#1 r=202 S1 707/800 src=lattice(N20000 referee) star=False
+PAIR 33936 336#1 r=101 S1 707/800 src=lattice(N20000 referee) star=False
+PAIR 33960 60#1 r=566 T11S 568/849 src=lattice(N20000 referee) star=True
+PAIR 33960 120#1 r=283 T11S 5041/8490 src=lattice(N20000 referee) star=True
+PAIR 34020 60#1 r=567 T11S 4/5 src=lattice(N20000 referee) star=True
+PAIR 34020 4860#1 r=7 B 5612/8505 src=lattice(N20000 referee) star=False
+PAIR 34020 4860#2 r=7 T11S 5612/8505 src=lattice(N20000 referee) star=True
+PAIR 34080 60#1 r=568 T11S 48/71 src=lattice(N20000 referee) star=True
+PAIR 34080 120#1 r=284 T11S 48/71 src=lattice(N20000 referee) star=True
+PAIR 34104 168#1 r=203 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 34140 60#1 r=569 T11S 589/1138 src=lattice(N20000 referee) star=True
+PAIR 34200 60#1 r=570 LEFT sB=1073/855 src=lattice(N20000 referee) star=True
+PAIR 34200 120#1 r=285 T11S 15/16 src=lattice(N20000 referee) star=True
+PAIR 34200 360#1 r=95 T11S 305/456 src=lattice(N20000 referee) star=True
+PAIR 34200 3420#1 r=10 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 34200 6840#1 r=5 S1 13/48 src=lattice(N20000 referee) star=False
+PAIR 34260 60#1 r=571 T11S 4433/8565 src=lattice(N20000 referee) star=True
+PAIR 34272 168#1 r=204 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 34272 336#1 r=102 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 34272 504#1 r=68 S1 17/32 src=lattice(N20000 referee) star=False
+PAIR 34272 2448#1 r=14 S1 301/1152 src=lattice(N20000 referee) star=False
+PAIR 34272 4896#1 r=7 S1 301/1152 src=lattice(N20000 referee) star=False
+PAIR 34320 60#1 r=572 T11S 112/143 src=lattice(N20000 referee) star=True
+PAIR 34320 120#1 r=286 T11S 112/143 src=lattice(N20000 referee) star=True
+PAIR 34320 660#1 r=52 S1 143/192 src=lattice(N20000 referee) star=False
+PAIR 34320 1320#1 r=26 S1 143/192 src=lattice(N20000 referee) star=False
+PAIR 34380 60#1 r=573 T11S 672/955 src=lattice(N20000 referee) star=True
+PAIR 34440 60#1 r=574 T11S 32/41 src=lattice(N20000 referee) star=True
+PAIR 34440 120#1 r=287 T11S 142/205 src=lattice(N20000 referee) star=True
+PAIR 34440 168#1 r=205 SPLIT(cert) 41/48 src=lattice(N20000 referee) star=False
+PAIR 34440 34440#1 r=1 S1 77/640 src=superset star=False
+PAIR 34500 60#1 r=575 T11S 14/23 src=lattice(N20000 referee) star=True
+PAIR 34560 60#1 r=576 T6  src=lattice(N20000 referee) star=True
+PAIR 34560 120#1 r=288 T6  src=lattice(N20000 referee) star=True
+PAIR 34560 360#1 r=96 S1 1 src=lattice(N20000 referee) star=True
+PAIR 34560 720#1 r=48 S1 1 src=lattice(N20000 referee) star=True
+PAIR 34560 960#1 r=36 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 960#2 r=36 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1080#1 r=32 S1 1 src=lattice(N20000 referee) star=True
+PAIR 34560 1920#1 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1920#2 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1920#3 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1920#4 r=18 T6  src=lattice(N20000 referee) star=True
+PAIR 34560 1920#5 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1920#6 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 1920#7 r=18 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 2160#1 r=16 S1 1 src=lattice(N20000 referee) star=True
+PAIR 34560 3840#1 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 3840#2 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 3840#3 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 3840#4 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 3840#5 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 3840#6 r=9 T6  src=lattice(N20000 referee) star=True
+PAIR 34560 3840#7 r=9 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 5760#1 r=6 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 11520#1 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 11520#2 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 11520#3 r=3 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 11520#4 r=3 S1 1 src=lattice(N20000 referee) star=True
+PAIR 34560 17280#1 r=2 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 34560 34560#1 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 34560 34560#2 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 34560 34560#3 r=1 SPLIT(own) 1 ('J(16,10,t=6,delta=1/120)', [(0, [6]), (1, [16]), (2, [15]), (3, [10])]) src=superset star=False
+PAIR 34560 34560#4 r=1 S1 1 src=superset star=True
+PAIR 34608 168#1 r=206 S1 721/816 src=lattice(N20000 referee) star=False
+PAIR 34608 336#1 r=103 S1 721/816 src=lattice(N20000 referee) star=False
+PAIR 34620 60#1 r=577 T11S 8959/17310 src=lattice(N20000 referee) star=True
+PAIR 34680 60#1 r=578 T11S 614/867 src=lattice(N20000 referee) star=True
+PAIR 34680 120#1 r=289 T11S 21797/34680 src=lattice(N20000 referee) star=True
+PAIR 34740 60#1 r=579 T11S 679/965 src=lattice(N20000 referee) star=True
+PAIR 34776 168#1 r=207 S1 161/176 src=lattice(N20000 referee) star=False
+PAIR 34776 504#1 r=69 S1 23/44 src=lattice(N20000 referee) star=False
+PAIR 34800 60#1 r=580 T11S 45/58 src=lattice(N20000 referee) star=True
+PAIR 34800 120#1 r=290 T11S 45/58 src=lattice(N20000 referee) star=True
+PAIR 34860 60#1 r=581 T11S 248/415 src=lattice(N20000 referee) star=True
+PAIR 34920 60#1 r=582 T11S 441/485 src=lattice(N20000 referee) star=True
+PAIR 34920 120#1 r=291 T11S 392/485 src=lattice(N20000 referee) star=True
+PAIR 34920 360#1 r=97 T11S 539/970 src=lattice(N20000 referee) star=True
+PAIR 34944 168#1 r=208 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 336#1 r=104 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 1092#1 r=32 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 34944 1344#1 r=26 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 1344#2 r=26 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 2184#1 r=16 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 34944 2688#1 r=13 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 2688#2 r=13 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34944 2688#3 r=13 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 34980 60#1 r=583 T11S 1674/2915 src=lattice(N20000 referee) star=True
+PAIR 34980 660#1 r=53 S1 583/832 src=lattice(N20000 referee) star=False
+PAIR 35040 60#1 r=584 T11S 148/219 src=lattice(N20000 referee) star=True
+PAIR 35040 120#1 r=292 T11S 148/219 src=lattice(N20000 referee) star=True
+PAIR 35100 60#1 r=585 T11S 175/208 src=lattice(N20000 referee) star=True
+PAIR 35112 168#1 r=209 SPLIT(cert) 209/270 src=lattice(N20000 referee) star=False
+PAIR 35160 60#1 r=586 T11S 196/293 src=lattice(N20000 referee) star=True
+PAIR 35160 120#1 r=293 T11S 3479/5860 src=lattice(N20000 referee) star=True
+PAIR 35220 60#1 r=587 T11S 1519/2935 src=lattice(N20000 referee) star=True
+PAIR 35280 60#1 r=588 LEFT sB=1311/784 src=lattice(N20000 referee) star=True
+PAIR 35280 120#1 r=294 LEFT sB=1083/784 src=lattice(N20000 referee) star=True
+PAIR 35280 168#1 r=210 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 35280 336#1 r=105 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 35280 360#1 r=98 T11S 437/490 src=lattice(N20000 referee) star=True
+PAIR 35280 504#1 r=70 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 35280 720#1 r=49 T11S 1311/1960 src=lattice(N20000 referee) star=True
+PAIR 35280 2520#1 r=14 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 35280 5040#1 r=7 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 35340 60#1 r=589 T11S 32/57 src=lattice(N20000 referee) star=True
+PAIR 35400 60#1 r=590 T11S 45/59 src=lattice(N20000 referee) star=True
+PAIR 35400 120#1 r=295 T11S 40/59 src=lattice(N20000 referee) star=True
+PAIR 35448 168#1 r=211 S1 211/240 src=lattice(N20000 referee) star=False
+PAIR 35460 60#1 r=591 T11S 693/985 src=lattice(N20000 referee) star=True
+PAIR 35520 60#1 r=592 T11S 76/111 src=lattice(N20000 referee) star=True
+PAIR 35520 120#1 r=296 T11S 76/111 src=lattice(N20000 referee) star=True
+PAIR 35520 960#1 r=37 B 10849/17760 src=lattice(N20000 referee) star=False
+PAIR 35520 960#2 r=37 B 10849/17760 src=lattice(N20000 referee) star=False
+PAIR 35580 60#1 r=593 T11S 3069/5930 src=lattice(N20000 referee) star=True
+PAIR 35616 168#1 r=212 S1 371/416 src=lattice(N20000 referee) star=False
+PAIR 35616 336#1 r=106 S1 371/416 src=lattice(N20000 referee) star=False
+PAIR 35640 60#1 r=594 T11S 54/55 src=lattice(N20000 referee) star=True
+PAIR 35640 120#1 r=297 T11S 48/55 src=lattice(N20000 referee) star=True
+PAIR 35640 360#1 r=99 T11S 81/110 src=lattice(N20000 referee) star=True
+PAIR 35640 660#1 r=54 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 35640 1080#1 r=33 T11S 81/110 src=lattice(N20000 referee) star=True
+PAIR 35640 1320#1 r=27 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 35700 60#1 r=595 T11S 12/17 src=lattice(N20000 referee) star=True
+PAIR 35760 60#1 r=596 T11S 100/149 src=lattice(N20000 referee) star=True
+PAIR 35760 120#1 r=298 T11S 100/149 src=lattice(N20000 referee) star=True
+PAIR 35784 168#1 r=213 S1 71/80 src=lattice(N20000 referee) star=False
+PAIR 35784 504#1 r=71 S1 71/140 src=lattice(N20000 referee) star=False
+PAIR 35820 60#1 r=597 T11S 140/199 src=lattice(N20000 referee) star=True
+PAIR 35880 60#1 r=598 T11S 224/299 src=lattice(N20000 referee) star=True
+PAIR 35880 120#1 r=299 T11S 994/1495 src=lattice(N20000 referee) star=True
+PAIR 35940 60#1 r=599 T11S 310/599 src=lattice(N20000 referee) star=True
+PAIR 35952 168#1 r=214 S1 749/848 src=lattice(N20000 referee) star=False
+PAIR 35952 336#1 r=107 S1 749/848 src=lattice(N20000 referee) star=False
+PAIR 36000 60#1 r=600 T6  src=lattice(N20000 referee) star=True
+PAIR 36000 120#1 r=300 T6  src=lattice(N20000 referee) star=True
+PAIR 36000 360#1 r=100 S1 1 src=lattice(N20000 referee) star=True
+PAIR 36000 720#1 r=50 S1 1 src=lattice(N20000 referee) star=True
+PAIR 36000 3000#1 r=12 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 36000 3600#1 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 36000 7200#1 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 36000 7200#2 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 36036 1092#1 r=33 S1 11/30 src=lattice(N20000 referee) star=False
+PAIR 36060 60#1 r=601 T11S 9331/18030 src=lattice(N20000 referee) star=True
+PAIR 36120 60#1 r=602 T11S 704/903 src=lattice(N20000 referee) star=True
+PAIR 36120 120#1 r=301 T11S 3124/4515 src=lattice(N20000 referee) star=True
+PAIR 36120 168#1 r=215 SPLIT(cert) 215/252 src=lattice(N20000 referee) star=False
+PAIR 36180 60#1 r=603 T11S 238/335 src=lattice(N20000 referee) star=True
+PAIR 36240 60#1 r=604 T11S 304/453 src=lattice(N20000 referee) star=True
+PAIR 36240 120#1 r=302 T11S 304/453 src=lattice(N20000 referee) star=True
+PAIR 36288 168#1 r=216 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 36288 336#1 r=108 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 36288 504#1 r=72 S1 1/2 src=lattice(N20000 referee) star=False
+PAIR 36288 1344#1 r=27 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 36288 1344#2 r=27 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 36288 6048#1 r=6 S1 1/4 src=lattice(N20000 referee) star=False
+PAIR 36300 60#1 r=605 T11S 931/1452 src=lattice(N20000 referee) star=True
+PAIR 36300 660#1 r=55 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 36360 60#1 r=606 T11S 459/505 src=lattice(N20000 referee) star=True
+PAIR 36360 120#1 r=303 T11S 408/505 src=lattice(N20000 referee) star=True
+PAIR 36360 360#1 r=101 T11S 561/1010 src=lattice(N20000 referee) star=True
+PAIR 36420 60#1 r=607 T11S 4712/9105 src=lattice(N20000 referee) star=True
+PAIR 36432 6072#1 r=6 S1 13/80 src=lattice(N20000 referee) star=False
+PAIR 36432 12144#1 r=3 S1 13/80 src=lattice(N20000 referee) star=False
+PAIR 36456 168#1 r=217 S1 217/240 src=lattice(N20000 referee) star=False
+PAIR 36480 60#1 r=608 T11S 40/57 src=lattice(N20000 referee) star=True
+PAIR 36480 120#1 r=304 T11S 40/57 src=lattice(N20000 referee) star=True
+PAIR 36480 960#1 r=38 LEFT sB=2243/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 960#2 r=38 LEFT sB=2243/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#1 r=19 B 1283/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#2 r=19 B 1231/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#3 r=19 B 1231/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#4 r=19 T11S 1231/1824 src=lattice(N20000 referee) star=True
+PAIR 36480 1920#5 r=19 B 1231/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#6 r=19 B 1151/1824 src=lattice(N20000 referee) star=False
+PAIR 36480 1920#7 r=19 B 401/608 src=lattice(N20000 referee) star=False
+PAIR 36540 60#1 r=609 T11S 24/29 src=lattice(N20000 referee) star=True
+PAIR 36540 12180#1 r=3 S1 17/96 src=lattice(N20000 referee) star=False
+PAIR 36600 60#1 r=610 T11S 93/122 src=lattice(N20000 referee) star=True
+PAIR 36600 120#1 r=305 T11S 124/183 src=lattice(N20000 referee) star=True
+PAIR 36624 168#1 r=218 S1 763/864 src=lattice(N20000 referee) star=False
+PAIR 36624 336#1 r=109 S1 763/864 src=lattice(N20000 referee) star=False
+PAIR 36660 60#1 r=611 T11S 1736/3055 src=lattice(N20000 referee) star=True
+PAIR 36720 60#1 r=612 T11S 81/85 src=lattice(N20000 referee) star=True
+PAIR 36720 120#1 r=306 T11S 81/85 src=lattice(N20000 referee) star=True
+PAIR 36720 360#1 r=102 T11S 81/85 src=lattice(N20000 referee) star=True
+PAIR 36720 720#1 r=51 T11S 507/680 src=lattice(N20000 referee) star=True
+PAIR 36720 1080#1 r=34 T11S 77/85 src=lattice(N20000 referee) star=True
+PAIR 36720 2160#1 r=17 T11S 7/10 src=lattice(N20000 referee) star=True
+PAIR 36720 2448#1 r=15 S1 215/768 src=lattice(N20000 referee) star=False
+PAIR 36720 4080#1 r=9 S1 17/64 src=lattice(N20000 referee) star=False
+PAIR 36780 60#1 r=613 T11S 9517/18390 src=lattice(N20000 referee) star=True
+PAIR 36792 168#1 r=219 S1 511/576 src=lattice(N20000 referee) star=False
+PAIR 36792 504#1 r=73 S1 73/144 src=lattice(N20000 referee) star=False
+PAIR 36840 60#1 r=614 T11S 616/921 src=lattice(N20000 referee) star=True
+PAIR 36840 120#1 r=307 T11S 5467/9210 src=lattice(N20000 referee) star=True
+PAIR 36900 60#1 r=615 T11S 525/656 src=lattice(N20000 referee) star=True
+PAIR 36960 60#1 r=616 T11S 64/77 src=lattice(N20000 referee) star=True
+PAIR 36960 120#1 r=308 T11S 64/77 src=lattice(N20000 referee) star=True
+PAIR 36960 168#1 r=220 SPLIT(cert) 11/12 src=lattice(N20000 referee) star=False
+PAIR 36960 336#1 r=110 SPLIT(cert) 11/12 src=lattice(N20000 referee) star=False
+PAIR 36960 660#1 r=56 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 36960 1320#1 r=28 S1 77/96 src=lattice(N20000 referee) star=False
+PAIR 37020 60#1 r=617 T11S 3193/6170 src=lattice(N20000 referee) star=True
+PAIR 37080 60#1 r=618 T11S 468/515 src=lattice(N20000 referee) star=True
+PAIR 37080 120#1 r=309 T11S 416/515 src=lattice(N20000 referee) star=True
+PAIR 37080 360#1 r=103 T11S 286/515 src=lattice(N20000 referee) star=True
+PAIR 37128 168#1 r=221 SPLIT(cert) 221/288 src=lattice(N20000 referee) star=False
+PAIR 37128 1092#1 r=34 S1 17/48 src=lattice(N20000 referee) star=False
+PAIR 37128 2184#1 r=17 S1 17/48 src=lattice(N20000 referee) star=False
+PAIR 37140 60#1 r=619 T11S 961/1857 src=lattice(N20000 referee) star=True
+PAIR 37200 60#1 r=620 T11S 24/31 src=lattice(N20000 referee) star=True
+PAIR 37200 120#1 r=310 T11S 24/31 src=lattice(N20000 referee) star=True
+PAIR 37260 60#1 r=621 T11S 84/115 src=lattice(N20000 referee) star=True
+PAIR 37296 168#1 r=222 S1 259/288 src=lattice(N20000 referee) star=False
+PAIR 37296 336#1 r=111 S1 259/288 src=lattice(N20000 referee) star=False
+PAIR 37296 504#1 r=74 S1 37/72 src=lattice(N20000 referee) star=False
+PAIR 37320 60#1 r=622 T11S 208/311 src=lattice(N20000 referee) star=True
+PAIR 37320 120#1 r=311 T11S 923/1555 src=lattice(N20000 referee) star=True
+PAIR 37380 60#1 r=623 T11S 372/623 src=lattice(N20000 referee) star=True
+PAIR 37440 60#1 r=624 T11S 63/65 src=lattice(N20000 referee) star=True
+PAIR 37440 120#1 r=312 T11S 63/65 src=lattice(N20000 referee) star=True
+PAIR 37440 360#1 r=104 T11S 161/195 src=lattice(N20000 referee) star=True
+PAIR 37440 720#1 r=52 T11S 161/195 src=lattice(N20000 referee) star=True
+PAIR 37440 960#1 r=39 B 343/360 src=lattice(N20000 referee) star=False
+PAIR 37440 960#2 r=39 B 343/360 src=lattice(N20000 referee) star=False
+PAIR 37464 168#1 r=223 S1 1561/1776 src=lattice(N20000 referee) star=False
+PAIR 37500 60#1 r=625 T6  src=lattice(N20000 referee) star=True
+PAIR 37500 7500#1 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 37500 7500#2 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 37500 37500#1 r=1 SPLIT(own) 1 ('X', [(0, [10, 15]), (1, [5]), (2, [6])]) src=superset star=False
+PAIR 37560 60#1 r=626 T11S 628/939 src=lattice(N20000 referee) star=True
+PAIR 37560 120#1 r=313 T11S 11147/18780 src=lattice(N20000 referee) star=True
+PAIR 37620 60#1 r=627 T11S 168/209 src=lattice(N20000 referee) star=True
+PAIR 37620 660#1 r=57 S1 209/288 src=lattice(N20000 referee) star=False
+PAIR 37620 3420#1 r=11 S1 143/480 src=lattice(N20000 referee) star=False
+PAIR 37632 168#1 r=224 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 336#1 r=112 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 1344#1 r=28 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 1344#2 r=28 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 2688#1 r=14 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 2688#2 r=14 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 2688#3 r=14 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37632 5376#1 r=7 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37680 60#1 r=628 T11S 316/471 src=lattice(N20000 referee) star=True
+PAIR 37680 120#1 r=314 T11S 316/471 src=lattice(N20000 referee) star=True
+PAIR 37740 60#1 r=629 T11S 1767/3145 src=lattice(N20000 referee) star=True
+PAIR 37800 60#1 r=630 LEFT sB=1331/945 src=lattice(N20000 referee) star=True
+PAIR 37800 120#1 r=315 LEFT sB=167/135 src=lattice(N20000 referee) star=True
+PAIR 37800 168#1 r=225 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 37800 360#1 r=105 T11S 7/8 src=lattice(N20000 referee) star=True
+PAIR 37800 504#1 r=75 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 37800 1080#1 r=35 T11S 52/63 src=lattice(N20000 referee) star=True
+PAIR 37800 2520#1 r=15 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37800 7560#1 r=5 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 37860 60#1 r=631 T11S 4898/9465 src=lattice(N20000 referee) star=True
+PAIR 37920 60#1 r=632 T11S 160/237 src=lattice(N20000 referee) star=True
+PAIR 37920 120#1 r=316 T11S 160/237 src=lattice(N20000 referee) star=True
+PAIR 37968 168#1 r=226 S1 113/128 src=lattice(N20000 referee) star=False
+PAIR 37968 336#1 r=113 S1 113/128 src=lattice(N20000 referee) star=False
+PAIR 37980 60#1 r=633 T11S 742/1055 src=lattice(N20000 referee) star=True
+PAIR 38040 60#1 r=634 T11S 212/317 src=lattice(N20000 referee) star=True
+PAIR 38040 120#1 r=317 T11S 3763/6340 src=lattice(N20000 referee) star=True
+PAIR 38100 60#1 r=635 T11S 224/381 src=lattice(N20000 referee) star=True
+PAIR 38136 168#1 r=227 S1 1589/1808 src=lattice(N20000 referee) star=False
+PAIR 38160 60#1 r=636 T11S 243/265 src=lattice(N20000 referee) star=True
+PAIR 38160 120#1 r=318 T11S 243/265 src=lattice(N20000 referee) star=True
+PAIR 38160 360#1 r=106 T11S 207/265 src=lattice(N20000 referee) star=True
+PAIR 38160 720#1 r=53 T11S 621/1060 src=lattice(N20000 referee) star=True
+PAIR 38220 60#1 r=637 T11S 589/910 src=lattice(N20000 referee) star=True
+PAIR 38220 1092#1 r=35 S1 5/12 src=lattice(N20000 referee) star=False
+PAIR 38280 60#1 r=638 T11S 240/319 src=lattice(N20000 referee) star=True
+PAIR 38280 120#1 r=319 T11S 213/319 src=lattice(N20000 referee) star=True
+PAIR 38280 660#1 r=58 S1 319/448 src=lattice(N20000 referee) star=False
+PAIR 38280 1320#1 r=29 S1 319/448 src=lattice(N20000 referee) star=False
+PAIR 38304 168#1 r=228 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 38304 336#1 r=114 S1 133/144 src=lattice(N20000 referee) star=False
+PAIR 38304 504#1 r=76 S1 19/36 src=lattice(N20000 referee) star=False
+PAIR 38340 60#1 r=639 T11S 252/355 src=lattice(N20000 referee) star=True
+PAIR 38400 60#1 r=640 T6  src=lattice(N20000 referee) star=True
+PAIR 38400 120#1 r=320 T6  src=lattice(N20000 referee) star=True
+PAIR 38400 960#1 r=40 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 960#2 r=40 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#1 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#2 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#3 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#4 r=20 T6  src=lattice(N20000 referee) star=True
+PAIR 38400 1920#5 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#6 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 1920#7 r=20 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#1 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#2 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#3 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#4 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#5 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 3840#6 r=10 T6  src=lattice(N20000 referee) star=True
+PAIR 38400 3840#7 r=10 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 7680#1 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 7680#2 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 7680#3 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 7680#4 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38400 7680#5 r=5 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38460 60#1 r=641 T11S 3317/6410 src=lattice(N20000 referee) star=True
+PAIR 38472 168#1 r=229 S1 1603/1824 src=lattice(N20000 referee) star=False
+PAIR 38520 60#1 r=642 T11S 486/535 src=lattice(N20000 referee) star=True
+PAIR 38520 120#1 r=321 T11S 432/535 src=lattice(N20000 referee) star=True
+PAIR 38520 360#1 r=107 T11S 297/535 src=lattice(N20000 referee) star=True
+PAIR 38580 60#1 r=643 T11S 4991/9645 src=lattice(N20000 referee) star=True
+PAIR 38640 60#1 r=644 T11S 128/161 src=lattice(N20000 referee) star=True
+PAIR 38640 120#1 r=322 T11S 128/161 src=lattice(N20000 referee) star=True
+PAIR 38640 168#1 r=230 SPLIT(cert) 115/132 src=lattice(N20000 referee) star=False
+PAIR 38640 336#1 r=115 SPLIT(cert) 115/132 src=lattice(N20000 referee) star=False
+PAIR 38700 60#1 r=645 T11S 275/344 src=lattice(N20000 referee) star=True
+PAIR 38760 60#1 r=646 T11S 240/323 src=lattice(N20000 referee) star=True
+PAIR 38760 120#1 r=323 T11S 213/323 src=lattice(N20000 referee) star=True
+PAIR 38808 168#1 r=231 S1 77/80 src=lattice(N20000 referee) star=False
+PAIR 38808 504#1 r=77 S1 11/20 src=lattice(N20000 referee) star=False
+PAIR 38820 60#1 r=647 T11S 1674/3235 src=lattice(N20000 referee) star=True
+PAIR 38880 60#1 r=648 T6  src=lattice(N20000 referee) star=True
+PAIR 38880 120#1 r=324 T6  src=lattice(N20000 referee) star=True
+PAIR 38880 360#1 r=108 S1 1 src=lattice(N20000 referee) star=True
+PAIR 38880 720#1 r=54 S1 1 src=lattice(N20000 referee) star=True
+PAIR 38880 1080#1 r=36 S1 1 src=lattice(N20000 referee) star=True
+PAIR 38880 2160#1 r=18 S1 1 src=lattice(N20000 referee) star=True
+PAIR 38880 4860#1 r=8 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38880 4860#2 r=8 T6  src=lattice(N20000 referee) star=True
+PAIR 38880 9720#1 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38880 9720#2 r=4 T6  src=lattice(N20000 referee) star=True
+PAIR 38880 9720#3 r=4 SPLIT(cert) 1 src=lattice(N20000 referee) star=False
+PAIR 38940 60#1 r=649 T11S 372/649 src=lattice(N20000 referee) star=True
+PAIR 38940 660#1 r=59 S1 649/928 src=lattice(N20000 referee) star=False
+PAIR 38976 168#1 r=232 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 38976 336#1 r=116 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 38976 1344#1 r=29 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 38976 1344#2 r=29 S1 29/32 src=lattice(N20000 referee) star=False
+PAIR 39000 60#1 r=650 T11S 21/26 src=lattice(N20000 referee) star=True
+PAIR 39000 120#1 r=325 T11S 28/39 src=lattice(N20000 referee) star=True
+PAIR 39000 3000#1 r=13 B 497/750 src=lattice(N20000 referee) star=False
+PAIR 39000 7800#1 r=5 S1 1/5 src=lattice(N20000 referee) star=False
+PAIR 39060 60#1 r=651 T11S 128/155 src=lattice(N20000 referee) star=True
+PAIR 39120 60#1 r=652 T11S 328/489 src=lattice(N20000 referee) star=True
+PAIR 39120 120#1 r=326 T11S 328/489 src=lattice(N20000 referee) star=True
+PAIR 39144 168#1 r=233 S1 1631/1856 src=lattice(N20000 referee) star=False
+PAIR 39168 2448#1 r=16 S1 43/192 src=lattice(N20000 referee) star=False
+PAIR 39168 4896#1 r=8 S1 43/192 src=lattice(N20000 referee) star=False
+PAIR 39180 60#1 r=653 T11S 3379/6530 src=lattice(N20000 referee) star=True
+PAIR 39240 60#1 r=654 T11S 99/109 src=lattice(N20000 referee) star=True
+PAIR 39240 120#1 r=327 T11S 88/109 src=lattice(N20000 referee) star=True
+PAIR 39240 360#1 r=109 T11S 121/218 src=lattice(N20000 referee) star=True
+PAIR 39300 60#1 r=655 T11S 77/131 src=lattice(N20000 referee) star=True
+PAIR 39312 168#1 r=234 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 39312 336#1 r=117 S1 91/96 src=lattice(N20000 referee) star=False
+PAIR 39312 504#1 r=78 S1 13/24 src=lattice(N20000 referee) star=False
+PAIR 39312 1092#1 r=36 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 39312 2184#1 r=18 S1 1/3 src=lattice(N20000 referee) star=False
+PAIR 39312 5616#1 r=7 S1 91/288 src=lattice(N20000 referee) star=False
+PAIR 39312 9828#1 r=4 S1 893/5832 src=lattice(N20000 referee) star=False
+PAIR 39312 19656#1 r=2 S1 893/5832 src=lattice(N20000 referee) star=False
+PAIR 39360 60#1 r=656 T11S 28/41 src=lattice(N20000 referee) star=True
+PAIR 39360 120#1 r=328 T11S 28/41 src=lattice(N20000 referee) star=True
+PAIR 39360 960#1 r=41 B 3997/6560 src=lattice(N20000 referee) star=False
+PAIR 39360 960#2 r=41 B 3997/6560 src=lattice(N20000 referee) star=False
+PAIR 39420 60#1 r=657 T11S 259/365 src=lattice(N20000 referee) star=True
+PAIR 39480 60#1 r=658 T11S 256/329 src=lattice(N20000 referee) star=True
+PAIR 39480 120#1 r=329 T11S 1136/1645 src=lattice(N20000 referee) star=True
+PAIR 39480 168#1 r=235 SPLIT(cert) 235/276 src=lattice(N20000 referee) star=False
+PAIR 39540 60#1 r=659 T11S 341/659 src=lattice(N20000 referee) star=True
+PAIR 39600 60#1 r=660 LEFT sB=179/110 src=lattice(N20000 referee) star=True
+PAIR 39600 120#1 r=330 LEFT sB=149/110 src=lattice(N20000 referee) star=True
+PAIR 39600 360#1 r=110 T11S 31/33 src=lattice(N20000 referee) star=True
+PAIR 39600 660#1 r=60 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 39600 720#1 r=55 T11S 383/528 src=lattice(N20000 referee) star=True
+PAIR 39600 1320#1 r=30 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 39600 3600#1 r=11 B 1207/1650 src=lattice(N20000 referee) star=False
+PAIR 39600 7920#1 r=5 S1 11/16 src=lattice(N20000 referee) star=False
+PAIR 39600 39600#1 r=1 B 509/550 src=superset star=False
+PAIR 39648 168#1 r=236 S1 413/464 src=lattice(N20000 referee) star=False
+PAIR 39648 336#1 r=118 S1 413/464 src=lattice(N20000 referee) star=False
+PAIR 39660 60#1 r=661 T11S 10261/19830 src=lattice(N20000 referee) star=True
+PAIR 39720 60#1 r=662 T11S 664/993 src=lattice(N20000 referee) star=True
+PAIR 39720 120#1 r=331 T11S 5893/9930 src=lattice(N20000 referee) star=True
+PAIR 39732 39732#1 r=1 S1 97/1008 src=superset star=False
+PAIR 39780 60#1 r=663 T11S 882/1105 src=lattice(N20000 referee) star=True
+PAIR 39816 168#1 r=237 S1 553/624 src=lattice(N20000 referee) star=False
+PAIR 39816 504#1 r=79 S1 79/156 src=lattice(N20000 referee) star=False
+PAIR 39840 60#1 r=664 T11S 56/83 src=lattice(N20000 referee) star=True
+PAIR 39840 120#1 r=332 T11S 56/83 src=lattice(N20000 referee) star=True
+PAIR 39900 60#1 r=665 T11S 40/57 src=lattice(N20000 referee) star=True
+PAIR 39960 60#1 r=666 T11S 171/185 src=lattice(N20000 referee) star=True
+PAIR 39960 120#1 r=333 T11S 152/185 src=lattice(N20000 referee) star=True
+PAIR 39960 360#1 r=111 T11S 513/740 src=lattice(N20000 referee) star=True
+PAIR 39960 1080#1 r=37 T11S 361/555 src=lattice(N20000 referee) star=True
+PAIR 39984 168#1 r=238 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 39984 336#1 r=119 S1 119/128 src=lattice(N20000 referee) star=False
+PAIR 40020 60#1 r=667 T11S 372/667 src=lattice(N20000 referee) star=True
+PAIR 40080 60#1 r=668 T11S 112/167 src=lattice(N20000 referee) star=True
+PAIR 40080 120#1 r=334 T11S 112/167 src=lattice(N20000 referee) star=True
+PAIR 40140 60#1 r=669 T11S 784/1115 src=lattice(N20000 referee) star=True
+PAIR 40152 168#1 r=239 S1 239/272 src=lattice(N20000 referee) star=False
+PAIR 40200 60#1 r=670 T11S 51/67 src=lattice(N20000 referee) star=True
+PAIR 40200 120#1 r=335 T11S 136/201 src=lattice(N20000 referee) star=True
+PAIR 40260 60#1 r=671 T11S 1922/3355 src=lattice(N20000 referee) star=True
+PAIR 40260 660#1 r=61 S1 671/960 src=lattice(N20000 referee) star=False

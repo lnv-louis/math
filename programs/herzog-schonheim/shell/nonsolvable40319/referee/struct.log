@@ -1,0 +1,19 @@
+10080#1 iso A5xL3(2): true
+Z(F)=1 |Aut F|=40320
+Out F = C2 x C2
+|PGL(2,7)|=336 PSL=PGL meet A8: true
+diag size=20160 residuum=10080 residuum iso F: true C_G(res)=1 normal subgroups of index 2/3: [ 2 ] G/res=C2
+FxC2 size=20160 residuum=10080 residuum iso F: true C_G(res)=2 normal subgroups of index 2/3: [ 2 ] G/res=C2
+S5xL size=20160 residuum=10080 residuum iso F: true C_G(res)=1 normal subgroups of index 2/3: [ 2 ] G/res=C2
+A5xPGL size=20160 residuum=10080 residuum iso F: true C_G(res)=1 normal subgroups of index 2/3: [ 2 ] G/res=C2
+FxC3 size=30240 residuum=10080 residuum iso F: true C_G(res)=3 normal subgroups of index 2/3: [ 3 ] G/res=C3
+iso FxC2 S5xL: false
+iso FxC2 A5xPGL: false
+iso FxC2 diag: false
+iso S5xL A5xPGL: false
+iso S5xL diag: false
+iso A5xPGL diag: false
+20160#1 iso A5xSL(2,7): true Z=2 normal sizes=[ 1, 2, 60, 120, 336, 20160 ]
+20160#2 iso A5xSL(2,7): false Z=2 normal sizes=[ 1, 2, 120, 168, 336, 20160 ]
+20160#3 iso A5xSL(2,7): false Z=2 normal sizes=[ 1, 2, 120, 336, 20160 ]
+DONE

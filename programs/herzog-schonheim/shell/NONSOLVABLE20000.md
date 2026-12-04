@@ -13,6 +13,8 @@
 
 *Why HS.* Suppose every part contains F. Then the partition descends to G/F with the same distinct indices. G/F is solvable of order r = |G|/|F|. In the range 6720..20000 the largest r is 333 (F = A5, |G| = 19980). So r < 1440, and Margolis–Schnabel [MS] gives one part. For |G| ≤ 6719 this is [NONSOLVABLE.md](NONSOLVABLE.md) Theorem N. **Menon's main theorem is not used.**
 
+**Extension.** [NONSOLVABLE40319.md](NONSOLVABLE40319.md) (Theorem N40319) raises the bound to 40319. Order 40320 has six open pairs.
+
 Compared with Theorem N (n ≤ 6719): the bound rises to 20000, with no exception list. The 21 pairs that Theorem S cannot close (NONSOLVABLE.md, Lemma LB) are settled by Theorem B.
 
 ## 1. The index test
@@ -142,7 +144,7 @@ The author's census (`nonsolvable/data/census.yaml`) agrees pair by pair: its 56
 
 ## Limits
 
-- **The bound stops at 20000** because the census stops there. The next open order was not computed. Above 20000, pairs that need a Theorem B-type argument may occur; none were checked.
+- **The bound stops at 20000** because the census stops there. The census above 20000 is in [NONSOLVABLE40319.md](NONSOLVABLE40319.md).
 - **Solvable groups are not covered.** All groups of order ≤ 5000 are HS by profile search ([README.md](../README.md)). Solvable groups above that follow from Menon's theorem, which is unrefereed.
 - **Not Lean.** Theorem B, Lemmas DP, I2 and 13440, and the per-group computations are on paper or in exact Python and GAP.
 

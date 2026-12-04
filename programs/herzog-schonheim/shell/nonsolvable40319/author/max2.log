@@ -1,0 +1,52 @@
+P 40320 1 perfect=true size=40320 deg=40 zsize=4 maxidx=[ 5, 6, 7, 8, 10 ] ms=704
+P 40320 2 perfect=true size=40320 deg=16 zsize=1 maxidx=[ 7, 15, 16, 21, 35 ] ms=47
+P 40320 3 perfect=true size=40320 deg=240 zsize=2 maxidx=[ 8, 15, 28, 35, 56 ] ms=586
+P 40320 4 perfect=true size=40320 deg=112 zsize=2 maxidx=[ 21, 56, 120, 280 ] ms=909
+P 43008 1 perfect=true size=43008 deg=128 zsize=1 maxidx=[ 7, 8 ] ms=107
+P 43008 2 perfect=true size=43008 deg=128 zsize=1 maxidx=[ 7, 8 ] ms=54
+P 43008 3 perfect=true size=43008 deg=224 zsize=1 maxidx=[ 7, 8 ] ms=54
+P 43008 4 perfect=true size=43008 deg=40 zsize=4 maxidx=[ 7, 8 ] ms=61
+P 43008 5 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=49
+P 43008 6 perfect=true size=43008 deg=46 zsize=4 maxidx=[ 7, 8 ] ms=53
+P 43008 7 perfect=true size=43008 deg=60 zsize=4 maxidx=[ 7, 8 ] ms=52
+P 43008 8 perfect=true size=43008 deg=40 zsize=4 maxidx=[ 7, 8 ] ms=48
+P 43008 9 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=49
+P 43008 10 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=48
+P 43008 11 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=45
+P 43008 12 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=60
+P 43008 13 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=52
+P 43008 14 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=54
+P 43008 15 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=48
+P 43008 16 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=101
+P 43008 17 perfect=true size=43008 deg=32 zsize=4 maxidx=[ 7, 8 ] ms=48
+P 43008 18 perfect=true size=43008 deg=46 zsize=4 maxidx=[ 7, 8 ] ms=54
+P 43008 19 perfect=true size=43008 deg=672 zsize=4 maxidx=[ 7, 8 ] ms=80
+P 43008 20 perfect=true size=43008 deg=88 zsize=4 maxidx=[ 7, 8 ] ms=57
+P 43008 21 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=58
+P 43008 22 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=55
+P 43008 23 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=65
+P 43008 24 perfect=true size=43008 deg=144 zsize=4 maxidx=[ 7, 8 ] ms=64
+P 43008 25 perfect=true size=43008 deg=28 zsize=1 maxidx=[ 7, 8, 256 ] ms=38
+P 43200 1 perfect=true size=43200 deg=85 zsize=2 maxidx=[ 5, 6, 10, 15 ] ms=219
+P 43200 2 perfect=true size=43200 deg=30 zsize=2 maxidx=[ 5, 6, 10, 15 ] ms=163
+P 43200 3 perfect=true size=43200 deg=960 zsize=2 maxidx=[ 5, 6, 10, 15 ] ms=251
+P 43320 1 perfect=true size=43320 deg=361 zsize=1 maxidx=[ 5, 6, 10, 361 ] ms=45
+P 43740 1 perfect=true size=43740 deg=18 zsize=1 maxidx=[ 5, 6, 10, 729 ] ms=78
+P 46080 1 perfect=true size=46080 deg=144 zsize=8 maxidx=[ 6, 10, 15, 16 ] ms=67
+P 48000 1 perfect=true size=48000 deg=65 zsize=1 maxidx=[ 5, 6, 10, 16, 25 ] ms=48
+P 48000 2 perfect=true size=48000 deg=105 zsize=1 maxidx=[ 5, 6, 10, 25 ] ms=37
+P 48000 3 perfect=true size=48000 deg=59 zsize=1 maxidx=[ 5, 6, 10, 16, 25 ] ms=39
+P 50616 1 perfect=true size=50616 deg=152 zsize=2 maxidx=[ 38, 666, 703, 2109 ] ms=124
+P 51840 1 perfect=true size=51840 deg=80 zsize=2 maxidx=[ 27, 36, 40, 45 ] ms=364
+P 51888 1 perfect=true size=51888 deg=48 zsize=1 maxidx=[ 48, 1081, 1128, 2162 ] ms=22
+P 56448 1 perfect=true size=56448 deg=23 zsize=2 maxidx=[ 7, 8, 168 ] ms=240
+P 56448 2 perfect=true size=56448 deg=128 zsize=2 maxidx=[ 7, 8, 168 ] ms=266
+P 57600 1 perfect=true size=57600 deg=21 zsize=1 maxidx=[ 5, 6, 10, 16, 60 ] ms=339
+P 57600 2 perfect=true size=57600 deg=15 zsize=1 maxidx=[ 5, 6, 10, 16, 60 ] ms=141
+P 57624 1 perfect=true size=57624 deg=56 zsize=1 maxidx=[ 7, 8, 343 ] ms=45
+P 57624 2 perfect=true size=57624 deg=56 zsize=1 maxidx=[ 7, 8 ] ms=35
+P 58240 1 perfect=true size=58240 deg=1120 zsize=2 maxidx=[ 65, 560, 1456, 2080 ] ms=585
+P 58320 1 perfect=true size=58320 deg=110 zsize=2 maxidx=[ 6, 10, 15, 81 ] ms=76
+P 58320 2 perfect=true size=58320 deg=81 zsize=1 maxidx=[ 6, 10, 15, 81 ] ms=79
+P 58800 1 perfect=true size=58800 deg=50 zsize=1 maxidx=[ 50, 175, 980, 1176, 1225 ] ms=50
+DONE
