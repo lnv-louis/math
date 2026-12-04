@@ -201,13 +201,13 @@ Lean covers only the finite and algebraic steps.
   and the forcing statement as explicit hypotheses. The file was rebuilt
   for this page on that pin (2026-12-04). Every theorem uses only the axioms `propext`,
   `Classical.choice` and `Quot.sound`. There is no `sorry`.
-- The referee project below built with no `sorry`, according to its build
-  log. It was not rebuilt here, because it pins Lean 4.19.0.
-- `CayleyForcing.lean` (Lean 4.19.0, Mathlib `c44e0c8`) proves the
-  progression residues, the discriminant and Pell identities, the
-  packing inequalities, the Cayley outside-fibre injection, the
-  quotient-codegree bound, the odd-cover parity sum, and the rank-three
-  and two-point-block arithmetic.
+- `CayleyForcing.lean` was written by the referee on Lean 4.19.0 and
+  ported here to the same pin as `HalfSaving.lean` (`native_decide`
+  replaced by `decide +kernel`). It was rebuilt on 2026-12-04 with the
+  same three axioms. It proves the progression residues, the
+  discriminant and Pell identities, the packing inequalities, the Cayley
+  outside-fibre injection, the quotient-codegree bound, the odd-cover
+  parity sum, and the rank-three and two-point-block arithmetic.
 
 Lean does not cover the sieve, the Pell counts, the group-theory
 reductions, the cited classifications, or any asymptotic statement.

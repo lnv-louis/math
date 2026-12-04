@@ -1,3 +1,5 @@
+-- Referee lemmas for cayley_forcing.md and vt_nonsolvable.md. Written on Lean 4.19.0 by the
+-- non-author referee; ported to Lean 4.33.1 / Mathlib 0df444a (native_decide -> decide +kernel).
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Prod
@@ -25,7 +27,7 @@ theorem progression_residues (j : ℕ) :
 theorem square_residue_obstructions :
     (∀ a b : Fin 9, (a.val ^ 2 + b.val ^ 2) % 9 ≠ 3) ∧
     (∀ a b : Fin 49, (a.val ^ 2 + b.val ^ 2) % 49 ≠ 7) := by
-  native_decide
+  decide +kernel
 
 theorem discriminant : (1306242 : ℤ)^2 - 4 * 1555848 * 274171 = -7 * 882^2 := by
   norm_num

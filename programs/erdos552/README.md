@@ -16,7 +16,9 @@ It is **open**. This folder proves no case of it.
 | [check552.py](check552.py) | Independent recount for j < 3000, exact integers (`python3 -B check552.py`, under 1 s) |
 | [verify_symmetric_forcing.py](verify_symmetric_forcing.py) | Original checker for the same counts (`python3 -B verify_symmetric_forcing.py`, about 8 s) |
 | [lean/HalfSaving.lean](lean/HalfSaving.lean) | Lean: infinitely many deficit-two orders ⇔ (ii) at c = ½ (Lean 4.33.1, Mathlib `0df444a`) |
-| [lean/referee/](lean/referee/) | Lean: finite and arithmetic steps of R2 and R3 (Lean 4.19.0) |
+
+Both Lean files build with `lake env lean <file>` in any project on Lean 4.33.1 and Mathlib `0df444a`. Every theorem uses only `propext`, `Classical.choice` and `Quot.sound`.
+| [lean/CayleyForcing.lean](lean/CayleyForcing.lean) | Lean: finite and arithmetic steps of R2 and R3 (same pin) |
 
 Status of the proofs: each theorem was checked line by line by a referee
 who did not write it. The counts for j < 3000 were recomputed by a second,
