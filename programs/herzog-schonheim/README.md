@@ -14,6 +14,8 @@ if 7 does not divide |G|, every part contains the core (Theorem L; paper plus ex
 A5×C2², A5×C5), by Menon's p = 7 argument with Sun's bound removed (Theorem P7; paper plus exact computation, refereed).
 [NONSOLVABLE20000.md](shell/NONSOLVABLE20000.md): every **non-solvable** group of order ≤ 20000 is HS, without Menon
 (Theorem N20000; the 21 pairs beyond Theorem S fall to a standard index test; paper lemmas plus exact computation, refereed).
+[NONSOLVABLE40319.md](shell/NONSOLVABLE40319.md): every **non-solvable** group of order ≤ 40319 is HS, without Menon
+(Theorem N40319; 1371 (order, core) pairs in 20001..40319; three pairs need a refined index test with HK ≠ G; paper lemmas plus exact computation, refereed).
 Readable paper (5 pages): [paper/hs20000.pdf](paper/hs20000.pdf) (source `paper/hs20000.tex`, built with Tectonic).
 
 ## Statement

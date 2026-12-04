@@ -1,0 +1,25 @@
+# Non-author referee: non-solvable G, |G| <= 40319, is HS (no Menon main theorem). Own GAP + Python here.
+# Reused: N20000 referee common.py (as common_ref.py), its lattice logs for |F| <= 20000, certs.yaml as data.
+# Author scripts not run or imported.
+overall: PASS
+lemma_C: {status: PASS, file: "NONSOLVABLE40319.md s3", reason: "xH, yK disjoint iff x^-1 y not in HK. HK = G iff one (H,K) double coset; H^a K^b = a^-1 (H ab^-1 K) b, so invariant under independent conjugation. Class test exact."}
+rule_Bstar: {status: PASS, file: "NONSOLVABLE40319.md s3", reason: "Parts: distinct indices so distinct classes; pairwise HK != G; avoid E; sum = 1. Max < 1 excludes. Sound."}
+lemma_Iq: {status: PASS, file: "NONSOLVABLE40319.md s3", reason: "K not <= S gives KS = G, so gK meets xS. So K <= S; other S-cosets split with indices [G:K]/q, distinct; one part would repeat index q."}
+four_groups_F2: {status: PASS, file: struct.log, reason: "10080#1 = A5 x L3(2); Z = 1; |Aut| = 40320; Out = C2 x C2. C_G(F) <= 2. Four groups built, residuum = F, pairwise non-iso, one normal index-2 subgroup each."}
+FxC3_30240: {status: PASS, file: struct.log, reason: "3 does not divide |Out F| = 4, so G = F x C_G(F), C_G(F) = C3. Built group: residuum = F, |C_G| = 3, one normal index-3 subgroup."}
+Bstar_values: {status: PASS, file: "bs1-6.log, bstar_E_*.out, bstar_Enocore_*.out, bstar_ctrl.out", reason: "Classes 250/687/531/328/283/510. s* = 76/105, 83/105, 81/112, 26/35, 81/112, 71/84 = claim, all < 1."}
+Bstar_search: {status: PASS, file: "bstar3.py, bstar_ctrl.out", reason: "One search (index DFS, intersecting-support bound), with and without settled-index reduction: same values. Plain DFS = it on S5 x S3 (199/144). Slow searches gave no value."}
+compat_test: {status: PASS, file: bstar_conj.log, reason: "Test |H||K| = |G||H n K| on reps is exact by invariance. Random conjugates of H and K: 0 disagreements in 6 groups."}
+census_20001_40319: {status: PASS, file: "census_main.out, t10_small.out, t10_r23.out, t10_big.out", reason: "1371 pairs, 454 orders, r_max 671 < 1440. S1 452, T6 48, T11S 545, SPLIT 228, B 56, T10 39, B* 3 = author. 0 open."}
+label_check: {status: PASS, file: "lat_new2.log, census_main.out", reason: "21600#1 own lattice has (*), gives T6. Before it (superset has 25): own split 1, so T6 47 / SPLIT 229. Counts now equal author."}
+T10_outside_star: {status: PASS, file: "t10_small.out, t10_r23.out, MIXED.md s2, lean/MixedFull.lean:4618", reason: "19 pairs (960#i 12, 1920#i 6, 14520#1 1), R < 1, max 467/504. Lean mixed_crit: LA <= {5}, LB coprime to 5, no (*) hypothesis."}
+T10_max: {status: PASS, file: "t10_small.out, t10_big.out", reason: "39/39 R < 1. Max 3671/3780 at (30240, 120#1) and (30240, 60#1). Controls reproduce MIXED.md and 1783/1890."}
+superset_cores: {status: PASS, file: "perf1.log, census_main.out", reason: "86 F on superset (author 55). S1 36 (21504#1-22 etc, exact min {7,8}), SPLIT 46 (30720: 35), T6 2 (30720#11,#22), B 2. Rules monotone in superset."}
+own_split_certs: {status: PASS, file: census_main.out, reason: "47 cores: A5/A6 2-radical Lemma J shapes, index-81 shape, Theorem-6 split; all Pi(c0+gamma) = 1, strictness step."}
+library: {status: PASS, file: perf1.log, reason: "NumberPerfectGroups != fail for all m <= 40320. 90 perfect F in 20001..40319; none in 40001..40319."}
+first_fail_40320: {status: PASS, file: "census_main.out, census_n40320.out, t10_40320.out", reason: "Every pair < 40320 closes (with N20000). At 40320 Crit fails: 960#i r=42 5203/5040, 10080#1 r=4 769/560, 20160#i r=2."}
+control: {status: PASS, file: census_ctrl.out, reason: "Same code on 6720..20000: S1 289, T6 55, T11S 324, SPLIT 158, + 30 (B 18, left 12) = referee N20000."}
+caveats:
+  - "One software source (GAP library, ConjugacyClassesSubgroups, AutomorphismGroup)."
+  - "T11S closed by Lemma 12 constants only; no brute-force Crit rerun here."
+process_note: "The full runs of bstar.py and bstar2.py gave no value in time; bstar3.py gave every value; bstar.py and bstar2.py are kept as libraries."

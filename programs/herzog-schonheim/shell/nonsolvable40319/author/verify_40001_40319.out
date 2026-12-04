@@ -1,0 +1,3 @@
+range 40001_40319 rechecked: {'S1': 2, 'T6': 0, 'SPLIT': 0} failures: []
+SPLIT cores rechecked: 0  with Lemma J: []  values: []
+cores with Lambda from superset(maxidx): [] their rules: []

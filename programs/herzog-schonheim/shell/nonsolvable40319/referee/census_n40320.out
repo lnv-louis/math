@@ -1,0 +1,33 @@
+range 40320 40320 pairs: 30 orders: 1 r_max: 672
+rules: {'LEFT': 14, 'SPLIT(cert)': 7, 'T11S': 3, 'S1': 5, 'B': 1}
+superset F used: ['20160#4', '20160#5']
+PAIR 40320 60#1 r=672 LEFT sB=3257/1680 src=lattice(N20000 referee) star=True
+PAIR 40320 120#1 r=336 LEFT sB=3197/1680 src=lattice(N20000 referee) star=True
+PAIR 40320 168#1 r=240 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 336#1 r=120 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 360#1 r=112 T11S 92/105 src=lattice(N20000 referee) star=True
+PAIR 40320 504#1 r=80 S1 5/8 src=lattice(N20000 referee) star=False
+PAIR 40320 720#1 r=56 T11S 92/105 src=lattice(N20000 referee) star=True
+PAIR 40320 960#1 r=42 LEFT sB=7571/5040 src=lattice(N20000 referee) star=False
+PAIR 40320 960#2 r=42 LEFT sB=7571/5040 src=lattice(N20000 referee) star=False
+PAIR 40320 1344#1 r=30 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 1344#2 r=30 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#1 r=21 LEFT sB=68/63 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#2 r=21 LEFT sB=68/63 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#3 r=21 LEFT sB=68/63 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#4 r=21 T11S 69/70 src=lattice(N20000 referee) star=True
+PAIR 40320 1920#5 r=21 LEFT sB=68/63 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#6 r=21 LEFT sB=64/63 src=lattice(N20000 referee) star=False
+PAIR 40320 1920#7 r=21 LEFT sB=64/63 src=lattice(N20000 referee) star=False
+PAIR 40320 2520#1 r=16 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 40320 2688#1 r=15 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 2688#2 r=15 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 2688#3 r=15 SPLIT(cert) 5/6 src=lattice(N20000 referee) star=False
+PAIR 40320 5040#1 r=8 S1 7/8 src=lattice(N20000 referee) star=False
+PAIR 40320 5760#1 r=7 B 191/280 src=lattice(N20000 referee) star=False
+PAIR 40320 10080#1 r=4 LEFT sB=9197/5040 src=lattice(N20000 referee) star=False
+PAIR 40320 20160#1 r=2 LEFT sB=7937/5040 src=lattice(own) star=False
+PAIR 40320 20160#2 r=2 LEFT sB=7757/5040 src=lattice(own) star=False
+PAIR 40320 20160#3 r=2 LEFT sB=7757/5040 src=lattice(own) star=False
+PAIR 40320 20160#4 r=2 S1 61/64 src=superset star=False
+PAIR 40320 20160#5 r=2 S1 7/24 src=superset star=False

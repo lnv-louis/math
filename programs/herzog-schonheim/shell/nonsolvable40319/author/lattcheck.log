@@ -1,0 +1,7 @@
+CMP 20160#1 ncls=250 ncls_cyclicext=250 equal=true ms=5472
+CMP A5xPGL27 ncls=328 ncls_cyclicext=328 equal=true ms=7051
+CMP diag ncls=283 ncls_cyclicext=283 equal=true ms=5354
+CMP S5xL32 ncls=531 ncls_cyclicext=531 equal=true ms=8940
+CMP 10080#1xC2 ncls=687 ncls_cyclicext=687 equal=true ms=9988
+CMP 10080#1xC3 ncls=510 ncls_cyclicext=510 equal=true ms=8396
+DONE
