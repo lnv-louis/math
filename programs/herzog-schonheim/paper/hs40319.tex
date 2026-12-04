@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\dens}{dens}
+
+\title{The Herzog--Sch\"onheim conjecture for\\ non-solvable groups of order at most 40319}
+\author{Nguyen Vu Le\thanks{Research carried out with Claude agents (Anthropic). Repository: \url{https://github.com/lnv-louis/math}, folder \texttt{programs/herzog-schonheim}.}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Herzog--Sch\"onheim conjecture (1974) states that if a group is partitioned into finitely many, and at least two, cosets of subgroups, then two of the subgroups have the same index. Its case $G=\Z$ answers a question of Erd\H{o}s, and the conjecture is Erd\H{o}s Problem \#274. Margolis and Schnabel proved it for all groups of order less than $1440$. We prove it for every non-solvable finite group of order at most $40319$. The proof does not use Menon's recent preprint on solvable groups. For each order $n$ and each perfect group $F$ that can occur as the solvable residual $G^{(\infty)}$, one structural theorem shows that every part of a distinct-index partition contains $F$; the partition then descends to $G/F$, which has order at most $671$. Structural theorems built on Sun's coset-union bound, several of them checked in Lean, cover $2456$ of the $2535$ pairs $(n,F)$. Of the remaining pairs, $76$ fall to an elementary index test, and $3$ (at orders $20160$ and $30240$) to a refined test that also uses which pairs of subgroups can carry disjoint cosets. The first order not covered is $40320$. Every computation was repeated by a separate referee implementation.
+\end{abstract}
+
+\section{Introduction}
+
+A \emph{coset partition} of a group $G$ is a decomposition $G=g_1H_1\sqcup\dots\sqcup g_kH_k$ into finitely many left cosets of subgroups. Write $d_i=[G:H_i]$.
+
+\begin{quote}
+\textbf{Conjecture} (Herzog and Sch\"onheim \cite{HS}). If $k\ge2$, then $d_i=d_j$ for some $i\ne j$.
+\end{quote}
+
+For $G=\Z$ the cosets are arithmetic progressions, and the statement is the theorem of Davenport, Mirsky, Newman and Rado answering Erd\H{o}s: a partition of $\Z$ into at least two progressions repeats the largest difference. The group version is listed as Erd\H{o}s Problem \#274.
+
+\paragraph{Known cases.} Korec and Zn\'am \cite{KZ} reduced the problem to finite groups. Sun \cite{Sun} proved a coset-union bound that settles uniform covers by subnormal subgroups and is the main analytic tool below. Margolis and Schnabel \cite{MS} proved the conjecture for every group of order less than $1440$. Garonzi and Margolis \cite{GM} proved it for simple groups and symmetric groups. Menon \cite{Menon} has posted a proof for all solvable groups; the preprint is not yet refereed, and its author states that the proof is formalized in Lean~4.
+
+\begin{theorem}[main result]\label{thm:main}
+Every non-solvable finite group of order at most $40319$ satisfies the Herzog--Sch\"onheim conjecture. The proof does not use \cite{Menon}.
+\end{theorem}
+
+More precisely, let $F=G^{(\infty)}$ be the solvable residual. For all but $79$ pairs $(|G|,F)$ we show that every part of every distinct-index coset partition of $G$ contains $F$ (Section~\ref{sec:census}). For the $79$ remaining pairs we show that $G$ has no distinct-index coset partition with at least two parts at all (Sections~\ref{sec:indextest} and~\ref{sec:refined}).
+
+\paragraph{Related results in the repository.} The same folder contains: a computer check of all groups of order at most $5000$ (with two independent programs; solvable groups of six orders rely on \cite{Menon}); a Lean-checked shell theorem for cores $A_5$, $\mathrm{SL}(2,5)$, $A_6$ and others; Theorem~L (cores $A_5$, $\mathrm{SL}(2,5)$, $A_6$ and $7\nmid|G|$); and a treatment of the prime $7$ for nine quotients $G/F_7$. Those results use lemmas of \cite{Menon}; Theorem~\ref{thm:main} does not.
+
+\section{Reduction to the solvable residual}\label{sec:reduction}
+
+Let $G$ be non-solvable of order $n\le 40319$ and $F=G^{(\infty)}\ne1$, a perfect group. Suppose every part of a distinct-index coset partition of $G$ contains $F$. Since $F$ is normal, each part $g_iH_i$ is a union of $F$-cosets, and the images $g_iH_i/F$ form a coset partition of $G/F$ with the same indices. The group $G/F$ is solvable of order $r=n/|F|$. In our range $|F|\ge 60$, so $r\le 671<1440$, and Margolis--Schnabel \cite{MS} give a repeated index, unless the partition has one part. Hence:
+
+\begin{lemma}\label{lem:reduce}
+If every part of every distinct-index coset partition of $G$ contains $G^{(\infty)}$, and $|G|\le 40319$, then $G$ satisfies the conjecture.
+\end{lemma}
+
+So the work is to show ``every part contains $F$'' for every pair $(n,F)$ with $F$ perfect and $|F|$ dividing $n$. The GAP library of perfect groups is complete up to order $40320$; there are $191$ perfect groups of order at most $40319$. For $55$ of them of order above $20000$ we use, instead of the full set of subgroup indices, the larger set of divisors of $|F|$ that are multiples of a maximal-subgroup index; every rule below only gets harder when the set grows, so this is safe.
+
+\section{The structural rules}\label{sec:rules}
+
+Throughout, $\Lambda(F)$ is the set of proper subgroup indices of $F$, $P$ the set of primes dividing $n$, and $\Pi_P=\prod_{p\in P}p/(p-1)$.
+
+\paragraph{Fact F1.} Two left cosets $xA,yB$ of a finite group with coprime indices $a,b$ meet. Indeed $[G:A\cap B]$ is divisible by $ab$, so $|AB|=|A||B|/|A\cap B|\ge|G|$, and $x^{-1}y\in AB$. Hence the indices of disjoint cosets are never coprime (\cite{KZ}; \cite[Lemma 2.1]{Sun}).
+
+\paragraph{Sun's bound.} In a solvable group $Q$, a union of cosets $x_jK_j$ has at least $|Q|\cdot\dens\big(\bigcup_j[Q:K_j]\Z\big)$ elements \cite[Theorem 3.1]{Sun}.
+
+\paragraph{The shell theorem (Theorem S).} Split $\Lambda(F)$ into classes, attach to each class a set of shifts and a constant $c_k$ obtained from a ``local subadditivity bound'', and let $\gamma$ bound the total constant of any pairwise non-coprime choice of classes. If $\Pi_P(c_0+\gamma)\le1$, then every part of every distinct-index coset partition of $G$ contains $F$. The proof combines Sun's bound in $G/F$ with a weighted count on the exponent lattice $\N^P$. Theorem~S is formalized in Lean~4 as \texttt{ShellGen.shell\_general} with the standard axioms only; the constants for each $F$ are exact computations (paper lemmas GP, X and J). Special cases: S1 (one class) and Theorem~6 (the class condition for $\{2,3,5\}$-smooth $n$, Lean \texttt{K235.k235}). Mixed-prime quotients use Theorems 10 and 11 of \texttt{MIXED.md} (Theorem~10 is Lean-checked; Theorem~11 uses a paper lemma).
+
+\paragraph{A limit.} Theorem~S cannot reach every pair. If $T\subseteq\Lambda(F)$ is pairwise non-coprime, every certificate has $c_0+\gamma\ge\dens\big(\bigcup_{t\in T}t\Z\big)$ (Lemma LB). For instance every $F$ over $A_5$ has $\{6,10,15\}\subseteq\Lambda(F)$, so $c_0+\gamma\ge4/15$, and $\Pi_P\cdot4/15>1$ as soon as $n$ has a prime factor beyond $\{2,3,5\}$. Exactly $21$ pairs with $n\le20000$ are blocked this way.
+
+\section{The index test}\label{sec:indextest}
+
+For a finite set $L$ of integers let $s(L)$ be the largest value of $\sum_{d\in S}1/d$ over subsets $S\subseteq L$ of pairwise non-coprime integers.
+
+\begin{lemma}[index test; standard]\label{lem:F1S}
+If $s(\Lambda(G))<1$, then $G$ has no coset partition with at least two parts and distinct indices.
+\end{lemma}
+\begin{proof}
+In such a partition no index is $1$, the reciprocals of the indices sum to $1$ by counting, and any two indices are non-coprime by F1. So the indices form a pairwise non-coprime subset of $\Lambda(G)$ with reciprocal sum $1$.
+\end{proof}
+
+Above $20000$ we use the test in the form $s(L)<1$ for the superset $L=\mathrm{Div}(r)\cdot(\Lambda(F)\cup\{1\})\setminus\{1\}$ of $\Lambda(G)$, which needs no knowledge of $G$ beyond $F$ and $r$; it closes $56$ further pairs.
+
+The test is weak in general, because $\Lambda(G)$ is large when $G/F$ has many primes. It is strong exactly where Theorem~S is weak: when $G$ is $F$ itself or $F\times C_p$, the set $\Lambda(G)$ is sparse.
+
+\begin{lemma}\label{lem:DP}
+Let $F=G^{(\infty)}$ and $[G:F]=p$ prime, with $p\nmid|F|$ and $p\nmid|\Aut(F)|$. Then $G=F\times C_p$ and $\Lambda(G)=\Lambda(F)\cup p\,(\Lambda(F)\cup\{1\})$.
+\end{lemma}
+\begin{proof}
+A Sylow $p$-subgroup $P$ has order $p$ and meets $F$ trivially. It acts on $F$ by an automorphism of order dividing $p$, which is trivial. So $G=F\times P$. As $|F|$ and $|P|$ are coprime, every subgroup $K$ equals $(K\cap F)\times(K\cap P)$, of index $[F:K\cap F]\,[P:K\cap P]$.
+\end{proof}
+
+\begin{lemma}\label{lem:I2}
+Let $S\trianglelefteq G$ have index $2$, and let a distinct-index coset partition of $G$ with at least two parts contain a coset of $S$. Then the other parts, translated into $S$, form a distinct-index coset partition of $S$ with at least two parts.
+\end{lemma}
+\begin{proof}
+The other parts lie in the other coset $yS$, so they are $gK$ with $K\le S$, and $y^{-1}gK$ is a coset of $K$ in $S$ of index $[G:K]/2$. A single other part would be $yS$, of index $2$, a repeat.
+\end{proof}
+
+\begin{lemma}\label{lem:13440}
+Let $|G|=13440$ and $F=G^{(\infty)}$ be one of the two perfect groups of order $960$. Then $G_0=F\times C_7$ is the unique subgroup of index $2$, and $\Lambda(G)\subseteq\{2\}\cup\Lambda(G_0)\cup2\Lambda(G_0)$.
+\end{lemma}
+\begin{proof}
+$G/F$ has order $14$, so its Sylow $7$-subgroup is normal and its preimage is $F\times C_7$ (as $7\nmid|\Aut(F)|$). An index-$2$ subgroup contains $G'\supseteq F$ and so equals this preimage. For $K\le G$, $[G:K]=[G:KG_0]\,[G_0:K\cap G_0]$ with the first factor $1$ or $2$.
+\end{proof}
+
+For the $21$ pairs, $|\Aut(F)|$ is a $\{2,3,5\}$-number (GAP), so Lemma~\ref{lem:DP} applies whenever $r=n/|F|$ is prime. Table~\ref{tab:B} lists the exact values of $s$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+pair $(n,F)$ & $G$ & $s(\Lambda(G))$ & $1-s$\\
+\midrule
+$6720$, $960\#1$ and $960\#2$ & $F\times C_7$ & $571/840$ & $0.320$\\
+$10560$, $960\#i$ & $F\times C_{11}$ & $571/880$ & $0.351$\\
+$12480$, $960\#i$ & $F\times C_{13}$ & $3997/6240$ & $0.359$\\
+$16320$, $960\#i$ & $F\times C_{17}$ & $1713/2720$ & $0.370$\\
+$18240$, $960\#i$ & $F\times C_{19}$ & $571/912$ & $0.374$\\
+$13440$, $1920\#1$ & $F\times C_7$ & $1283/1680$ & $0.236$\\
+$13440$, $1920\#2,3,5$ & $F\times C_7$ & $1231/1680$ & $0.267$\\
+$13440$, $1920\#6$ & $F\times C_7$ & $1151/1680$ & $0.315$\\
+$13440$, $1920\#7$ & $F\times C_7$ & $401/560$ & $0.284$\\
+$15120$, $2160\#1$ & $F\times C_7$ & $34/45$ & $0.244$\\
+$14520$, $14520\#1$ & $F$ & $443/726$ & $0.390$\\
+$10080$, $A_5\times\mathrm{PSL}(2,7)$ & $F$ & $2389/2520$ & $0.052$\\
+$13440$, $960\#i$ (all $G$) & $\Lambda(G_0)\cup2\Lambda(G_0)$ & $1403/1680$ & $0.165$\\
+\bottomrule
+\end{tabular}
+\caption{The index test on the 21 pairs beyond Theorem S. $960\#i$ denotes \texttt{PerfectGroup(960,i)} in GAP.}
+\label{tab:B}
+\end{table}
+
+\begin{theorem}\label{thm:B}
+For each of the $21$ pairs, every $G$ of that order with that solvable residual has no distinct-index coset partition with at least two parts.
+\end{theorem}
+\begin{proof}
+For $r$ prime or $r=1$, Lemma~\ref{lem:DP} (or $G=F$) and Table~\ref{tab:B} give $s(\Lambda(G))<1$; apply Lemma~\ref{lem:F1S}. For $|G|=13440$ with $|F|=960$: a part of index $2$ is a coset of $G_0$ (Lemma~\ref{lem:13440}), and Lemma~\ref{lem:I2} gives a distinct-index partition of $G_0=F\times C_7$, which the $6720$ row excludes. Otherwise all indices lie in $\Lambda(G_0)\cup2\Lambda(G_0)$, whose value of $s$ is $1403/1680<1$.
+\end{proof}
+
+\paragraph{A hand check.} For $n=6720$,
+\[\Lambda(F)=\{5,6,10,12,15,16,20,30,40,60,80,96,120,160,192,240,320,480,960\}.\] Two integers are non-coprime exactly when their prime supports meet, so a maximal non-coprime set is a union of whole support classes. The seven maximal families have weights $571/840$, $567/840$, $508/840$, $1783/6720$, $209/336$, $85/192$ and $2587/6720$; the largest is $571/840<1$. The thinnest margin in the table is $A_5\times\mathrm{PSL}(2,7)$, where the best family is all even indices, at $2389/2520$. Its $56$ indices were computed in four ways (two full lattices, Goursat's lemma, and a separate construction), with the same result.
+
+\section{A refined index test}\label{sec:refined}
+
+Three pairs above $20000$ fail every rule so far: $(20160,A_5\times\mathrm{SL}(2,7))$, $(20160,A_5\times\mathrm{PSL}(2,7))$ and $(30240,A_5\times\mathrm{PSL}(2,7))$. For them we use that disjointness constrains pairs of subgroups, not only pairs of indices.
+
+\begin{lemma}\label{lem:C}
+If $xH$ and $yK$ are disjoint left cosets of $G$, then $HK\neq G$. Whether $HK=G$ depends only on the conjugacy classes of $H$ and $K$.
+\end{lemma}
+\begin{proof}
+If $HK=G$, write $x^{-1}y=hk$; then $xh=yk^{-1}$ lies in both cosets. For the second claim, $H^aK^b=a^{-1}(H\,ab^{-1}K)\,b$, and $HK=G$ means that $G$ is a single $(H,K)$ double coset, in which case $HgK=G$ for every $g$; the converse holds by symmetry.
+\end{proof}
+
+For a set $E$ of subgroup classes let $s^*(G;E)$ be the largest $\sum1/[G:H]$ over sets of subgroup classes, avoiding $E$, with pairwise distinct indices and pairwise $HK\ne G$. If no part of a distinct-index partition can lie in a class of $E$ and $s^*(G;E)<1$, then $G$ has no distinct-index partition with at least two parts, since the index reciprocals sum to $1$. ($E=\{G\}$ is always allowed.)
+
+\begin{lemma}\label{lem:Iq}
+Let $S\trianglelefteq G$ have prime index $q$, and let a distinct-index partition of $G$ with at least two parts contain a coset $xS$. Then $S$ has a distinct-index partition with at least two parts.
+\end{lemma}
+\begin{proof}
+Let $gK$ be another part. If $K\not\le S$ then $KS=G$, as $q$ is prime, so $gK$ meets $xS$. Hence $K\le S$, every other part lies in one coset of $S$, and translating gives partitions of $S$ with indices $[G:K]/q$, still distinct. A coset of $S$ covered by one part would be a part of index $q$, a repeat.
+\end{proof}
+
+$F=A_5\times\mathrm{PSL}(2,7)$ has trivial centre and $\mathrm{Out}(F)\cong C_2\times C_2$, so the groups $G$ with $G^{(\infty)}=F$ and $[G:F]=2$ are exactly $F\times C_2$, $S_5\times\mathrm{PSL}(2,7)$, $A_5\times\mathrm{PGL}(2,7)$ and the diagonal subgroup of index $2$ in $S_5\times\mathrm{PGL}(2,7)$; for $[G:F]=3$ the only group is $F\times C_3$. In each, $F$ is the only normal subgroup of index $2$ (or $3$), and Lemma~\ref{lem:Iq} with Theorem~\ref{thm:B} at $(10080,F)$ excludes a part that is a coset of $F$. Table~\ref{tab:Bstar} gives the exact values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llrl}
+\toprule
+$G$ & $|G|$ & classes & $s^*$\\
+\midrule
+$A_5\times\mathrm{SL}(2,7)$ & $20160$ & $250$ & $76/105$\\
+$A_5\times\mathrm{PSL}(2,7)\times C_2$ & $20160$ & $687$ & $83/105$\\
+$S_5\times\mathrm{PSL}(2,7)$ & $20160$ & $531$ & $81/112$\\
+$A_5\times\mathrm{PGL}(2,7)$ & $20160$ & $328$ & $26/35$\\
+diagonal in $S_5\times\mathrm{PGL}(2,7)$ & $20160$ & $283$ & $81/112$\\
+$A_5\times\mathrm{PSL}(2,7)\times C_3$ & $30240$ & $510$ & $71/84$\\
+\bottomrule
+\end{tabular}
+\caption{The refined test. ``Classes'' is the number of conjugacy classes of subgroups.}
+\label{tab:Bstar}
+\end{table}
+
+For $A_5\times\mathrm{SL}(2,7)$ there is also a short hand argument: a subgroup containing $A_5\times1$ and one containing $1\times\mathrm{SL}(2,7)$ always have product $G$, so a partition avoids one of the two families, and the remaining index sets give $s=367/630$ and $629/840$, both below $1$.
+
+\section{The census}\label{sec:census}
+
+For every $n\in[1440,40319]$ and every perfect $F$ with $|F|\mid n$, one rule closes the pair $(n,F)$:
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+rule & $1440$--$6719$ & $6720$--$20000$ & $20001$--$40319$\\
+\midrule
+S1 (Theorem S, one class) & 117 & 289 & 452\\
+Theorem 6 ($\{2,3,5\}$-smooth $n$) & 42 & 55 & 48\\
+Theorems 10, 11 (mixed primes) & 101 & 334 & 584\\
+class-split certificate (Theorem S) & 48 & 158 & 228\\
+index test (Sec.~\ref{sec:indextest}) & 0 & 20 & 56\\
+refined test (Sec.~\ref{sec:refined}) & 0 & 0 & 3\\
+\midrule
+total & 308 & 856 & 1371\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pair $(15120,2160\#1)$ is closed both by Theorem~11 and by the index test; it is counted once. Below $1440$ the theorem is Margolis--Schnabel's. Theorem~\ref{thm:main} follows from Lemma~\ref{lem:reduce}.
+
+\section{Verification}
+
+\begin{itemize}
+\item \textbf{Two implementations.} Every pair, lattice, constant and value of $s$ and $s^*$ was recomputed by a referee implementation that shares no code with the author's. The referee found no error. Logs and scripts are in the repository, with a one-command rerun.
+\item \textbf{Lean.} Theorem~S, Theorem~6 and Theorem~10 are Lean-checked with standard axioms. The per-group constants, Lemmas GP, X, J, 12 and the index test are paper proofs plus exact rational arithmetic.
+\item \textbf{One software source.} The perfect-groups library and the subgroup lattices come from GAP~4.
+\item \textbf{No counterexample search.} Distinct-index partitions do not occur at the orders we can test, so all tests check inequalities, not partitions.
+\end{itemize}
+
+\section{Limits}
+
+The first order not covered is $40320$: six pairs there, with $F$ of order $960$, $10080$ or $20160$ and $r=42$, $4$ or $2$, fail every test above. Solvable groups are not covered here; for them the strongest statement is Menon's \cite{Menon}, with a Lean proof on the Palomar registry.
+
+\begin{thebibliography}{9}
+\bibitem{HS} M.~Herzog and J.~Sch\"onheim, Research problem no.~9, \emph{Canad.\ Math.\ Bull.} 17 (1974), 150.
+\bibitem{KZ} I.~Korec and \v{S}.~Zn\'am, On disjoint covering of groups by their cosets, \emph{Math.\ Slovaca} 27 (1977), 3--7.
+\bibitem{Sun} Z.-W.~Sun, On the Herzog--Sch\"onheim conjecture for uniform covers of groups, \emph{J.~Algebra} 273 (2004), 153--175. arXiv:math/0306099.
+\bibitem{MS} L.~Margolis and O.~Schnabel, The Herzog--Sch\"onheim conjecture for small groups and harmonic subgroups, \emph{Beitr.\ Algebra Geom.} 60 (2019), 399--418. arXiv:1803.03569.
+\bibitem{GM} M.~Garonzi and L.~Margolis, The Herzog--Sch\"onheim conjecture for simple and symmetric groups, \emph{Algebra \& Number Theory}, to appear. arXiv:2509.25118.
+\bibitem{Menon} M.~Menon, The Herzog--Sch\"onheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. Lean source: github.com/Jostamon/erdos274-hs-solvable.
+\end{thebibliography}
+
+\end{document}
