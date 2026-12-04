@@ -10,6 +10,7 @@ programs:
   lts-step-followup: programs/lts-step-followup/README.md
   lovasz: programs/lovasz/README.md
   herzog-schonheim: programs/herzog-schonheim/README.md
+  erdos552: programs/erdos552/README.md
 results:
   frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
   frankl-f4-sparse-traces: programs/frankl/RESULTS.md#f4--sparse-and-non-injective-traces
@@ -47,6 +48,7 @@ results:
   gillibert-g24: programs/gillibert/PRIME_FIFTH_RANK_TWO.md
   gillibert-g27: programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md
   gillibert-paper: programs/gillibert/paper/pgroups.pdf
+  lovasz-paper: programs/lovasz/paper/orders144-162.pdf
   gillibert-novelty: programs/gillibert/NOVELTY.md
   gillibert-lean-scope: programs/gillibert/LEAN_VERIFICATION.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
@@ -63,3 +65,9 @@ results:
   herzog-schonheim-nonsolvable-20000: programs/herzog-schonheim/shell/NONSOLVABLE20000.md
   herzog-schonheim-nonsolvable-40319: programs/herzog-schonheim/shell/NONSOLVABLE40319.md
   erdos552-vertex-transitive: programs/erdos552/PARTIAL552.md
+  herzog-schonheim-cores: programs/herzog-schonheim/shell/CORES.md
+  herzog-schonheim-mixed: programs/herzog-schonheim/shell/MIXED.md
+  herzog-schonheim-slice: programs/herzog-schonheim/shell/SLICE.md
+  herzog-schonheim-paper-20000: programs/herzog-schonheim/paper/hs20000.pdf
+  herzog-schonheim-paper-40319: programs/herzog-schonheim/paper/hs40319.pdf
+  erdos552-paper: programs/erdos552/paper/e552.pdf

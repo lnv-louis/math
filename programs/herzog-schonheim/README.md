@@ -1,22 +1,28 @@
-# Herzog–Schönheim for groups of order at most 5000
+# Herzog–Schönheim conjecture (Erdős #274)
 
-A computer-assisted check, with two independent implementations that agree.
+**Main result (Theorem N40319).** Every non-solvable group of order ≤ 40,319 satisfies the conjecture. The proof
+does not use Menon's preprint. Paper (6 pages): [paper/hs40319.pdf](paper/hs40319.pdf); full write-up:
+[shell/NONSOLVABLE40319.md](shell/NONSOLVABLE40319.md). The first order not covered is 40,320 (six pairs).
 
-**Also here:** [a Lean-checked theorem](shell/SHELL.md) covering every group of {2,3,5}-smooth order whose
-solvable residual is A5, SL(2,5), A6, SL(2,9), 3.A6 or PerfectGroup(1920,4), for every solvable quotient.
-[CORES.md](shell/CORES.md) extends the shell theorem to every nonabelian simple core of order ≤ 20160 and its
-perfect central covers, under a prime condition (Theorem S in Lean; row constants on paper).
-[LARGEPRIMES.md](shell/LARGEPRIMES.md) removes the prime condition for A5, SL(2,5) and A6 except at the prime 7:
-if 7 does not divide |G|, every part contains the core (Theorem L; paper plus exact computation, refereed).
-[NONSOLVABLE.md](shell/NONSOLVABLE.md): every **non-solvable** group of order ≤ 6719 is HS, structurally and without Menon
-(Theorem N; Theorem S certificates for all 308 (order, core) pairs; paper lemmas plus exact computation, refereed).
-[PRIME7.md](shell/PRIME7.md) treats the prime 7 for nine quotients G/F_7 (A5, SL(2,5), A6, S5, A5×C2, A5×C3, A5×C4,
-A5×C2², A5×C5), by Menon's p = 7 argument with Sun's bound removed (Theorem P7; paper plus exact computation, refereed).
-[NONSOLVABLE20000.md](shell/NONSOLVABLE20000.md): every **non-solvable** group of order ≤ 20000 is HS, without Menon
-(Theorem N20000; the 21 pairs beyond Theorem S fall to a standard index test; paper lemmas plus exact computation, refereed).
-[NONSOLVABLE40319.md](shell/NONSOLVABLE40319.md): every **non-solvable** group of order ≤ 40319 is HS, without Menon
-(Theorem N40319; 1371 (order, core) pairs in 20001..40319; three pairs need a refined index test with HK ≠ G; paper lemmas plus exact computation, refereed).
-Readable paper (6 pages): [paper/hs40319.pdf](paper/hs40319.pdf) (source `paper/hs40319.tex`, built with Tectonic); the earlier 20000 version is [paper/hs20000.pdf](paper/hs20000.pdf).
+*Checking.* "Rechecked" below means: an agent that did not write the proof checked it, and separate code redid
+every computation. It is not journal peer review. Theorems S, 6, 9′, 10 and 11 are Lean-checked (standard
+axioms); the other lemmas, the per-group constants and the GAP conditions are paper proofs plus exact computation.
+
+| Result | Scope | Status |
+|---|---|---|
+| [NONSOLVABLE40319.md](shell/NONSOLVABLE40319.md) | Every non-solvable group, order ≤ 40,319 (Theorem N40319) | Paper lemmas + exact computation, rechecked |
+| [NONSOLVABLE20000.md](shell/NONSOLVABLE20000.md) | Every non-solvable group, order ≤ 20,000 (Theorem N20000) | Paper lemmas + exact computation, rechecked |
+| [NONSOLVABLE.md](shell/NONSOLVABLE.md) | Every non-solvable group, order ≤ 6,719 (Theorem N) | Theorem S certificates, paper lemmas, rechecked |
+| [This page, below](#statement) | Every group of order ≤ 5,000; solvable groups of six orders via Menon (unrefereed) | Computer-assisted, two implementations |
+| [SHELL.md](shell/SHELL.md) | Cores A5, SL(2,5), A6, SL(2,9), 3.A6, Perf(1920,4) at {2,3,5}-smooth order | Theorem 6 in Lean; condition (\*) by GAP |
+| [CORES.md](shell/CORES.md) | Every nonabelian simple core of order ≤ 20,160 and its perfect central covers, under a prime condition | Theorem S in Lean; row constants on paper |
+| [MIXED.md](shell/MIXED.md) | Mixed-prime quotients (Theorems 9′, 10, 11) | Theorems in Lean; Lemma 12 constants and LP certificates on paper |
+| [LARGEPRIMES.md](shell/LARGEPRIMES.md) | Cores A5, SL(2,5), A6 when 7 ∤ \|G\| (Theorem L) | Paper + exact computation, rechecked |
+| [PRIME7.md](shell/PRIME7.md) | The prime 7 for nine quotients G/F₇ (Theorem P7) | Paper + exact computation, rechecked |
+| [SLICE.md](shell/SLICE.md) | A5 with [G:F] ∈ {1260, 1680, 2772, 3024} | Paper, rechecked |
+
+Earlier paper: [paper/hs20000.pdf](paper/hs20000.pdf). Papers are built with Tectonic from the `.tex` alongside.
+Some pages use Menon's preprint, for its lemmas or for quotients of order ≥ 1440, and say where. Theorems N, N20000 and N40319 do not use it.
 
 ## Statement
 
@@ -35,7 +41,7 @@ least two arithmetic progressions repeats the largest difference. The group vers
 | Simple groups and symmetric groups (Garonzi–Margolis) | [arXiv:2509.25118](https://arxiv.org/abs/2509.25118) |
 | Solvable groups, finite or infinite (Menon; preprint, not refereed; the paper states the proof is formalized in Lean 4 with Mathlib) | [arXiv:2611.11002](https://arxiv.org/abs/2611.11002) |
 
-## Claim
+## Order ≤ 5000 check: claim
 
 > Every group of order ≤ 5000 satisfies the Herzog–Schönheim conjecture (Erdős #274), except possibly solvable
 > groups of orders 1440, 2160, 2880, 3240, 4032 and 4320. Those follow from Menon's theorem for solvable groups
