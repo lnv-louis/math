@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\thetheorem}{\arabic{theorem}}
+
+\title{Vertex-transitive $C_4$-free graphs at plane-gap orders:\\ a partial result on Erd\H{o}s Problem \#552}
+\author{Nguyen Vu Le\thanks{Research carried out with AI agents (Claude, Anthropic; Devin, Cognition). Repository: \url{https://github.com/lnv-louis/math}, folder \texttt{programs/erdos552}.}}
+\date{4 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Erd\H{o}s Problem \#552 asks whether, for every $c>0$, there are infinitely many $n$ with $R(C_4,K_{1,n})\le n+\sqrt n-c$; Erd\H{o}s offered \$100 for this second question. In the minimum-degree language, the case $c=\tfrac12$ asks for infinitely many orders $N$ at which every $C_4$-free graph on $N$ vertices has a vertex of degree at most $\lfloor\sqrt N\rfloor-2$. We prove the corresponding statement for two classes of structured graphs. On the progression $q=740+1764j$, $N=q^2+q+2$, there are $\gg X/\log X$ values $q\le X$ at which every $C_4$-free graph on $N$ vertices with a solvable transitive automorphism group, in particular every Cayley graph, has minimum degree at most $q-2$. Assuming the classification of finite simple groups and a recent preprint of Yu and Zhou, the same holds for every vertex-transitive $C_4$-free graph. The question for general graphs remains open. The equivalence with the case $c=\tfrac12$ and the finite arithmetic steps are checked in Lean.
+\end{abstract}
+
+\section{The problem}
+
+Burr, Erd\H{o}s, Faudree, Rousseau and Schelp \cite{BEFRS} studied $R(C_4,S_n)$ with $S_n=K_{1,n}$. The known bounds are
+\[
+  n+\sqrt n-6n^{11/40}\le R(C_4,S_n)\le n+\lceil\sqrt n\rceil+1,
+\]
+the upper bound due to Parsons \cite{Parsons}. Erd\H{o}s Problem \#552 \cite{EP552} asks, as its second question:
+
+\begin{quote}
+(ii) Is it true that, for any $c>0$, there are infinitely many $n$ such that $R(C_4,S_n)\le n+\sqrt n-c$?
+\end{quote}
+
+In every known case $R(C_4,S_n)=n+\lceil\sqrt n\rceil+\{0,1\}$, and Zhang, Chen and Cheng \cite{ZCC} asked whether this holds for all $n\ge2$. A yes to that question gives a no to (ii).
+
+Let $\mu(N)$ be the largest minimum degree of a $C_4$-free graph on $N$ vertices. Call $N$ a \emph{deficit-two order} if $\mu(N)\le\lfloor\sqrt N\rfloor-2$.
+
+\begin{lemma}[Lean: \texttt{infinitely\_many\_deficit\_two\_iff\_half\_saving}]\label{lem:half}
+There are infinitely many deficit-two orders if and only if there are infinitely many $n$ with $R(C_4,S_n)\le n+\sqrt n-\tfrac12$.
+\end{lemma}
+
+\begin{proof}[Idea]
+The complement of a graph $G$ on $N$ vertices contains $S_n$ if and only if $G$ has a vertex of degree at most $N-1-n$. Take $n=N+1-\lfloor\sqrt N\rfloor$ and compare $N$ with $n+\sqrt n$. The Lean proof handles the rounding.
+\end{proof}
+
+So (ii) at $c=\tfrac12$ (which implies (ii) for every $0<c\le\tfrac12$) asks for infinitely many deficit-two orders. No deficit-two order is known.
+
+\section{The progression}
+
+Put $q=740+1764j$ $(j\ge0)$ and $N=q^2+q+2$. Then $\lfloor\sqrt N\rfloor=q$, so degree at most $q-2$ is deficit two. Here $q\equiv0\pmod4$, $q+1\equiv3\pmod9$ and $q+2\equiv7\pmod{49}$, so by Bruck--Ryser \cite{BR} no projective plane of order $q+1$ or $q+2$ exists. This is why these orders are natural candidates; the proofs below do not use it. We have
+\[
+  N/2=F(j)=1555848j^2+1306242j+274171,
+\]
+an irreducible primitive quadratic with discriminant $-7\cdot882^2$ and no fixed prime divisor. By Lemke Oliver \cite{LO}, $F(j)$ is squarefree with at most two prime factors for $\gg X/\log X$ indices; the count is stated in \S2.1 of \cite{LO} and follows from its proof (Theorem~1 states infinitude).
+
+\section{Results}
+
+\begin{theorem}[solvable transitive groups]\label{thm:R2}
+There are $\gg X/\log X$ values $q\le X$ on the progression such that every $C_4$-free graph on $N=q^2+q+2$ vertices admitting a solvable transitive group of automorphisms has minimum degree at most $q-2$. In particular this holds for every $C_4$-free Cayley graph on $N$ vertices, since these $N$ are squarefree and groups of squarefree order are solvable. The proof does not use the classification of finite simple groups.
+\end{theorem}
+
+\begin{theorem}[all vertex-transitive graphs; conditional]\label{thm:R3}
+Assume the classification of finite simple groups (CFSG) and the hypotheses listed in Section~\ref{sec:carried}, including the preprint \cite{YZ}. Then there are $\gg X/\log X$ values $q\le X$ on the progression such that every vertex-transitive $C_4$-free graph on $N=q^2+q+2$ vertices has degree at most $q-2$.
+\end{theorem}
+
+Neither theorem gives a deficit-two order: at each such $N$ a $C_4$-free graph of minimum degree $q-1$ outside the class is not excluded.
+
+\section{Proof outline}
+
+\paragraph{Two-fibre packing.} Suppose a $C_4$-free graph on $N=q^2+q+2$ vertices has minimum degree at least $q-1$ and a semiregular abelian automorphism group with $b$ orbits. Inside an orbit, two steps from different inverse pairs would close a $4$-cycle, so the internal degree is at most $2$. Counting two-step returns to a fixed orbit and applying Cauchy--Schwarz gives
+\[
+  \frac{(q-3)^2}{b-1}-(q-3)\le\frac Nb-1,
+\]
+which fails when $(b+3)^2\le q+10$, in particular for $b=2$. The same bound holds for a semiregular cyclic group of prime order $p>q+3$; in a vertex-transitive graph such an element exists by Cauchy's theorem and fixes no vertex, since its degree is at most $q+1<p$.
+
+\paragraph{Cayley graphs.} If $N/2$ is prime, or $N/2=rp$ with $r\nmid p-1$, the index-two kernel of the regular group is abelian with two orbits and the packing bound applies. If $r\mid p-1$ and $(2r+3)^2\le q+10$, a semiregular $C_p$ with $2r$ orbits applies. The remaining resonant indices number $o(X/\log X)$: count roots modulo $r^2$ for $r\le\eta X$ and use the fixed-norm Pell equations $(4tr+2)^2-2t(2q+1)^2=14t+4$ for $r>\eta X$.
+
+\paragraph{Solvable transitive groups (Theorem~\ref{thm:R2}).} A normal subgroup with orbits of prime size acts faithfully on each orbit, or a $K_{p,p}$ appears. Burnside's theorem then gives an affine or a doubly transitive action. A normal $C_u$ with block orbits, together with a semiregular Sylow element on the block quotient, lifts to a semiregular abelian group of order $N/2$, and packing applies. In a solvable group a minimal normal subgroup has prime order; if that prime is $2$, the induced group on the blocks supplies an odd prime.
+
+\paragraph{All vertex-transitive graphs (Theorem~\ref{thm:R3}).} Primitive of rank $2$: the graph is complete. Rank $3$: the graph is strongly regular with $\mu=1$, which is impossible at these orders. Other primitive groups: by the Du--Tian--Yu tables the degree is triangular or bounded; triangular degree gives the fixed-norm equation $(2a+1)^2-2(2q+1)^2=15$, hence only $O(\log X)$ terms. Imprimitive quasiprimitive: by the Yu--Zhou list the order is resonant, or a cross edge forces degree above $q+1$. Not quasiprimitive: an intransitive minimal normal subgroup has orbits of size $rp$, $2$, an odd prime, or $2s$, and each case ends in packing, a parity contradiction for an odd abelian two-sheeted cover, the doubly transitive bound $u=d(d-1)+1$, or a Frattini lift to a semiregular $C_{rp}$. All exceptional parameter sets have size $o(X/\log X)$.
+
+\section{Carried hypotheses}\label{sec:carried}
+
+The following results are cited, not proved here.
+\begin{itemize}
+\item Lemke Oliver \cite{LO}: almost-prime values of quadratics, with the count $\gg x/\log x$. Used in both theorems.
+\item Burnside's theorem on transitive groups of prime degree (see M\"uller \cite{Muller}); does not use CFSG. Used in both theorems.
+\item McKay--Praeger \cite{MP}, Theorem 1: orders $rp$ with non-Cayley vertex-transitive graphs. Uses CFSG. Theorem~\ref{thm:R3} only.
+\item Du--Tian--Yu \cite{DTY}, \S3, Tables 1--2 and Lemmas 3.12--3.14, built on Gamble--Praeger: primitive groups of degree $2rs$. Uses CFSG. Theorem~\ref{thm:R3} only.
+\item Yu--Zhou \cite{YZ}, Theorem 1.1, Table 1, Lemma 3.2(5)(a), Proposition 2.11: quasiprimitive imprimitive groups of degree $2pq$. Uses CFSG. \textbf{This is a preprint and has not been refereed.} Only the action list is used. Theorem~\ref{thm:R3} only.
+\end{itemize}
+
+\section{Checks}
+
+Each proof was read line by line by a referee who did not write it. A separate program with exact integer arithmetic recounted the exclusions for $0\le j<3000$ ($q\le5{,}290{,}976$):
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Criterion & Count\\
+\midrule
+Cayley graphs excluded & 2{,}101\\
+Solvable transitive excluded & 1{,}671\\
+All vertex-transitive excluded & 1{,}669\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These are counts of sufficient conditions, not of graphs. The smallest resonant index is $j=95$.
+
+Lean~4 (v4.33.1, Mathlib \texttt{0df444a}) checks Lemma~\ref{lem:half} and the finite arithmetic: progression residues, the discriminant and Pell identities, the packing inequalities, the Cayley outside-fibre injection, the quotient-codegree bound, the odd-cover parity sum, and the rank-three and two-point-block arithmetic. Every theorem uses only the standard axioms. Lean does not cover the sieve, the Pell counts, the group-theoretic reductions or the cited classifications.
+
+\section{Open}
+
+\begin{itemize}
+\item (ii) itself, for every $c>0$.
+\item Whether a $C_4$-free graph of minimum degree $q-1$ on $q^2+q+1+s$ vertices ($s=1,2$) forces a projective plane of order $q+1$ or $q+2$. On the progression this would give (ii) at $c=\tfrac12$ (checked in Lean as a conditional implication).
+\item Theorem~\ref{thm:R3} without the Yu--Zhou preprint.
+\end{itemize}
+
+\paragraph{Prior work.} A search of erdosproblems.com and arXiv on 4 December 2026 found no earlier statement of Theorems~\ref{thm:R2} or \ref{thm:R3}. This is a negative search, not a priority claim. The minimum-degree reformulation is classical (see also Erd\H{o}s Problem \#85).
+
+\begin{thebibliography}{99}
+\bibitem{BEFRS} S.~A. Burr, P.~Erd\H{o}s, R.~J. Faudree, C.~C. Rousseau, R.~H. Schelp, Some complete bipartite graph--tree Ramsey numbers, in \emph{Graph theory in memory of G.~A. Dirac}, 1989, 79--89.
+\bibitem{BR} R.~H. Bruck, H.~J. Ryser, The nonexistence of certain finite projective planes, \emph{Canad. J. Math.} 1 (1949) 88--93.
+\bibitem{DTY} S.~Du, Y.~Tian, H.~Yu, Hamilton cycles in primitive graphs of order $2rs$, \emph{Ars Math. Contemp.} 23 (2023) \#P3.05.
+\bibitem{EP552} T.~F. Bloom, Erd\H{o}s Problem \#552, \url{https://www.erdosproblems.com/552}.
+\bibitem{LO} R.~J. Lemke Oliver, Almost-primes represented by quadratic polynomials, \emph{Acta Arith.} 151 (2012) 241--261.
+\bibitem{MP} B.~D. McKay, C.~E. Praeger, Vertex-transitive graphs which are not Cayley graphs, II, \emph{J. Graph Theory}.
+\bibitem{Muller} P.~M\"uller, Permutation groups of prime degree, a quick proof of Burnside's theorem, arXiv:math/0310200.
+\bibitem{Parsons} T.~D. Parsons, Ramsey graphs and block designs. I, \emph{Trans. Amer. Math. Soc.} 209 (1975) 33--44.
+\bibitem{YZ} H.~Yu, T.~Zhou, On Hamilton cycles in quasiprimitive graphs of order $2pq$, arXiv:2610.35976v1 (2026), preprint.
+\bibitem{ZCC} X.~Zhang, Y.~Chen, T.~C.~E. Cheng, Polarity graphs and Ramsey numbers for $C_4$ versus stars, \emph{Discrete Math.} 340 (2017) 655--660.
+\end{thebibliography}
+
+\end{document}
