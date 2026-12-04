@@ -5,8 +5,8 @@ does not use Menon's preprint. Paper (6 pages): [paper/hs40319.pdf](paper/hs4031
 [shell/NONSOLVABLE40319.md](shell/NONSOLVABLE40319.md). The first order not covered is 40,320 (six pairs).
 
 *Checking.* "Rechecked" below means: an agent that did not write the proof checked it, and separate code redid
-every computation. It is not journal peer review. Theorems S, 6 and 10 are Lean-checked (standard axioms); the
-other lemmas and the per-group constants are paper proofs plus exact computation.
+every computation. It is not journal peer review. Theorems S, 6, 9′, 10 and 11 are Lean-checked (standard
+axioms); the other lemmas, the per-group constants and the GAP conditions are paper proofs plus exact computation.
 
 | Result | Scope | Status |
 |---|---|---|
@@ -14,7 +14,7 @@ other lemmas and the per-group constants are paper proofs plus exact computation
 | [NONSOLVABLE20000.md](shell/NONSOLVABLE20000.md) | Every non-solvable group, order ≤ 20,000 (Theorem N20000) | Paper lemmas + exact computation, rechecked |
 | [NONSOLVABLE.md](shell/NONSOLVABLE.md) | Every non-solvable group, order ≤ 6,719 (Theorem N) | Theorem S certificates, paper lemmas, rechecked |
 | [This page, below](#statement) | Every group of order ≤ 5,000; solvable groups of six orders via Menon (unrefereed) | Computer-assisted, two implementations |
-| [SHELL.md](shell/SHELL.md) | Cores A5, SL(2,5), A6, SL(2,9), 3.A6, Perf(1920,4) at {2,3,5}-smooth order | Lean |
+| [SHELL.md](shell/SHELL.md) | Cores A5, SL(2,5), A6, SL(2,9), 3.A6, Perf(1920,4) at {2,3,5}-smooth order | Theorem 6 in Lean; condition (\*) by GAP |
 | [CORES.md](shell/CORES.md) | Every nonabelian simple core of order ≤ 20,160 and its perfect central covers, under a prime condition | Theorem S in Lean; row constants on paper |
 | [MIXED.md](shell/MIXED.md) | Mixed-prime quotients (Theorems 9′, 10, 11) | Theorems in Lean; Lemma 12 constants and LP certificates on paper |
 | [LARGEPRIMES.md](shell/LARGEPRIMES.md) | Cores A5, SL(2,5), A6 when 7 ∤ \|G\| (Theorem L) | Paper + exact computation, rechecked |
