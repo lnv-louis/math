@@ -61,3 +61,4 @@ results:
   herzog-schonheim-nonsolvable-6719: programs/herzog-schonheim/shell/NONSOLVABLE.md
   herzog-schonheim-prime7: programs/herzog-schonheim/shell/PRIME7.md
   herzog-schonheim-nonsolvable-20000: programs/herzog-schonheim/shell/NONSOLVABLE20000.md
+  erdos552-vertex-transitive: programs/erdos552/PARTIAL552.md

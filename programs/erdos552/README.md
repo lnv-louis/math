@@ -1,0 +1,25 @@
+# Erdős #552(ii): C4 versus stars
+
+Is it true that for every c > 0 there are infinitely many n with
+R(C4, K_{1,n}) ≤ n + √n − c? Erdős offered $100 for this second question.
+It is **open**. This folder proves no case of it.
+
+[Problem page](https://www.erdosproblems.com/552)
+
+| File | Purpose |
+| --- | --- |
+| [PARTIAL552.md](PARTIAL552.md) | Front page: the reformulation, Theorems R2 and R3, carried hypotheses, finite check, references |
+| [symmetric_forcing.md](symmetric_forcing.md) | Two-fibre packing for semiregular abelian groups and large primes |
+| [cayley_forcing.md](cayley_forcing.md) | Cayley graphs on N = q²+q+2, q = 740+1764j: degree ≤ q−2 at ≫ X/log X values |
+| [vt_prime_blocks.md](vt_prime_blocks.md) | Solvable transitive groups (R2), without CFSG |
+| [vt_nonsolvable.md](vt_nonsolvable.md) | All vertex-transitive graphs (R3), conditional on CFSG and the Yu–Zhou preprint |
+| [check552.py](check552.py) | Independent recount for j < 3000, exact integers (`python3 -B check552.py`, under 1 s) |
+| [verify_symmetric_forcing.py](verify_symmetric_forcing.py) | Original checker for the same counts (`python3 -B verify_symmetric_forcing.py`, about 8 s) |
+| [lean/HalfSaving.lean](lean/HalfSaving.lean) | Lean: infinitely many deficit-two orders ⇔ (ii) at c = ½ (Lean 4.33.1, Mathlib `0df444a`) |
+| [lean/referee/](lean/referee/) | Lean: finite and arithmetic steps of R2 and R3 (Lean 4.19.0) |
+
+Status of the proofs: each theorem was checked line by line by a referee
+who did not write it. The counts for j < 3000 were recomputed by a second,
+separate program (2,101 / 1,671 / 1,669 exclusions). Lean covers only the
+finite steps. The sieve, the group theory and the cited classifications
+are paper proofs.

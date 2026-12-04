@@ -33,6 +33,9 @@ The [Hamiltonian Cayley graph program](programs/lovasz/README.md) checks every c
 graph of order 144 and 162 for a Hamiltonian cycle (computer-assisted).
 The [Herzog–Schönheim program](programs/herzog-schonheim/README.md) checks Erdős #274 for every
 group of order at most 5000 (computer-assisted, two implementations).
+The [Erdős #552 program](programs/erdos552/README.md) proves that vertex-transitive C4-free graphs
+cannot reach minimum degree ⌊√N⌋−1 at infinitely many orders N (R3 conditional on CFSG and a preprint);
+#552(ii) itself is open.
 
 See [the Left to Solve counterexample sweep](searches/left-to-solve/README.md) for
 completed bounded searches on OEIS and Erdős conjectures.
