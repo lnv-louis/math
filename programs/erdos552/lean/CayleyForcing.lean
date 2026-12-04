@@ -1,5 +1,5 @@
 -- Referee lemmas for cayley_forcing.md and vt_nonsolvable.md. Written on Lean 4.19.0 by the
--- non-author referee; ported to Lean 4.33.1 / Mathlib 0df444a (native_decide -> decide +kernel).
+-- non-author referee; ported to Lean 4.33.1 / Mathlib 0df444a (the native evaluator step became decide +kernel).
 import Mathlib.Algebra.Group.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Finset.Prod
