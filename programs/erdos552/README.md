@@ -8,6 +8,7 @@ It is **open**. This folder proves no case of it.
 
 | File | Purpose |
 | --- | --- |
+| [paper/e552.pdf](paper/e552.pdf) | Readable 4-page paper (LaTeX source alongside) |
 | [PARTIAL552.md](PARTIAL552.md) | Front page: the reformulation, Theorems R2 and R3, carried hypotheses, finite check, references |
 | [symmetric_forcing.md](symmetric_forcing.md) | Two-fibre packing for semiregular abelian groups and large primes |
 | [cayley_forcing.md](cayley_forcing.md) | Cayley graphs on N = q²+q+2, q = 740+1764j: degree ≤ q−2 at ≫ X/log X values |
