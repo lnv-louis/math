@@ -11,7 +11,9 @@ programs:
   lovasz: programs/lovasz/README.md
   herzog-schonheim: programs/herzog-schonheim/README.md
   erdos552: programs/erdos552/README.md
+  coulangeon-lazzarini: programs/coulangeon-lazzarini/README.md
 results:
+  coulangeon-lazzarini-verification: programs/coulangeon-lazzarini/README.md#verdict
   frankl-f4-traces: programs/frankl/RESULTS.md#f4--fiber-corrected-trace-tests
   frankl-f4-sparse-traces: programs/frankl/RESULTS.md#f4--sparse-and-non-injective-traces
   frankl-f4-good-traces: programs/frankl/RESULTS.md#f4--existence-of-good-traces
