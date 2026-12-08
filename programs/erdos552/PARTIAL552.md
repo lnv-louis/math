@@ -246,7 +246,7 @@ recorded here.
 - S. A. Burr, P. Erdős, R. J. Faudree, C. C. Rousseau, R. H. Schelp, Some complete bipartite graph–tree Ramsey numbers, in *Graph theory in memory of G. A. Dirac* (Sandbjerg, 1985), 1989, 79–89. MR 975993.
 - P. Erdős, Some of my favourite problems on cycles and colourings, *Tatra Mt. Math. Publ.* (1996) 7–9. MR 1402943.
 - T. D. Parsons, Ramsey graphs and block designs. I, *Trans. Amer. Math. Soc.* 209 (1975) 33–44, doi:10.1090/S0002-9947-1975-0396317-X. MR 396317.
-- X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for $C_4$ versus stars, *Finite Fields Appl.* (2017) 73–85, doi:10.1016/j.ffa.2016.11.012; Polarity graphs and Ramsey numbers for $C_4$ versus stars, *Discrete Math.* (2017) 655–660, doi:10.1016/j.disc.2016.12.005.
+- X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for $C_4$ versus stars, *Finite Fields Appl.* 45 (2017) 73–85, doi:10.1016/j.ffa.2016.11.012; Polarity graphs and Ramsey numbers for $C_4$ versus stars, *Discrete Math.* 340 (2017) 655–660, doi:10.1016/j.disc.2016.12.005.
 - Y. Wu, Y. Sun, R. Zhang, S. P. Radziszowski, Ramsey numbers of $C_4$ versus wheels and stars, *Graphs Combin.* (2015) 2437–2446. MR 3417246.
 - R. J. Lemke Oliver, Almost-primes represented by quadratic polynomials, *Acta Arith.* 151 (2012) 241–261, doi:10.4064/aa151-3-2.
 - H. Iwaniec, Almost-primes represented by quadratic polynomials, *Invent. Math.* (1978), doi:10.1007/BF01578070 (background; metadata not checked here).

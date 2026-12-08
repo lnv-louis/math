@@ -14,6 +14,7 @@ It is **open**. This folder proves no case of it.
 | [cayley_forcing.md](cayley_forcing.md) | Cayley graphs on N = q²+q+2, q = 740+1764j: degree ≤ q−2 at ≫ X/log X values |
 | [vt_prime_blocks.md](vt_prime_blocks.md) | Solvable transitive groups (R2), without CFSG |
 | [vt_nonsolvable.md](vt_nonsolvable.md) | All vertex-transitive graphs (R3), conditional on CFSG and the Yu–Zhou preprint |
+| [values/STAR_VALUES.md](values/STAR_VALUES.md) | f(83) = 93, f(102) = 113, f(51) = 59 for f(n) = R(C4, K_{1,n}), with witnesses and [checker](values/check_values.py) |
 | [check552.py](check552.py) | Independent recount for j < 3000, exact integers (`python3 -B check552.py`, under 1 s) |
 | [verify_symmetric_forcing.py](verify_symmetric_forcing.py) | Original checker for the same counts (`python3 -B verify_symmetric_forcing.py`, about 8 s) |
 | [lean/HalfSaving.lean](lean/HalfSaving.lean) | Lean: infinitely many deficit-two orders ⇔ (ii) at c = ½ (Lean 4.33.1, Mathlib `0df444a`) |

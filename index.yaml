@@ -73,3 +73,4 @@ results:
   herzog-schonheim-paper-20000: programs/herzog-schonheim/paper/hs20000.pdf
   herzog-schonheim-paper-40319: programs/herzog-schonheim/paper/hs40319.pdf
   erdos552-paper: programs/erdos552/paper/e552.pdf
+  erdos552-star-values: programs/erdos552/values/STAR_VALUES.md
