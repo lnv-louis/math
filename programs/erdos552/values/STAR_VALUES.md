@@ -34,6 +34,8 @@ Take m ∈ {7, 9} and k = m + 1. Suppose G is k-regular, C4-free, on N = m² + m
 
 At m = 9 this gives f(83) ≤ 93, and at m = 7 it gives f(51) ≤ 59.
 
+Theorem 2 is the case m ∈ {7, 9} of a general result for odd m, proved in [ODD_M.md](ODD_M.md).
+
 ## Lower bounds
 
 - **n = 83:** [witness92.edges](witness92.edges) is a 9-regular C4-free graph on 92 vertices, so f(83) ≥ 93.
@@ -52,8 +54,8 @@ Searched sources:
 - The Chen–Zhang–Zhang survey (2025), read in full.
 - Wu, Sun and Radziszowski (2015), author preprint (its Table 2).
 - Zhang, Chen and Cheng (2017), both papers: abstracts and the survey only.
-- Wu, Sun, Zhang and Radziszowski (2015): abstract only.
-- Parsons (1975, 1976): only through the survey's citations.
+- Wu, Sun, Zhang and Radziszowski (2015): abstract only (later read in full; see [ODD_M.md](ODD_M.md)).
+- Parsons (1975, 1976): only through the survey's citations (later read; see [ODD_M.md](ODD_M.md)).
 - erdosproblems.com #552 and #85 with the forum thread.
 - OEIS A006672.
 
