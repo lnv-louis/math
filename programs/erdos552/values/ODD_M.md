@@ -10,7 +10,7 @@ For even m ≥ 4 the same bound holds by parity. This is a special case of Boza'
 
 - **Not covered:** m = 11 and odd m with m + 1 = s² (m = 15, 35, 63, 99, …). These cases are undecided.
 - **Known failure:** at m = 3 (= 2² − 1) the bound really fails, since f(11) = 16 (OEIS A006672).
-- **Earlier cases:** [STAR_VALUES.md](STAR_VALUES.md), Theorem 2, is the case m ∈ {7, 9}. It gives f(51) = 59 and f(83) = 93.
+- **Earlier cases:** m = 5 gives f(27) ≤ 33, which is Boza's Theorem 10 (v2), proved there by an edge count. [STAR_VALUES.md](STAR_VALUES.md), Theorem 2, is the case m ∈ {7, 9}. It gives f(51) = 59 and f(83) = 93.
 - **Exact values:** with a polarity-graph construction this gives f(q² − 2q + 3) = q² − q + 3 for q = 2^r with r odd, r ≥ 3. For example f(963) = 995. See the Corollary below.
 - **Other instances:** m = 13 gives f(171) ≤ 185, and m = 17 gives f(291) ≤ 309. Their lower bounds are open.
 
@@ -43,7 +43,7 @@ Let K = Q(α); it has O_K = Z[α]. By Capelli's lemma, Q_d is irreducible iff m 
   - *n₁ > 1, conclusion.* But m − α ≡ 1 + ζ + ζ⁻¹ ≡ (1 + ω + ω⁻¹) + π(ω⁻¹ − ω) mod 𝔓². Its π-digit ω⁻¹ − ω is nonzero mod 𝔓, because ω̄ has odd order n₁ > 1, so ω̄² ≠ 1.
 - **(b) d odd.**
   - *Lift to mod 4.* Here 2 is unramified, so O_K/2 is a product of finite fields of characteristic 2. Square roots mod 2 are therefore unique. Let h = (d + 1)/2 and α_h = ζ^h + ζ^{−h}, so α_h² = α + 2. If γ² = m − α, then γ ≡ 1 + α_h mod 2. Since γ is fixed mod 2, γ² is fixed mod 4: γ² ≡ (1 + α_h)² = 3 + α + 2α_h mod 4. Hence (m − 3)/2 ≡ α + α_h mod 2.
-  - *Field equation.* In a residue field, write c ∈ F₂ for (m − 3)/2 mod 2 and b = ā_h, so b² = ā. Then b² + b = c, so b ∈ F₄ and ā ∈ F₄. Now ζ̄ is a root of x² − āx + 1, so ζ̄ ∈ F₁₆. As ζ̄ has order d, d | 15.
+  - *Field equation.* In a residue field, write c ∈ F₂ for (m − 3)/2 mod 2 and b = ᾱ_h, so b² = ā. Then b² + b = c, so b ∈ F₄ and ā ∈ F₄. Now ζ̄ is a root of x² − āx + 1, so ζ̄ ∈ F₁₆. As ζ̄ has order d, d | 15.
   - *d = 15.* ā ∈ F₄ means ζ̄⁴ + ζ̄⁻⁴ = ζ̄ + ζ̄⁻¹, so ζ̄³ = 1 or ζ̄⁵ = 1. That is impossible.
   - *d = 5.* ā is a root of y² + y + 1, so b ∉ F₂, which forces c = 1 and m ≡ 1 (mod 4). Use the norm instead. The norm of m − α is P₅(m) = m² + m − 1, which lies strictly between m² and (m + 1)², so it is not a square.
 - **(c) d ≡ 2 (mod 4), d = 2n₁.** Here α = −α′ with α′ = 2cos(2πj′/n₁) in the same field, so m − α = m + α′. The argument of (b) with α′ in place of −α gives (m − 3)/2 ≡ α′_h mod 2. So ā′ ∈ F₂, ζ̄ ∈ F₄ and n₁ | 3, i.e. φ(d) ≤ 2.
@@ -118,25 +118,27 @@ A graph for m = 11 would be 12-regular and C4-free on 135 vertices. We have neit
 - **Step 5.** The odd m in [3, 200000] passing the trace and parity tests are exactly 3, 11, and s² − 1 for even s.
 - **Lemma.** For q = 4, 8, 16, 32 it builds the graph and checks the vertex count, minimum degree q − 1, and C4-freeness.
 
-Status: paper proofs, checked step by step by a non-author agent with its own code. It was not checked by a human expert, and nothing here is in Lean.
+Status: paper proofs. Two non-author agents checked them step by step: one checked an earlier draft of Steps 0–5 with its own code, and one checked this text by hand. The Lemma's construction was re-checked with independent code. It was not checked by a human expert, and nothing here is in Lean.
 
 ## Literature
 
 We could not find this theorem in the literature. This is a negative search result, not a priority claim.
 
 - **Read:**
-  - Parsons (1975), in full, and Parsons (1976, Aequationes).
+  - Parsons (1975), in full, and Parsons (1976, Aequationes): Ramsey sections in full, the rest skimmed.
   - Boza, arXiv:2409.12770 v1 and v2.
   - Radziszowski's survey DS1.
   - The Chen–Zhang–Zhang survey (2025).
-  - Wu, Sun and Radziszowski (2015).
+  - Wu, Sun, Zhang and Radziszowski (2015), in full.
+  - Wu, Sun and Radziszowski (2015): preprint, theorem list and Table 2 only.
   - Philbrook and Peet, arXiv:2404.17514.
   - Davydov et al., arXiv:1203.0709.
 - **Not read (abstracts or secondhand only):**
   - Zhang–Chen–Cheng (2017, both papers).
   - Parsons, JCTA 20 (1976).
   - Gropp (1992, 1993).
-- **Boza's Remark 12.** He observes f(n) ≥ n + ⌈√n⌉ for n ≤ 82 (computational, not a theorem). If it held at n = m² + 2, the theorem would give f(m² + 2) = m² + m + 3 exactly.
+- **The exact values.** We did not find f(q² − 2q + 3) = q² − q + 3 in the sources read. The Lemma's construction is a standard deletion from ER_q, and we make no claim that it is new. Parsons (1976, Aequationes, §7) deletes points from the polarity graph for q = 2^a at n = q² − k with k ≤ q − 1 or k = q + 1. Our case is k = 2q − 3. The full Zhang–Chen–Cheng papers and Parsons' JCTA paper (1976), which we did not read, may contain it.
+- **Boza's Remark 12 (v2).** He observes f(n) ≥ n + ⌈√n⌉ for n ≤ 82 (computational, not a theorem). If it held at n = m² + 2, the theorem would give f(m² + 2) = m² + m + 3 exactly.
 
 ## References
 

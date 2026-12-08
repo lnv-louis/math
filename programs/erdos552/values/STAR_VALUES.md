@@ -54,8 +54,8 @@ Searched sources:
 - The Chen–Zhang–Zhang survey (2025), read in full.
 - Wu, Sun and Radziszowski (2015), author preprint (its Table 2).
 - Zhang, Chen and Cheng (2017), both papers: abstracts and the survey only.
-- Wu, Sun, Zhang and Radziszowski (2015): abstract only.
-- Parsons (1975, 1976): only through the survey's citations.
+- Wu, Sun, Zhang and Radziszowski (2015): abstract only (later read in full; see [ODD_M.md](ODD_M.md)).
+- Parsons (1975, 1976): only through the survey's citations (later read; see [ODD_M.md](ODD_M.md)).
 - erdosproblems.com #552 and #85 with the forum thread.
 - OEIS A006672.
 
