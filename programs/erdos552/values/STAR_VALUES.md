@@ -5,7 +5,7 @@ Write f(n) = R(C4, K_{1,n}). Then f(n) > N exactly when some C4-free graph on N 
 | n | f(n) | lower bound | upper bound |
 | --- | --- | --- | --- |
 | 83 | **93** | [witness92.edges](witness92.edges) | Theorem 2 (eigenvalues) |
-| 102 | **113** | [witness112.edges](witness112.edges) | Theorem 1 (parity) |
+| 102 | **113** | [witness112.edges](witness112.edges) | Boza, arXiv v1, Prop. 12 (parity; Theorem 1 below) |
 | 51 | **59** | Boza's table (59) | Theorem 2 with m = 7 |
 
 None of these n gives a saving for Erdős #552(ii), since f(n) > n + √n in each case. Erdős #552(ii) is still open.
@@ -18,7 +18,7 @@ Let n = m² + 2 and N = m² + m + 3 with m ≥ 3. Suppose G is C4-free on N vert
 
 ## Theorem 1: f(m² + 2) ≤ m² + m + 3 when m ≥ 4 is even
 
-This is elementary and may well be folklore. We did not find it in the sources we could read in full. Zhang–Chen–Cheng (2017) and Wu–Sun–Zhang–Radziszowski (2015) we saw only as abstracts and through the Chen–Zhang–Zhang survey, and Parsons only secondhand.
+This is a special case of Boza's Theorem 5 in arXiv:2409.12770v1 (2024). His Proposition 12 there states f(102) ≤ 113. Version 2 of that paper drops both, and an earlier version of this page missed them.
 
 By the lemma, a counterexample would be (m+1)-regular on m² + m + 3 vertices. Both numbers are odd, so the degree sum is odd, which is impossible. At m = 10 this gives f(102) ≤ 113.
 
@@ -44,11 +44,11 @@ At m = 9 this gives f(83) ≤ 93, and at m = 7 it gives f(51) ≤ 59.
 
 ## Literature
 
-We could not find these values in the literature. This is a negative search result, not a priority claim.
+The upper bound f(102) ≤ 113 is Boza's (arXiv v1, Prop. 12). Apart from that, we could not find these values in the literature. This is a negative search result, not a priority claim.
 
 Searched sources:
 - Radziszowski's dynamic survey DS1, revision 18 (Table IVa ends at n = 41).
-- Boza, arXiv:2409.12770v2 (table to n = 82; f(51) listed as 59 or 60).
+- Boza, arXiv:2409.12770v2 (table to n = 82; f(51) listed as 59 or 60) and v1 (Theorem 5, Prop. 12).
 - The Chen–Zhang–Zhang survey (2025), read in full.
 - Wu, Sun and Radziszowski (2015), author preprint (its Table 2).
 - Zhang, Chen and Cheng (2017), both papers: abstracts and the survey only.
@@ -59,13 +59,13 @@ Searched sources:
 
 For n = 102, the value 113 is what the Zhang–Chen–Cheng family f(q(q−1) − t) = q² − t (q an odd prime power) gives at q = 11, t = 8. That is one step past their range t ≤ 6.
 
-The best published upper bounds we found are 94 for n = 83 and 114 for n = 102, both from f(n) ≤ n + ⌈√n⌉ + 1 (Parsons).
+The best published upper bound we found for n = 83 is 94, from f(n) ≤ n + ⌈√n⌉ + 1 (Parsons). For n = 102 it is 113 (Boza, arXiv v1).
 
 Status: Theorem 1 and the lemma are short and were checked by hand. Theorem 2 combines a paper argument with an exact sympy computation. Two separate sessions checked both parts. Nothing here is in Lean.
 
 ## References
 
-- L. Boza, Exact values and bounds for Ramsey numbers of C4 versus a star graph, arXiv:2409.12770v2.
+- L. Boza, Exact values and bounds for Ramsey numbers of C4 versus a star graph, arXiv:2409.12770 (v1 2024, v2 2026).
 - T. D. Parsons, Ramsey graphs and block designs. I, *Trans. Amer. Math. Soc.* 209 (1975) 33–44.
 - S. P. Radziszowski, Small Ramsey numbers, *Electron. J. Combin.* Dynamic Survey DS1.
 - X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for C4 versus stars, *Finite Fields Appl.* 45 (2017) 73–85.
