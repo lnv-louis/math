@@ -55,6 +55,8 @@ Searched sources:
 - erdosproblems.com #552 and #85 with the forum thread.
 - OEIS A006672.
 
+For n = 102, the value 113 is what the Zhang–Chen–Cheng family f(q(q−1) − t) = q² − t (q an odd prime power) gives at q = 11, t = 8. That is one step past their range t ≤ 6.
+
 The best published upper bounds we found are 94 for n = 83 and 114 for n = 102, both from f(n) ≤ n + ⌈√n⌉ + 1 (Parsons).
 
 Status: Theorem 1 and the lemma are short and were checked by hand. Theorem 2 combines a paper argument with an exact sympy computation. Two separate sessions checked both parts. Nothing here is in Lean.
@@ -64,4 +66,4 @@ Status: Theorem 1 and the lemma are short and were checked by hand. Theorem 2 co
 - L. Boza, Exact values and bounds for Ramsey numbers of C4 versus a star graph, arXiv:2409.12770v2.
 - T. D. Parsons, Ramsey graphs and block designs. I, *Trans. Amer. Math. Soc.* 209 (1975) 33–44.
 - S. P. Radziszowski, Small Ramsey numbers, *Electron. J. Combin.* Dynamic Survey DS1.
-- X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for C4 versus stars, *Finite Fields Appl.* (2017) 73–85.
+- X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for C4 versus stars, *Finite Fields Appl.* 45 (2017) 73–85.
