@@ -8,8 +8,11 @@ Part B (Step 3, uniform in m): in (Z/q)[x]/(P_d), q in {2, 4}, is m - x a square
   mod 4 only (d, m mod 4) = (5, 1) survives.
 Part C (Step 5): odd m in [3, 200000] that pass the trace and parity conditions are exactly
   {3, 11} and m = s^2 - 1 with s even.
+Part D (Lemma): for q = 4, 8, 16, 32, the graph built in the Lemma (ER_q minus the absolute line, its
+  pole, and q - 3 further points of a line through the pole) has q^2 - q + 2 vertices, minimum degree
+  >= q - 1, and every pair of vertices has at most one common neighbour (C4-free).
 
-Run: python3 -B check_odd_m.py   (about 6 s)
+Run: python3 -B check_odd_m.py   (about 7 s)
 """
 import itertools
 from math import gcd, isqrt
@@ -162,10 +165,46 @@ def part_c(mmax=200000):
     assert got == want
 
 
+def part_d(r):
+    q, irr = 1 << r, {2: 0b111, 3: 0b1011, 4: 0b10011, 5: 0b100101}[r]
+
+    def mul(a, b):
+        out = 0
+        while b:
+            if b & 1:
+                out ^= a
+            b >>= 1
+            a <<= 1
+            if a >> r:
+                a ^= irr
+        return out
+
+    pts = [(x, y, 1) for x in range(q) for y in range(q)] + [(x, 1, 0) for x in range(q)] + [(1, 0, 0)]
+    dot = lambda u, v: mul(u[0], v[0]) ^ mul(u[1], v[1]) ^ mul(u[2], v[2])
+    ell = {u for u in pts if dot(u, u) == 0}
+    p = (1, 1, 1)
+    assert len(ell) == q + 1 and p not in ell and all(dot(p, u) == 0 for u in ell)
+    w = min(ell)  # L = w^perp passes through p because w is on ell = p^perp
+    L = [u for u in pts if dot(u, w) == 0 and u != p and u not in ell]
+    assert len(L) == q - 1
+    V = [u for u in pts if u not in ell and u != p and u not in L[: q - 3]]
+    nb = {u: [v for v in V if v != u and dot(u, v) == 0] for u in V}
+    seen = set()
+    for u in V:
+        for a, b in itertools.combinations(nb[u], 2):
+            assert (a, b) not in seen  # a second common neighbour would close a C4
+            seen.add((a, b))
+    dmin = min(len(x) for x in nb.values())
+    assert len(V) == q * q - q + 2 and dmin >= q - 1
+    print(f"D: q = {q}: {len(V)} vertices, min degree {dmin}, C4-free, so f({q*q - 2*q + 3}) >= {q*q - q + 3}")
+
+
 for d in range(3, 400):  # P(d) has the right degree and vanishes at 2cos(2pi/d) to float precision
     from math import cos, pi
     assert len(P(d)) - 1 == phi(d) // 2 and abs(sum(c * (2 * cos(2 * pi / d)) ** i for i, c in enumerate(P(d)))) < 1e-6 * 4 ** len(P(d))
 part_c()
 part_b()
 part_a()
+for r in (2, 3, 4, 5):
+    part_d(r)
 print("all checks pass")

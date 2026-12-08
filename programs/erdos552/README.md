@@ -15,7 +15,7 @@ It is **open**. This folder proves no case of it.
 | [vt_prime_blocks.md](vt_prime_blocks.md) | Solvable transitive groups (R2), without CFSG |
 | [vt_nonsolvable.md](vt_nonsolvable.md) | All vertex-transitive graphs (R3), conditional on CFSG and the Yu–Zhou preprint |
 | [values/STAR_VALUES.md](values/STAR_VALUES.md) | f(83) = 93, f(102) = 113, f(51) = 59 for f(n) = R(C4, K_{1,n}), with witnesses and [checker](values/check_values.py) |
-| [values/ODD_M.md](values/ODD_M.md) | f(m²+2) ≤ m²+m+3 for odd m ≥ 5, except m = 11 and m + 1 a square, with [checker](values/check_odd_m.py) |
+| [values/ODD_M.md](values/ODD_M.md) | f(m²+2) ≤ m²+m+3 for odd m ≥ 5, except m = 11 and m + 1 a square; exact f(q²−2q+3) = q²−q+3 for q = 2^r, r odd ≥ 3; [checker](values/check_odd_m.py) |
 | [check552.py](check552.py) | Independent recount for j < 3000, exact integers (`python3 -B check552.py`, under 1 s) |
 | [verify_symmetric_forcing.py](verify_symmetric_forcing.py) | Original checker for the same counts (`python3 -B verify_symmetric_forcing.py`, about 8 s) |
 | [lean/HalfSaving.lean](lean/HalfSaving.lean) | Lean: infinitely many deficit-two orders ⇔ (ii) at c = ½ (Lean 4.33.1, Mathlib `0df444a`) |

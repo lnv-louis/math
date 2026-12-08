@@ -11,7 +11,8 @@ For even m ≥ 4 the same bound holds by parity. This is a special case of Boza'
 - **Not covered:** m = 11 and odd m with m + 1 = s² (m = 15, 35, 63, 99, …). These cases are undecided.
 - **Known failure:** at m = 3 (= 2² − 1) the bound really fails, since f(11) = 16 (OEIS A006672).
 - **Earlier cases:** [STAR_VALUES.md](STAR_VALUES.md), Theorem 2, is the case m ∈ {7, 9}. It gives f(51) = 59 and f(83) = 93.
-- **Next new instances:** m = 13 gives f(171) ≤ 185, and m = 17 gives f(291) ≤ 309. Their lower bounds are open.
+- **Exact values:** with a polarity-graph construction this gives f(q² − 2q + 3) = q² − q + 3 for q = 2^r with r odd, r ≥ 3. For example f(963) = 995. See the Corollary below.
+- **Other instances:** m = 13 gives f(171) ≤ 185, and m = 17 gives f(291) ≤ 309. Their lower bounds are open.
 
 ## Proof
 
@@ -66,6 +67,38 @@ So for φ(d) ≥ 4, Q_d is irreducible and even. The characteristic polynomial o
 
 The method is that of Parsons (1975, Lemma 4). There n = q² + 1 and C is a perfect matching. Here C is 2-regular, which brings in the cyclotomic fields of Step 3.
 
+## Exact values for m = 2^r − 1, r odd
+
+**Lemma (lower bound).** Let q = 2^r ≥ 4. There is a C4-free graph on q² − q + 2 vertices with minimum degree q − 1. Hence f(q² − 2q + 3) ≥ q² − q + 3.
+
+*Proof.*
+
+- **The polarity graph.** Let ER_q have the points of PG(2, q) as vertices, with u ~ v iff u ≠ v and u·v = xx′ + yy′ + zz′ = 0. Two distinct points have exactly one point in u^⊥ ∩ v^⊥, so ER_q is C4-free.
+- **Absolute points.** Since q is even, u·u = (x + y + z)². So the absolute points (u·u = 0) form the line ℓ: x + y + z = 0. Its pole is p = (1 : 1 : 1), and p·p = 1, so p is not absolute. A non-absolute point has degree q + 1.
+- **Delete ℓ and p.** Take a remaining point v. It is non-absolute and v ≠ p, so v^⊥ ≠ ℓ meets ℓ in one point. Also v is not adjacent to p, since v ∉ ℓ = p^⊥. So v has degree q in what remains, which is q² − 1 points.
+- **Delete q − 3 more points.** Take a line L through p. It meets ℓ in one point, so it has q − 1 points outside ℓ ∪ {p}. Delete any q − 3 of them.
+  - Suppose a remaining v were adjacent to two deleted points u, u′ of L. Then v ∈ u^⊥ ∩ u′^⊥, so v is the pole of L.
+  - But p ∈ L puts the pole of L on p^⊥ = ℓ, and ℓ was deleted.
+  - So each remaining point loses at most one more neighbour.
+- **Count.** There are q² + q + 1 − (q + 1) − 1 − (q − 3) = q² − q + 2 points left, with minimum degree at least q − 1. With n = q² − 2q + 3 we get N − n = q − 1, so f(n) > q² − q + 2. ∎
+
+**Corollary.** For q = 2^r with r odd and r ≥ 3,
+
+  f(q² − 2q + 3) = q² − q + 3.
+
+*Proof.* Put m = q − 1, so q² − 2q + 3 = m² + 2 and q² − q + 3 = m² + m + 3. Then m is odd and m ≥ 7. Also m ≠ 11, and m + 1 = 2^r is not a square because r is odd. The Theorem gives the upper bound and the Lemma the lower bound. ∎
+
+| r | q | f(q² − 2q + 3) |
+| --- | --- | --- |
+| 3 | 8 | f(51) = 59 (as in [STAR_VALUES.md](STAR_VALUES.md)) |
+| 5 | 32 | f(963) = 995 |
+| 7 | 128 | f(16131) = 16259 |
+
+For even r the Lemma still gives f(q² − 2q + 3) ≥ q² − q + 3, but m = q − 1 = s² − 1 is not covered by the Theorem. So f(q² − 2q + 3) ∈ {q² − q + 3, q² − q + 4}. At q = 4 the larger value holds, since f(11) = 16.
+
+- **Background.** The Zhang–Chen–Cheng (2017) abstract lists f((q − 1)² + t) = (q − 1)² + q + t for q ≥ 4 even and t = 1, 0, −2. The Corollary is t = 2 for q = 2^r with r odd. Their abstract also builds a C4-free graph on q² − 1 vertices; we have not seen whether it is the same graph as ER_q minus ℓ and p.
+- **Erdős #552(ii).** Here f(n) = n + q > n + √n, so these values give no saving for #552(ii).
+
 ## Remark: the case m = 11
 
 Compute tr A³ in two ways.
@@ -78,13 +111,14 @@ A graph for m = 11 would be 12-regular and C4-free on 135 vertices. We have neit
 
 ## Checks
 
-[check_odd_m.py](check_odd_m.py) is pure Python and runs in about 6 s (`python3 -B check_odd_m.py`). It corroborates Steps 3 and 5; it is not part of the proof.
+[check_odd_m.py](check_odd_m.py) is pure Python and runs in about 7 s (`python3 -B check_odd_m.py`). It corroborates Steps 3 and 5 and the Lemma; it is not part of the proofs.
 
 - **Step 3, split primes.** For odd m ≤ 20001 and d ≤ 300 with φ(d) ≥ 4, it certifies that m − α is a non-square modulo a split prime. The only exception is (d, m) = (5, 1).
 - **Step 3, exact mod 4.** For each such d with deg P_d ≤ 12, it computes exactly in (Z/4)[x]/(P_d). Mod 2, m − α fails to be a square exactly when 4 | d. Mod 4, the only survivor is (d, m mod 4) = (5, 1).
 - **Step 5.** The odd m in [3, 200000] passing the trace and parity tests are exactly 3, 11, and s² − 1 for even s.
+- **Lemma.** For q = 4, 8, 16, 32 it builds the graph and checks the vertex count, minimum degree q − 1, and C4-freeness.
 
-Status: paper proof, checked step by step by a non-author agent with its own code. It was not checked by a human expert, and nothing here is in Lean.
+Status: paper proofs, checked step by step by a non-author agent with its own code. It was not checked by a human expert, and nothing here is in Lean.
 
 ## Literature
 
@@ -108,7 +142,7 @@ We could not find this theorem in the literature. This is a negative search resu
 
 - L. Boza, Exact values and bounds for Ramsey numbers of C4 versus a star graph, arXiv:2409.12770 (v1 2024, v2 2026).
 - T. D. Parsons, Ramsey graphs and block designs. I, *Trans. Amer. Math. Soc.* 209 (1975) 33–44.
-- T. D. Parsons, *Aequationes Math.* 14 (1976) 167–189.
+- T. D. Parsons, Graphs from projective planes, *Aequationes Math.* 14 (1976) 167–189.
 - S. P. Radziszowski, Small Ramsey numbers, *Electron. J. Combin.* Dynamic Survey DS1.
 - X. Zhang, Y. Chen, T. C. E. Cheng, Some values of Ramsey numbers for C4 versus stars, *Finite Fields Appl.* 45 (2017) 73–85.
 - OEIS A006672.
