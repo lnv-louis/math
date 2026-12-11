@@ -113,16 +113,16 @@ A graph for m = 11 would be 12-regular and C4-free on 135 vertices. We have neit
 
 - **Lines.** By the remark, N(v) is a perfect matching of 6 edges. So the triangles are lines of 3 points, and each point is on 6 lines.
 - **Girth.** Two lines meet in at most one point, and no 3 or 4 lines close a cycle: a cycle of 3 lines gives an edge in two triangles, and a cycle of 4 gives a C4. So the incidence graph has girth at least 10.
-- **Distances.** A C-pair has no common neighbour and, as tr(AC) = 0, is not adjacent. So each point sees 12 points at distance 1, 120 at distance 2 (Step 1) and its 2 C-neighbours at distance 3.
-- **Count.** A generalized pentagon of order (2, 5) would have 1 + 12 + 120 = 133 points. It does not exist (Feit–Higman), and its collinearity graph would need A² = 11I + J, which fails the trace test. So the m = 11 graph is such a structure with exactly 2 extra points.
+- **Distances.** A C-pair has no common neighbour and, as tr(AC) = 0, is not adjacent. So each point v has 12 points at distance 1 and 120 at distance 2 (Step 1). Each C-neighbour w of v has a neighbour other than v's second C-neighbour, and that neighbour is within distance 2 of v. So both C-neighbours are at distance exactly 3.
+- **Count.** A generalized pentagon of order (2, 5) would have 1 + 12 + 120 = 133 points. It does not exist: a generalized n-gon with n odd has s = t, and its collinearity graph would need A² = 11I + J, which fails the trace test. So the m = 11 graph has the same local counts as a generalized pentagon of order (2, 5), plus 2 points at distance 3 from each point.
 
-**No Cayley graph.** If Cay(G, S) is C4-free and s, t ∈ S commute with t ∉ {s, s⁻¹}, then 1, s, st = ts, t is a C4. So S meets each abelian subgroup in at most one pair {s, s⁻¹}.
+**No Cayley graph.** Write Γ for the graph and H for a group. If Cay(H, S) is C4-free and s, t ∈ S commute with t ∉ {s, s⁻¹}, then 1, s, st = ts, t is a C4. So S meets each abelian subgroup in at most one pair {s, s⁻¹}.
 
-- By Sylow, both Sylow subgroups of a group of order 135 are normal, so G = P × Z₅ with |P| = 27.
-- If P is abelian, G is abelian and S has at most 2 elements.
-- If P is nonabelian, a central s would commute with all of S. Otherwise s lies in one of the 4 abelian subgroups C_P(x) × Z₅ (x ∉ Z(P)) that cover the non-central elements. So |S| ≤ 8 < 12.
+- By Sylow, both Sylow subgroups of a group H of order 135 are normal, so H = P × Z₅ with |P| = 27.
+- If P is abelian, H is abelian and S has at most 2 elements.
+- If P is nonabelian, a central s would commute with all of S, so |S| ≤ 2. Otherwise s lies in one of the 4 abelian subgroups C_P(x) × Z₅ (x ∉ Z(P)) that cover the non-central elements. So |S| ≤ 8 < 12.
 
-An exhaustive search over symmetric S in Heis(3) × Z₅ and (Z₉ ⋊ Z₃) × Z₅ agrees: no S of size 8, 10 or 12 has all 132 products st (t ≠ s⁻¹) distinct. A vertex-transitive non-Cayley graph is not excluded.
+An exhaustive search over symmetric S in Heis(3) × Z₅ and (Z₉ ⋊ Z₃) × Z₅ agrees: no S of size 8, 10 or 12 has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. The largest such S has size 6. A vertex-transitive non-Cayley graph is not excluded.
 
 ## Checks
 
