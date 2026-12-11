@@ -109,6 +109,33 @@ Compute tr A³ in two ways.
 
 A graph for m = 11 would be 12-regular and C4-free on 135 vertices. We have neither found one nor excluded it.
 
+**Structure.** Such a graph is the collinearity graph of a partial linear space with 135 points and 270 lines.
+
+- **Lines.** By the remark, N(v) is a perfect matching of 6 edges. So the triangles are lines of 3 points, and each point is on 6 lines.
+- **Girth.** Two lines meet in at most one point, and no 3 or 4 lines close a cycle: a cycle of 3 lines gives an edge in two triangles, and a cycle of 4 gives a C4. So the incidence graph has girth at least 10.
+- **Distances.** A C-pair has no common neighbour and, as tr(AC) = 0, is not adjacent. So each point v has 12 points at distance 1 and 120 at distance 2 (Step 1). Each C-neighbour w of v has a neighbour other than v's second C-neighbour, and that neighbour is within distance 2 of v. So both C-neighbours are at distance exactly 3.
+- **Count.** A generalized pentagon of order (2, 5) would have 1 + 12 + 120 = 133 points. It does not exist: a generalized n-gon with n odd has s = t, and its collinearity graph would need A² = 11I + J, which fails the trace test. So the m = 11 graph has the same local counts as a generalized pentagon of order (2, 5), plus 2 points at distance 3 from each point.
+
+**No Cayley graph.** Here H is a group; G is still the graph. If Cay(H, S) is C4-free and s, t ∈ S commute with t ∉ {s, s⁻¹}, then 1, s, st = ts, t is a C4. So S meets each abelian subgroup in at most one pair {s, s⁻¹}.
+
+- By Sylow, both Sylow subgroups of a group H of order 135 are normal, so H = P × Z₅ with |P| = 27.
+- If P is abelian, H is abelian and S has at most 2 elements.
+- If P is nonabelian, a central s would commute with all of S, so |S| ≤ 2. Otherwise s lies in one of the 4 abelian subgroups C_P(x) × Z₅ (x ∉ Z(P)) that cover the non-central elements. So |S| ≤ 8 < 12.
+
+An exhaustive search over symmetric S in Heis(3) × Z₅ and (Z₉ ⋊ Z₃) × Z₅ agrees: no S of size 8, 10 or 12 has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. The largest such S has size 6. A vertex-transitive non-Cayley graph is not excluded.
+
+## Remark: the case m = 15
+
+Here n = 227, N = 243 and k = 16. The Lemma at q = 16 gives f(227) ≥ 243, so f(227) ∈ {243, 244}. A 16-regular C4-free graph G on 243 vertices would give f(227) = 244. We have neither found one nor excluded it.
+
+**Structure.** Here μ = −1 and s = 4, so tr(AC) = k(2 − μ) = 48 and tr A³ = 3840.
+
+- **Triangles.** An edge uv has 1 − C_uv common neighbours. So an edge that is not a C-pair lies in exactly one triangle, and an edge that is a C-pair (a *bare* edge) lies in none. There are tr(AC)/2 = 24 bare edges and 640 triangles.
+- **Bare edges.** Let b(v) be the number of bare edges at v, so b(v) ≤ 2. The other 16 − b(v) neighbours of v pair up into triangles, so b(v) is even. If b(v) = 2, both C-neighbours w of v have b(w) ≥ 1, so b(w) = 2.
+- **Conclusion.** The 24 bare edges are exactly the C-edges of some C-cycles of total length 24. With them removed, G is the collinearity graph of a partial linear space with lines of size 3.
+
+**No Cayley graph.** Abelian groups are out, as for m = 11. [cayley_tables.g](cayley_tables.g) writes the tables of the 60 nonabelian groups of order 243 (GAP SmallGroups), and [cayley_search.c](cayley_search.c) searches each one exhaustively. No inverse-closed S of size 16, or even 14, has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. Size 12 occurs in 21 of the 60 groups, and no group allows more. A second implementation, written by a non-author agent, agrees.
+
 ## Checks
 
 [check_odd_m.py](check_odd_m.py) is pure Python and runs in about 7 s (`python3 -B check_odd_m.py`). It corroborates Steps 3 and 5 and the Lemma; it is not part of the proofs.
