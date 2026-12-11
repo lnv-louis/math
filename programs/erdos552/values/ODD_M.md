@@ -134,7 +134,7 @@ Here n = 227, N = 243 and k = 16. The Lemma at q = 16 gives f(227) ≥ 243, so f
 - **Bare edges.** Let b(v) be the number of bare edges at v, so b(v) ≤ 2. The other 16 − b(v) neighbours of v pair up into triangles, so b(v) is even. If b(v) = 2, both C-neighbours w of v have b(w) ≥ 1, so b(w) = 2.
 - **Conclusion.** The 24 bare edges are exactly the C-edges of some C-cycles of total length 24. With them removed, G is the collinearity graph of a partial linear space with lines of size 3.
 
-**No Cayley graph.** Abelian groups are out, as for m = 11. [cayley_tables.g](cayley_tables.g) writes the tables of the 60 nonabelian groups of order 243 (GAP SmallGroups), and [cayley_search.c](cayley_search.c) searches each one exhaustively. No inverse-closed S of size 16, or even 14, has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. Size 12 occurs in one group.
+**No Cayley graph.** Abelian groups are out, as for m = 11. [cayley_tables.g](cayley_tables.g) writes the tables of the 60 nonabelian groups of order 243 (GAP SmallGroups), and [cayley_search.c](cayley_search.c) searches each one exhaustively. No inverse-closed S of size 16, or even 14, has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. Size 12 occurs in 21 of the 60 groups, and no group allows more. A second implementation, written by a non-author agent, agrees.
 
 ## Checks
 
