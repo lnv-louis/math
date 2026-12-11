@@ -136,6 +136,24 @@ Here n = 227, N = 243 and k = 16. The Lemma at q = 16 gives f(227) ≥ 243, so f
 
 **No Cayley graph.** Abelian groups are out, as for m = 11. [cayley_tables.g](cayley_tables.g) writes the tables of the 60 nonabelian groups of order 243 (GAP SmallGroups), and [cayley_search.c](cayley_search.c) searches each one exhaustively. No inverse-closed S of size 16, or even 14, has all |S|(|S| − 1) products st (t ≠ s⁻¹) distinct and different from 1. Size 12 occurs in 21 of the 60 groups, and no group allows more. A second implementation, written by a non-author agent, agrees.
 
+## Cycle traces and vertex-transitivity
+
+Keep the notation of the proof, with m ≥ 5 and one square case: m − μ* = s². Let D_j = 2T_j(C/2), where T_j is the Chebyshev polynomial. On a C-cycle of length L, D_j has (u, x) entry equal to the number of signs ε = ±1 with x at position u + εj (mod L) along the cycle. So D_j ≥ 0, and D_j = 0 between different cycles.
+
+**Lemma.** For j ≥ 1, tr(A·D_j) = k(2 − 2T_j(μ*/2)).
+
+*Proof.* A and C share an eigenbasis, so tr(A·D_j) = Σ θ·2T_j(μ/2) over the common eigenvalues. The vector **1** gives 2k. Each θ fixes μ = m − θ², so the θ-eigenspace of A on **1**⊥ lies in the μ-eigenspace of C. For every μ other than μ*, θ and −θ have the same multiplicity (Step 3 for irrational μ; for rational non-square μ the two roots are conjugate), so these terms cancel. The square case gives 2T_j(μ*/2)·s(a − b) = −k·2T_j(μ*/2), since s(a − b) = −k. ∎
+
+**m = 11 (μ* = 2).** Every tr(A·D_j) is 0. So no edge of G joins two vertices of the same C-cycle.
+
+**m = 15 (μ* = −1).** tr(A·D_j) is 0 if 3 divides j, and 3k = 48 otherwise. At j = 1 this is 2·24, twice the number of bare edges.
+
+**Theorem (m = 15 is not vertex-transitive).** A graph for m = 15 is not vertex-transitive.
+
+*Proof.* C is defined by G (pairs with no common neighbour), so every automorphism of G preserves C and the number b(v) of bare edges at v. By the m = 15 remark, b(v) = 2 on exactly 24 of the 243 vertices and b(v) = 0 on the rest. ∎
+
+**m = 11, vertex-transitive.** Then all C-cycles have the same length L, and there are c = 135/L of them. The eigenvalue μ = 2 of C has multiplicity c − 1 = a + b on **1**⊥, and b − a = 4. So c is odd and c ≥ 5, which gives L ∈ {3, 5, 9, 15, 27}. This case is open.
+
 ## Checks
 
 [check_odd_m.py](check_odd_m.py) is pure Python and runs in about 7 s (`python3 -B check_odd_m.py`). It corroborates Steps 3 and 5 and the Lemma; it is not part of the proofs.
