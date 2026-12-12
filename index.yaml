@@ -51,6 +51,7 @@ results:
   gillibert-g27: programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md
   gillibert-paper: programs/gillibert/paper/pgroups.pdf
   lovasz-paper: programs/lovasz/paper/orders144-162.pdf
+  lovasz-paper-192: programs/lovasz/paper/order192.pdf
   gillibert-novelty: programs/gillibert/NOVELTY.md
   gillibert-lean-scope: programs/gillibert/LEAN_VERIFICATION.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108
@@ -60,6 +61,7 @@ results:
   left-to-solve-counterexamples: searches/left-to-solve/README.md
   left-to-solve-step-ranking: searches/left-to-solve/STEP_RANKING.md
   lovasz-h1-orders-144-162: programs/lovasz/README.md
+  lovasz-h2-order-192: programs/lovasz/README.md#h2--order-192
   herzog-schonheim-order-5000: programs/herzog-schonheim/README.md
   herzog-schonheim-235-shell: programs/herzog-schonheim/shell/SHELL.md
   herzog-schonheim-large-primes: programs/herzog-schonheim/shell/LARGEPRIMES.md
