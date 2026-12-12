@@ -60,6 +60,7 @@ results:
   left-to-solve-counterexamples: searches/left-to-solve/README.md
   left-to-solve-step-ranking: searches/left-to-solve/STEP_RANKING.md
   lovasz-h1-orders-144-162: programs/lovasz/README.md
+  lovasz-h2-order-192: programs/lovasz/README.md#h2--order-192
   herzog-schonheim-order-5000: programs/herzog-schonheim/README.md
   herzog-schonheim-235-shell: programs/herzog-schonheim/shell/SHELL.md
   herzog-schonheim-large-primes: programs/herzog-schonheim/shell/LARGEPRIMES.md
