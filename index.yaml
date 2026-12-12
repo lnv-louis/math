@@ -51,6 +51,7 @@ results:
   gillibert-g27: programs/gillibert/PRIME_SIXTH_HIGHER_CLASS.md
   gillibert-paper: programs/gillibert/paper/pgroups.pdf
   lovasz-paper: programs/lovasz/paper/orders144-162.pdf
+  lovasz-paper-192: programs/lovasz/paper/order192.pdf
   gillibert-novelty: programs/gillibert/NOVELTY.md
   gillibert-lean-scope: programs/gillibert/LEAN_VERIFICATION.md
   a073761-below-1e8: programs/lts-step-followup/RESULTS.md#a073761-no-counterexample-below-108

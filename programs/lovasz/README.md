@@ -47,7 +47,7 @@ To regenerate the data, run GAP with `export.g` (set `N`), `autexp.g` and `enum.
 
 ## H2 — order 192
 
-The paper is not built yet; this section is the write-up.
+Paper (3 pages): [paper/order192.pdf](paper/order192.pdf).
 
 **Result (H2, computer-assisted).** Every connected Cayley graph on a group of order 192 has a Hamiltonian cycle.
 
@@ -71,8 +71,8 @@ Status: computer-assisted. The trust base is GAP (see below). Not formalized in 
    - 1286 groups left, with |G′| in {4, 8, 12, 16, 24, 32, 48, 64, 96}. In these, |G′| is not 2p, and G′ is not cyclic of prime-power order.
 2. **Reduction.** This is the same as H1. It is enough to check one inclusion-minimal generating set T in each Aut(G)-orbit, counted up to inversion of elements. An irredundant set has at most Ω(192) = 7 elements.
 3. **Enumeration.** `src192/export192.g` exports each group, and `src192/autgen192.g` exports generators of Aut(G). `src192/enum2.c` checks each generator, brute-forces every irredundant generating set of inverse classes, and keeps one per Aut-orbit. That gives 2,118,447 sets, which stand for 1,040,829,032 irredundant generating sets. The largest has 6 elements.
-4. **Search.** `src192/ham.c` (randomized depth-first search) found a cycle for 2,118,439 sets. `src192/posa.c` (Pósa rotations) found 4 more. For the last 4 sets, `src192/satham.py` found a cycle with a SAT encoding (successor variables, lazy subtour cuts, CaDiCaL). The 4 sets are `SmallGroup(192,181)` with {1, 51}, 950 and 953 with {1, 16, 75}, and 961 with {1, 6, 32}.
-5. **Certificates.** Each set has a word. The word is a sequence of generators whose partial products visit every element once and return to the identity. The 4 SAT words are in `data/words192-sat.txt.gz`. The other 2,118,443 words are in `words192.txt`: 1.27 GB raw, 216 MB with `xz -9` (262 MB with `gzip -9`), not in this folder. They are the release asset `words192.txt.xz` at https://github.com/lnv-louis/math/releases/tag/lovasz-h2-words (sha256 `8759c634d6ccab2de25bbd031460770df15a950ffcd3f12926fe7ac90116d55c`).
+4. **Search.** `src192/ham.c` (depth-first search with degree pruning) found a cycle for 2,118,439 sets. `src192/posa.c` (Pósa rotations) found 4 more. For the last 4 sets, `src192/satham.py` found a cycle with a SAT encoding (successor variables, lazy subtour cuts, CaDiCaL). The 4 sets are `SmallGroup(192,181)` with {1, 51}, 950 and 953 with {1, 16, 75}, and 961 with {1, 6, 32}.
+5. **Certificates.** Each set has a word. The word is a sequence of generators whose partial products visit every element once and return to the identity. The 4 SAT words are in `data/words192-sat.txt.gz`. The other 2,118,443 words are in the release asset `words192.enc.xz` (166 MB) at https://github.com/lnv-louis/math/releases/tag/lovasz-h2-words, sha256 `3eb7787896507e0bd5a1a2cb5ec5f2aa6a48386f18a56271babe2aceb9da0ec5`. It stores each word as letters over the elements it uses; `decode192.py` turns it back into the plain form (1.27 GB), and `encode192.py` is the inverse.
 
 ### Checks
 
@@ -91,7 +91,7 @@ Status: computer-assisted. The trust base is GAP (see below). Not formalized in 
 ### Reproduce
 
 ```sh
-sh verify192.sh /path/to/words192.txt.xz   # full replay plus completeness, 2 cores, about 13 minutes, about 50 MB in TMPDIR
+sh verify192.sh /path/to/words192.enc.xz   # full replay plus completeness, 2 cores, about 13 minutes, about 50 MB in TMPDIR
 sh verify192.sh --quick                    # everything except the full replay
 GAP=/path/to/gap sh verify192.sh --quick   # also recomputes the cuts and the IdGroup binding
 ```

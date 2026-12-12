@@ -2,7 +2,7 @@
 # Order 192: checks the theorem cuts, replays every Hamiltonian cycle word with check192.py,
 # runs tamper tests, and re-runs the completeness check comp192.c on the listed generating sets.
 # Usage (from any directory; needs python3 and a C compiler):
-#   sh verify192.sh WORDS          WORDS = words192.txt, .gz or .xz (2,118,443 words, kept outside this folder)
+#   sh verify192.sh WORDS          WORDS = words192.enc.xz (release asset), or words192.txt / .gz / .xz (2,118,443 words, kept outside this folder)
 #   sh verify192.sh --quick        everything except the full replay
 #   GAP=/path/to/gap sh verify192.sh ...   also recomputes the cuts and binds the permutations to SmallGroup ids
 # Uses 2 CPU cores: the replay and the completeness check run side by side (about 13 minutes).
@@ -14,16 +14,19 @@ case "$1" in
   *) WORDS=$(pwd)/$1 ;;
 esac
 cd "$(dirname "$0")"
-WSHA=8759c634d6ccab2de25bbd031460770df15a950ffcd3f12926fe7ac90116d55c
+ESHA=3eb7787896507e0bd5a1a2cb5ec5f2aa6a48386f18a56271babe2aceb9da0ec5   # words192.enc.xz (release asset)
+TSHA=8759c634d6ccab2de25bbd031460770df15a950ffcd3f12926fe7ac90116d55c   # words192.txt.xz (same words, plain form)
 case "$WORDS" in *.xz)
   got=$(shasum -a 256 "$WORDS" | cut -d' ' -f1)
-  [ "$got" = "$WSHA" ] || { echo "FAIL: sha256 of $WORDS is $got, expected $WSHA"; exit 1; }
-  echo "words192.txt.xz sha256 OK" ;;
+  case "$WORDS" in *.enc.xz) want=$ESHA ;; *) want=$TSHA ;; esac
+  [ "$got" = "$want" ] || { echo "FAIL: sha256 of $WORDS is $got, expected $want"; exit 1; }
+  echo "$(basename "$WORDS") sha256 OK" ;;
 esac
 HERE=$(pwd)
 W=$(mktemp -d "${TMPDIR:-/tmp}/v192.XXXXXX")
 cleanup() { rm -f "$W"/*; rmdir "$W"; }
 trap cleanup EXIT
+dec_enc() { xz -dc "$1" | python3 -B decode192.py; }
 fail() { echo "FAIL: $*"; exit 1; }
 for f in permsub192 sets192 aut192 cuts192; do gzip -dc data/$f.txt.gz > "$W/$f.txt"; done
 
@@ -73,7 +76,7 @@ CP=$!
 # 4. Full replay of all 2,118,447 words: the external file plus the 4 SAT words.
 if [ -n "$WORDS" ]; then
   case "$WORDS" in
-    *.xz) DEC="xz -dc" ;; *.gz) DEC="gzip -dc" ;; *) DEC=cat ;;
+    *.enc.xz) DEC=dec_enc ;; *.xz) DEC="xz -dc" ;; *.gz) DEC="gzip -dc" ;; *) DEC=cat ;;
   esac
   $DEC "$WORDS" | python3 -B check192.py "$W/permsub192.txt" "$W/sets192.txt" - data/words192-sat.txt.gz > "$W/replay.out" || true
   tail -1 "$W/replay.out"
