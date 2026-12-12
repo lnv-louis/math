@@ -1,3 +1,8 @@
-works: []      # for example "nlinarith with sq_nonneg hints closes small bounds"
-dead_ends: []  # for example "Erdos 743 bounded degree: no Mathlib support for X"
-lemmas: []     # exact Mathlib names you reused
+works:
+  - "Lean 4.33 SimpleGraph: give symm as ⟨fun i j h => _⟩ and loopless as ⟨fun i h => _⟩ (Std.Symm, Std.Irrefl)"
+  - "![..] needs import Mathlib.Data.Fin.VecNotation, else it parses as Bool negation"
+  - "Kernel decide handles big Nat pow and mod fast (GMP); use it for explicit divisibility witnesses"
+dead_ends:
+  - "Left to Solve: claim the desk lease before proving; mo-257045.R1.H1 (Petersen unique (3,5)-cage) was refused as solved elsewhere (Hartsfield-Ringel p.87)"
+  - "A130633 sparse cases: a periodic covering mod primes with ord(10) | L cannot exclude 3+10^n, n=1 mod L; it matches the real solution 13 at n=1. Needs a Lucas-divisibility argument"
+lemmas: []
