@@ -21,6 +21,10 @@ jobs:
       - name: No sorry, native_decide or axiom in Lean
         run: |
           if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*(private |protected )?axiom\b' --include='*.lean' .; then exit 1; fi
+      - name: Every Lean folder pins its toolchain
+        run: |
+          missing=$(git ls-files '*.lean' | xargs -n1 dirname | sort -u | while read d; do [ -f "$d/lean-toolchain" ] || echo "$d"; done)
+          if [ -n "$missing" ]; then echo "Lean folders without lean-toolchain:"; echo "$missing"; exit 1; fi
       - name: No conflict markers, bytecode or email addresses
         run: |
           if git grep -nIE '^(<<<<<<<|>>>>>>>) ' -- . ':!.github'; then exit 1; fi
