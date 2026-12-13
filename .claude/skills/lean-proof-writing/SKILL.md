@@ -20,5 +20,6 @@ Sources: trailofbits `writing-lean-proofs`, leanprover `lean-proof` (official), 
 
 ## Submission rules (Left to Solve)
 
-- One file per PR, Lean 4, no `sorry`, `axiom` or `native_decide`. Never weaken the claim.
+- Lean 4 only. A batch holds up to 20 files or 1 hour of work; the signed site route (`/api/submit`) also takes files. Never weaken the claim: `type_of%` pins the statement byte for byte.
+- The ban list is longer than `sorry`, `axiom` and `native_decide`: see gate 3 in `lean-verify-submission`. Prefer kernel `decide` on explicit witnesses for refutations.
 - `lake build` green is NOT enough: `sorry` is a warning. Always run the gates in `lean-verify-submission`.
