@@ -1,0 +1,4 @@
+- {date: 2026-12-12, event: target, detail: "G' = V4 has 82 groups at order 192 (66 central / 11 / 5); central case picked"}
+- {date: 2026-12-13, event: proof, detail: "Theorem A on paper: Theorem B (non-tight S, one ladder level) + Prop 5.1/Lemma 5.2 (tight S)"}
+- {date: 2026-12-13, event: checks, detail: "GAP end to end: 225 (order 96), 144 (288, 480), 9+8 (32, 64), 270 (96, 160), 162 tight (2592), 54 tight (7776); all OK"}
+- {date: 2026-12-13, event: rechecks, detail: "two non-author rounds PASS-WITH-FIXES, fixes applied (REVIEWS.md); novelty search NEW at 0.87 (NOVELTY.md)"}

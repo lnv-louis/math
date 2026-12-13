@@ -1,0 +1,42 @@
+#I  packagemanager package is not available. Check that the name is correct
+#I  and it is present in one of the GAP root directories (see '??RootPaths')
+Syntax warning: Unbound global variable in p3/p3.g:93
+    if D = fail then D := FindDW(G, B, hb, N, 20000); fi;
+                          ^^^^^^
+P1 [ 96, 167 ] [ [ "ok:true/false:r=2", 11 ], [ "ok:true/true:r=2", 4 ] ]
+P1 [ 96, 168 ] [ [ "ok:dvariant:r=2", 4 ], [ "ok:true/false:r=2", 7 ], 
+  [ "ok:true/true:r=2", 4 ] ]
+P1 [ 96, 169 ] [ [ "ok:dvariant:r=2", 2 ], [ "ok:true/false:r=2", 3 ], 
+  [ "ok:true/true:r=2", 10 ] ]
+P1 [ 96, 170 ] [ [ "ok:true/false:r=2", 9 ], [ "ok:true/true:r=2", 6 ] ]
+P1 [ 96, 171 ] [ [ "ok:dvariant:r=2", 4 ], [ "ok:true/false:r=2", 7 ], 
+  [ "ok:true/true:r=2", 4 ] ]
+P1 [ 96, 172 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 7 ], 
+  [ "ok:true/true:r=2", 5 ] ]
+P1 [ 96, 173 ] [ [ "ok:dvariant:r=2", 1 ], [ "ok:true/false:r=2", 9 ], 
+  [ "ok:true/true:r=2", 5 ] ]
+P1 [ 96, 174 ] [ [ "ok:dvariant:r=2", 4 ], [ "ok:true/false:r=2", 8 ], 
+  [ "ok:true/true:r=2", 3 ] ]
+P1 [ 96, 175 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 7 ], 
+  [ "ok:true/true:r=2", 5 ] ]
+P1 [ 160, 181 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 9 ], 
+  [ "ok:true/true:r=2", 3 ] ]
+P1 [ 160, 182 ] [ [ "ok:true/false:r=2", 9 ], [ "ok:true/true:r=2", 6 ] ]
+P1 [ 160, 183 ] [ [ "ok:dvariant:r=2", 1 ], [ "ok:true/false:r=2", 9 ], 
+  [ "ok:true/true:r=2", 5 ] ]
+P1 [ 160, 184 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 8 ], 
+  [ "ok:true/true:r=2", 4 ] ]
+P1 [ 160, 185 ] [ [ "ok:dvariant:r=2", 2 ], [ "ok:true/false:r=2", 12 ], 
+  [ "ok:true/true:r=2", 1 ] ]
+P1 [ 160, 186 ] [ [ "ok:dvariant:r=2", 4 ], [ "ok:true/false:r=2", 10 ], 
+  [ "ok:true/true:r=2", 1 ] ]
+P1 [ 160, 187 ] [ [ "ok:dvariant:r=2", 2 ], [ "ok:true/false:r=2", 8 ], 
+  [ "ok:true/true:r=2", 5 ] ]
+P1 [ 160, 188 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 8 ], 
+  [ "ok:true/true:r=2", 4 ] ]
+P1 [ 160, 189 ] [ [ "ok:dvariant:r=2", 3 ], [ "ok:true/false:r=2", 9 ], 
+  [ "ok:true/true:r=2", 3 ] ]
+TALLY rec(
+  ("ok:dvariant:r=2") := 42,
+  ("ok:true/false:r=2") := 150,
+  ("ok:true/true:r=2") := 78 )

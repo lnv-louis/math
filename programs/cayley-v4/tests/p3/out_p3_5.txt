@@ -1,0 +1,201 @@
+#I  packagemanager package is not available. Check that the name is correct
+#I  and it is present in one of the GAP root directories (see '??RootPaths')
+#FindDW ok: attempt 48
+#FindDW ok: attempt 37
+ROW5 32#27 rand1 |S|=5 comms=[ 1, 1, 1, 1, 1, 3, 2, 2, 3, 1 
+ ] S=01000.22212,10011.11210,11010.11010,11111.00020,10111.12111 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 2, 4 ] levels(s,partner,m)=[ [ 1, 2, 6 ], [ 3, 2, 3 ], [ 5\
+, 4, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 3, 6 ], [ 5, 2, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 2, 6 ], [ 5, 3, 3 ] ]\
+ OK
+#FindDW ok: attempt 225
+#FindDW ok: attempt 59
+ROW5 32#27 rand2 |S|=5 comms=[ 1, 1, 1, 1, 2, 1, 3, 3, 1, 2 
+ ] S=01011.20212,11000.10011,11110.02001,10011.20111,10101.01102 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 2, 3 ] levels(s,partner,m)=[ [ 1, 2, 6 ], [ 4, 2, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 5, 4, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 4, 6 ], [ 5, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 8
+#FindDW ok: attempt 173
+ROW5 32#28 rand1 |S|=5 comms=[ 1, 1, 1, 1, 2, 3, 1, 1, 3, 2 
+ ] S=01011.11120,10100.02122,10001.20101,11000.11012,11100.12110 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 2, 3 ] levels(s,partner,m)=[ [ 1, 2, 6 ], [ 4, 3, 3 ], [ 5\
+, 2, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 5 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 5, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 5 ] levels(s,partner,m)=[ [ 3, 5, 6 ], [ 4, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 131
+#FindDW ok: attempt 9
+ROW5 32#28 rand2 |S|=5 comms=[ 1, 3, 2, 1, 2, 3, 1, 1, 1, 1 
+ ] S=10100.00122,11111.00011,11011.12221,10010.10002,01001.10101 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 3 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 4, 3, 3 ], [ 5\
+, 1, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 5 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 1, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 5 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 4, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 209
+#FindDW ok: attempt 346
+ROW5 32#29 rand1 |S|=5 comms=[ 1, 3, 1, 2, 2, 1, 3, 1, 1, 1 
+ ] S=11000.02210,10000.22102,10101.00122,01000.10221,11111.02220 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 3 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 5, 1, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 5, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 25
+#FindDW ok: attempt 142
+ROW5 32#29 rand2 |S|=5 comms=[ 2, 2, 1, 3, 2, 3, 1, 2, 2, 2 
+ ] S=11111.00100,11000.11222,00111.22102,10110.21201,10001.00101 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 1, 6 ], [ 5, 2, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 1, 4 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 1, 3 ], [ 5\
+, 4, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 2, 6 ], [ 5, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 22
+#FindDW ok: attempt 2
+ROW5 32#30 rand1 |S|=5 comms=[ 3, 2, 1, 1, 1, 2, 1, 3, 1, 1 
+ ] S=11011.12120,10100.11021,11101.22202,10000.21222,01010.22212 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 1, 3 ], [ 5\
+, 1, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 4, 6 ], [ 3, 1, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 4, 3 ] ]\
+ OK
+#FindDW ok: attempt 29
+#FindDW ok: attempt 10
+ROW5 32#30 rand2 |S|=5 comms=[ 1, 2, 1, 3, 1, 1, 1, 3, 1, 2 
+ ] S=10101.12212,01000.20000,10001.01201,11101.11020,11010.22202 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 3 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 5, 4, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 4, 6 ], [ 5, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 207
+#FindDW ok: attempt 36
+ROW5 32#31 rand1 |S|=5 comms=[ 1, 2, 3, 3, 3, 2, 3, 1, 3, 3 
+ ] S=10111.11101,11100.00200,10010.02202,11010.01212,01100.20112 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 4, 3 ] ]\
+ OK
+   z2 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 4, 6 ], [ 3, 1, 3 ] ]\
+ OK
+   z3 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 1, 3 ], [ 5\
+, 1, 3 ] ] OK
+#FindDW ok: attempt 334
+#FindDW ok: attempt 24
+ROW5 32#31 rand2 |S|=5 comms=[ 2, 3, 3, 1, 3, 1, 3, 3, 3, 2 
+ ] S=10111.21212,10011.21111,01111.20101,11000.02211,11110.20102 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 3, 4 ] levels(s,partner,m)=[ [ 2, 4, 6 ], [ 5, 1, 3 ] ]\
+ OK
+   z2 k=3 |B|=3 B=[ 1, 3, 4 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 5, 4, 3 ] ]\
+ OK
+   z3 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 2, 3 ] ] OK
+#FindDW ok: attempt 94
+#FindDW ok: attempt 296
+ROW5 32#32 rand1 |S|=5 comms=[ 3, 1, 2, 2, 2, 1, 2, 3, 2, 2 
+ ] S=10100.12212,11010.01220,11100.22122,10000.02111,00110.02010 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 4, 6 ], [ 3, 1, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 1, 3 ], [ 5\
+, 1, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 4, 3 ] ]\
+ OK
+#FindDW ok: attempt 55
+#FindDW ok: attempt 70
+ROW5 32#32 rand2 |S|=5 comms=[ 2, 3, 1, 1, 1, 1, 3, 1, 2, 1 
+ ] S=11110.20100,11010.21221,10010.20022,01000.20020,10101.02111 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 4, 1, 3 ], [ 5\
+, 1, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 5, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 4, 5 ] levels(s,partner,m)=[ [ 2, 5, 6 ], [ 3, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 234
+#FindDW ok: attempt 393
+ROW5 32#33 rand1 |S|=5 comms=[ 1, 1, 1, 1, 1, 2, 3, 3, 2, 1 
+ ] S=01001.11221,10110.02022,11101.11212,10011.11002,11010.02222 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 2, 4 ] levels(s,partner,m)=[ [ 1, 2, 6 ], [ 3, 2, 3 ], [ 5\
+, 4, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 2, 6 ], [ 5, 3, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 3, 6 ], [ 5, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 185
+#FindDW ok: attempt 11
+ROW5 32#33 rand2 |S|=5 comms=[ 2, 1, 1, 3, 3, 1, 1, 1, 2, 1 
+ ] S=11001.20100,11111.20000,10010.22012,01001.01112,10100.22120 tight=true zO\
+K=3/3
+   z1 k=1 |B|=2 B=[ 1, 2 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 2, 3 ] ] OK
+   z2 k=3 |B|=3 B=[ 1, 3, 4 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 5, 3, 3 ] ]\
+ OK
+   z3 k=3 |B|=3 B=[ 1, 3, 4 ] levels(s,partner,m)=[ [ 2, 3, 6 ], [ 5, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 108
+#FindDW ok: attempt 19
+ROW5 32#34 rand1 |S|=5 comms=[ 2, 1, 2, 3, 3, 2, 1, 2, 2, 2 
+ ] S=10001.10002,10100.12012,11011.01111,00100.11010,11100.12102 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 5, 2, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 1, 3 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 5, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 92
+#FindDW ok: attempt 45
+ROW5 32#34 rand2 |S|=5 comms=[ 2, 2, 3, 1, 2, 1, 3, 2, 2, 2 
+ ] S=10011.21210,10100.12221,00100.01012,11100.01201,11001.20102 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 2, 6 ], [ 5, 1, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 1, 4 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 3, 1, 3 ], [ 5\
+, 4, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 2, 3 ] levels(s,partner,m)=[ [ 4, 1, 6 ], [ 5, 2, 3 ] ]\
+ OK
+#FindDW ok: attempt 15
+#FindDW ok: attempt 26
+ROW5 32#35 rand1 |S|=5 comms=[ 2, 1, 2, 3, 2, 2, 2, 3, 2, 1 
+ ] S=11001.10020,00110.20210,10010.10010,11110.12111,10110.01201 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 1, 6 ], [ 5, 4, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 1, 3 ] levels(s,partner,m)=[ [ 2, 1, 6 ], [ 4, 1, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 4, 6 ], [ 5, 1, 3 ] ]\
+ OK
+#FindDW ok: attempt 11
+#FindDW ok: attempt 27
+ROW5 32#35 rand2 |S|=5 comms=[ 2, 2, 2, 2, 1, 2, 3, 3, 2, 1 
+ ] S=00110.02211,10000.12111,11010.20222,10101.22202,11110.22211 tight=true zO\
+K=3/3
+   z1 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 2, 6 ], [ 5, 4, 3 ] ]\
+ OK
+   z2 k=1 |B|=2 B=[ 2, 3 ] levels(s,partner,m)=[ [ 1, 2, 6 ], [ 4, 2, 3 ], [ 5\
+, 3, 3 ] ] OK
+   z3 k=3 |B|=3 B=[ 1, 2, 4 ] levels(s,partner,m)=[ [ 3, 4, 6 ], [ 5, 2, 3 ] ]\
+ OK
+DONE
