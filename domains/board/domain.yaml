@@ -1,2 +1,3 @@
-files: []
+files:
+  - 2026-12-13-solver-survey.md   # tools and factors of top solvers
 snapshots: []   # {date, rank, points, solved}
