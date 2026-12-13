@@ -1,6 +1,7 @@
 domains:
   board: public leaderboard facts and snapshots
   tactics: what works, dead ends, reusable lemmas
+lean_pin: {lean: v4.33.1, mathlib: 0df444a360eaa60ab8c11dca51a86af692955474}   # every Lean folder has lean-toolchain
 programs:
   frankl: programs/frankl/README.md
   sunflower: programs/sunflower/README.md
