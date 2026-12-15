@@ -20,7 +20,10 @@ jobs:
           if [ -n "$bad" ]; then echo "Commits with a non-noreply author or committer email:"; echo "$bad"; exit 1; fi
       - name: No sorry, native_decide or axiom in Lean
         run: |
-          if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*(private |protected )?axiom\b' --include='*.lean' .; then exit 1; fi
+          # One exception: a Palomar Challenge.lean states its theorems with sorry by design;
+          # its Solution.lean proves them and the erdos552-palomar workflow checks both.
+          if grep -rnE '\bsorry\b|native_decide|^[[:space:]]*(private |protected )?axiom\b' --include='*.lean' . \
+            | grep -vE '^(\./)?programs/erdos552/palomar/Challenge\.lean:[0-9]+:[[:space:]]*sorry$'; then exit 1; fi
       - name: Every Lean folder pins its toolchain
         run: |
           missing=$(git ls-files '*.lean' | xargs -n1 dirname | sort -u | while read d; do [ -f "$d/lean-toolchain" ] || echo "$d"; done)
