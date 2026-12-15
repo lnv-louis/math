@@ -79,6 +79,8 @@ theorem upper_of_even (m n N : ℕ) (hm : 4 ≤ m) (heven : Even m) (hn : n = m 
     rw [degree_compl, Fintype.card_fin]
     have hle : G.degree v ≤ m := by omega
     subst hn hN
+    obtain ⟨d, hd⟩ : ∃ d, G.degree v = d := ⟨_, rfl⟩
+    rw [hd] at hle ⊢
     generalize m ^ 2 = M
     omega
   -- Step 2: maximum degree at most `m + 1`.
@@ -88,10 +90,12 @@ theorem upper_of_even (m n N : ℕ) (hm : 4 ≤ m) (heven : Even m) (hn : n = m 
     rw [Fintype.card_fin] at h1
     have h2 := hmin v
     by_contra hne
-    have h3 : m + 2 ≤ G.degree v := by omega
-    have h4 : (m + 2) * m ≤ G.degree v * m := Nat.mul_le_mul_right m h3
+    obtain ⟨d, hd⟩ : ∃ d, G.degree v = d := ⟨_, rfl⟩
+    rw [hd] at h1 h2 hne
+    have h3 : m + 2 ≤ d := by omega
+    have h4 : (m + 2) * m ≤ d * m := Nat.mul_le_mul_right m h3
     subst hN
-    have h5 : (m + 2) * m ≤ m ^ 2 + m + 2 := by omega
+    have h6 : d * m ≤ m ^ 2 + m + 2 := by omega
     nlinarith
   -- Step 3: parity.
   have hsum := G.sum_degrees_eq_twice_card_edges
