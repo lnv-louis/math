@@ -1,6 +1,6 @@
 # Herzog–Schönheim for every non-solvable group of order at most 40319
 
-*Status:* paper lemmas plus exact computation. A non-author referee inside the project re-ran the census of all 1371 pairs and recomputed the six whole-group lattices behind rule B\*, with its own code ([nonsolvable40319/referee/verdict.yaml](nonsolvable40319/referee/verdict.yaml): PASS on every item, 0 FAIL). Not Lean: Lemma C, rule B\*, Lemma Iq and the per-group computations are on paper and in exact code. (The inherited Theorems 6, 10 and S are Lean-checked.) Author: Nguyen Vu Le, with Claude agents.
+*Status:* paper lemmas plus exact computation. A non-author referee inside the project re-ran the census of all 1371 pairs and recomputed the six whole-group lattices behind rule B\*, with its own code ([nonsolvable40319/referee/verdict.yaml](nonsolvable40319/referee/verdict.yaml): PASS on every item, 0 FAIL). Not Lean: Lemma C, rule B\*, Lemma Iq and the per-group computations are on paper and in exact code. (The inherited Theorems 6, 10 and S are Lean-checked.) Author: Le Nguyen Vu, with Claude agents.
 
 *Credit.* Lemma C is the coset argument behind fact F1 ([KZ]; [Sun] Lemma 2.1; [Menon] Lemma 2.1). Rule B\* is the index test F1S of [NONSOLVABLE20000.md](NONSOLVABLE20000.md) with Lemma C added. Lemma Iq is Lemma I2 of that file for a prime q. No novelty is claimed for these tests. (Lemma C here is not Lemma C of CORES.md.)
 
