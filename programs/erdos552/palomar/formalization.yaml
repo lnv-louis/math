@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4
+version: "v0.4"
+
+project:
+  name: "Ramsey numbers of C4 versus stars: R(C4, K_{1,102}) = 113"
+  description: >-
+    Exact Ramsey numbers for the 4-cycle against a star, from Erdős Problem
+    #552. For every even m >= 4, every graph on m^2 + m + 3 vertices contains
+    C4 or has the star K_{1,m^2+2} in its complement, so
+    R(C4, K_{1,m^2+2}) <= m^2 + m + 3 (a special case of L. Boza's Theorem 5
+    in arXiv:2409.12770v1). A C4-free 10-regular graph on 112 vertices,
+    checked by the Lean kernel, gives the matching lower bound at m = 10, so
+    R(C4, K_{1,102}) = 113. The value 113 is what the
+    Zhang-Chen-Cheng family f(q(q-1) - t) = q^2 - t gives at q = 11, t = 8, one step
+    past their range t <= 6.
+  authors:
+    - "Le Nguyen Vu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Le Nguyen Vu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C35"]
+
+sources:
+  - title: "The exact value R(C4, K_{1,102}) = 113 and its C4-free 10-regular witness graph on 112 vertices"
+    authors:
+      - "Le Nguyen Vu"
+    type: other
+    relationship: formalizes
+    location: "https://github.com/lnv-louis/math/blob/main/programs/erdos552/values/STAR_VALUES.md"
+    note: >-
+      The lower bound was first presented on this page of the submitted repository.
+      The witness graph was found by a SAT search with a prescribed cyclic
+      symmetry of order 28. The upper bound half is Boza's (next source).
+  - title: "Exact values and bounds for Ramsey numbers of C4 versus a star graph"
+    authors:
+      - "L. Boza"
+    id: "arXiv:2409.12770v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2409.12770v1"
+    relationship: formalizes
+    note: >-
+      The upper bound R(C4, K_{1,m^2+2}) <= m^2 + m + 3 for even m >= 4 is a
+      special case of Theorem 5 of v1, and m = 10 is its Proposition 12; this
+      project formalizes that special case. Version 2 of the preprint omits
+      both statements.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #552"
+    contributors:
+      - name: "T. F. Bloom"
+        role: "editor of erdosproblems.com"
+    type: other
+    location: "https://www.erdosproblems.com/552"
+    relationship: background
+  - title: "Ramsey graphs and block designs. I"
+    authors:
+      - "T. D. Parsons"
+    type: "paper"
+    location: "Trans. Amer. Math. Soc. 209 (1975), 33-44"
+    relationship: background
+  - title: "Some values of Ramsey numbers for C4 versus stars"
+    authors:
+      - "X. Zhang"
+      - "Y. Chen"
+      - "T. C. E. Cheng"
+    type: "paper"
+    location: "Finite Fields Appl. 45 (2017), 73-85"
+    relationship: background
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Fully formalized: the upper bound R(C4, K_{1,m^2+2}) <= m^2 + m + 3 for all
+    even m >= 4, and both bounds of R(C4, K_{1,102}) = 113. Not formalized:
+    any statement about the second question of Erdős Problem #552, which
+    remains open; these results give no saving for it.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        An AI agent wrote the Lean files from the repository's paper proof and
+        witness file; the Lean kernel checks the witness with decide +kernel.
+      cost:
+        wall_time: "about one working session"
+        spend_usd: "subscription-based"
+        hardware: "cloud machine"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics and the witness graph come from the lnv-louis/math
+    research workflow (SAT search, paper proof, independent rechecks). The
+    Lean development was written by an AI agent and checked by Lean and
+    Comparator.
+
+fidelity:
+  divergences: >-
+    None known. The Ramsey number is stated in its usual graph form: every
+    graph G on N vertices contains C4 or its complement contains K_{1,n}
+    (copies, not induced subgraphs), and some graph on N - 1 vertices does
+    neither.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The paper argument was rechecked by a separate agent session in
+    lnv-louis/math. The witness graph was rechecked by two separate programs.
+    No human expert has reviewed this formalization.
+
+alignment:
+  namespace: "Erdos552"
+  statements:
+    - source: "Boza, arXiv:2409.12770v1, Theorem 5 (even m >= 4 case)"
+      lean: "Erdos552.ramsey_C4_star_upper_of_even"
+      module: "Challenge"
+      status: "proved"
+      note: "Special case of Boza's Theorem 5, stated for even m >= 4."
+    - source: "R(C4, K_{1,102}) = 113 (this project; upper bound Boza v1 Proposition 12)"
+      lean: "Erdos552.ramsey_C4_star_102"
+      module: "Challenge"
+      status: "proved"
+      note: "Both bounds; the lower bound uses the explicit witness Erdos552.witness."
+
+acknowledgements: "Mathlib; L. Boza for the upper bound argument; the Palomar template."

@@ -1,0 +1,56 @@
+name: erdos552-palomar
+on:
+  pull_request:
+    paths: ['programs/erdos552/palomar/**', '.github/workflows/erdos552-palomar.yml', 'LICENSE']
+  push:
+    branches: [main]
+    paths: ['programs/erdos552/palomar/**', '.github/workflows/erdos552-palomar.yml', 'LICENSE']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: programs/erdos552/palomar
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate formalization.yaml
+        run: ruby scripts/validate-formalization.rb
+      - name: Lean source rules
+        run: python3 scripts/check-lean-sources.py
+      - name: Root licence is Apache-2.0
+        working-directory: .
+        run: grep -q 'Apache License' LICENSE && grep -q 'Version 2.0, January 2004' LICENSE
+  build-and-compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: programs/erdos552/palomar
+          build: true
+      - name: Print axioms
+        run: |
+          cat > /tmp/Axioms.lean <<'LEAN'
+          import Solution
+          #print axioms Erdos552.ramsey_C4_star_upper_of_even
+          #print axioms Erdos552.ramsey_C4_star_102
+          LEAN
+          lake env lean /tmp/Axioms.lean
+      - name: Install bubblewrap for lake comparator
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: lake comparator
+        run: ./scripts/verify-comparator.sh

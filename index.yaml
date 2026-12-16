@@ -1,7 +1,7 @@
 domains:
   board: public leaderboard facts and snapshots
   tactics: what works, dead ends, reusable lemmas
-lean_pin: {lean: v4.33.1, mathlib: 0df444a360eaa60ab8c11dca51a86af692955474}   # every Lean folder has lean-toolchain
+lean_pin: {lean: v4.33.1, mathlib: 0df444a360eaa60ab8c11dca51a86af692955474}   # every Lean folder has lean-toolchain; programs/erdos552/palomar pins v4.35.0-rc2 (Palomar minimum)
 programs:
   frankl: programs/frankl/README.md
   sunflower: programs/sunflower/README.md
@@ -79,5 +79,6 @@ results:
   herzog-schonheim-paper-40319: programs/herzog-schonheim/paper/hs40319.pdf
   erdos552-paper: programs/erdos552/paper/e552.pdf
   erdos552-star-values: programs/erdos552/values/STAR_VALUES.md
+  erdos552-palomar-lean: programs/erdos552/palomar/README.md
   cayley-v4-central: programs/cayley-v4/README.md
   cayley-v4-paper: programs/cayley-v4/paper/v4central.pdf
