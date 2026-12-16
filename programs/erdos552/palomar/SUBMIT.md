@@ -1,6 +1,6 @@
 # Palomar submission checklist
 
-Deadline: Fri 18 Dec 2026. Plan: submit on Thu 17 Dec (about 5 minutes).
+Palomar states no deadline (checked 2026-12-16).
 Form: https://submit.palomar-registry.org/ (sign in with GitHub).
 Field names below come from Palomar's CONTRIBUTING.md (sections 4, 6.1, 9).
 The form itself was not opened from here, so its labels can differ.
@@ -17,10 +17,8 @@ The form itself was not opened from here, so its labels can differ.
 Before you submit:
 
 1. CI `erdos552-palomar` is green on that commit (build, axioms, `lake comparator`).
-2. `project.authors` and `project.responsible_maintainers` must name humans.
-   They say `lnv-louis` now. Change them to the name you want on the public
-   entry, if a handle is not enough.
-3. The root `LICENSE` is Apache-2.0, as Palomar requires.
+2. `project.authors` and `project.responsible_maintainers` name Le Nguyen Vu (owner decision).
+3. The root `LICENSE` is Apache-2.0, which Palomar accepts; other licences are possible.
 
 After review, registration is permanent, and the decision to register is yours.
 Expect editorial review to test notability: the result is an exact Ramsey value

@@ -14,10 +14,10 @@ project:
     R(C4, K_{1,102}) = 113. The value 113 one step beyond the
     Zhang-Chen-Cheng family f(q(q-1) - t) = q^2 - t (q = 11, t = 8).
   authors:
-    - "lnv-louis"
+    - "Le Nguyen Vu"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "lnv-louis"
+    - "Le Nguyen Vu"
 
 classification:
   arxiv: ["math.CO"]
