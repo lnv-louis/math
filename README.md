@@ -1,6 +1,6 @@
 # math
 
-Open problems in combinatorics and group theory, attacked by Nguyen Vu Le (lnv-louis) with AI agents
+Open problems in combinatorics and group theory, attacked by Le Nguyen Vu (lnv-louis) with AI agents
 (Claude). Every result states how it is checked: Lean, paper plus exact computation, or conditional on
 named hypotheses.
 

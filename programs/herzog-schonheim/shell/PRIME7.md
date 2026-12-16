@@ -1,6 +1,6 @@
 # Herzog–Schönheim over an A5, SL(2,5) or A6 core: the prime 7 for nine quotients
 
-*Status:* paper proof plus exact computation. A non-author referee inside the project checked every step and recomputed every constant with its own code ([prime7/referee/verdict.yaml](prime7/referee/verdict.yaml): PASS). Not Lean. Author: Nguyen Vu Le, with Claude agents.
+*Status:* paper proof plus exact computation. A non-author referee inside the project checked every step and recomputed every constant with its own code ([prime7/referee/verdict.yaml](prime7/referee/verdict.yaml): PASS). Not Lean. Author: Le Nguyen Vu, with Claude agents.
 
 *Credit.* The method is Murali Menon's argument at the largest prime p = 7 for solvable groups ([Menon], §§3–6). The inequality chain in Prop 6.3\* below is his proof of his Prop 6.3. We change only its three uses of Sun's bound. The new parts are Lemmas CAP, D0, R7, ABG and CAP4, and the computations. [Menon] is an unrefereed preprint. Its author states that the proof is formalized in Lean 4. Our referee re-read every Menon step used here (see "Dependencies").
 
