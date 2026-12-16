@@ -9,7 +9,7 @@ It proves two statements, with no `sorry` and only the axioms
   This is a special case of L. Boza, arXiv:2409.12770v1, Theorem 5.
 - `Erdos552.ramsey_C4_star_102`: R(C4, K_{1,102}) = 113. The upper bound is
   the case m = 10 (Boza v1, Proposition 12). The lower bound is a C4-free
-  10-regular graph on 112 vertices ([witness](../values/witness112.edges)),
+  10-regular graph on 112 vertices ([witness](https://github.com/lnv-louis/math/blob/a15b166ca0cf1d2ba31266249f1f0d635f478832/programs/erdos552/values/witness112.edges)),
   checked by the Lean kernel.
 
 This package proves no case of Erdős #552(ii), which is open.
@@ -25,8 +25,8 @@ This package proves no case of Erdős #552(ii), which is open.
 
 Build: `lake build` in this folder (Lean v4.35.0-rc2, Mathlib `v4.35.0-rc2`).
 Check: `./scripts/verify-comparator.sh` (needs `bwrap`).
-CI: `.github/workflows/erdos552-palomar.yml` at the repository root.
+CI: `.github/workflows/palomar-preflight.yml` runs Palomar's mechanical verification.
+This branch holds only the package; its copy on `main` is `programs/erdos552/palomar`.
 
-Submit at https://submit.palomar-registry.org/ with this folder as the
-selected project. Only a responsible maintainer submits, and registration
+Submit at https://submit.palomar-registry.org/ with a commit of this branch. Only a responsible maintainer submits, and registration
 is the submitter's decision after review.
