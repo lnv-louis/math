@@ -1,6 +1,6 @@
 # Herzog–Schönheim for every non-solvable group of order at most 6719
 
-*Status:* paper lemmas plus exact computation. A non-author referee inside the project recomputed every pair, every subgroup lattice and every constant with its own code ([nonsolvable/referee/verdict.yaml](nonsolvable/referee/verdict.yaml): PASS). The general theorem used (Theorem S) is Lean-checked; the new LSB lemmas (X, J) and the per-group constants are not. Author: Nguyen Vu Le, with Claude agents.
+*Status:* paper lemmas plus exact computation. A non-author referee inside the project recomputed every pair, every subgroup lattice and every constant with its own code ([nonsolvable/referee/verdict.yaml](nonsolvable/referee/verdict.yaml): PASS). The general theorem used (Theorem S) is Lean-checked; the new LSB lemmas (X, J) and the per-group constants are not. Author: Le Nguyen Vu, with Claude agents.
 
 ## Statement
 

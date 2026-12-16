@@ -1,6 +1,6 @@
 # Herzog–Schönheim over an A5, SL(2,5) or A6 core: every quotient prime except 7
 
-*Status:* paper proof plus exact computation. A non-author referee inside the project checked every step and recomputed every constant with its own code ([large-primes/referee/verdict.yaml](large-primes/referee/verdict.yaml): PASS). Not Lean. Author: Nguyen Vu Le, with Claude agents.
+*Status:* paper proof plus exact computation. A non-author referee inside the project checked every step and recomputed every constant with its own code ([large-primes/referee/verdict.yaml](large-primes/referee/verdict.yaml): PASS). Not Lean. Author: Le Nguyen Vu, with Claude agents.
 
 *Credit.* The method is Murali Menon's largest-prime argument for solvable groups ([Menon], §§2–5). Prop 5.1′ is his Prop 5.1 with one change: Sun's bound in G/F_p is weakened by the constant κ. The new parts are Lemma A1, Lemma K, the κ values and the induction. [Menon] is an unrefereed preprint; its author states that the proof is formalized in Lean 4.
 

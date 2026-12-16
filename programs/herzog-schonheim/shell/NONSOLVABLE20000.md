@@ -1,6 +1,6 @@
 # Herzog–Schönheim for every non-solvable group of order at most 20000
 
-*Status:* paper lemmas plus exact computation. A non-author referee inside the project recomputed every lattice, every pair and every constant with its own code ([nonsolvable20000/referee/verdict.yaml](nonsolvable20000/referee/verdict.yaml): PASS on every item). Not Lean: Theorem B and the per-group computations are on paper and in exact code. (The inherited Theorems 6, 10 and S are Lean-checked.) Author: Nguyen Vu Le, with Claude agents.
+*Status:* paper lemmas plus exact computation. A non-author referee inside the project recomputed every lattice, every pair and every constant with its own code ([nonsolvable20000/referee/verdict.yaml](nonsolvable20000/referee/verdict.yaml): PASS on every item). Not Lean: Theorem B and the per-group computations are on paper and in exact code. (The inherited Theorems 6, 10 and S are Lean-checked.) Author: Le Nguyen Vu, with Claude agents.
 
 *Credit.* The index test F1S below is standard. It rests on fact F1 ([KZ]; [Sun] Lemma 2.1; [Menon] Lemma 2.1). No novelty is claimed for the test. Lemmas DP, I2 and 13440 are short facts of elementary group theory.
 
