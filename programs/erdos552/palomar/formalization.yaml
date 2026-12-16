@@ -11,8 +11,9 @@ project:
     R(C4, K_{1,m^2+2}) <= m^2 + m + 3 (a special case of L. Boza's Theorem 5
     in arXiv:2409.12770v1). A C4-free 10-regular graph on 112 vertices,
     checked by the Lean kernel, gives the matching lower bound at m = 10, so
-    R(C4, K_{1,102}) = 113. The value 113 one step beyond the
-    Zhang-Chen-Cheng family f(q(q-1) - t) = q^2 - t (q = 11, t = 8).
+    R(C4, K_{1,102}) = 113. The value 113 is what the
+    Zhang-Chen-Cheng family f(q(q-1) - t) = q^2 - t gives at q = 11, t = 8, one step
+    past their range t <= 6.
   authors:
     - "Le Nguyen Vu"
   license: "Apache-2.0"
@@ -25,19 +26,22 @@ classification:
 
 sources:
   - title: "The exact value R(C4, K_{1,102}) = 113 and its C4-free 10-regular witness graph on 112 vertices"
-    type: original-proof
-    relationship: other
+    authors:
+      - "Le Nguyen Vu"
+    type: other
+    relationship: formalizes
     location: "https://github.com/lnv-louis/math/blob/main/programs/erdos552/values/STAR_VALUES.md"
     note: >-
+      The lower bound was first presented on this page of the submitted repository.
       The witness graph was found by a SAT search with a prescribed cyclic
       symmetry of order 28. The upper bound half is Boza's (next source).
   - title: "Exact values and bounds for Ramsey numbers of C4 versus a star graph"
     authors:
       - "L. Boza"
     id: "arXiv:2409.12770v1"
-    type: "preprint"
+    type: "paper"
     location: "https://arxiv.org/abs/2409.12770v1"
-    relationship: other
+    relationship: formalizes
     note: >-
       The upper bound R(C4, K_{1,m^2+2}) <= m^2 + m + 3 for even m >= 4 is a
       special case of Theorem 5 of v1, and m = 10 is its Proposition 12; this
@@ -48,13 +52,13 @@ sources:
     contributors:
       - name: "T. F. Bloom"
         role: "editor of erdosproblems.com"
-    type: "web page"
+    type: other
     location: "https://www.erdosproblems.com/552"
     relationship: background
   - title: "Ramsey graphs and block designs. I"
     authors:
       - "T. D. Parsons"
-    type: "article"
+    type: "paper"
     location: "Trans. Amer. Math. Soc. 209 (1975), 33-44"
     relationship: background
   - title: "Some values of Ramsey numbers for C4 versus stars"
@@ -62,7 +66,7 @@ sources:
       - "X. Zhang"
       - "Y. Chen"
       - "T. C. E. Cheng"
-    type: "article"
+    type: "paper"
     location: "Finite Fields Appl. 45 (2017), 73-85"
     relationship: background
 
