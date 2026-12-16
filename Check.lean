@@ -3,7 +3,7 @@ module
 public import Solution
 
 /-!
-# Independent restatement of the three theorems
+# Independent restatement of the four theorems
 
 This file is not compared by Comparator. It restates the four theorems of `Challenge.lean`
 against the proofs in `Solution.lean` with every project-specific notion written out in Mathlib

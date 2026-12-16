@@ -46,10 +46,10 @@ project:
     graphs that are not Cayley graphs. The draft paper's results for order p^5 are on paper or
     computer-checked only and are not part of this formalization.
   authors:
-  - Nguyen Vu Le
+  - Le Nguyen Vu
   license: Apache-2.0
   responsible_maintainers:
-  - Nguyen Vu Le
+  - Le Nguyen Vu
 classification:
   arxiv:
   - "math.CO"
@@ -61,25 +61,27 @@ classification:
 sources:
 - title: >-
     Fair traversals of Cayley graphs of odd p-groups of class at most two with cyclic commutator subgroup
-    (Theorem 3.1, cyclic case, and Corollary 3.2 of the draft "Fair traversals of Cayley graphs of order p^3,
+    (Theorem 3.1, cyclic case, Corollary 3.2 and, for order p^4, Theorem 4.1 of the draft "Fair traversals of Cayley graphs of order p^3,
     p^4 and p^5"), first presented by the authors of this formalization
   authors:
-  - Nguyen Vu Le
-  type: original-proof
+  - Le Nguyen Vu
+  type: paper
   id: https://github.com/lnv-louis/math/blob/c3ab5c353915f6765e4315f023cd079e3a70fae1/programs/gillibert/paper/pgroups.pdf
   location: >-
     https://github.com/lnv-louis/math/blob/main/programs/gillibert/paper/pgroups.pdf (draft dated December 2026;
     first committed 1 Dec 2026 05:57 UTC, commit a2a36af356511baae9116cfaeab7fc7a655a5182); the class-two
     argument first appeared as programs/gillibert/CLASS_TWO.md (result G21) in the same repository, commit
-    66c334c2b76a73bea17b90ab9a3502d3e076c06f, 1 Dec 2026 04:41 UTC
-  relationship: other
+    66c334c2b76a73bea17b90ab9a3502d3e076c06f, 1 Dec 2026 04:41 UTC;
+    the order-p^4 maximal-class argument (Theorem 4.1, result G20) first appeared in commit
+    33e8bfe, 1 Dec 2026 04:33 UTC
+  relationship: formalizes
   note: >-
-    The paper proof of statement (1) and its corollaries (2) and (3) is the authors' own and was first made
-    public in this repository on 1 Dec 2026; the Lean proof was completed the same day (13:49 UTC). The draft is
+    The paper proofs of statements (1) to (4) are the author's own and were first made public in this
+    repository on 1 Dec 2026. The Lean proofs were completed the same day: statements (1) to (3) at 13:49 UTC
+    and statement (4) at 15:53 UTC. Statement (4) is Theorem 4.1 (class three) together with Corollary 3.2
+    (class at most two), for odd p. The draft is
     unrefereed and has no listed author; its Theorem 3.1 also covers class-two groups of order at most p^5 with
-    non-cyclic commutator subgroup, and its main theorem covers all groups of order p^3, p^4 and p^5; neither
-    is formalized here. Statement (2) had been claimed earlier by 555tery (next source), so the origin
-    declaration applies to statements (1) and (3) only. The Lean proof follows the paper's recursion but proves
+    non-cyclic commutator subgroup, and its main theorem also covers p = 2 and order p^5; those parts are not formalized here. Statement (2) had been claimed earlier by 555tery (next source), so this entry makes no claim to be first for statement (2). The Lean proof follows the paper's recursion but proves
     its Lemma 3.3 by a different route (see fidelity.divergences).
   license: unknown
   author_endorsement: participated
@@ -89,9 +91,9 @@ sources:
   type: web discussion
   id: https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7272955346
   location: GitHub issue comment, 30 Nov 2026 08:28:40 UTC
-  relationship: other
+  relationship: independently-proves
   note: >-
-    other (earlier public paper proof of one statement): this comment claims, with a paper proof, that every
+    Earlier public paper proof of statement (2): this comment claims, with a paper proof, that every
     connected undirected Cayley graph of a group of order p^3 is fair, for every prime p. It is the earliest
     public claim of the order-p^3 case that the authors located, about nineteen hours before the authors'
     first proof of that case. Statement (2) here is the odd-p part of it, proved independently by a different
@@ -105,9 +107,9 @@ sources:
   type: web discussion
   id: https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7273194789
   location: GitHub issue comment, 30 Nov 2026 08:40:11 UTC
-  relationship: other
+  relationship: independently-proves
   note: >-
-    other (earlier public paper proof of a subfamily): fair traversals for nonabelian groups of exponent p
+    Earlier public paper proof of a subfamily of statement (1), proved here independently: fair traversals for nonabelian groups of exponent p
     with central commutator subgroup of order p, p >= 5. These groups satisfy the hypotheses of statement (1),
     so (1) is new as a claim only outside this subfamily (exponent greater than p, p = 3, or cyclic commutator
     subgroup of order greater than p). Not used in the Lean proof.
@@ -166,17 +168,16 @@ related_formalizations:
     cases). Not used. In the searches dated 2026-12-01 no proof for nonabelian p-groups was found there.
 status:
   scope: >-
-    The three theorems of Challenge.lean, for p an odd prime and an arbitrary generating set S:
+    The four theorems of Challenge.lean, for p an odd prime and an arbitrary generating set S:
     fair_traversal_classTwo_cyclicCommutator (finite p-groups with central, cyclic commutator subgroup),
-    fair_traversal_card_prime_cube (groups of order p^3) and fair_traversal_card_prime_pow_four_classTwo (groups
-    of order p^4 with central commutator subgroup). The trivial group satisfies the hypotheses of the first
+    fair_traversal_card_prime_cube (groups of order p^3), fair_traversal_card_prime_pow_four_classTwo (groups
+    of order p^4 with central commutator subgroup) and fair_traversal_card_prime_pow_four (every group of order
+    p^4). The trivial group satisfies the hypotheses of the first
     theorem; its Cayley graph has one vertex and no edge and the conclusion holds with one path of length zero.
     Not formalized and not claimed: the Fair Traversal Conjecture; p = 2; class-two groups with non-cyclic
-    commutator subgroup (in particular the order-at-most-p^5 part of Theorem 3.1 of the draft paper); groups of
-    nilpotency class three or more, hence not all groups of order p^4 or p^5; vertex-transitive graphs that are
+    commutator subgroup (in particular the order-at-most-p^5 part of Theorem 3.1 of the draft paper); groups of nilpotency class three or more whose order is not p^4, hence not all groups of order p^5; vertex-transitive graphs that are
     not Cayley graphs; any statement about the number or structure of the paths beyond existence.
-    No axioms beyond propext, Classical.choice and Quot.sound; no native_decide; the only sorries are the three
-    deliberate ones in Challenge.lean.
+    No axioms beyond propext, Classical.choice and Quot.sound; no native_decide; the only sorries are the four deliberate ones in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -195,14 +196,14 @@ automation:
       repository.
     cost:
       wall_time: >-
-        about one hour for the Lean proof by commit timestamps (1 Dec 2026, 12:46 to 13:49 UTC); the time
+        about three hours for the Lean proofs by commit timestamps (1 Dec 2026, 12:46 to 15:53 UTC); the time
         spent on the paper proofs was not tracked
       spend_usd: not tracked
       hardware: local machine
     prompting_notes: not recorded
   spend_usd: not tracked
   notes: >-
-    The human owner directed the work and did not write the Lean proofs. Correctness of the three theorems rests
+    The human owner directed the work and did not write the Lean proofs. Correctness of the four theorems rests
     on machine checking (lake build; #print axioms reports only propext, Classical.choice and Quot.sound).
     Faithfulness of the statements rests on Challenge.lean, which uses Mathlib's SimpleGraph.mulCayley,
     IsPGroup, commutator and Subgroup.center together with the two definitions copied from Kao's entry, and on
@@ -210,14 +211,13 @@ automation:
 fidelity:
   divergences: >-
     The conjecture is stated by Gillibert for all connected vertex-transitive graphs; the theorems here add the
-    hypothesis that the graph is a Cayley graph of an odd p-group of the stated kind. Relative to the draft
+    hypothesis that the graph is a Cayley graph of an odd p-group of one of the stated kinds. Relative to the draft
     paper: (a) the paper takes S inverse-closed and not containing 1, while the Lean statements take an
     arbitrary generating set S and Mathlib's mulCayley S, which symmetrizes the relation and has no loops, so
     the Lean statements include the paper's and nothing more general as graphs; (b) connectedness is expressed
     as Subgroup.closure S = top; (c) "nilpotency class at most two" is expressed as commutator G <=
     Subgroup.center G; (d) a fair traversal is a family of walks indexed by Fin r, each Hamiltonian, with every
-    edge on exactly k > 0 of them (Kao's definition), instead of a multiset of paths; (e) only the cyclic case
-    of the paper's Theorem 3.1 is formalized; (f) the proof of the paper's Lemma 3.3 is replaced: the Lean proof
+    edge on exactly k > 0 of them (Kao's definition), instead of a multiset of paths; (e) only the cyclic case of the paper's Theorem 3.1 and the odd-p part of its Theorem 4.1 are formalized; (f) the proof of the paper's Lemma 3.3 is replaced: the Lean proof
     does not form the paper's quotient group or its coordinates, and uses instead that the two transitions
     delta*c and delta^-1*c^-1 commute and generate an abelian subgroup M with MH = K
     (FairTraversal/ClassTwo/Transversal.lean), and that a fixed word in two commuting elements has partial
@@ -228,8 +228,8 @@ review:
     No review independent of the authors' own process has been performed, and no human mathematician has
     refereed the paper proof or the Lean statements. Mechanical checks done: lake build of Challenge, Solution
     and Check from clean project build directories and #print axioms (BUILD-LOG.txt). lake comparator was not
-    run locally because it needs the bwrap sandbox (Linux), and Palomar's preflight workflow had not been run
-    when this file was written.
+    run locally because it needs the bwrap sandbox (Linux), but Palomar's preflight workflow, which runs it, passed on 1 Dec 2026 for commit 52b7ee8. The Lean
+    proofs are unchanged since that commit; only comments, the README and this metadata differ.
 alignment:
   namespace: FairTraversal
   statements:
@@ -246,6 +246,11 @@ alignment:
     lean: FairTraversal.fair_traversal_card_prime_pow_four_classTwo
     module: Challenge
     status: proved
+  - source: Draft paper, Theorem 4.1 (order p^4, class three) with Corollary 3.2 (class at most two), odd p
+    lean: FairTraversal.fair_traversal_card_prime_pow_four
+    module: Challenge
+    status: proved
+    note: Every group of order p^4, p odd. The paper's statement also covers p = 2, which is not formalized.
 acknowledgements: >-
   Luc Gillibert for the conjecture; Ming-Chih Kao for the Lean definitions reused here and for the first Lean
   results on the conjecture; 555tery for the earlier order-p^3 proof and the public research log; Mathlib and

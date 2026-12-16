@@ -7,7 +7,7 @@ The definitions `IsFairFamily` and `HasFairTraversal` are copied verbatim, docst
 from `Challenge.lean` of the entry `palomar/gillibert-fair-traversal` in
 koolkao/left-to-solve-palomar, commit 1f63617cfa38f5b7188862cfabc0f6f6118f9733
 (Copyright 2026 Ming-Chih Kao, Apache License 2.0; Palomar entry PALOMAR-2026-11-28-000040).
-The three theorem statements and the rest of this file are new. See `NOTICE`.
+The four theorem statements and the rest of this file are new. See `NOTICE`.
 -/
 
 /-!

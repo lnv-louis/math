@@ -45,6 +45,11 @@ theorem fair_traversal_card_prime_pow_four_classTwo {G : Type} [Group G] [Fintyp
     (hclass : commutator G ≤ Subgroup.center G)
     (S : Set G) (hS : Subgroup.closure S = ⊤) :
     HasFairTraversal (mulCayley S)
+
+theorem fair_traversal_card_prime_pow_four {G : Type} [Group G] [Fintype G] [DecidableEq G]
+    {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hcard : Nat.card G = p ^ 4)
+    (S : Set G) (hS : Subgroup.closure S = ⊤) :
+    HasFairTraversal (mulCayley S)
 ```
 
 `HasFairTraversal` is the definition of Kao's Palomar entry (see Credit): there are `r > 0` walks
@@ -102,15 +107,17 @@ Remarks on the statements.
 - **The paper proof formalized here**: the draft *Fair traversals of Cayley graphs of order `p^3`,
   `p^4` and `p^5`*,
   <https://github.com/lnv-louis/math/blob/main/programs/gillibert/paper/pgroups.pdf>, Theorem 3.1
-  (cyclic case) and Corollary 3.2; first public on 1 Dec 2026 (the class-two argument at commit
-  time 04:41 UTC, the draft at 05:57 UTC). It is unrefereed.
+  (cyclic case), Corollary 3.2 and Theorem 4.1 (odd `p`); first public on 1 Dec 2026 (the order-`p^4`
+  maximal-class argument at commit time 04:33 UTC, the class-two argument at 04:41 UTC, the draft at
+  05:57 UTC). It is unrefereed.
 - **Later paper claims that would contain statement 1**: 555tery, research logs
   [11](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7312108341) and
   [13](https://github.com/555tery/quandle-orbit-series/issues/98#issuecomment-7312352942), 1 Dec 2026
   13:06 and 13:15 UTC, posted with credit to the draft above: paper arguments for all odd
   `p`-groups of class at most two, with no condition on the commutator subgroup. They are not
   Lean-verified, have not been checked by the authors of this repository, and are not used here.
-  The Lean proof in this repository was completed at 13:49 UTC the same day.
+  The Lean proof of statement 1 was completed at 13:49 UTC the same day, and that of statement 4 at
+  15:53 UTC.
 - **Lean priority**: in searches dated 2026-12-01 (GitHub, the Palomar registry, Left to Solve, and
   the repositories above) no earlier public Lean proof of the order-`p^3` case or of the class-two
   family of statement 1 was found. This records what was not found. It is not a priority claim.
@@ -209,6 +216,7 @@ so the build prints
 'FairTraversal.fair_traversal_classTwo_cyclicCommutator' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FairTraversal.fair_traversal_card_prime_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FairTraversal.fair_traversal_card_prime_pow_four_classTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FairTraversal.fair_traversal_card_prime_pow_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
 To print the axioms without building `Check`:
@@ -229,8 +237,8 @@ lake comparator --config comparator.json     # needs bwrap, so Linux
 This was **not** run for `BUILD-LOG.txt`: the build machine was macOS, where `bwrap` is not
 available. The workflow `.github/workflows/palomar-preflight.yml` runs Palomar's complete
 mechanical verification (Comparator, Lean kernel, NanoDa) on GitHub Actions when it is dispatched
-or when the branch `palomar/gillibert-class-two` is pushed; it had not been run when this README
-was written.
+or when the branch `palomar/gillibert-prime-fourth` is pushed. It passed on 1 Dec 2026 for commit
+`52b7ee8`; the Lean proofs are unchanged since then.
 
 ## Authorship and process
 
