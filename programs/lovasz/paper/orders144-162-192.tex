@@ -94,7 +94,7 @@ The remaining $1{,}286$ groups are checked by computer. For them $|G'|$ lies in 
 
 \begin{remark}
 We did not test whether other structural theorems cover some of these $1{,}286$ groups.
-In $66$ of them $G'$ is central and isomorphic to $\mathbb{Z}_2\times\mathbb{Z}_2$; a separate paper~\cite{V4} treats that case without a computer.
+In $66$ of them $G'$ is central and isomorphic to $\mathbb{Z}_2\times\mathbb{Z}_2$; a separate paper~\cite{V4}, not yet refereed, treats that case without a computer.
 The proof here does not use it.
 No such reduction was used for orders $144$ and $162$, where all nonabelian groups are checked by computer.
 \end{remark}
@@ -165,7 +165,7 @@ Everything else is checked by our own code. The proof is not formalized in Lean.
 \end{remark}
 
 \section{Next orders}
-The order families of~\cite[Thm.~1.1]{MW}, \cite{Witte} and~\cite[Thm.~1.1]{LMM} do not cover $216$, $240$, $250$, $270$, $288$ and $300$, and cover every other order from $193$ to $300$. We make no claim about these orders.
+The order families of~\cite[Thm.~1.1]{MW}, \cite{Witte}, \cite[Thm.~1.2]{KMMMS} and~\cite[Thm.~1.1]{LMM} cover every order from $193$ to $300$ except $216$, $240$, $270$, $288$ and $300$. We make no claim about these orders.
 
 \section*{Data and code}
 The programs, generating sets, cycles for orders $144$ and $162$, and checkers are at \url{https://github.com/lnv-louis/math/tree/483bf79/programs/lovasz}.
@@ -176,11 +176,12 @@ The cycles for order $192$ are the file \texttt{words192.enc.xz} of the release 
 The programs, the checks and the text were produced with AI agents (Claude, Anthropic) under the direction of the author, who is responsible for the content.
 ``Written separately'' means that a checker does not share code with the search program. It does not mean that a different person wrote it.
 
-\begin{thebibliography}{11}
+\begin{thebibliography}{12}
 \bibitem{CQ} C.~C. Chen and N.~F. Quimpo, On strongly Hamiltonian abelian group graphs, in \emph{Combinatorial Mathematics VIII}, Lecture Notes in Math.\ 884, Springer, 1981, pp.~23--34.
 \bibitem{DGMW} E.~Dobson, H.~Gavlas, J.~Morris and D.~Witte, Automorphism groups with cyclic commutator subgroup and Hamilton cycles, \emph{Discrete Math.} 189 (1998) 69--78, arXiv:math/9702226.
 \bibitem{GAP} The GAP Group, \emph{GAP -- Groups, Algorithms, and Programming}, Version 4.16.1.
 \bibitem{KW} K.~Keating and D.~Witte, On Hamilton cycles in Cayley graphs in groups with cyclic commutator subgroup, \emph{Ann.\ Discrete Math.} 27 (1985) 89--102.
+\bibitem{KMMMS} K.~Kutnar, D.~Maru\v{s}i\v{c}, D.~W. Morris, J.~Morris and P.~\v{S}parl, Hamiltonian cycles in Cayley graphs whose order has few prime factors, \emph{Ars Math.\ Contemp.} 5 (2012) 27--71, arXiv:1009.5795.
 \bibitem{V4} Le Nguyen Vu, Cayley graphs on groups with central commutator subgroup $\mathbb{Z}_2\times\mathbb{Z}_2$ are Hamiltonian, preprint, 2026, \url{https://github.com/lnv-louis/math/tree/main/programs/cayley-v4}.
 \bibitem{LMM} F.~Lehner, F.~Maghsoudi and B.~Miraftab, Cayley graphs of order $pqrs$ are Hamiltonian, arXiv:2607.14440.
 \bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970.

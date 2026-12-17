@@ -33,7 +33,7 @@ This is a case of the open conjecture that every connected Cayley graph with at 
 
 ## Trust base
 
-- GAP's SmallGroups library and `IdGroup`, for the list of groups. GAP's `AutomorphismGroup`, for the orbit representatives.
+- GAP's SmallGroups library and `IdGroup`, for the list of groups. For `SmallGroup(162,54)` only, the orbit sizes that GAP computes from the exported automorphisms. `AutomorphismGroup` is not trusted for the other groups: `enumv.c` checks that each exported generator is an automorphism and that every generating set lies in exactly one listed orbit.
 - Everything else is checked in our own code: automorphism generators, counts and walks.
 - Not formalized in Lean.
 
@@ -105,5 +105,5 @@ To regenerate the data, run GAP with `src192/export192.g` and `src192/autgen192.
 - Not refereed. The checks were rechecked by a non-author agent.
 - We do not claim that order 192 was open. We could not find it in the literature.
 - We read the Keating–Witte theorem only as stated by later papers.
-- Nothing about orders 216, 240, 250, 270, 288 or 300. The families in Morris–Wilk Theorem 1.1 and Lehner–Maghsoudi–Miraftab Theorem 1.1 do not cover them.
+- Nothing about orders 216, 240, 270, 288 or 300. The families in Morris–Wilk Theorem 1.1 and Lehner–Maghsoudi–Miraftab Theorem 1.1 do not cover them.
 - We did not check whether other structural theorems (for example, on nilpotent groups) already cover some of the 1286 residual groups.
