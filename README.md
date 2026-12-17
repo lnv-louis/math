@@ -242,8 +242,8 @@ or when the branch `palomar/gillibert-prime-fourth` is pushed. It passed on 1 De
 
 ## Authorship and process
 
-The paper proof, the Lean statements and proofs and the metadata were written by AI agents
-(Claude, in Claude Code) under the direction of the human owner of this repository, who is
+The paper proof was written by Devin agents (Cognition, in Fusion mode). The Lean statements and
+proofs and the metadata were written by Claude agents (Anthropic, in Claude Code). Both worked under the direction of the human owner of this repository, who is
 responsible for it. No review independent of that process has been performed: no human
 mathematician has refereed the paper proof or audited the Lean statements. Details are in
 `formalization.yaml` (`automation`, `review`).
