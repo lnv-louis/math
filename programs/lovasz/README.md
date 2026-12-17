@@ -1,6 +1,6 @@
 # Hamiltonian cycles in Cayley graphs of order 144, 162 and 192
 
-Paper (3 pages): [paper/orders144-162.pdf](paper/orders144-162.pdf).
+Paper (5 pages, all three orders): [paper/orders144-162-192.pdf](paper/orders144-162-192.pdf).
 
 **Result (H1, computer-assisted).** Every connected Cayley graph on a group of order 144 or 162 has a Hamiltonian cycle.
 
@@ -28,11 +28,12 @@ This is a case of the open conjecture that every connected Cayley graph with at 
 - `verify.sh` runs both checkers on both orders, plus four tamper tests: swap, drop, shorten and duplicate a word.
 - `verify.sh --full` also runs the completeness check `enumv.c`. For each group it brute-forces every irredundant generating set of inverse classes. It then checks that each one lies in exactly one Aut-orbit of a listed set.
 - `SmallGroup(162,54)` has |Aut| = 1,965,150,720, and its minimal generating sets all have size 5. For this group only, `enumv.c` counts the sets (123,845,436, split by number of involutions). `g54.g` checks that the count equals the sum of the GAP orbit sizes of the five listed sets.
+- Outside comparison: Xiao and Zhong ([arXiv:2612.19857](https://arxiv.org/abs/2612.19857), 12 December 2026) list orbit counts for five groups of order 144 (SmallGroup ids 184, 183, 128, 182, 122). Our counts agree: 34, 826, 95, 42, 209.
 - `autexp.g` checks that `IdGroup` of each exported permutation group matches its SmallGroup id, and that the ids are exactly the nonabelian ones.
 
 ## Trust base
 
-- GAP's SmallGroups library and `IdGroup`, for the list of groups. GAP's `AutomorphismGroup`, for the orbit representatives.
+- GAP's SmallGroups library and `IdGroup`, for the list of groups. For `SmallGroup(162,54)` only, the orbit sizes that GAP computes from the exported automorphisms. `AutomorphismGroup` is not trusted for the other groups: `enumv.c` checks that each exported generator is an automorphism and that every generating set lies in exactly one listed orbit.
 - Everything else is checked in our own code: automorphism generators, counts and walks.
 - Not formalized in Lean.
 
@@ -47,7 +48,7 @@ To regenerate the data, run GAP with `export.g` (set `N`), `autexp.g` and `enum.
 
 ## H2 — order 192
 
-Paper (3 pages): [paper/order192.pdf](paper/order192.pdf).
+Paper: [paper/orders144-162-192.pdf](paper/orders144-162-192.pdf), the same file as for H1.
 
 **Result (H2, computer-assisted).** Every connected Cayley graph on a group of order 192 has a Hamiltonian cycle.
 
@@ -66,7 +67,7 @@ Status: computer-assisted. The trust base is GAP (see below). Not formalized in 
 
 1. **Theorem cuts.** GAP lists 1543 groups of order 192. `cut192.g` sorts them by the commutator subgroup G′. The list is in `data/cuts192.txt.gz`.
    - 11 abelian groups: Chen–Quimpo 1981 (Morris–Wilk, Theorem 5.5) for valence at least 3; valence 2 gives a cycle.
-   - 120 groups with G′ cyclic of prime-power order: Keating–Witte 1985. We take the statement from Dobson–Gavlas–Morris–Witte, Discrete Math. 189 (1998), Theorem 1.1, and Morris–Wilk, Theorem 5.2. We did not read the Keating–Witte original.
+   - 120 groups with G′ cyclic of prime-power order: Keating–Witte 1985. We take the statement from Ghaderpour–Morris (arXiv:1111.6216), Theorem 1.1, which also credits Marušič and Durnberger, and Morris–Wilk, Theorem 5.2. We did not read the Keating–Witte original.
    - 126 groups with |G′| = 6 = 2·3: Morris, Art Discrete Appl. Math. 1 (2018), Theorem 1.3 ([arXiv:1703.06377](https://arxiv.org/abs/1703.06377)). It needs |G′| = 2p with p an odd prime.
    - 1286 groups left, with |G′| in {4, 8, 12, 16, 24, 32, 48, 64, 96}. In these, |G′| is not 2p, and G′ is not cyclic of prime-power order.
 2. **Reduction.** This is the same as H1. It is enough to check one inclusion-minimal generating set T in each Aut(G)-orbit, counted up to inversion of elements. An irredundant set has at most Ω(192) = 7 elements.

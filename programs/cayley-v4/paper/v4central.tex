@@ -1,8 +1,3 @@
-% Source: cay-struct/v4central/PROOF.md (v3). Numbering map (PROOF.md -> paper):
-%   §1 -> §2;  Lemma 2.1, 2.2 -> Lemma 3.1, 3.2;  Lemma 3.1 -> Lemma 4.1;
-%   Def 3.2 -> Def 4.2;  Lemma 3.3 -> Lemma 4.3;  Lemma 3.4 -> Lemma 4.4;
-%   Cor 3.5 -> Cor 4.5;  §4 -> §5;  Prop 5.1 -> Prop 6.1;  Fact -> Fact 6.2;
-%   Lemma 5.2 -> Lemma 6.3;  GM-consequence -> Corollary 2.1.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -23,8 +18,8 @@
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
 \title{Cayley graphs on groups with central commutator subgroup $\mathbb{Z}_2\times\mathbb{Z}_2$ are Hamiltonian}
-\author{Le Nguyen Vu\thanks{ORCID: \url{https://orcid.org/0009-0009-4850-0542}.}}
-\date{13 December 2026}
+\author{Le Nguyen Vu\\[2pt]\small ORCID: \href{https://orcid.org/0009-0009-4850-0542}{0009-0009-4850-0542}}
+\date{17 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -33,6 +28,11 @@ We show that every connected Cayley graph on $G$ has a Hamiltonian cycle.
 The proof builds a Hamiltonian cycle in a quotient by a subgroup of order $2$, controls its voltage with commutator calculus, and lifts it with the Factor Group Lemma.
 A separate argument handles the generating sets in which no two elements commute and each element can be removed without losing the Sylow $2$-subgroup; such sets exist only when $|G| \ge 2592$.
 \end{abstract}
+
+\begin{center}\small
+The mathematical argument in this paper was found and written by Claude, an AI developed by Anthropic.\\
+The author directed the work and takes responsibility for its content.
+\end{center}
 
 \section{Introduction}
 It is conjectured that every connected Cayley graph with at least three vertices has a Hamiltonian cycle.
@@ -43,7 +43,7 @@ It is connected if and only if $S$ generates $G$.
 Several theorems prove the conjecture under a condition on the commutator subgroup $G'$:
 \begin{itemize}
 \item $|G'|$ prime (Maru\v{s}i\v{c}~\cite{Marusic}; Durnberger~\cite{Durnberger}), as stated in~\cite[Thm.~1.1]{M2p};
-\item $G'$ cyclic of prime-power order (Keating and Witte~\cite{KW}), as stated in~\cite[Thm.~5.2]{MW};
+\item $G'$ cyclic of prime-power order (Maru\v{s}i\v{c}, Durnberger, Keating and Witte~\cite{KW}), as stated in~\cite[Thm.~1.1]{GM};
 \item $|G'| = 2p$ with $p$ an odd prime (Morris~\cite{M2p});
 \item $G$ nilpotent and $G'$ cyclic (Ghaderpour and Morris~\cite{GM}).
 \end{itemize}
@@ -60,6 +60,7 @@ Such a group is nilpotent but has noncyclic $G'$, so~\cite{GM} does not apply, a
 Two special cases are known.
 If $G$ is a $2$-group, Theorem~A follows from Witte's theorem on groups of prime-power order~\cite{Witte}.
 If $|G| = 32p$ with $p$ prime, it follows from Morris and Wilk~\cite{MW}, who treat all orders $kp$ with $k < 48$.
+In addition, a computer-assisted proof in~\cite{orders} covers order $192$, which includes $66$ groups with $G'$ central and isomorphic to $\Z_2\times\Z_2$.
 
 \paragraph{Notation.}
 Since $G' \le Z(G)$, the group $G$ is nilpotent~\cite[Lem.~2.14]{M2p}.
@@ -547,19 +548,25 @@ At order $2592$ the base is the comb of Lemma~\ref{lem:comb}. At order $7776$ th
 \end{itemize}
 Some branches were not exercised: the case $k = d+1$ of Lemma~\ref{lem:52}, a level of even index after one of odd index, $|B| \ge 4$, and (Free) with odd $r$.
 
-\paragraph{Acknowledgement.}
-The proof was developed with AI agents (Claude) and rechecked by two independent AI agent reviews.
+\section*{Data and code}
+The programs for the checks in Section~\ref{sec:checks} are at \url{https://github.com/lnv-louis/math/tree/afb3aee/programs/cayley-v4}.
+
+\section*{Use of AI}
+Claude (Anthropic), run as AI agents in Claude Code, found the proof, wrote the programs and wrote the text.
+The author chose the direction of the work, decided what to publish, and takes responsibility for the content.
+Two further AI agents, which did not write the proof, rechecked it. No mathematician has refereed it, and it is not formalized in a proof assistant.
 
 \begin{thebibliography}{10}
-\bibitem{AMRS} F.~Abedi, D.~W. Morris, J.~Rezaee and M.~R. Salarian, Cayley graphs of order $8pq$ are hamiltonian, 2025, doi:10.55016/ojs/cdm.v20i2.77376, arXiv:2304.03348.
+\bibitem{AMRS} F.~Abedi, D.~W. Morris, J.~Rezaee and M.~R. Salarian, Cayley graphs of order $8pq$ are hamiltonian, \emph{Contrib.\ Discrete Math.} 20(2) (2025) 311--336, arXiv:2304.03348.
 \bibitem{Durnberger} E.~Durnberger, Connected Cayley graphs of semi-direct products of cyclic groups of prime order by abelian groups are hamiltonian, \emph{Discrete Math.} 46 (1983) 55--68.
-\bibitem{FS} Fallahpour and Salarian, survey article, \emph{Global Anal.\ Discrete Math.} 8(1) (2024).
-\bibitem{GM} E.~Ghaderpour and D.~W. Morris, Cayley graphs on nilpotent groups with cyclic commutator subgroup are hamiltonian, arXiv:1111.6216.
+\bibitem{FS} S.~Fallahpour and M.~R. Salarian, A survey on Hamiltonian cycle in Cayley graphs, \emph{Global Anal.\ Discrete Math.} 8(1) (2024) 78--83, doi:10.22128/gadm.2024.743.1097.
+\bibitem{GM} E.~Ghaderpour and D.~W. Morris, Cayley graphs on nilpotent groups with cyclic commutator subgroup are hamiltonian, \emph{Ars Math.\ Contemp.} 7 (2014) 55--72, arXiv:1111.6216.
 \bibitem{KW} K.~Keating and D.~Witte, On Hamilton cycles in Cayley graphs in groups with cyclic commutator subgroup, \emph{Ann.\ Discrete Math.} 27 (1985) 89--102.
-\bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970.
+\bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970, pp.~243--246.
 \bibitem{Marusic} D.~Maru\v{s}i\v{c}, Hamiltonian circuits in Cayley graphs, \emph{Discrete Math.} 46 (1983) 49--54.
 \bibitem{M2p} D.~W. Morris, Cayley graphs on groups with commutator subgroup of order $2p$ are Hamiltonian, \emph{Art Discrete Appl.\ Math.} 1 (2018) \#P04, arXiv:1703.06377.
 \bibitem{MW} D.~W. Morris and K.~Wilk, Cayley graphs of order $kp$ are Hamiltonian for $k<48$, \emph{Art Discrete Appl.\ Math.} 3 (2020) \#P2.02, arXiv:1805.00149.
+\bibitem{orders} Le Nguyen Vu, Every connected Cayley graph of order 144, 162 or 192 is Hamiltonian, preprint, 2026, \url{https://github.com/lnv-louis/math/tree/main/programs/lovasz}.
 \bibitem{Witte} D.~Witte, Cayley digraphs of prime-power order are Hamiltonian, \emph{J.\ Combin.\ Theory Ser.\ B} 40 (1986) 107--112.
 \end{thebibliography}
 \end{document}
