@@ -1,6 +1,6 @@
 # Hamiltonian cycles in Cayley graphs of order 144, 162 and 192
 
-Paper (3 pages): [paper/orders144-162.pdf](paper/orders144-162.pdf).
+Paper (5 pages, all three orders): [paper/orders144-162-192.pdf](paper/orders144-162-192.pdf).
 
 **Result (H1, computer-assisted).** Every connected Cayley graph on a group of order 144 or 162 has a Hamiltonian cycle.
 
@@ -28,6 +28,7 @@ This is a case of the open conjecture that every connected Cayley graph with at 
 - `verify.sh` runs both checkers on both orders, plus four tamper tests: swap, drop, shorten and duplicate a word.
 - `verify.sh --full` also runs the completeness check `enumv.c`. For each group it brute-forces every irredundant generating set of inverse classes. It then checks that each one lies in exactly one Aut-orbit of a listed set.
 - `SmallGroup(162,54)` has |Aut| = 1,965,150,720, and its minimal generating sets all have size 5. For this group only, `enumv.c` counts the sets (123,845,436, split by number of involutions). `g54.g` checks that the count equals the sum of the GAP orbit sizes of the five listed sets.
+- Outside comparison: Xiao and Zhong ([arXiv:2612.19857](https://arxiv.org/abs/2612.19857), 12 December 2026) list orbit counts for five groups of order 144 (SmallGroup ids 184, 183, 128, 182, 122). Our counts agree: 34, 826, 95, 42, 209.
 - `autexp.g` checks that `IdGroup` of each exported permutation group matches its SmallGroup id, and that the ids are exactly the nonabelian ones.
 
 ## Trust base
@@ -47,7 +48,7 @@ To regenerate the data, run GAP with `export.g` (set `N`), `autexp.g` and `enum.
 
 ## H2 — order 192
 
-Paper (3 pages): [paper/order192.pdf](paper/order192.pdf).
+Paper: [paper/orders144-162-192.pdf](paper/orders144-162-192.pdf), the same file as for H1.
 
 **Result (H2, computer-assisted).** Every connected Cayley graph on a group of order 192 has a Hamiltonian cycle.
 
@@ -104,5 +105,5 @@ To regenerate the data, run GAP with `src192/export192.g` and `src192/autgen192.
 - Not refereed. The checks were rechecked by a non-author agent.
 - We do not claim that order 192 was open. We could not find it in the literature.
 - We read the Keating–Witte theorem only as stated by later papers.
-- Nothing about orders 216, 240, 270, 288 or 300. The families in Morris–Wilk Theorem 1.1 and Lehner–Maghsoudi–Miraftab Theorem 1.1 do not cover them.
+- Nothing about orders 216, 240, 250, 270, 288 or 300. The families in Morris–Wilk Theorem 1.1 and Lehner–Maghsoudi–Miraftab Theorem 1.1 do not cover them.
 - We did not check whether other structural theorems (for example, on nilpotent groups) already cover some of the 1286 residual groups.
