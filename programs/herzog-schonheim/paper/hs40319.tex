@@ -39,7 +39,7 @@ A \emph{coset partition} of a group $G$ is a decomposition $G=g_1H_1\sqcup\dots\
 
 For $G=\Z$ the cosets are arithmetic progressions, and the statement is the theorem of Davenport, Mirsky, Newman and Rado answering Erd\H{o}s: a partition of $\Z$ into at least two progressions repeats the largest difference. The group version is listed as Erd\H{o}s Problem \#274.
 
-\paragraph{Known cases.} Korec and Zn\'am \cite{KZ} reduced the problem to finite groups. Sun \cite{Sun} proved a coset-union bound that settles uniform covers by subnormal subgroups and is the main analytic tool below. Margolis and Schnabel \cite{MS} proved the conjecture for every group of order less than $1440$. Garonzi and Margolis \cite{GM} proved it for simple groups and symmetric groups. Menon \cite{Menon} has posted a proof for all solvable groups; the preprint is not yet refereed, and its author states that the proof is formalized in Lean~4.
+\paragraph{Known cases.} Korec and Zn\'am \cite{KZ} reduced the problem to finite groups. Berger, Felzenbaum and Fraenkel \cite{BFF} proved the conjecture for groups with a Sylow tower, and Ginosar and Schnabel \cite{GS} for groups whose order has few prime divisors. Sun \cite{Sun} proved a coset-union bound that settles uniform covers by subnormal subgroups and is the main analytic tool below. Margolis and Schnabel \cite{MS} proved the conjecture for every group of order less than $1440$. Garonzi and Margolis \cite{GM} proved it for simple groups and symmetric groups. Menon \cite{Menon} has posted a proof for all solvable groups; the preprint is not yet refereed, and its author states that the proof is formalized in Lean~4.
 
 \begin{theorem}[main result]\label{thm:main}
 Every non-solvable finite group of order at most $40319$ satisfies the Herzog--Sch\"onheim conjecture. The proof does not use \cite{Menon}.
@@ -63,7 +63,7 @@ So the work is to show ``every part contains $F$'' for every pair $(n,F)$ with $
 
 Throughout, $\Lambda(F)$ is the set of proper subgroup indices of $F$, $P$ the set of primes dividing $n$, and $\Pi_P=\prod_{p\in P}p/(p-1)$.
 
-\paragraph{Fact F1.} Two left cosets $xA,yB$ of a finite group with coprime indices $a,b$ meet. Indeed $[G:A\cap B]$ is divisible by $ab$, so $|AB|=|A||B|/|A\cap B|\ge|G|$, and $x^{-1}y\in AB$. Hence the indices of disjoint cosets are never coprime (\cite{KZ}; \cite[Lemma 2.1]{Sun}).
+\paragraph{Fact F1.} Two left cosets $xA,yB$ of a finite group with coprime indices $a,b$ meet. Indeed $[G:A\cap B]$ is divisible by $ab$, so $|AB|=|A||B|/|A\cap B|\ge|G|$, and $x^{-1}y\in AB$. Hence the indices of disjoint cosets are never coprime (see \cite[Corollary 2.1]{GS}, \cite[Lemma 2.2]{MS}).
 
 \paragraph{Sun's bound.} In a solvable group $Q$, a union of cosets $x_jK_j$ has at least $|Q|\cdot\dens\big(\bigcup_j[Q:K_j]\Z\big)$ elements \cite[Theorem 3.1]{Sun}.
 
@@ -75,7 +75,9 @@ Throughout, $\Lambda(F)$ is the set of proper subgroup indices of $F$, $P$ the s
 
 For a finite set $L$ of integers let $s(L)$ be the largest value of $\sum_{d\in S}1/d$ over subsets $S\subseteq L$ of pairwise non-coprime integers.
 
-\begin{lemma}[index test; standard]\label{lem:F1S}
+Garonzi and Margolis \cite{GM} prove their theorem with a close test: the conjecture holds for $G$ when the sum $J(G)$ of $1/m$ over all subgroup indices $m$ of $G$, including $1$, is less than $2$. The next lemma is the same counting argument, restricted to pairwise non-coprime indices.
+
+\begin{lemma}[index test]\label{lem:F1S}
 If $s(\Lambda(G))<1$, then $G$ has no coset partition with at least two parts and distinct indices.
 \end{lemma}
 \begin{proof}
@@ -226,6 +228,8 @@ The first order not covered is $40320$: six pairs there, with $F$ of order $960$
 \bibitem{HS} M.~Herzog and J.~Sch\"onheim, Research problem no.~9, \emph{Canad.\ Math.\ Bull.} 17 (1974), 150.
 \bibitem{KZ} I.~Korec and \v{S}.~Zn\'am, On disjoint covering of groups by their cosets, \emph{Math.\ Slovaca} 27 (1977), 3--7.
 \bibitem{Sun} Z.-W.~Sun, On the Herzog--Sch\"onheim conjecture for uniform covers of groups, \emph{J.~Algebra} 273 (2004), 153--175. arXiv:math/0306099.
+\bibitem{BFF} M.~A.~Berger, A.~Felzenbaum and A.~Fraenkel, Remark on the multiplicity of a partition of a group into cosets, \emph{Fund.\ Math.} 128 (1987), 139--144.
+\bibitem{GS} Y.~Ginosar and O.~Schnabel, Prime factorization conditions providing multiplicities in coset partitions of groups, \emph{J.\ Comb.\ Number Theory} 3 (2011), no.~2, 75--86.
 \bibitem{MS} L.~Margolis and O.~Schnabel, The Herzog--Sch\"onheim conjecture for small groups and harmonic subgroups, \emph{Beitr.\ Algebra Geom.} 60 (2019), 399--418. arXiv:1803.03569.
 \bibitem{GM} M.~Garonzi and L.~Margolis, The Herzog--Sch\"onheim conjecture for simple and symmetric groups, \emph{Algebra \& Number Theory}, to appear. arXiv:2509.25118.
 \bibitem{Menon} M.~Menon, The Herzog--Sch\"onheim conjecture for solvable groups, preprint (unrefereed), arXiv:2611.11002v1, 7 Nov 2026. Lean source: github.com/Jostamon/erdos274-hs-solvable.

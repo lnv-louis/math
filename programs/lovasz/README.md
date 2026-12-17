@@ -67,7 +67,7 @@ Status: computer-assisted. The trust base is GAP (see below). Not formalized in 
 
 1. **Theorem cuts.** GAP lists 1543 groups of order 192. `cut192.g` sorts them by the commutator subgroup G′. The list is in `data/cuts192.txt.gz`.
    - 11 abelian groups: Chen–Quimpo 1981 (Morris–Wilk, Theorem 5.5) for valence at least 3; valence 2 gives a cycle.
-   - 120 groups with G′ cyclic of prime-power order: Keating–Witte 1985. We take the statement from Dobson–Gavlas–Morris–Witte, Discrete Math. 189 (1998), Theorem 1.1, and Morris–Wilk, Theorem 5.2. We did not read the Keating–Witte original.
+   - 120 groups with G′ cyclic of prime-power order: Keating–Witte 1985. We take the statement from Ghaderpour–Morris (arXiv:1111.6216), Theorem 1.1, which also credits Marušič and Durnberger, and Morris–Wilk, Theorem 5.2. We did not read the Keating–Witte original.
    - 126 groups with |G′| = 6 = 2·3: Morris, Art Discrete Appl. Math. 1 (2018), Theorem 1.3 ([arXiv:1703.06377](https://arxiv.org/abs/1703.06377)). It needs |G′| = 2p with p an odd prime.
    - 1286 groups left, with |G′| in {4, 8, 12, 16, 24, 32, 48, 64, 96}. In these, |G′| is not 2p, and G′ is not cyclic of prime-power order.
 2. **Reduction.** This is the same as H1. It is enough to check one inclusion-minimal generating set T in each Aut(G)-orbit, counted up to inversion of elements. An irredundant set has at most Ω(192) = 7 elements.

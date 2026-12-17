@@ -38,7 +38,7 @@ The graph is connected if and only if $S$ generates $G$.
 Morris and Wilk~\cite[Thm.~1.1]{MW} proved that if $|G| = kp$ with $k < 48$ and $p$ prime, then every connected Cayley graph on $G$ is Hamiltonian, unless $|G| = 2$.
 Witte~\cite{Witte} proved it for groups of prime-power order.
 Together these cover every order $n$ with $3 \le n < 216$ except $144 = 48\cdot 3$, $162 = 54\cdot 3$ and $192 = 64\cdot 3$.
-Lehner, Maghsoudi and Miraftab~\cite{LMM} proved it for orders $pqrs$ with distinct primes, and the smallest such order is $210$.
+Morris~\cite{Mpqrs} proved it for orders $pqrs$ with distinct odd primes, and Lehner, Maghsoudi and Miraftab~\cite{LMM} for all orders $pqrs$ with distinct primes; the smallest such order is $210$.
 Xiao and Zhong~\cite{XZ} checked five groups of order $144$ by computer, among other results on non-solvable groups.
 We could not find a result by others that covers all groups of order $144$, $162$ or $192$, but our search was limited.
 
@@ -91,8 +91,8 @@ There are $1{,}543$ groups of order $192$ in the GAP SmallGroups library~\cite{G
 Let $G'$ be the commutator subgroup of $G$.
 Two theorems cover $246$ of the $1{,}532$ nonabelian groups.
 \begin{itemize}
-\item $120$ groups have $G'$ cyclic of prime-power order. These are covered by Keating and Witte~\cite{KW}.
-We take the statement from Dobson, Gavlas, Morris and Witte~\cite[Thm.~1.1]{DGMW} and~\cite[Thm.~5.2]{MW}; we did not read the original.
+\item $120$ groups have $G'$ cyclic of prime-power order. These are covered by a theorem of Maru\v{s}i\v{c}, Durnberger, Keating and Witte~\cite{KW}.
+We take the statement from~\cite[Thm.~1.1]{GM} and~\cite[Thm.~5.2]{MW}; we did not read the original papers.
 \item $126$ groups have $|G'| = 6 = 2\cdot 3$. These are covered by Morris~\cite[Thm.~1.3]{M2p}, which needs $|G'| = 2p$ with $p$ an odd prime.
 \end{itemize}
 The remaining $1{,}286$ groups are checked by computer. For them $|G'|$ lies in $\{4, 8, 12, 16, 24,$ $32, 48, 64, 96\}$.
@@ -182,16 +182,17 @@ Claude (Anthropic), run as AI agents in Claude Code, wrote the programs, ran the
 The author chose the direction of the work, decided what to publish, and takes responsibility for the content.
 ``Written separately'' means that a checker does not share code with the search program. It does not mean that a different person wrote it.
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
 \bibitem{CQ} C.~C. Chen and N.~F. Quimpo, On strongly Hamiltonian abelian group graphs, in \emph{Combinatorial Mathematics VIII}, Lecture Notes in Math.\ 884, Springer, 1981, pp.~23--34.
-\bibitem{DGMW} E.~Dobson, H.~Gavlas, J.~Morris and D.~Witte, Automorphism groups with cyclic commutator subgroup and Hamilton cycles, \emph{Discrete Math.} 189 (1998) 69--78, arXiv:math/9702226.
 \bibitem{GAP} The GAP Group, \emph{GAP -- Groups, Algorithms, and Programming}, Version 4.16.1.
+\bibitem{GM} E.~Ghaderpour and D.~W. Morris, Cayley graphs on nilpotent groups with cyclic commutator subgroup are hamiltonian, \emph{Ars Math.\ Contemp.} 7 (2014) 55--72, arXiv:1111.6216.
 \bibitem{KW} K.~Keating and D.~Witte, On Hamilton cycles in Cayley graphs in groups with cyclic commutator subgroup, \emph{Ann.\ Discrete Math.} 27 (1985) 89--102.
 \bibitem{KMMMS} K.~Kutnar, D.~Maru\v{s}i\v{c}, D.~W. Morris, J.~Morris and P.~\v{S}parl, Hamiltonian cycles in Cayley graphs whose order has few prime factors, \emph{Ars Math.\ Contemp.} 5 (2012) 27--71, arXiv:1009.5795.
 \bibitem{V4} Le Nguyen Vu, Cayley graphs on groups with central commutator subgroup $\mathbb{Z}_2\times\mathbb{Z}_2$ are Hamiltonian, preprint, 2026, \url{https://github.com/lnv-louis/math/tree/main/programs/cayley-v4}.
 \bibitem{LMM} F.~Lehner, F.~Maghsoudi and B.~Miraftab, Cayley graphs of order $pqrs$ are Hamiltonian, arXiv:2607.14440.
-\bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970.
+\bibitem{Lovasz} L.~Lov\'asz, Problem 11, in \emph{Combinatorial Structures and their Applications} (Calgary, 1969), Gordon and Breach, 1970, pp.~243--246.
 \bibitem{M2p} D.~W. Morris, Cayley graphs on groups with commutator subgroup of order $2p$ are Hamiltonian, \emph{Art Discrete Appl.\ Math.} 1 (2018) \#P04, arXiv:1703.06377.
+\bibitem{Mpqrs} D.~W. Morris, On hamiltonian cycles in Cayley graphs of order $pqrs$, arXiv:2107.14787.
 \bibitem{MW} D.~W. Morris and K.~Wilk, Cayley graphs of order $kp$ are Hamiltonian for $k<48$, \emph{Art Discrete Appl.\ Math.} 3 (2020) \#P2.02, arXiv:1805.00149v2.
 \bibitem{Witte} D.~Witte, Cayley digraphs of prime-power order are Hamiltonian, \emph{J.\ Combin.\ Theory Ser.\ B} 40 (1986) 107--112.
 \bibitem{XZ} D.~Xiao and Z.~Zhong, Two Hamiltonian lifting theories for non-solvable Cayley graphs: Borel coset parity cocycles, multi-cycle voltage splicing, and formal verification, arXiv:2612.19857.
