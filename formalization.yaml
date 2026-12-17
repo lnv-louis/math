@@ -62,9 +62,12 @@ sources:
 - title: >-
     Fair traversals of Cayley graphs of odd p-groups of class at most two with cyclic commutator subgroup
     (Theorem 3.1, cyclic case, Corollary 3.2 and, for order p^4, Theorem 4.1 of the draft "Fair traversals of Cayley graphs of order p^3,
-    p^4 and p^5"), first presented by the authors of this formalization
-  authors:
-  - Le Nguyen Vu
+    p^4 and p^5"), an unsigned draft in the repository of this formalization
+  contributors:
+  - name: Le Nguyen Vu
+    role: human direction and responsibility
+  - name: Claude (Anthropic) agents
+    role: wrote the proofs and the text of the draft
   type: paper
   id: https://github.com/lnv-louis/math/blob/c3ab5c353915f6765e4315f023cd079e3a70fae1/programs/gillibert/paper/pgroups.pdf
   location: >-
@@ -76,11 +79,11 @@ sources:
     33e8bfe, 1 Dec 2026 04:33 UTC
   relationship: formalizes
   note: >-
-    The paper proofs of statements (1) to (4) are the author's own and were first made public in this
+    The draft is unsigned. AI agents (Claude, in Claude Code) wrote its proofs of statements (1) to (4) under
+    the direction of Le Nguyen Vu, who is responsible for it. The proofs were first made public in this
     repository on 1 Dec 2026. The Lean proofs were completed the same day: statements (1) to (3) at 13:49 UTC
     and statement (4) at 15:53 UTC. Statement (4) is Theorem 4.1 (class three) together with Corollary 3.2
-    (class at most two), for odd p. The draft is
-    unrefereed and has no listed author; its Theorem 3.1 also covers class-two groups of order at most p^5 with
+    (class at most two), for odd p. The draft is unrefereed; its Theorem 3.1 also covers class-two groups of order at most p^5 with
     non-cyclic commutator subgroup, and its main theorem also covers p = 2 and order p^5; those parts are not formalized here. Statement (2) had been claimed earlier by 555tery (next source), so this entry makes no claim to be first for statement (2). The Lean proof follows the paper's recursion but proves
     its Lemma 3.3 by a different route (see fidelity.divergences).
   license: unknown
